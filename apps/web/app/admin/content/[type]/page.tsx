@@ -14,7 +14,7 @@ export default async function Page({
   searchParams,
 }: {
   params: Promise<{ type: string }>;
-  searchParams: Promise<{ id?: string }>;
+  searchParams: Promise<{ id?: string; status?: string }>;
 }) {
   const a = await account();
   if (a.state !== "authenticated") redirect("/profile");
@@ -22,11 +22,13 @@ export default async function Page({
   const type = (await params).type,
     spec = resource(type);
   if (!spec) notFound();
-  const id = (await searchParams).id;
+  const { id, status } = await searchParams;
+  const modes = ["draft", "in_review", "published", "retracted"];
+  const query = a.client.from(spec.table).select("*");
+  if (type === "news" && status && modes.includes(status))
+    query.eq("status", status);
   const [rows, current, sources] = await Promise.all([
-    a.client
-      .from(spec.table)
-      .select("*")
+    query
       .order(
         spec.table === "sources"
           ? "name"
@@ -58,6 +60,24 @@ export default async function Page({
       <div className="two-columns">
         <section className="panel pad">
           <h2>Records</h2>
+          {type === "news" && (
+            <div className="pills">
+              {["", ...modes].map((mode) => (
+                <Link
+                  key={mode}
+                  className="pill"
+                  aria-current={mode === (status ?? "") ? "page" : undefined}
+                  href={
+                    mode
+                      ? "/admin/content/news?status=" + mode
+                      : "/admin/content/news"
+                  }
+                >
+                  {mode.replaceAll("_", " ") || "All"}
+                </Link>
+              ))}
+            </div>
+          )}
           <div className="actions">
             <Link href={"/admin/content/" + type + "?id=new"}>
               Create record
@@ -72,6 +92,7 @@ export default async function Page({
                   <h3>
                     <Link href={"/admin/content/" + type + "?id=" + r.id}>
                       {r.headline ||
+                        r.display_name ||
                         r.company_name ||
                         r.title ||
                         r.name ||
@@ -79,7 +100,18 @@ export default async function Page({
                         r.id}
                     </Link>
                   </h3>
-                  <p>{r.status || r.authorization_status || r.observed_at}</p>
+                  <p>
+                    {r.status ||
+                      r.authorization_status ||
+                      r.observed_at ||
+                      (type === "jobs"
+                        ? r.enabled
+                          ? "Scheduled"
+                          : "Disabled"
+                        : r.verified_at
+                          ? "Verified"
+                          : "Pending review")}
+                  </p>
                 </article>
               ))}
               {!rows.data?.length && <p>No records yet.</p>}
@@ -105,6 +137,7 @@ export default async function Page({
               key={id}
               type={type}
               fields={spec.fields}
+              sources={sources.data ?? []}
               record={current.data ?? {}}
             />
           ) : (

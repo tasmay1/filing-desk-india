@@ -25,26 +25,40 @@ export default async function Page() {
       </Section>
     );
   if (!a.admin) notFound();
-  const [users, news, ipos, filings, runs, flags, logs] = await Promise.all([
-    a.client.from("profiles").select("id", { count: "exact", head: true }),
-    a.client
-      .from("articles")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "in_review"),
-    a.client.from("ipos").select("id", { count: "exact", head: true }),
-    a.client.from("filings").select("id", { count: "exact", head: true }),
-    a.client
-      .from("ingestion_runs")
-      .select("*")
-      .order("started_at", { ascending: false })
-      .limit(10),
-    a.client.from("feature_flags").select("*"),
-    a.client
-      .from("audit_logs")
-      .select("*")
-      .order("created_at", { ascending: false })
-      .limit(10),
-  ]);
+  const [users, news, ipos, filings, runs, flags, logs, queue, jobs] =
+    await Promise.all([
+      a.client.from("profiles").select("id", { count: "exact", head: true }),
+      a.client
+        .from("articles")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "in_review"),
+      a.client.from("ipos").select("id", { count: "exact", head: true }),
+      a.client.from("filings").select("id", { count: "exact", head: true }),
+      a.client
+        .from("ingestion_runs")
+        .select("*")
+        .order("started_at", { ascending: false })
+        .limit(10),
+      a.client.from("feature_flags").select("*"),
+      a.client
+        .from("audit_logs")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .limit(10),
+      a.client
+        .from("articles")
+        .select("id,headline,updated_at")
+        .eq("status", "in_review")
+        .order("updated_at", { ascending: true })
+        .limit(8),
+      a.client
+        .from("feed_jobs")
+        .select(
+          "id,kind,enabled,failures,last_error,next_run_at,lease_until,interval_minutes",
+        )
+        .order("next_run_at")
+        .limit(10),
+    ]);
   return (
     <Section
       active="/admin"
@@ -77,6 +91,74 @@ export default async function Page() {
         ))}
       </div>
       <div className="two-columns">
+        <section className="panel pad">
+          <h2>Editorial review queue</h2>
+          <div className="list">
+            {queue.data?.map((item) => (
+              <article key={item.id}>
+                <h3>
+                  <Link href={"/admin/content/news?id=" + item.id}>
+                    {item.headline}
+                  </Link>
+                </h3>
+                <p>
+                  {istDate(item.updated_at)} · {istTime(item.updated_at)} IST
+                </p>
+              </article>
+            ))}
+            {!queue.data?.length && (
+              <p>
+                {queue.error
+                  ? "Queue unavailable."
+                  : "No articles are waiting for review."}
+              </p>
+            )}
+          </div>
+          <div className="actions">
+            <Link href="/admin/content/news?status=in_review">
+              All in review
+            </Link>
+            <Link href="/admin/content/news?id=new">New article</Link>
+          </div>
+        </section>
+        <section className="panel pad">
+          <h2>Scheduled feeds</h2>
+          <div className="list">
+            {jobs.data?.map((job) => (
+              <article key={job.id}>
+                <h3>
+                  <Link href={"/admin/content/jobs?id=" + job.id}>
+                    {job.kind} ·{" "}
+                    {job.enabled
+                      ? "Every " + job.interval_minutes + " min"
+                      : "Disabled"}
+                  </Link>
+                </h3>
+                <p>
+                  {job.enabled
+                    ? "Next due " +
+                      istDate(job.next_run_at) +
+                      " · " +
+                      istTime(job.next_run_at) +
+                      " IST"
+                    : "Collection paused"}
+                  {job.last_error ? " · " + job.last_error : ""}
+                </p>
+              </article>
+            ))}
+            {!jobs.data?.length && (
+              <p>
+                {jobs.error
+                  ? "Schedule unavailable."
+                  : "No feeds are scheduled."}
+              </p>
+            )}
+          </div>
+          <div className="actions">
+            <Link href="/admin/content/jobs">Manage schedule</Link>
+            <Link href="/admin/content/sources">Review source permissions</Link>
+          </div>
+        </section>
         <section className="panel pad">
           <h2>Recent ingestion runs</h2>
           <div className="list">

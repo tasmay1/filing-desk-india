@@ -133,6 +133,7 @@ export async function collectFeeds() {
         const record = parseRecord(job.kind, form),
           conflict: Record<string, string> = {
             news: "dedupe_key",
+            quotes: "symbol,source_id,observed_at",
             ipos: "slug",
             filings: "dedupe_key",
             calendar: "source_id,source_event_key",

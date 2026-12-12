@@ -1,9 +1,13 @@
+import "@fontsource-variable/source-serif-4";
+import Script from "next/script";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { siteOrigin } from "@/lib/config";
 import { isDemo } from "@/lib/demo";
 import "./globals.css";
+import "./desk.css";
+import "./research.css";
 const origin = siteOrigin();
 export const metadata: Metadata = {
   metadataBase: origin ? new URL(origin) : undefined,
@@ -26,7 +30,16 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       className={GeistSans.variable + " " + GeistMono.variable}
       suppressHydrationWarning
     >
-      <body>{children}</body>
+      <body>
+        <Script
+          id="desk-theme"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `try{const t=localStorage.getItem('desk-theme');document.documentElement.dataset.theme=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}catch{}`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

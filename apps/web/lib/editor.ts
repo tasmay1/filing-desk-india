@@ -176,6 +176,27 @@ export const resources: Record<
       ),
     ],
   },
+  quotes: {
+    name: "Market observations",
+    table: "market_quotes",
+    fields: [
+      source,
+      field("symbol", "Symbol", "text", true),
+      field("display_name", "Instrument name", "text", true),
+      field("value", "Observed value", "number", true),
+      field("change_percent", "Percentage change", "number"),
+      field("currency", "Currency code"),
+      {
+        key: "frequency",
+        name: "Frequency",
+        type: "select",
+        required: true,
+        options: ["delayed", "end_of_day", "real_time"],
+      },
+      field("observed_at", "Observed (UTC)", "datetime-local", true),
+      field("verified_at", "Verified (UTC)", "datetime-local"),
+    ],
+  },
   sources: {
     name: "Source permissions",
     table: "sources",
@@ -219,7 +240,14 @@ export const resources: Record<
         key: "kind",
         name: "Feed type",
         type: "select",
-        options: ["news", "ipos", "filings", "calendar", "subscriptions"],
+        options: [
+          "news",
+          "ipos",
+          "filings",
+          "calendar",
+          "subscriptions",
+          "quotes",
+        ],
       },
       field(
         "interval_minutes",
@@ -263,6 +291,14 @@ export function parseRecord(type: string, form: FormData) {
     if (f.type === "select" && !f.options?.includes(value))
       throw new Error("Choose a valid option.");
     if (f.type === "number") {
+      if (type === "quotes") {
+        if (!/^-?\d{1,14}(?:\.\d{1,8})?$/.test(value))
+          throw new Error(
+            "Enter a decimal value with up to eight decimal places.",
+          );
+        record[f.key] = value;
+        continue;
+      }
       if (!Number.isFinite(Number(value)) || Number(value) < 0)
         throw new Error("Enter a valid non-negative number.");
       record[f.key] = Number(value);

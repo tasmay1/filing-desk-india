@@ -6,7 +6,16 @@ A responsive financial news and IPO research website with a shared Supabase back
 
 ## Run locally
 
-Use Node 24 LTS and npm 11.
+Use Node 24 LTS and npm 11. For a local demonstration with fictional records and browser-only saves, extract the archive and open a terminal in its `filing-desk-india` folder.
+
+```sh
+npm ci
+npm run demo
+```
+
+Visit http://127.0.0.1:3000 and stop the server with Ctrl+C. This command binds to your computer only and disables Supabase and collection for the demo process.
+
+For development with your own configuration, use the following commands.
 
 ```sh
 npm ci
@@ -20,7 +29,10 @@ Supabase is optional for browsing public interfaces and calculators. Account syn
 
 ## Website features
 
-- Responsive homepage with light and dark modes, search, news, IPOs, filings and a calendar.
+- Responsive editorial homepage with a user-controlled lead carousel, direct story saves, mobile navigation, light and dark modes, and global search with Ctrl/Cmd + K.
+- Linked market prices and interactive, keyboard-accessible history charts with source, observation times, frequency, range highs and lows.
+- Compare up to three IPOs, review issue financials, open the lot calculator with price and shares prefilled, or jump to company disclosures.
+- Follow symbols from a filing detail page to see recent matching disclosures in the watchlist. Choose topics in the profile and select My interests on Live News.
 - Searchable news and company disclosures with source links, original summaries and IST times.
 - IPO issue research, documents, risks, strengths, financial fields and verified subscription observations.
 - Monthly, weekly and daily calendar views, region and importance filters, Google Calendar links and downloadable reminders.
@@ -35,12 +47,15 @@ Supabase is optional for browsing public interfaces and calculators. Account syn
 npm run lint
 npm run typecheck
 npm test
+npm run test:db
 npm run build
+npm run test:production
 npx playwright install chromium
 npm run test:e2e
+npm run test:integration
 ```
 
-When using an existing compatible Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its executable path. Browser tests start a separate server on port 3100.
+When using an existing compatible Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its executable path. Browser tests start a separate server on port 3100. The production isolation test uses an unconfigured build on port 3200. SQL and integration tests require Linux Docker with its local socket. The integration suite uses a temporary database, Supabase Auth, PostgREST, a loopback gateway and a development server on port 3117. It creates and deletes a disposable test account. It never connects to a hosted provider.
 
 ## Project structure
 
@@ -52,7 +67,7 @@ When using an existing compatible Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE`
 | `apps/scheduler`  | Cloudflare scheduled worker adapter                            |
 | `tests`           | Desktop and mobile browser tests                               |
 
-The restored Cloud environment did not contain the previous project directory. This revision was rebuilt from the saved project brief and the approved design. Its checks are recorded in [ROADMAP.md](ROADMAP.md).
+See [ROADMAP.md](ROADMAP.md) for verification results and remaining release work.
 
 ## Configuration still required
 

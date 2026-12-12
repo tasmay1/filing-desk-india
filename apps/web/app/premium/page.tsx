@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/shell";
 import { settings } from "@/lib/data";
-import { money } from "@/lib/format";
+import { rupees } from "@/lib/format";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Filing Desk Pro",
@@ -13,9 +13,9 @@ export default async function Page() {
     <Section
       active="/premium"
       title="Filing Desk Pro"
-      description="More context. Fewer distractions. Compare free access with the planned Pro experience."
+      description="Compare free access with the planned Pro features."
     >
-      <div className="two-columns">
+      <div className="two-columns plans">
         <section className="panel pad">
           <span className="tag">Free</span>
           <h2 style={{ marginTop: 14 }}>Your daily market desk</h2>
@@ -27,17 +27,17 @@ export default async function Page() {
             <li>Saved stories and watchlists</li>
           </ul>
           <div className="actions">
-            <Link href="/profile">Create an account</Link>
+            <Link href="/calculators">Explore free calculators →</Link>
           </div>
         </section>
-        <section className="panel pad">
+        <section className="panel pad pro-plan">
           <span className="tag">Filing Desk Pro</span>
           <h2 style={{ marginTop: 14 }}>Go deeper into the details</h2>
           <p className="price">
-            {money(plans.monthly)}{" "}
+            {rupees(plans.monthly)}{" "}
             <small style={{ fontSize: 14 }}>per month</small>
           </p>
-          <p>{money(plans.annual)} billed annually</p>
+          <p>{rupees(plans.annual)} billed annually</p>
           <ul className="bullets">
             <li>Advertisement-free experience</li>
             <li>Advanced historical IPO analytics</li>
@@ -46,9 +46,8 @@ export default async function Page() {
             <li>Data exports where licensing permits</li>
           </ul>
           <p className="notice">
-            Pro subscriptions are not yet available. Pricing is proposed and
-            configurable. Checkout will be enabled after payment credentials and
-            approvals are verified.
+            Pro is in development. Prices are proposed and subscriptions are not
+            available yet.
           </p>
         </section>
       </div>

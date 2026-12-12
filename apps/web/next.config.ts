@@ -6,9 +6,12 @@ const config: NextConfig = {
   allowedDevOrigins: (
     process.env.FILING_DESK_DEV_ORIGINS ?? "localhost,127.0.0.1"
   ).split(","),
-  ...([".next-preview", ".next-test", ".next-release"].includes(
-    process.env.DESK_DIST_DIR ?? "",
-  )
+  ...([
+    ".next-integration",
+    ".next-preview",
+    ".next-test",
+    ".next-release",
+  ].includes(process.env.DESK_DIST_DIR ?? "")
     ? { distDir: process.env.DESK_DIST_DIR }
     : {}),
   async headers() {

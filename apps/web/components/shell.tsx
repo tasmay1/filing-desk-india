@@ -1,6 +1,11 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Info } from "lucide-react";
+import { istDate } from "@/lib/format";
+import { seriesFor } from "@/lib/markets";
+import { calculatorNames } from "@filing-desk/shared";
+import { siteOrigin } from "@/lib/config";
+import { isDemo } from "@/lib/demo";
 import { desk } from "@/lib/data";
 import { Header, Brand } from "./header";
 export async function Shell({
@@ -12,6 +17,11 @@ export async function Shell({
 }) {
   const data = await desk();
   const entries = [
+    ...Object.entries(calculatorNames).map(([key, title]) => ({
+      title,
+      href: "/calculators?tool=" + key,
+      type: "Calculator",
+    })),
     ...data.news.map((a) => ({
       title: a.headline,
       href: "/news/" + a.slug,
@@ -21,6 +31,29 @@ export async function Shell({
       title: i.company_name,
       href: "/ipos/" + i.slug,
       type: data.state === "demo" ? "Demo IPO" : "IPO",
+    })),
+    ...data.filings.map((f) => ({
+      title: f.title,
+      href: "/filings/" + f.id,
+      type:
+        (data.state === "demo" ? "Demo filing" : "Filing") +
+        " · " +
+        f.company_name +
+        (f.symbol ? " · " + f.symbol : ""),
+    })),
+    ...data.events.map((e) => ({
+      title: e.title,
+      href:
+        "/calendar?date=" +
+        istDate(e.starts_at) +
+        "&event=" +
+        encodeURIComponent(e.id),
+      type: data.state === "demo" ? "Demo event" : "Event",
+    })),
+    ...seriesFor(data.quotes).map(({ last: q }) => ({
+      title: q.display_name,
+      href: "/markets?symbol=" + encodeURIComponent(q.symbol),
+      type: data.state === "demo" ? "Demo market" : "Market",
     })),
   ];
   return (
@@ -43,6 +76,10 @@ export async function Shell({
                 ["IPOs", "/ipos"],
                 ["Corporate Filings", "/filings"],
                 ["Economic Calendar", "/calendar"],
+                ["Markets", "/markets"],
+                ["Calculators", "/calculators"],
+                ["Watchlist", "/watchlist"],
+                ["Pro", "/premium"],
               ].map(([n, p]) => (
                 <Link key={p} href={p}>
                   {n} <ArrowUpRight size={12} />
@@ -81,12 +118,9 @@ export async function Shell({
 }
 export function DemoNotice() {
   return (
-    <p className="notice">
-      <Info size={15} />
-      <span>
-        Development demo data. Figures, events and stories on this page are
-        illustrative.
-      </span>
+    <p className="demo-line">
+      <b>Demo</b>
+      <span>Illustrative headlines and figures. No live financial data.</span>
     </p>
   );
 }
@@ -103,8 +137,44 @@ export async function Section({
   parent?: { title: string; href: string };
   children: ReactNode;
 }) {
+  const origin = siteOrigin();
+  const breadcrumb =
+    origin &&
+    !isDemo() &&
+    [
+      "/news",
+      "/ipos",
+      "/filings",
+      "/markets",
+      "/calculators",
+      "/calendar",
+      "/premium",
+    ].includes(active)
+      ? {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { title: "Home", href: "/" },
+            ...(parent ? [parent] : []),
+            { title, href: "" },
+          ].map((crumb, index) => ({
+            "@type": "ListItem",
+            name: crumb.title,
+            position: index + 1,
+            ...(crumb.href ? { item: new URL(crumb.href, origin).href } : {}),
+          })),
+        }
+      : null;
   return (
     <Shell active={active}>
+      {breadcrumb && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       <div className="width section-frame">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>

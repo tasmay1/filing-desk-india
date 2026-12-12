@@ -12,11 +12,13 @@ Production uses `npm run build` followed by `npm run start`. Both development an
 
 ## Database and accounts
 
-Use a fresh Supabase project for the consolidated migration in this revision. Apply `supabase/migrations/20261212000100_website.sql` with the Supabase CLI or database tools. Review existing databases before changes. Earlier lost-workspace migrations must be reconciled separately.
+Use a fresh Supabase project for the consolidated migration in this revision. Apply all files under `supabase/migrations/` in filename order using the Supabase CLI or database tools. The second migration adds quote review and hides any earlier unverified observations. Review the data rights and supply verification times before publishing those observations. Review existing databases before changes. Earlier lost-workspace migrations must be reconciled separately.
 
 Configure the web application with the Supabase project URL and browser publishable key. A legacy anonymous JWT key is also supported. Privileged keys are rejected by public configuration validation.
 
 On a Linux Docker host, `npm run test:db` runs the migration and access checks in a disposable PostgreSQL 17 container with Supabase role/auth contract stubs. It does not exercise the GoTrue service.
+
+Run `npm run test:integration` to test the web interface against disposable GoTrue, PostgREST and PostgreSQL containers. Chromium and the local Docker socket are required. The test uses temporary credentials, an isolated network and loopback-only host ports. Automatic email confirmation is limited to the test service. Production must verify email delivery and redirect permissions separately.
 
 For local Supabase, use its documented Docker-compatible CLI setup, then `supabase start` and `supabase db reset`. Run `supabase/tests/access.sql` against the disposable development database using psql with `ON_ERROR_STOP=1`. The SQL tests roll back fixtures.
 
@@ -36,7 +38,7 @@ Google requires a configured Google OAuth client and Supabase provider. Enable `
 
 Sign in as an administrator at `/admin`. Create a source, record its reviewed permission reference and expiry, then enable the source and public display only when authorized. Create original articles in draft or review, then publish verified coverage. Non-news financial content needs a verified timestamp.
 
-Use UTC for date-time input fields in admin forms. Public displays and calendar dates use IST.
+Use UTC for date-time input fields in admin forms. Public displays and calendar dates use IST. The admin overview shows the oldest eight articles waiting for review and the next ten scheduled feeds. Choose the newsroom filters to browse records by status. Review a source before selecting it from an editor form.
 
 ## Scheduled collection
 

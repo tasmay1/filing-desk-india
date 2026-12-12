@@ -2,15 +2,30 @@ import Link from "next/link";
 import { account } from "@/lib/auth";
 import { isDemo } from "@/lib/demo";
 import { Section, DemoNotice } from "@/components/shell";
-import { CompanyForm, DemoSaved, Save } from "@/components/personal";
+import { desk } from "@/lib/data";
+import {
+  CompanyUpdates,
+  CompanyForm,
+  DemoSaved,
+  Save,
+} from "@/components/personal";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Watchlist",
   robots: { index: false, follow: false },
 };
 export default async function Page() {
-  const a = await account();
-  if (a.state !== "authenticated")
+  const [a, data] = await Promise.all([account(), desk()]);
+  const filings = data.filings.map(
+    ({ id, title, company_name, symbol, announced_at }) => ({
+      id,
+      title,
+      company_name,
+      symbol,
+      announced_at,
+    }),
+  );
+  if (isDemo() || a.state !== "authenticated")
     return (
       <Section
         active="/watchlist"
@@ -30,6 +45,7 @@ export default async function Page() {
                 <DemoSaved />
               </section>
             </div>
+            <CompanyUpdates filings={filings} />
           </>
         ) : (
           <section className="panel pad">
@@ -56,9 +72,11 @@ export default async function Page() {
       .eq("user_id", a.user.id),
   ]);
   const stories = articles.data as unknown as
-      { articles: { id: string; slug: string; headline: string } }[] | null,
+      | { articles: { id: string; slug: string; headline: string } }[]
+      | null,
     issues = ipos.data as unknown as
-      { ipos: { id: string; slug: string; company_name: string } }[] | null;
+      | { ipos: { id: string; slug: string; company_name: string } }[]
+      | null;
   return (
     <Section
       active="/watchlist"
@@ -92,6 +110,10 @@ export default async function Page() {
           </div>
         </section>
       </div>
+      <CompanyUpdates
+        filings={filings}
+        symbols={(companies.data ?? []).map((c) => c.symbol)}
+      />
       <section className="panel pad" style={{ marginTop: 24 }}>
         <h2>Saved stories and tracked IPOs</h2>
         <div className="list">

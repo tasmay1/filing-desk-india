@@ -20,18 +20,23 @@ export function Calendar({
   events,
   today,
   initialDate,
+  initialEvent,
+  demo,
 }: {
   events: CalendarEvent[];
   today: string;
   initialDate?: string;
+  initialEvent?: string;
+  demo: boolean;
 }) {
   const [date, setDate] = useState(
-      initialDate ?? (events[0] ? istDate(events[0].starts_at) : today),
+      initialDate ?? (demo && events[0] ? istDate(events[0].starts_at) : today),
     ),
     [view, setView] = useState<View>(initialDate ? "Day" : "Month"),
     [region, setRegion] = useState(""),
     [importance, setImportance] = useState(""),
-    [selected, setSelected] = useState("");
+    [selected, setSelected] = useState(initialEvent ?? ""),
+    [filter, setFilter] = useState("");
   const anchor = new Date(date + "T00:00:00Z");
   const first =
     view === "Month"
@@ -60,10 +65,16 @@ export function Calendar({
   const visible = events.filter(
     (e) =>
       dates.has(istDate(e.starts_at)) &&
+      (!filter ||
+        e.title.toLowerCase().includes(filter.trim().toLowerCase())) &&
       (!region || e.region === region) &&
       (!importance || e.importance === importance),
   );
   const selection = visible.find((e) => e.id === selected);
+  const reminder =
+    selection && demo
+      ? { ...selection, title: "[DEMO] " + selection.title }
+      : selection;
   function move(direction: number) {
     setDate(
       key(
@@ -81,9 +92,9 @@ export function Calendar({
     setSelected("");
   }
   function download() {
-    if (!selection) return;
+    if (!reminder) return;
     const url = URL.createObjectURL(
-      new Blob([calendarFile(selection)], {
+      new Blob([calendarFile(reminder)], {
         type: "text/calendar;charset=utf-8",
       }),
     );
@@ -95,17 +106,17 @@ export function Calendar({
   }
   const times = selection ? eventTimes(selection) : null;
   const google =
-    selection && times
+    reminder && times
       ? "https://calendar.google.com/calendar/render?" +
         new URLSearchParams({
           action: "TEMPLATE",
-          text: selection.title,
+          text: reminder.title,
           dates: times.start + "/" + times.end,
           ctz: "Asia/Kolkata",
         })
       : "";
   return (
-    <section className="panel">
+    <section className="panel calendar-shell">
       <div className="calendar-bar">
         <div className="calendar-nav">
           <button
@@ -153,6 +164,27 @@ export function Calendar({
         </div>
       </div>
       <div className="controls">
+        <input
+          type="search"
+          className="control"
+          value={filter}
+          placeholder="Search events in view"
+          aria-label="Search events in view"
+          onChange={(e) => setFilter(e.target.value)}
+        />
+        <input
+          type="date"
+          className="control"
+          value={date}
+          aria-label="Jump to date"
+          onChange={(e) => {
+            if (e.target.value) {
+              setDate(e.target.value);
+              setSelected("");
+              setView("Day");
+            }
+          }}
+        />
         <select
           className="control"
           aria-label="Region"
@@ -184,7 +216,7 @@ export function Calendar({
           ))}
         </div>
       )}
-      <div className={view === "Day" ? "" : "calendar-grid"}>
+      <div className={view === "Day" ? "daily-agenda" : "calendar-grid"}>
         {days.map((d) => (
           <div
             className="calendar-day"
@@ -195,7 +227,8 @@ export function Calendar({
             }
           >
             <time dateTime={key(d)} aria-label={format(d)}>
-              {d.getUTCDate()}
+              <span>{d.getUTCDate()}</span>
+              <span className="day-full">{format(d)}</span>
             </time>
             {visible
               .filter((e) => istDate(e.starts_at) === key(d))
@@ -205,8 +238,18 @@ export function Calendar({
                   key={e.id}
                   data-importance={e.importance}
                   aria-pressed={e.id === selected}
-                  onClick={() => setSelected(e.id === selected ? "" : e.id)}
+                  onClick={() => {
+                    const next = e.id === selected ? "" : e.id;
+                    setSelected(next);
+                    if (next)
+                      requestAnimationFrame(() =>
+                        document
+                          .getElementById("event-details")
+                          ?.scrollIntoView({ block: "nearest" }),
+                      );
+                  }}
                 >
+                  <span aria-hidden="true">{istTime(e.starts_at)}</span>{" "}
                   {e.title}
                 </button>
               ))}
@@ -214,7 +257,10 @@ export function Calendar({
         ))}
       </div>
       {selection && (
-        <article className="pad" aria-live="polite">
+        <article className="pad" id="event-details" aria-live="polite">
+          <span className="tag" data-kind={selection.importance}>
+            {label(selection.importance)} importance
+          </span>
           <h3>{selection.title}</h3>
           <p>
             {istDate(selection.starts_at)} · {istTime(selection.starts_at)} IST
@@ -245,6 +291,9 @@ export function Calendar({
             without an end time use a one-hour duration.
           </p>
         </article>
+      )}
+      {!visible.length && (
+        <div className="empty compact">No matching events in this period.</div>
       )}
       <div className="calendar-footer">
         <p aria-live="polite">

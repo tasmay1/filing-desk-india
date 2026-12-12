@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { article, desk } from "@/lib/data";
 import { isDemo } from "@/lib/demo";
-import { istTime, istDate, label, safeUrl } from "@/lib/format";
+import { istTime, shortDate, label, safeUrl, storyPhoto } from "@/lib/format";
 import { Section, DemoNotice } from "@/components/shell";
 import { Save } from "@/components/personal";
 import { Share } from "@/components/share";
@@ -24,6 +24,10 @@ export default async function Page({ params }: Props) {
   if (!a) notFound();
   const related = (await desk()).news
       .filter((s) => s.slug !== a.slug)
+      .sort(
+        (x, y) =>
+          Number(y.category === a.category) - Number(x.category === a.category),
+      )
       .slice(0, 3),
     demo = isDemo();
   const schema = {
@@ -50,11 +54,17 @@ export default async function Page({ params }: Props) {
           }}
         />
       )}
-      <div className="two-columns">
+      <div className="reading-layout">
         <article className="panel pad detail">
+          <figure
+            className="story-cover"
+            style={{ backgroundImage: 'url("' + storyPhoto(a.category) + '")' }}
+          >
+            <figcaption>Editorial illustration</figcaption>
+          </figure>
           <span className="tag">{label(a.category)}</span>
           <p className="note">
-            {istDate(a.published_at)} · {istTime(a.published_at)} IST ·{" "}
+            {shortDate(a.published_at, true)} · {istTime(a.published_at)} IST ·{" "}
             {a.source?.name}
           </p>
           {a.is_sponsored && (
@@ -87,7 +97,8 @@ export default async function Page({ params }: Props) {
             </>
           )}
           <p className="note">
-            Updated {istDate(a.updated_at)} · {istTime(a.updated_at)} IST
+            Updated {shortDate(a.updated_at, true)} · {istTime(a.updated_at)}{" "}
+            IST
           </p>
           {safeUrl(a.source_url) && (
             <div className="actions">
@@ -125,7 +136,10 @@ export default async function Page({ params }: Props) {
                 <h3>
                   <Link href={"/news/" + s.slug}>{s.headline}</Link>
                 </h3>
-                <p>{label(s.category)}</p>
+                <p>
+                  {s.is_sponsored ? "Sponsored · " : ""}
+                  {label(s.category)}
+                </p>
               </article>
             ))}
           </div>

@@ -12,7 +12,7 @@ import type {
 } from "@filing-desk/shared";
 import { blankDesk } from "@filing-desk/shared";
 import { supabaseConfig } from "./config";
-import { isDemo, demoDesk } from "./demo";
+import { isDemo, demoDesk, demoSubscriptions } from "./demo";
 export function publicClient() {
   const c = supabaseConfig();
   return c
@@ -110,17 +110,17 @@ export const ipo = cache(async (slug: string): Promise<Ipo | null> => {
   return data as unknown as Ipo | null;
 });
 export async function subscriptions(id: string): Promise<Subscription[]> {
-  if (isDemo()) return [];
+  if (isDemo()) return demoSubscriptions(id);
   const c = publicClient();
   if (!c) return [];
   const { data, error } = await c
     .from("ipo_subscriptions")
     .select("*")
     .eq("ipo_id", id)
-    .order("observed_at")
+    .order("observed_at", { ascending: false })
     .limit(100);
   if (error) throw new Error("Subscriptions unavailable");
-  return data ?? [];
+  return (data ?? []).reverse();
 }
 export async function settings() {
   const c = publicClient();
@@ -138,3 +138,16 @@ export async function settings() {
     ...Object.fromEntries((data ?? []).map((r) => [r.key, r.value])),
   } as typeof defaults;
 }
+export const filing = cache(async (id: string): Promise<Filing | null> => {
+  if (isDemo()) return demoDesk.filings.find((f) => f.id === id) ?? null;
+  if (!/^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id)) return null;
+  const client = publicClient();
+  if (!client) return null;
+  const { data, error } = await client
+    .from("filings")
+    .select(join)
+    .eq("id", id)
+    .maybeSingle();
+  if (error) throw new Error("Filing service unavailable");
+  return data as unknown as Filing | null;
+});

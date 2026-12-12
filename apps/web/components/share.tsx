@@ -1,4 +1,5 @@
 "use client";
+import { Share2 } from "lucide-react";
 import { useState } from "react";
 export function Share({ title }: { title: string }) {
   const [message, setMessage] = useState("");
@@ -17,7 +18,10 @@ export function Share({ title }: { title: string }) {
   }
   return (
     <div className="actions">
-      <button onClick={share}>Share this page</button>
+      <button onClick={share}>
+        <Share2 size={15} />
+        Share this page
+      </button>
       <span role="status">{message}</span>
     </div>
   );

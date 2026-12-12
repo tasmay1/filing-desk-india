@@ -1,5 +1,6 @@
 import { Section, DataState } from "@/components/shell";
 import { NewsDesk } from "@/components/desks";
+import { account } from "@/lib/auth";
 import { desk } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -7,8 +8,26 @@ export const metadata = {
   description:
     "Original briefings and verified announcements from Indian and global financial markets.",
 };
-export default async function Page() {
-  const data = await desk();
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ feed?: string }>;
+}) {
+  const [data, query] = await Promise.all([desk(), searchParams]);
+  const a = data.state === "demo" ? null : await account();
+  const prefs =
+    a?.state === "authenticated"
+      ? (
+          await a.client
+            .from("profiles")
+            .select("preferences")
+            .eq("id", a.user.id)
+            .maybeSingle()
+        ).data?.preferences
+      : null;
+  const topics: string[] = Array.isArray(prefs?.categories)
+    ? prefs.categories.filter((v: unknown) => typeof v === "string")
+    : [];
   return (
     <Section
       active="/news"
@@ -16,7 +35,13 @@ export default async function Page() {
       description="Original briefings and verified announcements from Indian and global financial markets."
     >
       <DataState state={data.state} />
-      <NewsDesk news={data.news} />
+      <NewsDesk
+        key={query.feed}
+        interests={topics}
+        initialPersonal={query.feed === "interests"}
+        news={data.news}
+        demo={data.state === "demo"}
+      />
     </Section>
   );
 }

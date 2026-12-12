@@ -22,8 +22,8 @@
 
 - [ ] Hosted Supabase project, verified email delivery and Google OAuth.
 - [ ] Independently reviewed financial data rights and tested live feed adapters.
-- [ ] Real-time market histories and charts, full provider pagination and licensed exports.
-- [ ] Full local or hosted Supabase Auth integration tests and independent security review.
+- [ ] Licensed real-time history, full provider pagination and licensed exports.
+- [ ] Hosted email confirmation, Google sign-in and independent security review.
 - [ ] Push notification delivery, AI summarization with provider budgets, analytics and automated backup recovery.
 - [ ] Payment verification, subscription entitlements/restoration, AdSense, AdMob and revenue reconciliation.
 - [ ] Expo Android application, device testing and Play Store preparation.
@@ -34,7 +34,7 @@
 
 On 12 December 2026 the execution environment became available again with the old project directory absent. GitHub contained its initialization README. This revision was rebuilt from the saved brief and approved visual direction.
 
-Verification results will be recorded after the current checks finish. No live provider, payment, external deployment or hosted authentication has been claimed as verified.
+No live provider, payment, external deployment or hosted authentication is claimed as verified.
 
 ## Verified results · 12 December 2026
 
@@ -46,3 +46,23 @@ Verification results will be recorded after the current checks finish. No live p
 - The homepage was checked at 320, 390, 820 and 1440 pixels with no horizontal page overflow or page errors.
 - Source files are saved in the workspace. The local source archive includes the full project, migration, tests and documentation and excludes credentials, dependencies and build output.
 - Hosted Supabase, Google OAuth, licensed feeds and external integrations remain unverified. Database contract tests do not exercise a live GoTrue service.
+
+
+## Editorial redesign and connected research tools
+
+- [x] Updated identity, self-hosted editorial typography, original illustrations, dark palette, manual featured-story navigation, search across sections and persistent mobile navigation.
+- [x] Market sparklines and a linked chart with keyboard inspection, observed highs and lows, time ranges, source and frequency. No enabled external provider.
+- [x] Responsive IPO rows, comparison of up to three offers, readable financial history and prefilled one-lot estimates.
+- [x] Filing pages, original document links where available, symbol follow controls and recent company disclosures on the watchlist.
+- [x] Personal news filters from account or browser interests, direct story saves and linked event details with mobile agenda and labelled demo exports.
+- [x] Editor source selector, review queue, article status filters, scheduled feed status and an observation editor with a public verification gate.
+- [x] Breadcrumb schema and sitemap entries for published filing pages.
+- [x] Isolated local browser checks against Supabase Auth, PostgreSQL 17 and PostgREST. Tests use automatic confirmation and do not send mail.
+
+### Verification of the redesign
+
+- 14 unit tests and 24 browser tests passed across desktop Chromium and Pixel 7 emulation.
+- Tested 15 page types at 320, 390, 768, 820, 1024, 1050, 1280 and 1440 pixels. No page-level horizontal overflow or uncaught page errors in the 120 checks. Wide comparison tables and the ticker can scroll within their own containers.
+- Real local GoTrue sessions, PostgREST, database migration and SQL policy tests passed. The integration run covered profile creation, sign-out and sign-in, ordinary reader restrictions, personal preferences, saved records, the admin review dashboard, publication, quote display, source withdrawal and account deletion.
+- ESLint, both TypeScript workspaces and the optimized Next.js build passed. Production isolation covered 12 pages, three fictional detail paths, the private development archive route, public API and collection endpoint.
+- The local demo can be started with `npm run demo` after dependency installation.

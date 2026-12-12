@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Calculator } from "lucide-react";
 import { notFound } from "next/navigation";
 import { ipo, subscriptions } from "@/lib/data";
 import { isDemo } from "@/lib/demo";
 import {
-  money,
+  rupees,
+  band,
+  shortDate,
   label,
   ipoStatus,
   istDate,
@@ -34,20 +38,17 @@ export default async function Page({ params }: Props) {
     Segment: i.segment === "sme" ? "SME" : "Mainboard",
     Status: ipoStatus(i.status),
     Exchange: i.exchange,
-    "Price band":
-      i.price_low == null
-        ? null
-        : money(i.price_low) + "–" + money(i.price_high),
+    "Price band": band(i.price_low, i.price_high),
     "Lot size": i.lot_size,
-    "Minimum investment":
-      i.price_high && i.lot_size ? money(i.price_high * i.lot_size) : null,
-    "Issue size": money(i.issue_size_rupees),
-    "Fresh issue": money(i.fresh_issue_rupees),
-    "Offer for sale": money(i.offer_for_sale_rupees),
-    Opens: i.open_date,
-    Closes: i.close_date,
-    Allotment: i.allotment_date,
-    Listing: i.listing_date,
+    "One lot at cap":
+      i.price_high && i.lot_size ? rupees(i.price_high * i.lot_size) : null,
+    "Issue size": rupees(i.issue_size_rupees),
+    "Fresh issue": rupees(i.fresh_issue_rupees),
+    "Offer for sale": rupees(i.offer_for_sale_rupees),
+    Opens: i.open_date ? shortDate(i.open_date, true) : null,
+    Closes: i.close_date ? shortDate(i.close_date, true) : null,
+    Allotment: i.allotment_date ? shortDate(i.allotment_date, true) : null,
+    Listing: i.listing_date ? shortDate(i.listing_date, true) : null,
     Registrar: i.registrar,
   };
   const links = [
@@ -74,6 +75,23 @@ export default async function Page({ params }: Props) {
           }}
         />
         <Share title={i.company_name + " IPO"} />
+        {i.price_high && i.lot_size ? (
+          <Link
+            href={
+              "/calculators?tool=ipo&price=" +
+              i.price_high +
+              "&shares=" +
+              i.lot_size +
+              (demo ? "&sample=1" : "")
+            }
+          >
+            <Calculator size={15} />
+            Calculate lot cost
+          </Link>
+        ) : null}
+        <Link href={"/filings?company=" + encodeURIComponent(i.company_name)}>
+          Company filings
+        </Link>
       </div>
       <div className="two-columns">
         <section className="panel pad">
@@ -131,8 +149,8 @@ export default async function Page({ params }: Props) {
         {latest ? (
           <>
             <p>
-              Last verified {istDate(latest.verified_at)} ·{" "}
-              {istTime(latest.verified_at)} IST
+              {demo ? "Example updated" : "Last verified"}{" "}
+              {istDate(latest.verified_at)} · {istTime(latest.verified_at)} IST
             </p>
             <div className="bars">
               {(["retail", "qib", "nii", "employee", "total"] as const).map(
@@ -144,8 +162,13 @@ export default async function Page({ params }: Props) {
                       <meter
                         min={0}
                         max={Math.max(
-                          Number(v ?? 0),
-                          Number(latest.total_multiple ?? 0),
+                          ...[
+                            latest.retail_multiple,
+                            latest.nii_multiple,
+                            latest.qib_multiple,
+                            latest.employee_multiple,
+                            latest.total_multiple,
+                          ].map((v) => Number(v ?? 0)),
                           1,
                         )}
                         value={Number(v ?? 0)}
@@ -221,11 +244,13 @@ export default async function Page({ params }: Props) {
       <section className="panel pad" style={{ marginTop: 24 }}>
         <h2>Financial history and peer comparison</h2>
         {Object.keys(i.financials).length ? (
-          <dl className="facts">
+          <dl className="financials">
             {Object.entries(i.financials).map(([k, v]) => (
               <div key={k}>
                 <dt>{label(k)}</dt>
-                <dd>{typeof v === "object" ? JSON.stringify(v) : String(v)}</dd>
+                <dd>
+                  <Figure value={v} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -237,5 +262,23 @@ export default async function Page({ params }: Props) {
         )}
       </section>
     </Section>
+  );
+}
+
+function Figure({ value, depth = 0 }: { value: unknown; depth?: number }) {
+  if (value == null) return "—";
+  if (typeof value !== "object") return String(value);
+  if (depth >= 4) return "See original document";
+  return (
+    <div className="figure-values">
+      {Object.entries(value).map(([key, val]) => (
+        <div key={key}>
+          <small>
+            {Array.isArray(value) ? "Entry " + (Number(key) + 1) : label(key)}
+          </small>
+          <Figure value={val} depth={depth + 1} />
+        </div>
+      ))}
+    </div>
   );
 }

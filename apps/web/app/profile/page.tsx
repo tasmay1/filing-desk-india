@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { isDemo, demoNews } from "@/lib/demo";
+import { LocalProfile } from "@/components/personal";
 import { Section } from "@/components/shell";
 import { AuthForm } from "@/components/auth-form";
 import { account } from "@/lib/auth";
@@ -27,6 +29,11 @@ export default async function Page({
       description="Your financial news, companies and IPOs in one place."
     >
       <div className="two-columns">
+        {isDemo() && (
+          <LocalProfile
+            topics={[...new Set(demoNews.map((a) => a.category))]}
+          />
+        )}
         <section className="panel pad">
           <h2>
             {a.state === "authenticated"
@@ -76,15 +83,17 @@ export default async function Page({
             </>
           )}
         </section>
-        <section className="panel pad">
-          <h2>Make the desk yours</h2>
-          <ul className="bullets">
-            <li>Save briefings and track IPOs</li>
-            <li>Follow company filings</li>
-            <li>Choose your news interests</li>
-            <li>Manage your account and personal data</li>
-          </ul>
-        </section>
+        {!isDemo() && (
+          <section className="panel pad identity-promo">
+            <h2>Make the desk yours</h2>
+            <ul className="bullets">
+              <li>Save briefings and track IPOs</li>
+              <li>Follow company filings</li>
+              <li>Choose your news interests</li>
+              <li>Manage your account and personal data</li>
+            </ul>
+          </section>
+        )}
       </div>
     </Section>
   );

@@ -36,5 +36,6 @@ export const config = {
     "/account/:path*",
     "/admin/:path*",
     "/watchlist/:path*",
+    "/news/:path*",
   ],
 };

@@ -1,5 +1,5 @@
 import { Section, DataState } from "@/components/shell";
-import { IpoDesk } from "@/components/desks";
+import { IpoDesk } from "@/components/issues";
 import { desk } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = {

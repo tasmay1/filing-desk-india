@@ -5,34 +5,26 @@ import Link from "next/link";
 export function Breaking({
   headline,
   href,
-  demo,
 }: {
-  headline?: string;
-  href?: string;
-  demo: boolean;
+  headline: string;
+  href: string;
 }) {
   const [hidden, setHidden] = useState(false);
   if (hidden) return null;
   return (
     <div className="breaking">
       <strong>
-        <Zap size={13} fill="currentColor" /> Breaking desk
+        <Zap size={14} fill="currentColor" /> Breaking
       </strong>
-      <p>
-        {headline
-          ? (demo ? "Sample alert · " : "") + headline
-          : "Breaking alerts will appear here when an authorized feed is connected."}
-      </p>
-      <Link href={href ?? "/news"}>
-        {headline ? "Read briefing" : "News desk"}
-        <ArrowRight size={13} />
+      <Link href={href}>
+        <span>{headline}</span> <ArrowRight size={15} />
       </Link>
       <button
         className="icon-button"
         aria-label="Dismiss breaking banner"
         onClick={() => setHidden(true)}
       >
-        <X size={15} />
+        <X size={16} />
       </button>
     </div>
   );

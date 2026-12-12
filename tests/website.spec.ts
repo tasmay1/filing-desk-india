@@ -3,6 +3,7 @@ test("dashboard stays within viewport and demo API stays empty", async ({
   page,
 }) => {
   await page.goto("/");
+  await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(
     page.getByRole("heading", { name: "Market Desk." }),
@@ -27,6 +28,7 @@ test("search, persistent theme and mobile navigation work together", async ({
   isMobile,
 }) => {
   await page.goto("/");
+  await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Switch to dark mode" }).click();
   await page.reload();
@@ -34,7 +36,9 @@ test("search, persistent theme and mobile navigation work together", async ({
   await page.getByRole("button", { name: "Search the desk" }).click();
   const dialog = page.getByRole("dialog", { name: "Search the desk" });
   await dialog.getByRole("textbox").fill("Aranya");
-  await dialog.getByRole("link", { name: /Aranya Renewables/ }).click();
+  await dialog
+    .getByRole("link", { name: /Aranya Renewables Demo IPO/ })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Aranya Renewables IPO" }),
   ).toBeVisible();
@@ -53,6 +57,7 @@ test("search, persistent theme and mobile navigation work together", async ({
 });
 test("IPO filters, research page and browser saves work", async ({ page }) => {
   await page.goto("/ipos");
+  await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "SME", exact: true }).click();
   await expect(
@@ -71,6 +76,7 @@ test("IPO filters, research page and browser saves work", async ({ page }) => {
   );
   await page.getByRole("button", { name: "Save to this browser" }).click();
   await page.goto("/watchlist");
+  await page.waitForSelector("html[data-ready]");
   await expect(
     page.getByRole("link", { name: "Meridian Circuits", exact: true }),
   ).toBeVisible();
@@ -84,6 +90,7 @@ test("calendar day links, filters and reminder export work", async ({
   page,
 }) => {
   await page.goto("/calendar?date=2026-12-16");
+  await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(
     page.getByRole("heading", { name: "16 Dec 2026" }),
@@ -104,6 +111,7 @@ test("all ten calculators render and validate IPO and EMI values", async ({
   page,
 }) => {
   await page.goto("/calculators");
+  await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(
     page.getByRole("group", { name: "Choose calculator" }).getByRole("button"),
@@ -126,6 +134,7 @@ test("all ten calculators render and validate IPO and EMI values", async ({
 });
 test("news and filings filters expose relevant content", async ({ page }) => {
   await page.goto("/news");
+  await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByLabel("Search news").fill("bond yields");
   await expect(
@@ -142,6 +151,7 @@ test("news and filings filters expose relevant content", async ({ page }) => {
     page.getByRole("heading", { name: "What happened" }),
   ).toBeVisible();
   await page.goto("/filings?company=Meridian");
+  await page.waitForSelector("html[data-ready]");
   await expect(
     page.getByRole("heading", {
       name: "Board approves capital expenditure plan",
@@ -156,6 +166,7 @@ test("account and scheduler fail closed without service configuration", async ({
   page,
 }) => {
   await page.goto("/profile");
+  await page.waitForSelector("html[data-ready]");
   await expect(
     page.getByText(
       "Account access will be available once Supabase Auth is configured.",
@@ -165,9 +176,114 @@ test("account and scheduler fail closed without service configuration", async ({
     page.getByRole("button", { name: "Sign in", exact: true }).last(),
   ).toBeDisabled();
   await page.goto("/admin");
+  await page.waitForSelector("html[data-ready]");
   await expect(
     page.getByRole("heading", { name: "Admin workspace unavailable" }),
   ).toBeVisible();
   const r = await page.request.post("/api/jobs/collect");
   expect(r.status()).toBe(503);
+});
+test("lead controls, bookmarks and search connect research sections", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.waitForSelector("html[data-ready]");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Next story" }).click();
+  await expect(page.locator(".hero h2")).toContainText("small-cap");
+  await page.getByRole("button", { name: "Previous story" }).click();
+  await expect(page.locator(".hero h2")).toContainText("next RBI");
+  await page.getByRole("button", { name: "Search the desk" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("textbox").fill("capital expenditure");
+  await dialog.getByRole("link", { name: /Board approves/ }).click();
+  await expect(
+    page.getByRole("heading", { name: "Disclosure summary" }),
+  ).toBeVisible();
+  await expect(page.getByLabel("Company symbol")).toHaveValue("MERIDIAN");
+  await page.getByRole("button", { name: "Add company" }).click();
+  await page.getByRole("link", { name: "Open watchlist" }).click();
+  await expect(
+    page.getByRole("link", { name: "MERIDIAN", exact: true }),
+  ).toBeVisible();
+});
+test("compare offers, estimate a lot and reset invalid fields between calculators", async ({
+  page,
+}) => {
+  await page.goto("/ipos");
+  await page.waitForSelector("html[data-ready]");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByLabel("Compare Aranya Renewables").check();
+  await page.getByLabel("Compare Meridian Circuits").check();
+  await expect(
+    page.getByRole("region", { name: "Selected IPOs" }),
+  ).toContainText("₹14,950");
+  await page.getByRole("button", { name: "Clear", exact: true }).click();
+  await page
+    .getByRole("link", { name: "Aranya Renewables", exact: true })
+    .click();
+  await page.getByRole("link", { name: "Calculate lot cost" }).click();
+  await expect(page.getByLabel("Shares per lot")).toHaveValue("65");
+  await expect(page.getByRole("status")).toHaveText("₹14,950.00");
+  await page.getByLabel("Shares per lot").fill("");
+  await page.getByRole("button", { name: "Brokerage and charges" }).click();
+  await expect(page.getByRole("status")).toHaveText("₹5.00");
+});
+test("ticker opens correct chart and keyboard inspection respects timeframe", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.waitForSelector("html[data-ready]");
+  await page.getByRole("link", { name: /India VIX/ }).click();
+  await expect(page.getByRole("heading", { name: "India VIX" })).toBeVisible();
+  await page.getByRole("button", { name: "30m" }).click();
+  const plot = page.getByRole("slider");
+  await expect(plot).toHaveAttribute("aria-valuemax", "16");
+  await plot.press("Home");
+  await expect(plot).toHaveAttribute("aria-valuenow", "1");
+  await plot.press("ArrowRight");
+  await expect(plot).toHaveAttribute("aria-valuenow", "2");
+  await page.getByLabel("Find instrument").fill("gold");
+  await page.getByRole("button", { name: /Gold/ }).click();
+  await expect(page.getByRole("heading", { name: "Gold" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Gold" })).toBeVisible();
+});
+test("search deep links to the selected event and labels calendar exports", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.waitForSelector("html[data-ready]");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.keyboard.press("Control+k");
+  const search = page.getByRole("dialog").getByRole("textbox");
+  await search.fill("India CPI");
+  await search.press("Enter");
+  await expect(
+    page.getByRole("heading", { name: "India CPI inflation release" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Add to Google Calendar" }),
+  ).toHaveAttribute("href", /DEMO/);
+  await page.getByRole("button", { name: "Month", exact: true }).click();
+  await page.getByLabel("Search events in view").fill("allotment");
+  await expect(
+    page.getByRole("button", { name: "Meridian Circuits allotment" }),
+  ).toBeVisible();
+});
+test("browser interests persist and filter the reader's feed", async ({
+  page,
+}) => {
+  await page.goto("/profile");
+  await page.waitForSelector("html[data-ready]");
+  await page.getByRole("button", { name: "Economy" }).click();
+  await page.getByRole("link", { name: "View my news" }).click();
+  await expect(
+    page.getByRole("button", { name: "My interests" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".stories .entry")).toHaveCount(2);
+  await page.reload();
+  await expect(page.locator(".stories .entry")).toHaveCount(2);
+  await page.getByRole("button", { name: "All stories" }).click();
+  await expect(page.locator(".stories .entry")).toHaveCount(8);
 });

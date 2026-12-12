@@ -1,3 +1,4 @@
+import { calculatorNames, type CalculatorKind } from "@filing-desk/shared";
 import { Section } from "@/components/shell";
 import { Calculators } from "@/components/calculators";
 export const metadata = {
@@ -5,14 +6,42 @@ export const metadata = {
   description:
     "Ten investment, borrowing and financial planning calculators with transparent assumptions.",
 };
-export default function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    tool?: string;
+    price?: string;
+    shares?: string;
+    sample?: string;
+  }>;
+}) {
+  const query = await searchParams,
+    tool =
+      query.tool && Object.hasOwn(calculatorNames, query.tool)
+        ? (query.tool as CalculatorKind)
+        : "sip";
+  const price =
+    tool === "ipo" && /^[0-9]{1,10}(\.[0-9]{1,2})?$/.test(query.price ?? "")
+      ? query.price
+      : undefined;
+  const shares =
+    tool === "ipo" && /^[0-9]{1,8}$/.test(query.shares ?? "")
+      ? query.shares
+      : undefined;
   return (
     <Section
       active="/calculators"
       title="Calculators"
       description="Use your own inputs to explore financial estimates."
     >
-      <Calculators />
+      <Calculators
+        key={[tool, price, shares].join("-")}
+        initial={tool}
+        price={price}
+        shares={shares}
+        sample={query.sample === "1"}
+      />
     </Section>
   );
 }

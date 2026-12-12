@@ -216,7 +216,7 @@ export function calculate(
         "The lot cost exceeds the supported precision. Reduce the inputs.",
       );
     value = totalPaise / 100;
-    label = "Minimum for one lot";
+    label = "Cost of one lot";
   } else if (kind === "brokerage") {
     value = (amount * charges) / 100 + target;
     label = "Estimated transaction charges";

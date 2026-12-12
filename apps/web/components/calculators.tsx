@@ -7,18 +7,55 @@ import {
   type Calculation,
 } from "@filing-desk/shared";
 import { money } from "@/lib/format";
-export function Calculators() {
-  const [kind, setKind] = useState<CalculatorKind>("sip");
-  const [inputs, setInputs] = useState<Record<string, string>>({
-    amount: "5000",
+import { RotateCcw } from "lucide-react";
+export function Calculators({
+  initial,
+  price,
+  shares,
+  sample,
+}: {
+  initial: CalculatorKind;
+  price?: string;
+  shares?: string;
+  sample: boolean;
+}) {
+  const [kind, setKind] = useState<CalculatorKind>(initial);
+  const defaults = (k: CalculatorKind): Record<string, string> => ({
+    amount:
+      k === "ipo"
+        ? (price ?? "100")
+        : k === "emi"
+          ? "1000000"
+          : k === "cagr"
+            ? "100000"
+            : "5000",
     rate: "12",
     years: "10",
-    target: "1000000",
+    target: k === "brokerage" ? "0" : "1000000",
     step: "10",
-    shares: "65",
+    shares: shares ?? "10",
     frequency: "12",
     charges: "0.1",
   });
+  const [inputs, setInputs] = useState(() => defaults(initial));
+  function switchTool(k: CalculatorKind) {
+    if (k === kind) return;
+    setInputs(defaults(k));
+    setKind(k);
+    window.history.replaceState(
+      null,
+      "",
+      "?tool=" +
+        k +
+        (k === "ipo" && price && shares
+          ? "&price=" +
+            price +
+            "&shares=" +
+            shares +
+            (sample ? "&sample=1" : "")
+          : ""),
+    );
+  }
   let result: Calculation | undefined,
     error = "";
   try {
@@ -49,21 +86,33 @@ export function Calculators() {
     );
   }
   return (
-    <div className="stack">
+    <div className="calculator-layout">
       <div className="pills" role="group" aria-label="Choose calculator">
         {Object.entries(calculatorNames).map(([key, name]) => (
           <button
             className="pill"
             key={key}
             aria-pressed={kind === key}
-            onClick={() => setKind(key as CalculatorKind)}
+            onClick={() => switchTool(key as CalculatorKind)}
           >
             {name}
           </button>
         ))}
       </div>
       <section className="panel pad">
-        <h2>{calculatorNames[kind]}</h2>
+        <div className="chart-title">
+          <h2>{calculatorNames[kind]}</h2>
+          <button className="button" onClick={() => setInputs(defaults(kind))}>
+            <RotateCcw size={14} />
+            Reset
+          </button>
+        </div>
+        {kind === "ipo" && price && shares && (
+          <p className="notice">
+            {sample ? "Demo IPO inputs. " : ""}Check the price and lot size
+            against the offer document.
+          </p>
+        )}
         <div className="two-columns">
           <div className="form">
             {kind !== "goal" &&
@@ -155,29 +204,57 @@ export function Calculators() {
                     </p>
                   )}
                   {result.points.length > 0 && (
-                    <div
-                      className="bars"
-                      aria-label={
-                        kind === "emi"
-                          ? "Loan balance by year"
-                          : "Estimated value by year"
-                      }
-                    >
-                      {result.points.map((p) => (
-                        <div key={p.year}>
-                          <span>Year {p.year}</span>
-                          <meter
-                            min={0}
-                            max={Math.max(
-                              ...result!.points.map((v) => v.value),
-                              1,
-                            )}
-                            value={p.value}
+                    <>
+                      <div className="year-plot" aria-hidden="true">
+                        {result.points.map((p) => (
+                          <div
+                            key={p.year}
+                            title={"Year " + p.year + " · " + money(p.value)}
+                            style={{
+                              height:
+                                Math.max(
+                                  1,
+                                  (100 * p.value) /
+                                    Math.max(
+                                      1,
+                                      ...result!.points.map((v) => v.value),
+                                    ),
+                                ) + "%",
+                            }}
                           />
-                          <span>{money(p.value)}</span>
+                        ))}
+                      </div>
+                      <div className="chart-scale">
+                        <span>Year 1</span>
+                        <span>Year {inputs.years}</span>
+                      </div>
+                      <details>
+                        <summary>Yearly breakdown</summary>
+                        <div
+                          className="bars"
+                          aria-label={
+                            kind === "emi"
+                              ? "Loan balance by year"
+                              : "Estimated value by year"
+                          }
+                        >
+                          {result.points.map((p) => (
+                            <div key={p.year}>
+                              <span>Year {p.year}</span>
+                              <meter
+                                min={0}
+                                max={Math.max(
+                                  ...result!.points.map((v) => v.value),
+                                  1,
+                                )}
+                                value={p.value}
+                              />
+                              <span>{money(p.value)}</span>
+                            </div>
+                          ))}
                         </div>
-                      ))}
-                    </div>
+                      </details>
+                    </>
                   )}
                 </>
               )
@@ -188,7 +265,7 @@ export function Calculators() {
           {kind === "brokerage"
             ? "Enter your broker’s current combined percentage charges and fixed charges or taxes for this transaction. Exchange or tax rates are not embedded."
             : kind === "ipo"
-              ? "Price per share × shares per lot. Use the upper price band for an application estimate. Fees and taxes are excluded."
+              ? "Price per share × shares per lot. This estimates one lot only. Check the issue’s minimum application quantity. Fees and taxes are excluded."
               : kind === "emi"
                 ? "Fixed annual rate with monthly repayments. Fees, insurance, prepayments and lender rounding are excluded."
                 : kind === "cagr"

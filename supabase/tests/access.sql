@@ -8,7 +8,11 @@ insert into public.articles(id,slug,headline,summary,category,source_id,source_u
  ('13000000-0000-0000-0000-000000000001','test-published','Published','Example','economy','12000000-0000-0000-0000-000000000001','https://example.invalid','published','published',now()),
  ('13000000-0000-0000-0000-000000000002','test-draft','Draft','Example','economy','12000000-0000-0000-0000-000000000001','https://example.invalid','draft','draft',null);
 insert into public.watchlist_items(user_id,symbol,exchange) values('11000000-0000-0000-0000-000000000002','EXAMPLE','NSE'),('11000000-0000-0000-0000-000000000003','OTHER','NSE');
+insert into public.market_quotes(symbol,display_name,value,change_percent,frequency,observed_at,source_id,verified_at) values
+ ('OBS','Test sample',1.20,-0.23,'delayed',now(),'12000000-0000-0000-0000-000000000001',now()),
+ ('HIDDEN','Hidden',1.2,null,'delayed',now(),'12000000-0000-0000-0000-000000000001',null);
 set local role anon;
+do $$begin if(select count(*) from public.market_quotes)<>1 then raise exception 'Quote review isolation failed';end if;end$$;
 do $$begin
  if(select count(*) from public.articles)<>1 then raise exception 'Anonymous publication isolation failed';end if;
  begin perform * from public.user_roles;raise exception 'Anonymous roles readable';exception when insufficient_privilege then null;end;
@@ -18,6 +22,7 @@ set local role authenticated;
 select set_config('request.jwt.claim.sub','11000000-0000-0000-0000-000000000002',true);
 do $$begin
  if(select count(*) from public.watchlist_items)<>1 then raise exception 'Watchlist isolation failed';end if;
+ begin insert into public.market_quotes(symbol,display_name,value,frequency,observed_at,source_id) values('BLOCKED','No',1,'delayed',now(),'12000000-0000-0000-0000-000000000001');raise exception 'Reader edited a quote';exception when insufficient_privilege then null;end;
  if public.is_admin() then raise exception 'Reader became admin';end if;
  begin insert into public.user_roles(user_id,role) values('11000000-0000-0000-0000-000000000002','admin');raise exception 'Role escalation allowed';exception when insufficient_privilege then null;end;
  begin insert into public.articles(slug,headline,summary,category,source_id,source_url,dedupe_key) values('blocked','Blocked','Example','economy','12000000-0000-0000-0000-000000000001','https://example.invalid','blocked');raise exception 'Reader wrote editorial content';exception when insufficient_privilege then null;end;
@@ -32,7 +37,7 @@ do $$begin if(select count(*) from public.article_revisions where reason='Fixtur
 update public.sources set is_enabled=false where key='test-source';
 reset role;
 set local role anon;
-do $$begin if exists(select 1 from public.articles) then raise exception 'Revoked source still public';end if;end$$;
+do $$begin if exists(select 1 from public.articles) or exists(select 1 from public.market_quotes) then raise exception 'Revoked source still public';end if;end$$;
 reset role;
 set local role authenticated;
 select set_config('request.jwt.claim.sub','11000000-0000-0000-0000-000000000002',true);

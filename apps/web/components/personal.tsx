@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
+import { Bookmark, BookmarkCheck } from "lucide-react";
 import { useActionState, useState, useSyncExternalStore } from "react";
+import { label, istTime, shortDate } from "@/lib/format";
 import { personalAction } from "@/app/account/actions";
 type Saved = {
   id: string;
@@ -36,8 +38,7 @@ function parse(raw: string): Saved[] {
               typeof v.title === "string" &&
               ["article", "ipo", "company"].includes(v.kind) &&
               typeof v.href === "string" &&
-              v.href.startsWith("/") &&
-              !v.href.startsWith("//"),
+              /^\/(?:news\/|ipos\/|filings\?company=)/.test(v.href),
           )
           .slice(0, 500)
       : [];
@@ -49,17 +50,19 @@ function useSaved() {
   return parse(useSyncExternalStore(subscribe, snapshot, () => "[]"));
 }
 function store(items: Saved[]) {
-  localStorage.setItem(storageKey, JSON.stringify(items));
+  localStorage.setItem(storageKey, JSON.stringify(items.slice(-500)));
   window.dispatchEvent(new Event("desk-saved"));
 }
 export function Save({
   entry,
   demo = false,
   remove = false,
+  compact = false,
 }: {
   entry: Saved;
   demo?: boolean;
   remove?: boolean;
+  compact?: boolean;
 }) {
   const [state, action, pending] = useActionState(personalAction, {
       ok: false,
@@ -80,10 +83,22 @@ export function Save({
     }
   }
   return (
-    <div className="actions">
+    <div className={compact ? "save-compact" : "actions"}>
       {demo ? (
-        <button onClick={toggle}>
-          {saved ? "Remove saved item" : "Save to this browser"}
+        <button
+          onClick={toggle}
+          aria-label={
+            compact
+              ? saved
+                ? "Unsave " + entry.title
+                : "Save " + entry.title
+              : undefined
+          }
+          aria-pressed={saved}
+          title={saved ? "Remove saved item" : "Save to this browser"}
+        >
+          {saved ? <BookmarkCheck size={17} /> : <Bookmark size={17} />}
+          {!compact && (saved ? "Remove saved item" : "Save to this browser")}
         </button>
       ) : (
         <form action={action}>
@@ -101,12 +116,23 @@ export function Save({
             }
           />
           <input type="hidden" name="id" value={entry.id} />
-          <button disabled={pending}>
-            {pending ? "Saving…" : remove ? "Remove" : "Save to account"}
+          <button
+            disabled={pending}
+            aria-label={compact ? "Save " + entry.title : undefined}
+            title={remove ? "Remove" : "Save to account"}
+          >
+            {state.ok ? <BookmarkCheck size={17} /> : <Bookmark size={17} />}
+            {!compact &&
+              (pending ? "Saving…" : remove ? "Remove" : "Save to account")}
           </button>
         </form>
       )}
-      <span role="status">{error || state.message}</span>
+      {(error || state.message) && (
+        <span role="status">
+          {error || state.message}
+          {!state.ok && !demo && <Link href="/profile"> Sign in</Link>}
+        </span>
+      )}
     </div>
   );
 }
@@ -114,10 +140,12 @@ export function CompanyForm({
   demo = false,
   symbol,
   exchange,
+  initialSymbol,
 }: {
   demo?: boolean;
   symbol?: string;
   exchange?: string;
+  initialSymbol?: string;
 }) {
   const [state, action, pending] = useActionState(personalAction, {
       ok: false,
@@ -163,6 +191,7 @@ export function CompanyForm({
             <input
               name="symbol"
               placeholder="e.g. RELIANCE"
+              defaultValue={initialSymbol}
               required
               maxLength={40}
             />
@@ -176,7 +205,7 @@ export function CompanyForm({
           </label>
         </>
       )}
-      <button className="button" type="submit" disabled={pending}>
+      <button className="button primary" type="submit" disabled={pending}>
         {symbol ? "Remove company" : "Add company"}
       </button>
       <p role="status">{message || state.message}</p>
@@ -193,7 +222,13 @@ export function DemoSaved() {
             <h3>
               <Link href={item.href}>{item.title}</Link>
             </h3>
-            <p>{item.kind}</p>
+            <p>
+              {item.kind === "company"
+                ? "Company · " + item.id.split(":")[0]
+                : item.kind === "ipo"
+                  ? "IPO"
+                  : "Story"}
+            </p>
             <Save demo entry={item} />
           </article>
         ))
@@ -231,6 +266,13 @@ export function Preferences({
           "global_markets",
           "commodities",
           "mutual_funds",
+          "quarterly_results",
+          "rbi",
+          "us_federal_reserve",
+          "government_policies",
+          "cryptocurrency",
+          "corporate_actions",
+          "indian_stock_market",
         ].map((c) => (
           <label key={c}>
             <span>
@@ -240,7 +282,7 @@ export function Preferences({
                 value={c}
                 defaultChecked={preferences.categories?.includes(c)}
               />{" "}
-              {c.replaceAll("_", " ")}
+              {label(c)}
             </span>
           </label>
         ))}
@@ -303,5 +345,136 @@ export function DeleteAccount() {
       </button>
       <p role="status">{state.message}</p>
     </form>
+  );
+}
+
+export function FollowCompany({
+  symbol,
+  demo,
+}: {
+  symbol: string;
+  demo: boolean;
+}) {
+  return (
+    <>
+      <CompanyForm demo={demo} initialSymbol={symbol} />
+      <Link className="link" href="/watchlist">
+        Open watchlist
+      </Link>
+    </>
+  );
+}
+
+const topicKey = "filing-desk-demo-topics";
+function topicSnapshot() {
+  try {
+    return localStorage.getItem(topicKey) ?? "";
+  } catch {
+    return "";
+  }
+}
+export function useLocalTopics() {
+  return useSyncExternalStore(subscribe, topicSnapshot, () => "")
+    .split(",")
+    .filter((v) => /^[a-z_]{2,40}$/.test(v));
+}
+export function LocalProfile({ topics }: { topics: string[] }) {
+  const selected = useLocalTopics(),
+    items = useSaved(),
+    [warning, setWarning] = useState("");
+  function changeTopic(key: string) {
+    const values = selected.includes(key)
+      ? selected.filter((t) => t !== key)
+      : [...selected, key];
+    try {
+      localStorage.setItem(topicKey, values.join(","));
+      window.dispatchEvent(new Event("desk-saved"));
+    } catch {
+      setWarning("Browser storage is unavailable.");
+    }
+  }
+  return (
+    <section className="panel pad local-profile">
+      <span className="tag">Demo · This browser only</span>
+      <h2>Choose your news interests</h2>
+      <p>
+        Pick topics to build your feed. Your choices and saved items stay in
+        this browser.
+      </p>
+      <div className="pills" role="group" aria-label="News interests">
+        {topics.map((t) => (
+          <button
+            className="pill"
+            key={t}
+            aria-pressed={selected.includes(t)}
+            onClick={() => changeTopic(t)}
+          >
+            {label(t)}
+          </button>
+        ))}
+      </div>
+      <p role="status">
+        {warning ||
+          (selected.length
+            ? selected.length + " selected"
+            : "All topics shown")}
+      </p>
+      <div className="actions">
+        <Link href={selected.length ? "/news?feed=interests" : "/news"}>
+          View my news
+        </Link>
+        <Link href="/watchlist">My watchlist ({items.length})</Link>
+      </div>
+    </section>
+  );
+}
+export function CompanyUpdates({
+  filings,
+  symbols,
+}: {
+  filings: {
+    id: string;
+    title: string;
+    company_name: string;
+    symbol: string | null;
+    announced_at: string;
+  }[];
+  symbols?: string[];
+}) {
+  const local = useSaved();
+  const following =
+    symbols ?? local.filter((i) => i.kind === "company").map((i) => i.title);
+  const rows = filings
+    .filter((f) => f.symbol && following.includes(f.symbol.toUpperCase()))
+    .slice(0, 8);
+  return (
+    <section className="panel pad watch-updates">
+      <h2>Filings from your companies</h2>
+      <div className="list">
+        {rows.map((f) => (
+          <article key={f.id}>
+            <h3>
+              <Link href={"/filings/" + f.id}>{f.title}</Link>
+            </h3>
+            <p>
+              {f.company_name} · {shortDate(f.announced_at, true)} ·{" "}
+              {istTime(f.announced_at)} IST
+            </p>
+          </article>
+        ))}
+        {!rows.length && (
+          <p>
+            {following.length
+              ? "No recent filings match your symbols."
+              : "Add a company to see its latest disclosures here."}
+          </p>
+        )}
+      </div>
+      <div className="actions">
+        <Link href="/filings">Browse filings</Link>
+        <Link href="/ipos">Track an IPO</Link>
+        <Link href="/news">Find a story</Link>
+      </div>
+    </section>
   );
 }

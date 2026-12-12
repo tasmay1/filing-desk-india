@@ -4,7 +4,7 @@
 
 The npm monorepo uses Next.js 16.5.1, React 19.3.1, TypeScript 6.0.3, Tailwind CSS 4.3.5 and Supabase. Versions were checked against the package registry during restoration. ESLint 9 is retained for compatibility with the pinned Next.js lint configuration.
 
-The website runs on Node 24. This is a compatible low-cost alternative to deploying Next.js directly on Cloudflare Workers. The independent scheduled worker calls the protected collection endpoint over HTTPS. A Cloudflare/OpenNext deployment requires separate compatibility validation.
+The website runs on Node 24. The Geist and Source Serif 4 families are served locally. The editorial images are bundled WebP illustrations. This is a compatible low-cost alternative to deploying Next.js directly on Cloudflare Workers. The independent scheduled worker calls the protected collection endpoint over HTTPS. A Cloudflare/OpenNext deployment requires separate compatibility validation.
 
 ## Financial data
 
@@ -12,13 +12,13 @@ Public pages read through an anonymous Supabase client, even when the viewer is 
 
 The shared `/api/v1/desk` response contains news, IPOs, filings, events and quotes with a state of available, unavailable or unconfigured. It never returns development examples. The website uses a separate development-only fixture boundary.
 
-Reads are bounded to 250 records per financial section and 500 calendar events. The current global search covers the loaded public records. Provider pagination, long-term data warehousing and market chart history require a later expansion.
+Reads are bounded to 250 records per financial section and 500 calendar events. The current global search covers the loaded public records. Provider pagination and long-term data warehousing require a later expansion. Chart history is limited to the current snapshot. Dedicated article, IPO and filing routes also query by identifier for links outside the loaded list.
 
 PostgreSQL stores monetary fields as fixed-precision numeric values. Calculator results are estimates calculated with JavaScript floating-point arithmetic. Market quote API values are returned as decimal strings.
 
 ## Authentication and permissions
 
-Supabase SSR uses HTTP-only session cookies and secure cookies in production. The request proxy refreshes sessions on account and administrative routes. Every mutation independently verifies the authenticated account and, for publishing, the administrator role. Client-supplied metadata cannot assign administrator roles.
+Supabase SSR uses HTTP-only session cookies and secure cookies in production. The request proxy refreshes sessions on account, news and administrative routes. The public news records and personal category selections are loaded separately. The development demo stores its own local topic and saved-item lists, separate from Supabase. Every mutation independently verifies the authenticated account and, for publishing, the administrator role. Client-supplied metadata cannot assign administrator roles.
 
 Public, account and administrative operations each have database row-level policies. Administrator forms allow only declared fields. Record updates include an expected timestamp to avoid silently overwriting concurrent edits.
 

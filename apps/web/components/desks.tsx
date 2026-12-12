@@ -1,14 +1,16 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import type { Article, Ipo, Filing } from "@filing-desk/shared";
+import type { Article, Filing } from "@filing-desk/shared";
+import { Save, useLocalTopics } from "./personal";
+import { Issuer } from "./identity";
 import { Empty } from "./shell-client";
 import {
   istTime,
   istDate,
   label,
-  money,
-  ipoStatus,
+  shortDate,
+  storyPhoto,
   safeUrl,
 } from "@/lib/format";
 function Search({
@@ -56,18 +58,70 @@ function Select({
     </select>
   );
 }
-export function NewsDesk({ news }: { news: Article[] }) {
+export function NewsDesk({
+  news,
+  demo,
+  interests,
+  initialPersonal,
+}: {
+  news: Article[];
+  demo: boolean;
+  interests: string[];
+  initialPersonal: boolean;
+}) {
+  const localTopics = useLocalTopics(),
+    topics = demo ? localTopics : interests;
+  const [personal, setPersonal] = useState(initialPersonal);
+  function feed(enabled: boolean) {
+    setPersonal(enabled);
+    setCategory("");
+    setQuery("");
+    window.history.replaceState(
+      null,
+      "",
+      enabled ? "/news?feed=interests" : "/news",
+    );
+  }
   const [query, setQuery] = useState(""),
-    [category, setCategory] = useState("");
+    [category, setCategory] = useState(""),
+    [oldest, setOldest] = useState(false);
   const rows = news.filter(
     (a) =>
+      (!personal || !topics.length || topics.includes(a.category)) &&
       (!category || label(a.category) === category) &&
       (a.headline + " " + a.summary + " " + a.companies.join(" "))
         .toLowerCase()
         .includes(query.toLowerCase()),
   );
+  if (oldest) rows.reverse();
   return (
-    <section className="panel">
+    <section className="panel stories">
+      {(demo || topics.length > 0) && (
+        <div className="controls status-tabs">
+          <button
+            className="pill"
+            aria-pressed={!personal}
+            onClick={() => feed(false)}
+          >
+            All stories
+          </button>
+          <button
+            className="pill"
+            aria-pressed={personal}
+            onClick={() => feed(true)}
+          >
+            My interests
+          </button>
+          <Link href={demo ? "/profile" : "/account"}>Edit interests</Link>
+        </div>
+      )}
+      {personal && (
+        <p className="interest-list">
+          {topics.length
+            ? topics.map(label).join(" · ")
+            : "Choose topics in your profile to filter this feed."}
+        </p>
+      )}
       <div className="controls">
         <Search value={query} onChange={setQuery} placeholder="Search news" />
         <Select
@@ -76,13 +130,45 @@ export function NewsDesk({ news }: { news: Article[] }) {
           options={[...new Set(news.map((a) => label(a.category)))]}
           name="All categories"
         />
+        <select
+          className="control"
+          aria-label="Sort news"
+          value={oldest ? "old" : "new"}
+          onChange={(e) => setOldest(e.target.value === "old")}
+        >
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+        </select>
+        {(query || category) && (
+          <button
+            className="button"
+            onClick={() => {
+              setQuery("");
+              setCategory("");
+            }}
+          >
+            Reset filters
+          </button>
+        )}
       </div>
       {rows.length ? (
         <ul className="entries">
           {rows.map((a) => (
             <li className="entry" key={a.id}>
-              <div>
-                <span className="tag">{label(a.category)}</span>
+              <div
+                className="story-photo"
+                style={{
+                  backgroundImage: 'url("' + storyPhoto(a.category) + '")',
+                }}
+              />
+              <div className="story-body">
+                <div className="story-meta">
+                  <span className="tag">{label(a.category)}</span>
+                  <time dateTime={a.published_at}>
+                    {shortDate(a.published_at, true)} ·{" "}
+                    {istTime(a.published_at)} IST
+                  </time>
+                </div>
                 <h2>
                   <Link href={"/news/" + a.slug}>{a.headline}</Link>
                 </h2>
@@ -93,11 +179,16 @@ export function NewsDesk({ news }: { news: Article[] }) {
                   {a.correction_note ? " · Updated with correction" : ""}
                 </p>
               </div>
-              <time dateTime={a.published_at}>
-                {istDate(a.published_at)}
-                <br />
-                {istTime(a.published_at)} IST
-              </time>
+              <Save
+                compact
+                demo={demo}
+                entry={{
+                  id: a.id,
+                  kind: "article",
+                  title: a.headline,
+                  href: "/news/" + a.slug,
+                }}
+              />
             </li>
           ))}
         </ul>
@@ -109,125 +200,6 @@ export function NewsDesk({ news }: { news: Article[] }) {
             {news.length
               ? "Adjust the filters to see more stories."
               : "Published stories will appear when an authorized source is configured."}
-          </p>
-        </Empty>
-      )}
-    </section>
-  );
-}
-export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
-  const [status, setStatus] = useState("All IPOs"),
-    [segment, setSegment] = useState("All segments"),
-    [query, setQuery] = useState("");
-  const rows = ipos.filter(
-    (i) =>
-      (status === "All IPOs" || ipoStatus(i.status) === status) &&
-      (segment === "All segments" ||
-        (i.segment === "sme" ? "SME" : "Mainboard") === segment) &&
-      i.company_name.toLowerCase().includes(query.toLowerCase()),
-  );
-  return (
-    <section className="panel">
-      <div className="controls">
-        <div className="pills" role="group" aria-label="Issue status">
-          {[
-            "All IPOs",
-            "Open",
-            "Upcoming",
-            "Closed",
-            "Allotment awaited",
-            "Upcoming listings",
-            "Recently listed",
-          ].map((s) => (
-            <button
-              className="pill"
-              key={s}
-              aria-pressed={s === status}
-              onClick={() => setStatus(s)}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="controls">
-        <div className="pills" role="group" aria-label="IPO segment">
-          {["All segments", "Mainboard", "SME"].map((s) => (
-            <button
-              className="pill"
-              key={s}
-              aria-pressed={segment === s}
-              onClick={() => setSegment(s)}
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-        <Search value={query} onChange={setQuery} placeholder="Search IPOs" />
-      </div>
-      {rows.length ? (
-        <div
-          className="table-scroll"
-          role="region"
-          aria-label="IPO comparison"
-          tabIndex={0}
-        >
-          <table className="table">
-            <thead>
-              <tr>
-                {[
-                  "Company",
-                  "Segment",
-                  "Status",
-                  "Price band",
-                  "Lot size",
-                  "Minimum investment",
-                  "Issue dates",
-                ].map((t) => (
-                  <th key={t} scope="col">
-                    {t}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((i) => (
-                <tr key={i.id}>
-                  <td>
-                    <Link href={"/ipos/" + i.slug}>{i.company_name}</Link>
-                  </td>
-                  <td>{i.segment === "sme" ? "SME" : "Mainboard"}</td>
-                  <td>
-                    <span className="tag">{ipoStatus(i.status)}</span>
-                  </td>
-                  <td>
-                    {i.price_low == null
-                      ? "Unavailable"
-                      : money(i.price_low) + "–" + money(i.price_high)}
-                  </td>
-                  <td>{i.lot_size ?? "—"}</td>
-                  <td>
-                    {i.price_high && i.lot_size
-                      ? money(i.price_high * i.lot_size)
-                      : "Unavailable"}
-                  </td>
-                  <td>
-                    {i.open_date ?? "Unconfirmed"} –{" "}
-                    {i.close_date ?? "Unconfirmed"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <Empty
-          title={ipos.length ? "No matching IPOs" : "IPO data unavailable"}
-        >
-          <p>
-            {ipos.length
-              ? "Choose a different segment or issue status."
-              : "Verified offer details will appear after an authorized source is configured."}
           </p>
         </Empty>
       )}
@@ -287,14 +259,30 @@ export function FilingDesk({
           value={date}
           onChange={(e) => setDate(e.target.value)}
         />
+        {(date || query || sector || category) && (
+          <button
+            className="button"
+            onClick={() => {
+              setSector("");
+              setQuery("");
+              setCategory("");
+              setDate("");
+            }}
+          >
+            Reset filters
+          </button>
+        )}
       </div>
       {rows.length ? (
         <ul className="entries">
           {rows.map((f) => (
-            <li className="entry" key={f.id}>
+            <li className="entry filing-row" key={f.id}>
+              <Issuer name={f.company_name} />
               <div>
                 <span className="tag">{label(f.category)}</span>
-                <h2>{f.title}</h2>
+                <h2>
+                  <Link href={"/filings/" + f.id}>{f.title}</Link>
+                </h2>
                 <p>
                   {f.company_name} · {f.sector ?? "Sector unavailable"}
                 </p>
@@ -326,8 +314,9 @@ export function FilingDesk({
           }
         >
           <p>
-            Original disclosures and summaries appear after verification and
-            source authorization.
+            {filings.length
+              ? "Try a different company or date."
+              : "There are no verified disclosures yet."}
           </p>
         </Empty>
       )}

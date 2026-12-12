@@ -10,10 +10,11 @@ export const metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ date?: string }>;
+  searchParams: Promise<{ date?: string; event?: string }>;
 }) {
   const data = await desk(),
-    initialDate = validDate((await searchParams).date);
+    query = await searchParams,
+    initialDate = validDate(query.date);
   return (
     <Section
       active="/calendar"
@@ -22,7 +23,9 @@ export default async function Page({
     >
       <DataState state={data.state} />
       <Calendar
-        key={initialDate ?? "month"}
+        key={(initialDate ?? "month") + (query.event ?? "")}
+        initialEvent={query.event}
+        demo={data.state === "demo"}
         events={data.events}
         today={istDate(new Date().toISOString())}
         initialDate={initialDate}

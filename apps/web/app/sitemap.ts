@@ -21,6 +21,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: new URL("/news/" + a.slug, origin).href,
       lastModified: a.updated_at,
     })),
+    ...data.filings.map((f) => ({
+      url: new URL("/filings/" + f.id, origin).href,
+      lastModified: f.verified_at,
+    })),
     ...data.ipos.map((i) => ({
       url: new URL("/ipos/" + i.slug, origin).href,
       lastModified: i.verified_at,

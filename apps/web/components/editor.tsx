@@ -5,10 +5,12 @@ import { saveContent, saveSettings } from "@/app/admin/actions";
 export function Editor({
   type,
   fields,
+  sources,
   record = {},
 }: {
   type: string;
   fields: Field[];
+  sources: { id: string; name: string; authorization_status: string }[];
   record?: Record<string, unknown>;
 }) {
   const [state, action, pending] = useActionState(saveContent, {
@@ -34,7 +36,18 @@ export function Editor({
           <label key={f.key}>
             {f.name}
             {f.required ? " *" : ""}
-            {f.type === "checkbox" ? (
+            {f.key === "source_id" &&
+            sources.length &&
+            (!value || sources.some((s) => s.id === value)) ? (
+              <select name={f.key} required defaultValue={String(value ?? "")}>
+                <option value="">Choose a source</option>
+                {sources.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} · {s.authorization_status}
+                  </option>
+                ))}
+              </select>
+            ) : f.type === "checkbox" ? (
               <input
                 name={f.key}
                 type="checkbox"

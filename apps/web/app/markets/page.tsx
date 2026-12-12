@@ -1,84 +1,41 @@
 import { Section, DataState, Empty } from "@/components/shell";
+import { Markets } from "@/components/markets";
 import { desk } from "@/lib/data";
-import { label, istDate, istTime } from "@/lib/format";
+import { seriesFor } from "@/lib/markets";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Market Overview" };
-export default async function Page() {
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<{ symbol?: string }>;
+}) {
   const data = await desk(),
-    quotes = [
-      ...new Map(
-        data.quotes.map((q) => [q.symbol, q] as const).reverse(),
-      ).values(),
-    ];
+    series = seriesFor(data.quotes),
+    { symbol } = await searchParams;
   return (
     <Section
       active="/markets"
       title="Market Overview"
-      description="Indian and global indices, commodities, currencies and crypto with source times and data frequency."
+      description="Explore price movements across indices, commodities, currencies and crypto. All times are in IST."
     >
-      <DataState state={data.state === "demo" ? "unconfigured" : data.state} />
-      <section className="panel">
-        {quotes.length ? (
-          <div className="table-scroll">
-            <table className="table">
-              <thead>
-                <tr>
-                  {[
-                    "Instrument",
-                    "Value",
-                    "Change",
-                    "Data frequency",
-                    "Observed (IST)",
-                    "Source",
-                  ].map((s) => (
-                    <th key={s}>{s}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {quotes.map((q) => (
-                  <tr key={q.symbol}>
-                    <td>{q.display_name}</td>
-                    <td>
-                      {q.value} {q.currency}
-                    </td>
-                    <td>
-                      {q.change_percent == null ? "—" : q.change_percent + "%"}
-                    </td>
-                    <td>{label(q.frequency)}</td>
-                    <td>
-                      {istDate(q.observed_at)} {istTime(q.observed_at)}
-                    </td>
-                    <td>{q.source?.name}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : (
+      <DataState state={data.state} />
+      {series.length ? (
+        <Markets
+          key={symbol}
+          symbol={symbol}
+          demo={data.state === "demo"}
+          series={series}
+        />
+      ) : (
+        <section className="panel">
           <Empty title="Market data unavailable">
             <p>
-              No provider with commercial public display rights is configured.
+              No authorized observations are currently available for public
+              display.
             </p>
           </Empty>
-        )}
-      </section>
-      <div className="two-columns">
-        {[
-          [
-            "Indian indices",
-            "Nifty 50 · Sensex · Bank Nifty · India VIX · Gift Nifty",
-          ],
-          ["Global indices", "Nasdaq · S&P 500"],
-          ["Commodities", "Gold · Silver · Crude oil"],
-          ["Currencies and crypto", "USD/INR · Bitcoin"],
-        ].map(([n, v]) => (
-          <section className="panel pad" key={n}>
-            <h2>{n}</h2>
-            <p>{v}</p>
-          </section>
-        ))}
-      </div>
+        </section>
+      )}
     </Section>
   );
 }

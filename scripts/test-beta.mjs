@@ -136,6 +136,9 @@ try {
     await dialog.getByRole("link", { name: /Calculators/ }).first().click();
     await page.waitForURL("**/calculators");
     await page.goto(origin + "/profile", { waitUntil: "domcontentloaded" });
+    // The profile is a new document. Its server HTML appears before React
+    // attaches click handlers on a cold network connection.
+    await page.waitForSelector("html[data-ready]");
     await page.getByText(/Registration is closed/).waitFor();
     assert.equal(await page.getByRole("button", { name: "Create account" }).count(), 0);
     await page.getByRole("button", { name: "Forgot password" }).click();

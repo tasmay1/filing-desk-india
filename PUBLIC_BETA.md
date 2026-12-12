@@ -44,10 +44,10 @@ EXPECT_STAGE=beta node --env-file=.env.hosted.local scripts/test-hosted.mjs
 node --env-file=.env.hosted.local scripts/test-beta.mjs
 node --env-file=.env.hosted.local scripts/test-staging.mjs
 export SITE_URL=https://web-staging-0695b24d.up.railway.app
-GITHUB_SHA="$(git rev-parse HEAD)" EXPECT_STAGE=beta node scripts/probe.mjs
+GITHUB_SHA=d83e9432e4dad18298692400be5e11e6c3f36928 EXPECT_STAGE=beta node scripts/probe.mjs
 BETA_URL="$SITE_URL" npm run test:beta
 ```
 
-The loopback test uses Cloudflare's public test widget key only on localhost. The remote test uses fresh browser contexts without authentication. It sends no mail and requires no service key. Confirm the external revision and inspect redacted logs. Test known private draft URLs without credentials. Keep the scheduler and all unapproved sources paused.
+The example pins the verified beta application. For later releases replace GITHUB_SHA with the full intended deployment commit. The loopback test uses Cloudflare's public test widget key only on localhost. The remote test uses fresh browser contexts without authentication. It sends no mail and requires no service key. Confirm the external revision and inspect redacted logs. Test known private draft URLs without credentials. Keep the scheduler and all unapproved sources paused.
 
 For an access failure, restore DEPLOYMENT_STAGE=staging using the retained STAGING_PASSWORD and redeploy. Revert the web service to the last known working private deployment if the current build fails. Confirm an unauthenticated 401 on the home page, noindex, a healthy response with the expected revision, and no access to drafts. Keep the protective database migration in place. Never reset the database or roll back credentials as part of a web rollback.

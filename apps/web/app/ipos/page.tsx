@@ -1,4 +1,3 @@
-import { isDemo } from "@/lib/demo";
 import { Section, DataState } from "@/components/shell";
 import { IpoDesk } from "@/components/issues";
 import { desk } from "@/lib/data";
@@ -12,10 +11,6 @@ export const metadata = {
 
 export default async function Page() {
   const data = await desk();
-  const SnapshotTracker =
-    isDemo() && process.env.IPO_SNAPSHOT_REVIEW === "true"
-      ? (await import("@/components/ipo-snapshot-tracker")).SnapshotTracker
-      : null;
   return (
     <Section
       active="/ipos"
@@ -24,7 +19,6 @@ export default async function Page() {
     >
       <DataState state={data.state} />
       <IpoDesk ipos={data.ipos} />
-      {SnapshotTracker && <SnapshotTracker />}
       <section className="panel">
         <div className="panel-head"><h2>Grey market premium (GMP)</h2></div>
         <p className="notice">

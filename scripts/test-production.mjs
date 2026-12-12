@@ -80,6 +80,7 @@ try {
   assert.ok(!html.includes(marker))
   for(const f of readdirSync("apps/web/.next/static",{recursive:true}).filter(x=>x.endsWith(".js"))){
    const js=readFileSync("apps/web/.next/static/"+f,"utf8")
+   assert.doesNotMatch(js, /Oravel Stays \(OYO\)|oravel-stays-limited-rhp_106105/, "Editorial snapshot in browser asset "+f)
    assert.ok(!js.includes(marker)&&!/SUPABASE_SERVICE_ROLE_KEY|GEMINI_API_KEY|RAZORPAY_KEY_SECRET/.test(js),f)
   }
   for(const path of ["/profile","/account","/admin","/watchlist","/auth/callback"]){

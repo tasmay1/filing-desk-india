@@ -129,4 +129,4 @@ Added public company routes built from the anonymous desk, metadata, gated sitem
 
 ## 13 December · main reconciliation
 
-Retained the parallel IPO commits and the SEBI notice. Public listings, homepage and detail metadata now exclude unverified snapshots even when there are no approved issues. Local review of the snapshot dashboard also requires development demo mode and IPO_SNAPSHOT_REVIEW=true. Added a regression check for a direct snapshot URL. No IPOji work was requested for this release.
+Retained the parallel IPO commits and the SEBI notice. Public listings, homepage and detail metadata now exclude unverified snapshots even when there are no approved issues. A production asset scan found a dormant snapshot chunk, so the standalone dashboard stays in source control without a route import. The production suite checks browser chunks for this regression. Added a regression check for a direct snapshot URL.

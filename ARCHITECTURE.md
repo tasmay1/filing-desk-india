@@ -39,3 +39,9 @@ External advertisements, live payments, GMP, analytics and notification delivery
 ## Recovery
 
 This source tree replaces the inaccessible workspace copy and uses a consolidated initial migration. Use it on a fresh database. An existing deployment using earlier migrations needs a reviewed compatibility migration before applying this revision.
+
+## Phase 2 deployment boundary
+
+The reviewed build keeps the full Node.js runtime. The collector depends on Node HTTPS socket address pinning, DNS, cryptography, service credentials and PostgreSQL leases. Cloudflare serves as an independent timer. The default Worker is paused. The locked staging site uses a password, noindex, an empty sitemap and no development download. The health route tests the stage configuration. A separate release probe verifies the deployed commit and API. The dashboard reads storage only for an active MFA administrator. Infrastructure costs remain manual entries.
+
+Only a server-side service key can reserve AI quota, complete leased work or process sandbox payment events. A role membership and current AAL2 session are required for administration. Privileged database operations use an internal schema, explicit role checks, qualified objects and restricted execute grants. Production imports are validated drafts and financial records stay invisible without review. See DEPLOYMENT.md for credential rotation and recovery.

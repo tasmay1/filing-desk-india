@@ -5,7 +5,7 @@ Planning date 12 December 2026. The target is ₹500 and the maximum is ₹1,500
 | Service | Basis | Expected monthly cost |
 | --- | --- | --- |
 | [Supabase Free](https://supabase.com/pricing) | Confirmed Free. 500 MB database, 5 GB egress and 5 GB cached egress. Inactive projects can pause after one week. | ₹0 |
-| [Railway Free](https://docs.railway.com/pricing/free-plan) | Deferred. Current docs describe $5 of monthly resource usage, no card required, idle sleep after 5–10 minutes without outbound traffic, stop on exhaustion. Check actual account eligibility, region, usage and commercial terms. | ₹0 if eligible |
+| [Railway Free](https://docs.railway.com/pricing/free-plan) | Connected workspace is on a no-paid-plan trial with $5 credit and $0 current bill at inspection. Current docs describe $5 of monthly resource usage, no card required, idle sleep after 5–10 minutes without outbound traffic, stop on exhaustion. Check actual account eligibility, region, usage and commercial terms. | ₹0 if eligible |
 | [Cloudflare Workers Free](https://developers.cloudflare.com/workers/platform/limits/) | 100,000 requests per day and 10 ms CPU per Free invocation. 96 triggers daily at 15 minutes or 288 at five. Verify actual CPU in staging. | ₹0 |
 | [Resend Free](https://resend.com/pricing) | 3,000 emails per month, 100 daily. A verified sender domain is required. Authentication mail only. | ₹0 within quota |
 | [Gemini Developer API](https://ai.google.dev/gemini-api/docs/pricing) | Gemini 3.1 Flash-Lite Standard lists free inputs and outputs in the free tier. Off. Use an unbilled eligible project only. No recurring quota is guaranteed. | ₹0 |

@@ -1,55 +1,63 @@
-# Setup and deployment
+# Release and rollback
 
-## Local website
+## Current installation
 
-1. Install Node 24 and run `npm ci` from the repository root.
-2. Copy `.env.example` to `apps/web/.env.local`.
-3. Set `FILING_DESK_DEMO=true` for a labelled development demonstration.
-4. Run `npm run dev` and open http://localhost:3000.
-5. Run lint, type checking, unit tests, build and browser tests as documented in README.
+Use the existing **filing-desk-india** Supabase Free project, ref `abqnflbykuoytalagqcu`, region Tokyo. The owner created it in this region. Moving data or creating a second paid project is unnecessary. The repository stores no project key. [Production checklist](PRODUCTION_CHECKLIST.md) records the actual release status.
 
-Production uses `npm run build` followed by `npm run start`. Both development and production bind to all network interfaces. Supply the canonical HTTPS `NEXT_PUBLIC_SITE_URL` in production.
+The minimum public service needs a Node 24 web process, the hosted database, a verified publisher, reviewed original coverage, email and abuse controls. Launch can proceed without an AI key, market prices, billing or advertising. Use the assigned HTTPS hostname before purchasing a custom domain.
 
-## Database and accounts
+## Restore or run locally
 
-Use a fresh Supabase project for the consolidated migration in this revision. Apply all files under `supabase/migrations/` in filename order using the Supabase CLI or database tools. The second migration adds quote review and hides any earlier unverified observations. Review the data rights and supply verification times before publishing those observations. Review existing databases before changes. Earlier lost-workspace migrations must be reconciled separately.
+Use Node 24 and npm 11. From the repository root run `npm ci`. Copy `.env.example` to `apps/web/.env.local` and supply the public project settings for the intended environment. Set FILING_DESK_DEMO=false. Run `npm run dev -- --hostname 127.0.0.1`. Use the labelled demo only for local UI testing without a connected backend. Do not run integration tests against a live database.
 
-Configure the web application with the Supabase project URL and browser publishable key. A legacy anonymous JWT key is also supported. Privileged keys are rejected by public configuration validation.
+For a clean production check leave all hosted credentials out of the build and run the README test suite. To check the hosted API, create a local ignored `.env.hosted.local` containing only NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY. Run the following commands from the repository root after a clean build.
 
-On a Linux Docker host, `npm run test:db` runs the migration and access checks in a disposable PostgreSQL 17 container with Supabase role/auth contract stubs. It does not exercise the GoTrue service.
+```sh
+node --env-file=.env.hosted.local scripts/test-hosted.mjs
+node --env-file=.env.hosted.local scripts/test-staging.mjs
+```
 
-Run `npm run test:integration` to test the web interface against disposable GoTrue, PostgREST and PostgreSQL containers. Chromium and the local Docker socket are required. The test uses temporary credentials, an isolated network and loopback-only host ports. Automatic email confirmation is limited to the test service. Production must verify email delivery and redirect permissions separately.
+The second command uses Chromium, a loopback server, a temporary Basic password and a private test origin. It exercises the built app against real anonymous public data without sending mail or changing hosted records. Use PLAYWRIGHT_CHROMIUM_EXECUTABLE if Chromium is already installed.
 
-For local Supabase, use its documented Docker-compatible CLI setup, then `supabase start` and `supabase db reset`. Run `supabase/tests/access.sql` against the disposable development database using psql with `ON_ERROR_STOP=1`. The SQL tests roll back fixtures.
+## Supabase
 
-Register a test account and confirm the email. An owner with trusted database access can assign administration after verifying the user's identity.
+1. [Project dashboard](https://supabase.com/dashboard/project/abqnflbykuoytalagqcu). The five migrations under supabase/migrations already ran here. The first two files retain the original SQL with version prefixes aligned to the hosted history. Do not reapply them. For a separate empty project, apply all five files in ascending filename order through Supabase SQL Editor or a reviewed Supabase CLI migration job. Do not run bootstrap.sql, access.sql or controls.sql on the hosted project. Never reset the live database.
+2. Under Project Settings → API Keys, copy the publishable key to NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY and the HTTPS project URL to NEXT_PUBLIC_SUPABASE_URL on the web host. Keep any privileged key exclusively in secure server variables. Avoid legacy anonymous keys on new projects. Do not grant browser access to filing_private.
+3. Under Authentication → URL Configuration, set Site URL to the exact HTTPS origin and add its /auth/callback and /auth/callback?type=recovery URLs. Add the actual staging callbacks individually. Remove development URLs before public launch. Do not use broad wildcards. Enable email/password with email confirmation. Keep anonymous signup off. Set signup and sign-in rate limits, short access-token lifetimes and secure password change policies. Check TOTP enrollment and verification in MFA settings.
+4. In Cloudflare Turnstile use the existing managed staging widget for the staging host and create a separate managed widget for the final hostname. Set the public site key in TURNSTILE_SITE_KEY on the server and store the secret in Supabase Authentication → Attack Protection → CAPTCHA → Turnstile. Test sign-in, signup, and password recovery from outside your account. Confirm unauthenticated users cannot view /admin and that an ordinary reader cannot call staff APIs.
+5. [Resend domains](https://resend.com/domains). Verify a sender subdomain you control. Copy the exact SPF, DKIM and MX records returned for that domain into DNS. Keep one SPF policy per hostname. Add a DMARC policy at the appropriate _dmarc record, start with reporting to a monitored address and strengthen after alignment checks. In Supabase custom SMTP set smtp.resend.com, port 465 with TLS, username resend and a sending-only Resend API key in the encrypted password field. Set the verified sender and turn off email link tracking. Never place the SMTP key in the web client. Test confirmation, expiry, resend, password reset and sign-in after changing the password. Default hosted mail is restricted to team recipients.
+6. To use Google sign-in later, set the Google OAuth web client redirect to the Supabase project URL followed by /auth/v1/callback. Store the client ID and secret in the Supabase Google provider, configure the consent screen and test with approved users. Then set AUTH_GOOGLE_ENABLED=true. Google AI Studio and Search Console are separate services.
+7. Register the owner via /profile, confirm the email, then select **Set up authenticator** and enter the setup key in a trusted authenticator. Verify a current six-digit code. Confirm the owner's identity independently in Authentication → Users before running the following SQL. Substitute only the verified owner UUID. A second person should confirm the account selection where possible.
 
 ```sql
 insert into public.user_roles(user_id,role)
-values ('REPLACE_WITH_VERIFIED_AUTH_USER_UUID','admin')
-on conflict (user_id) do update set role='admin';
+select u.id,'admin' from auth.users u
+where u.id='REPLACE_WITH_VERIFIED_UUID'::uuid and u.email_confirmed_at is not null
+  and exists (select from auth.mfa_factors f where f.user_id=u.id and f.status='verified' and f.factor_type='totp')
+on conflict (user_id) do update set role='admin'
+returning user_id,role;
 ```
 
-Set Supabase's site URL and redirect allowlist to the exact application origin and `/auth/callback`. For email confirmation templates using a token hash, use the template supported by Supabase and this callback's `token_hash` and `type` parameters. The callback also accepts a PKCE code.
+Require one returned row. Sign in and verify again to access /admin. Remove a role by deleting only its reviewed user_roles row, then revoke sessions through the dashboard. No role is granted through account metadata. Do not delete the sole administrator without testing another recovery path.
 
-Google requires a configured Google OAuth client and Supabase provider. Enable `AUTH_GOOGLE_ENABLED=true` only after registration and callback testing.
+## Hosting and release
 
-## Authorized sources and publishing
+1. [Railway](https://railway.com/dashboard) → check the actual workspace is on Free or a no-card trial with no automatic charges. Stop if a purchase or paid upgrade is required. Use project filing-desk-india and service web. Keep root directory at the repository root. Use the private GitHub connection with deployment on push disabled, or upload only a clean Git checkout through the authorized CLI. Use one replica. Do not deploy the workspace directory containing the backup archive.
+2. Create an isolated staging environment. Generate a Railway HTTPS domain. Set DEPLOYMENT_STAGE=staging, NEXT_PUBLIC_SITE_URL to the exact origin without a trailing slash, the two Supabase public settings, FILING_DESK_DEMO=false and a unique random STAGING_PASSWORD of at least 24 characters in Railway Variables. Generate secrets with a password manager. Do not store them in repository files or chat. Keep release flags, collection, subscriptions, AI, live payments and ads disabled. Do not set SOURCE_ARCHIVE_PATH. Use a separate empty database for destructive staging tests. Treat this connected database as production and restrict testing to reviewed accounts and read-only public data.
+3. railway.json requests Railpack, `npm run build`, and `node scripts/preflight.mjs && npm run start`. Next listens on 0.0.0.0 and the platform PORT. Keep PORT dynamic. Check /api/health for status, stage and revision. Startup timeout is 90 seconds and failure restart retries are capped at three. Use the staging username **review** with the protected password. The public preview must challenge unauthenticated requests. Keep its URL out of search indexes.
+4. On GitHub set environment-scoped project tokens named RAILWAY_TOKEN and a SITE_URL variable separately for staging and production. Set the staging password secret only on staging. Protect production configurations, require a reviewer if available, and restrict releases to main. For CLI uploads, set RELEASE_REVISION on the target to the reviewed commit if Railway does not supply a Git revision. Run **Stage and promote** with promotion off. It verifies the health revision after the upload. Resolve all failing checks before any production action.
+5. Finish the [owner checklist](OWNER_ACTIONS.md). Verify real articles, IPO documentary evidence, contact details, the correction mechanism, mobile performance and database restore. For an approved revision set the production environment variable APPROVED_SHA in GitHub to the full reviewed commit hash. Use a dedicated production Railway environment with DEPLOYMENT_STAGE=production, the verified HTTPS origin, completed Supabase and Turnstile settings, and explicit SECURITY_REVIEWED, POLICIES_APPROVED, CONTENT_APPROVED and RELEASE_APPROVED flags set to true only after those checks. Remove staging credentials. The startup checks require the publisher fields and publicly readable article and IPO records. Run the workflow from main with promotion enabled. It stages the same revision first. Keep secrets separate for each environment.
+6. Confirm HTTPS and redirects, the public homepage and API, a reviewed article and IPO, /robots.txt, /sitemap.xml, /download returning 404 and no private route indexing. Check a fresh browser. Set up Search Console using the URL-prefix property, put the HTML-tag content value in GOOGLE_SITE_VERIFICATION and rebuild. Submit the production sitemap. For a later custom domain use Railway's exact DNS target, wait for TLS, then change the canonical origin, callbacks, CAPTCHA hostnames and Search Console property together.
+7. Review Railway deployment and application error logs, uptime, restart loops, memory, network egress and billing limits daily. The app logs a safe route and error digest. Never log request bodies, callback URLs, session tokens or provider keys. Apply trusted proxy rate limits before scale. TRUST_PROXY_IP must stay off until ingress is proven to replace the final forwarded address. The fallback cap is shared per process, 20 mutation/auth requests and 90 API requests per minute. Configure alerts for 5xx, failed imports, stale data and unexpected spend. Do not use artificial traffic to keep free services awake.
 
-Sign in as an administrator at `/admin`. Create a source, record its reviewed permission reference and expiry, then enable the source and public display only when authorized. Create original articles in draft or review, then publish verified coverage. Non-news financial content needs a verified timestamp.
+## Backups, disaster recovery and rollback
 
-Use UTC for date-time input fields in admin forms. Public displays and calendar dates use IST. The admin overview shows the oldest eight articles waiting for review and the next ten scheduled feeds. Choose the newsroom filters to browse records by status. Review a source before selecting it from an editor form.
-
-## Scheduled collection
-
-Set the web server's `SUPABASE_SERVICE_ROLE_KEY`, a random `CRON_SECRET` of at least 32 characters, and exact approved `FEED_ALLOWED_HOSTS`. Secrets stay in the hosting provider's environment settings.
-
-Configure jobs through `/admin/content/jobs`. Test an approved JSON feed against the documented contract before enabling it. The collector endpoint is `POST /api/jobs/collect` with `Authorization: Bearer <CRON_SECRET>`.
-
-The adapter in `apps/scheduler` requires Cloudflare's `SITE_ORIGIN` and matching secret. Its cron is commented out by default. Enable a five-minute schedule only after feed rights, rate limits, runtime duration and quotas are confirmed. A compatible Node host must support this route's execution duration. Independent scheduling does not require the founder's computer.
-
-## Release status
-
-Hosted Supabase email/Google flows, external financial feeds, live AI processing, push delivery, payments, advertisements and a public production deployment have not been configured or tested. The local source ZIP includes setup files and excludes credentials, installed dependencies and build output.
-
-To serve the requested ZIP from a development preview, set the server-only `SOURCE_ARCHIVE_PATH` to its absolute path. The footer download and `/download` route are enabled in development only.
+- Before migrations and daily once public, create encrypted off-site backups under owner control. The Free tier is not a substitute for independent recovery. Use a compatible PostgreSQL client and the dashboard's direct or session-pooler connection via a protected service definition and password file. Never paste passwords into shell history. Example for application data after configuring a secure PG service named filingdesk.
+```sh
+umask 077
+pg_dump --dbname=service=filingdesk --schema=public --schema=filing_private --format=custom --no-owner --file=desk.dump
+pg_restore --list desk.dump
+```
+- Encrypt before transfer and restrict restore access. Include the migrations and configuration inventory. A schema-only scope omits managed Auth users, Storage objects, SMTP settings, API keys and roles. Preserve authorized identity data and file objects separately following [Supabase backup guidance](https://supabase.com/docs/guides/platform/backups). Verify consent and retention before scheduling exports. Test a restore into an isolated matching project with identity references preloaded. Never overwrite the live project. Reconcile erased identities before reconnecting. For a full disposable local PostgreSQL restore run `npm run test:backup`. It creates a separate database, restores the dump and runs the policy and quota tests.
+- During an incident pause Cloudflare and disable imports and AI in the admin panel. Restrict ingress, snapshot the database, roll Railway back to the last known compatible deployment and check the revision and user flows. If the schema changed, prefer a reviewed forward fix. For data loss restore into a separate project and compare permissions, counts, ownership and sampled content before switching environment values. Revoke old sessions, redeploy, verify the API, then resume approved jobs gradually.
+- Rotate service credentials in their provider consoles. Update the host's encrypted variables, confirm the new values work and revoke old ones. For a cron rotation pause both ends, rotate both secrets, verify unauthorized and authorized requests, then resume. Keep a dated operator log without key values.

@@ -1,47 +1,19 @@
-# Data sources and collection
+# Data contracts
 
-No live financial provider is configured in this revision. Official institutional websites and exchange releases can be candidates for review, but public accessibility alone does not grant commercial display or redistribution rights.
+See [source permissions](SOURCE_PERMISSIONS.md), [market providers](MARKET_DATA_PROVIDERS.md) and [scheduler](SCHEDULER.md). The database contains official registry metadata and two private, link-backed Federal Reserve RSS drafts. No fictional financial records were added to the hosted database.
 
-## Source record
+## Imports
 
-An administrator records the source identity, reliability, permission reference, expiry, public display permission and enabled state. Publication requires an approved official or licensed source with active permission. Disabling a source withdraws its records from anonymous reads on the next request.
+The server accepts reviewed HTTPS JSON, RSS 2.0 and Atom endpoints. RSS and Atom support news and extract the original link, published time, text title and description. Dates need an explicit timezone. ISO, RFC or GMT inputs are accepted by the parser. Never guess an offset for bare provider dates. RSS link hashes become deterministic IDs. Incoming markup is handled as text. XML declarations for DTDs and entities are rejected. The transport validates the host against an exact allowlist before DNS lookup and pins the connection to a checked public IPv4 address, preserving TLS identity. IP literals, alternate ports, cross-host redirects, compressed responses and internal addresses are rejected. Size is limited to 2 MB and 100 records per feed. A 12-second timeout covers DNS and download. No HTML scraping is supported.
 
-Preserve original URLs, publication and verification timestamps. Financial news summaries must be original. News collection imports drafts and does not reproduce licensed articles automatically.
+An approved JSON endpoint returns an object with an items array. Field names match apps/web/lib/editor.ts. News requires headline, slug, summary, category, source_url, source_published_at and a stable dedupe_key. Use an ISO timestamp with an explicit UTC offset. The job supplies source_id. Verification, publication, breaking and sponsored flags are stripped. The original source, timestamps and feed identity are protected on subsequent edits. Duplicate items never overwrite an editor's work. Add independently verified text before publication. Other supported kinds are ipos, filings, calendar and quotes. Subscription jobs stay locked. No feed credentials belong in source records or query parameters.
 
-## Feed contract
+The IPO editor supports mainboard and SME records, open/close/allotment/listing dates, offer bands, lot size, minimum application lots, use of proceeds, business overview, offer structure, registrar, offer documents, risks and strengths. Enter financials as a JSON object grouped by financial year with labelled units and metrics including revenue, profit, debt and meaningful ratios. Link the original document. Do not infer the minimum from one lot. The upper-band estimate uses the verified quantity. Check the issue status against the final prospectus and subsequent amendments before verification.
 
-Scheduled collection supports approved HTTPS JSON endpoints with this shape.
+Quotes use decimal strings, a provider, source observation time with offset, category of delay and currency. Public observations require both source authorization and verification. Chart history never mixes sources, currencies or different frequencies. No live data, GMP, implied price or recommendations are enabled.
 
-```json
-{
-  "items": [
-    {
-      "headline": "Original headline",
-      "slug": "unique-slug",
-      "summary": "Original summary",
-      "category": "economy",
-      "source_url": "https://licensed.example/announcement",
-      "dedupe_key": "provider-unique-id"
-    }
-  ]
-}
-```
+## AI desk
 
-Use the fields declared in `apps/web/lib/editor.ts` for each resource. Supported feed kinds are news, ipos, filings, calendar, subscriptions and quotes. The configured job supplies its source ID. News status is forced to draft and verification fields are removed from imported records.
+The optional Gemini Developer API adapter uses a configurable gemini-3.1-flash-lite default. The allowlist also accepts gemini-3.5-flash-lite. Verify the selected [available models](https://ai.google.dev/gemini-api/docs/models) and [pricing](https://ai.google.dev/gemini-api/docs/pricing) before use. Only a separately reviewed unbilled project with no payment method is eligible. Free-tier terms can allow provider use of submitted data. Do not send personal, confidential, restricted or paid feed content. Keep GEMINI_FREE_PROJECT_CONFIRMED=false unless this has been checked by the owner. Store GEMINI_API_KEY only on the server.
 
-Uniqueness uses the news or filing dedupe key, IPO slug, calendar source/event key, subscription source/IPO/observed time or market symbol/source/observed time. Duplicate records are ignored, preserving an editor's existing work. Corrections and provider updates require editorial reconciliation in this version.
-
-A feed is limited to 100 items and 2 MB per request. The collector honors configured intervals and exponential retry backoff. Configure `FEED_ALLOWED_HOSTS` with exact licensed hostnames and verify provider rate limits before enabling jobs.
-
-## Restricted modules
-
-GMP, real-time market feeds, licensed exports and sponsored integrations require independent review. Market records carry real-time, delayed or end-of-day frequency and an observed time. Missing authorized data is displayed as unavailable.
-
-
-## Market observations
-
-The quotes adapter accepts symbol, display_name, value, change_percent, currency, frequency and observed_at. Use plain decimal strings for exact transport. The supported frequencies are real_time, delayed and end_of_day. A missing change is shown as unknown. Each imported observation stays private until verified by an administrator. It must also have an active display permission and an observation time in the past.
-
-The chart uses the latest source, currency and frequency for a symbol and orders actual loaded observations by time. The 30-minute, hour and day windows end at the most recent observation. All means all loaded points. The page does not infer missing observations or join unrelated providers. Range figures are local to the selected observations. They are not official session extremes.
-
-The preview supplies deterministic fictional data only when the opt-in development flag is on. It labels calendar exports as demonstration events. Local editorial illustrations depict financial themes and places. They do not document an actual news event.
+Enable collection, AI_ENABLED, the operations AI switch, a positive monthly call ceiling and source-specific ai_allowed with an ai_reference. The database reserves each eligible article once under a transaction lock, enforcing a 50-attempt daily ceiling, a monthly count and an INR budget in India time. Free reservations cost ₹0. No paid call path exists. Failed attempts consume quota. Each newly imported batch considers up to three eligible new drafts. Short source texts under 60 words skip generation. Inputs are truncated to 3,800 characters, outputs to 1,400 tokens. The provider receives a system instruction and a separate untrusted JSON source. The response must match the structured schema, preserve the source link, stay within 60–120 words and pass number, entity and advice checks. Editors must check every assertion and date manually. Invalid output leaves the original draft for manual work. Draft changes require an unchanged version. Review ai_usage for failed or reserved attempts. No editor can publish an imported item without a verification time and an MFA session.

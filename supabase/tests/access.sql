@@ -90,3 +90,23 @@ do $$begin
  exception when insufficient_privilege then null;end;
 end$$;
 rollback;
+
+begin;
+insert into filing_private.invite_permits(email_hash,expires_at)
+ values(encode(sha256(convert_to('review@example.invalid','UTF8')),'hex'),now()+interval '10 minutes');
+do $$begin
+ begin
+   insert into auth.users(id,email,raw_user_meta_data) values(gen_random_uuid(),'review@example.invalid','{"invited_at":"2020-01-01","admin":true}');
+   set constraints all immediate;
+   raise exception 'Uninvited user accepted';
+ exception when insufficient_privilege then
+   if sqlerrm <> 'An invitation is required' then raise;end if;
+ end;
+end$$;
+insert into auth.users(id,email) values('11000000-0000-0000-0000-000000000055','review@example.invalid');
+update auth.users set invited_at=now() where id='11000000-0000-0000-0000-000000000055';
+set constraints all immediate;
+do $$begin
+ if exists(select from filing_private.invite_permits) or exists(select from public.user_roles where role='admin') then raise exception 'Invitation not consumed safely';end if;
+end$$;
+rollback;

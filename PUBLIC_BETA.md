@@ -35,7 +35,7 @@ The existing STAGING_PASSWORD stays in encrypted Variables for rollback. Beta ig
 
 The UI omits registration. The server rejects signup actions and Google account creation. Supabase's Auth settings endpoint can still report signups enabled at the provider level. The database trigger rejects new accounts without an administrator-issued invitation, including direct public Auth calls. A client cannot set the invitation column through user metadata. Existing sessions, password authentication, MFA and recovery remain separate. Invitations never grant an admin role.
 
-In Supabase Auth, also disable **Allow new users to sign up** for a cleaner rejection before requests reach PostgreSQL. Verify the exact callback URLs, real delivery, Turnstile verification and recovery before allowing registration. An owner can invite a controlled account from Supabase after email setup and verify it using [the admin procedure](DEPLOYMENT.md#supabase). When authorized, use a separately reviewed migration to remove the invitation guard and enable registration only outside beta. Check private roles, deleted users and confirmation behavior first.
+In Supabase Auth, also disable **Allow new users to sign up** for a cleaner rejection before requests reach PostgreSQL. Verify the exact callback URLs, real delivery, Turnstile verification and recovery before allowing registration. The operator must follow the short-lived permit and confirmation steps in [the admin procedure](DEPLOYMENT.md#supabase). When authorized, use a separately reviewed migration to remove the invitation guard and enable registration only outside beta. Check private roles, deleted users and confirmation behavior first.
 
 ## Verification and rollback
 

@@ -1,4 +1,5 @@
-import { snapshotEntries, snapshotCost, snapshotExtra, snapshotSegment } from "@/lib/ipo-snapshot";
+import { IpoOverview, IpoDemand, IpoLot, milestone } from "@/components/ipo-detail-overview";
+import { snapshotEntries, snapshotCost, snapshotExtra, snapshotSegment, snapshotStatus } from "@/lib/ipo-snapshot";
 import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import type { Metadata } from "next";
@@ -87,6 +88,29 @@ export default async function Page({ params }: Props) {
       parent={{ href: "/ipos", title: "IPO Tracker" }}
     >
       {demo && <DemoNotice />}
+      <IpoOverview
+        company={i.company_name}
+        segment={i.segment === "sme" ? "SME" : "Mainboard"}
+        status={ipoStatus(i.status)}
+        updated={demo ? "Illustrative data" : "Verified " + istDate(i.verified_at) + " · " + istTime(i.verified_at) + " IST"}
+        investment={i.minimum_lots && i.price_high && i.lot_size ? rupees(i.minimum_lots * i.price_high * i.lot_size) : i.price_high && i.lot_size ? rupees(i.price_high * i.lot_size) : "—"}
+        investmentLabel={i.minimum_lots ? "Minimum at upper price" : "One lot at upper price"}
+        shares={i.lot_size ? String(i.lot_size) + " shares per lot" : undefined}
+        facts={[
+          ["IPO dates", (i.open_date ? shortDate(i.open_date,true) : "—") + " – " + (i.close_date ? shortDate(i.close_date,true) : "—")],
+          ["Price band", band(i.price_low,i.price_high)], ["Issue size", rupees(i.issue_size_rupees)], ["Lot size", i.lot_size],
+          ["Listing", i.listing_date ? shortDate(i.listing_date,true) : null], ["Listing at", i.exchange],
+        ]}
+        steps={([["Open date",i.open_date],["Close date",i.close_date],["Allotment date",i.allotment_date],["Listing date",i.listing_date]] as const).map(([name,date]) => milestone(name,date ? shortDate(date,true) : null,date,istDate(new Date().toISOString())))}
+        allotmentUrl={safeUrl(i.official_allotment_url)}
+      />
+      <IpoDemand company={i.company_name} rows={[
+        ["Qualified institutional buyers (QIB)", latest?.qib_multiple == null ? null : Number(latest.qib_multiple)],
+        ["Non-institutional investors (NII)", latest?.nii_multiple == null ? null : Number(latest.nii_multiple)],
+        [i.segment === "sme" ? "Individual investors" : "Retail investors", latest?.retail_multiple == null ? null : Number(latest.retail_multiple)],
+        ["Employee", latest?.employee_multiple == null ? null : Number(latest.employee_multiple)],
+        ["Total", latest?.total_multiple == null ? null : Number(latest.total_multiple)],
+      ]} updated={latest ? (demo ? "Example observation" : "Last verified " + istDate(latest.verified_at) + " · " + istTime(latest.verified_at) + " IST") : "Verified subscription observations unavailable."}/>
       <div className="actions">
         <Save
           demo={demo}
@@ -118,7 +142,7 @@ export default async function Page({ params }: Props) {
         </Link>
       </div>
       <div className="two-columns">
-        <section className="panel pad">
+        <section id="issue-details" className="panel pad" style={{scrollMarginTop:90}}>
           <h2>Issue details</h2>
           <dl className="facts">
             {Object.entries(facts).map(([k, v]) => (
@@ -168,8 +192,10 @@ export default async function Page({ params }: Props) {
           </p>
         </section>
       </div>
-      <section className="panel pad" style={{ marginTop: 24 }}>
-        <h2>Subscription tracker</h2>
+      <IpoLot shares={i.lot_size ? String(i.lot_size) : "—"} cap={band(i.price_low,i.price_high)} cost={i.price_high && i.lot_size ? rupees(i.price_high * i.lot_size) : "—"} minimum={i.minimum_lots && i.price_high && i.lot_size ? rupees(i.minimum_lots * i.price_high * i.lot_size) : undefined}/>
+      <section id="allotment" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Allotment information</h2><p>{i.allotment_date ? shortDate(i.allotment_date,true) : "Date not confirmed"} · {i.registrar ?? "Registrar not confirmed"}</p>{safeUrl(i.official_allotment_url) && <a className="link" href={safeUrl(i.official_allotment_url)!} target="_blank" rel="noopener noreferrer">Official allotment status ↗</a>}</section>
+      <section id="subscription-history" className="panel pad" style={{ marginTop: 24, scrollMarginTop:90 }}>
+        <h2>Subscription history</h2>
         {latest ? (
           <>
             <p>
@@ -265,7 +291,8 @@ export default async function Page({ params }: Props) {
           </section>
         ))}
       </div>
-      <section className="panel pad" style={{ marginTop: 24 }}>
+      <section id="reservation" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Investor reservation</h2><p>See the official offer document for the category allocation and reservation rules. Subscription multiples do not establish allocation percentages.</p></section>
+      <section id="financials" className="panel pad" style={{ marginTop: 24, scrollMarginTop:90 }}>
         <h2>Financial history and peer comparison</h2>
         {Object.keys(i.financials).length ? (
           <dl className="financials">
@@ -285,6 +312,7 @@ export default async function Page({ params }: Props) {
           </p>
         )}
       </section>
+      <section id="valuations" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Valuations</h2><p>See verified financial metrics above and the offer documents for the basis of issue price. No valuation estimate is supplied here.</p></section>
       <References record={i} />
     </Section>
   );
@@ -311,61 +339,47 @@ function Figure({ value, depth = 0 }: { value: unknown; depth?: number }) {
 function SnapshotDetail({ entry }: { entry: (typeof snapshotEntries)[number] }) {
   const [window, price, shares, listing] = entry.details;
   const extra = snapshotExtra(entry);
-  const facts = [
-    ["Status in dated reference", entry.group],
-    ["Segment", snapshotSegment(entry)],
-    ["Offer window (2026)", window],
-    ["Reported price band per share", price],
-    ["Reported shares per lot", shares],
-    ["Scheduled / reported listing date (2026)", listing],
-    ["One lot at upper price", snapshotCost(entry)],
-    ["Reported allotment date", extra.allotment ?? "Check current official notice"],
-    ["Reported issue size", extra.issueSize ?? "Not yet verified"],
-    ["Subscription", "Not yet verified"],
-    ["GMP", "Not published"],
-  ];
+  const match = /^(\d+)–(\d+) (\w+)$/.exec(window);
+  const dateLabel = (day: string | undefined) => day && day !== "—" ? day + " 2026" : null;
+  const iso = (day: string | undefined) => {
+    const result = /^(\d{1,2}) Dec$/.exec(day ?? "");
+    return result ? "2026-12-" + result[1].padStart(2,"0") : null;
+  };
+  const open = match ? match[1]+" "+match[3] : undefined;
+  const close = match ? match[2]+" "+match[3] : undefined;
+  const steps = ([["Open date",open],["Close date",close],["Allotment date",extra.allotment],["Listing date",listing]] as const).map(([name,date])=>milestone(name,dateLabel(date),iso(date),"2026-12-13"));
+  const docUrl = `https://www.sebi.gov.in/filings/public-issues/${entry.path}`;
+  const segment = snapshotSegment(entry);
   return (
     <Section active="/ipos" title={entry.company + " IPO"} parent={{ href: "/ipos", title: "IPO Tracker" }}>
-      <p className="notice">Editorial reference dated 13 December 2026 (IST), not a verified or live record. Dates and offer terms are reported figures; confirm them in the latest official documents before applying. No investment recommendation.</p>
+      <p className="notice">Editorial reference only. Reported offer terms are not officially verified; confirm in the latest offer documents before applying. Timeline indicates reported dates, not confirmation of completed events.</p>
+      <IpoOverview company={entry.company} segment={segment} status={snapshotStatus(entry)} updated="Editorial snapshot · 13 Dec 2026 IST · not live" investment={snapshotCost(entry)} investmentLabel="Reported one-lot cost at upper price" shares={shares === "—" ? undefined : shares + " shares per lot"} facts={[
+        ["IPO dates", window + " 2026"], ["Price band",price], ["Issue size",extra.issueSize], ["Lot size",shares],
+        ["Listing",dateLabel(listing)], ["Listing at","Check official document"],
+      ]} steps={steps}/>
+      <IpoDemand company={entry.company} rows={[
+        ["Qualified institutional buyers (QIB)",null],["Non-institutional investors (NII)",null],
+        [segment === "SME" ? "Individual investors" : "Retail individual investors",null],["bHNI",null],["sHNI",null],["Total",null],
+      ]} updated="No authorized verified subscription figures available. Empty bars indicate unavailable data, not zero subscription."/>
       <div className="two-columns">
-        <section className="panel pad">
-          <h2>Issue details</h2>
+        <section id="issue-details" className="panel pad" style={{scrollMarginTop:90}}>
+          <h2>{entry.company} IPO details</h2>
           <dl className="facts">
-            {facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value === "—" ? "Not confirmed" : value}</dd></div>)}
+            {[["Reported status",snapshotStatus(entry)],["Segment",segment],["Price band",price],["Offer window",window+" 2026"],["Issue size",extra.issueSize ?? "Not confirmed"],["Allotment",dateLabel(extra.allotment) ?? "Not confirmed"],["Listing",dateLabel(listing) ?? "Not confirmed"],["GMP","Not published"]].map(([name,value])=><div key={name}><dt>{name}</dt><dd>{value === "—" ? "Not confirmed" : value}</dd></div>)}
           </dl>
         </section>
-        <section className="panel pad detail">
-          <h2>Official offer documents</h2>
-          <p>Read the latest prospectus, risk factors, financial statements and applicable offer conditions. Earlier drafts do not establish final offer terms.</p>
-          <p><a className="link" href={`https://www.sebi.gov.in/filings/public-issues/${entry.path}`} target="_blank" rel="noopener noreferrer">{entry.type} ↗</a></p>
-          <p><a className="link" href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15" target="_blank" rel="noopener noreferrer">SEBI public issues directory ↗</a></p>
-          <h2>Reported data references</h2>
-          <p><a className="link" href="https://www.indmoney.com/ipo/mainboard" target="_blank" rel="noopener noreferrer">INDmoney mainboard IPO tracker ↗</a></p>
-          <p><a className="link" href="https://www.ipomarket.in/ipo-calendar/december-2026" target="_blank" rel="noopener noreferrer">December 2026 IPO calendar ↗</a></p>
-        </section>
+        <IpoLot shares={shares} cap={price} cost={snapshotCost(entry)}/>
       </div>
-      <section className="panel pad" style={{ marginTop: 24 }}>
-        <h2>IPO timeline</h2>
-        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:12}}>
-          {[["Bidding window",window],["Allotment",extra.allotment ?? "Not confirmed"],["Listing",listing]].map(([step,value]) => <div key={step} className="panel pad"><small>{step}</small><p><strong>{value === "—" ? "Not confirmed" : value}</strong></p></div>)}
-        </div>
-      </section>
-      <section className="panel pad" style={{ marginTop: 24 }}>
-        <h2>Subscription status</h2>
-        <dl className="facts">
-          {["QIB", "NII", snapshotSegment(entry) === "SME" ? "Individual" : "Retail", "Total"].map(category => <div key={category}><dt>{category}</dt><dd>Not available</dd></div>)}
-        </dl>
-        <p className="note">No authorized verified subscription data currently available.</p>
-        <div className="actions">
-          <a href="https://www.nseindia.com/market-data/issue-information" target="_blank" rel="noopener noreferrer">Exchange issue information ↗</a>
-          <a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener noreferrer">Check BSE application status ↗</a>
-        </div>
-      </section>
-      <section className="panel pad" style={{ marginTop: 24 }}>
-        <h2>Company research and financials</h2>
-        <p>Business overview, revenue, profit, issue proceeds and company-specific risks will appear when independently verified and cleared for publication. Consult the linked prospectus in the meantime.</p>
-        <Link className="link" href="/ipos">← All IPOs</Link>
-      </section>
+      <div className="two-columns" style={{marginTop:20}}>
+        <section id="allotment" className="panel pad" style={{scrollMarginTop:90}}><h2>Allotment information</h2><p>Reported date: {dateLabel(extra.allotment) ?? "Not confirmed"}. Allotment result has not been verified.</p><div className="actions"><a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener noreferrer">BSE application status ↗</a><a href={docUrl} target="_blank" rel="noopener noreferrer">Offer document ↗</a></div></section>
+        <section id="reservation" className="panel pad" style={{scrollMarginTop:90}}><h2>Investor reservation</h2><dl className="facts">{["QIB","NII",segment === "SME" ? "Individual" : "Retail"].map(n=><div key={n}><dt>{n}</dt><dd>Not verified</dd></div>)}</dl><p className="note">Refer to the official document for allocation rules.</p></section>
+      </div>
+      <section id="subscription-history" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Subscription history</h2><p>Verified subscription history is unavailable.</p><a className="link" href="https://www.nseindia.com/market-data/issue-information" target="_blank" rel="noopener noreferrer">NSE issue information ↗</a></section>
+      <div className="two-columns" style={{marginTop:20}}>
+        <section id="financials" className="panel pad" style={{scrollMarginTop:90}}><h2>Company financials</h2><div className="table-scroll"><table className="table"><thead><tr><th>Metric</th><th>Latest verified period</th></tr></thead><tbody>{["Revenue","Profit after tax","Assets","Borrowings","Net worth"].map(n=><tr key={n}><td>{n}</td><td>Not verified</td></tr>)}</tbody></table></div></section>
+        <section id="valuations" className="panel pad" style={{scrollMarginTop:90}}><h2>Valuation metrics</h2><dl className="facts">{["P/E","EPS","RoE","RoCE","P/B"].map(n=><div key={n}><dt>{n}</dt><dd>Not verified</dd></div>)}</dl></section>
+      </div>
+      <section className="panel pad" style={{marginTop:20}}><h2>Offer documents and research</h2><p>Check business overview, issue proceeds, risk factors and financial statements in the prospectus. Earlier drafts may not establish final terms.</p><div className="actions"><a href={docUrl} target="_blank" rel="noopener noreferrer">{entry.type} ↗</a><a href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15" target="_blank" rel="noopener noreferrer">SEBI public issues ↗</a><Link href="/ipos">← All IPOs</Link></div></section>
     </Section>
   );
 }

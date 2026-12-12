@@ -4,6 +4,8 @@ Updated 12 December 2026, India time. **Public beta** is the current release mod
 
 ## 13 December · current controls
 
+- [x] Published the authorized subset of original articles and official dates. Verified anonymous access to 14 stories and 49 events, with no visible IPOs, quotes or filings. Confirmed the invited email. TOTP and production authorization remain pending.
+
 - [x] Verified private India and PR #1 intake against anonymous RLS. See [TASKS.md](TASKS.md) for counts, dated test evidence and current deployment.
 - [x] Cloudflare $1 budget alert enabled and a daily Railway cost watch configured. Neither enforces a hard cap.
 - [x] Rehearsed encrypted recovery, checksums and access controls on disposable PostgreSQL. [Hosted backup](BACKUP.md) remains a separate owner dependency.

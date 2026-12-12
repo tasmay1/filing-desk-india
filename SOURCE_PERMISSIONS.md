@@ -2,7 +2,13 @@
 
 ## Current decision · 13 December 2026 IST
 
-The hosted register has ten sources. Only the Federal Reserve and BLS have narrow public scope. RBI and OGD approval covers **private metadata discovery only**. Their public display and AI switches are off. The other six remain disabled. Earlier observations below are historical. The private review documents in [PR #1](https://github.com/tasmay1/filing-desk-india/pull/1) do not convey publication rights.
+The owner approved the current editorial batch. This approval applies only to the reviewed items. All earlier permissions notes below are historical where superseded. No exchange data, third-party media, images, syndicated article text or future feed publication was authorized.
+
+- [English PIB copyright policy](https://www.pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=3) checked on 13 December. It permits free, accurate, non-misleading reproduction with prominent acknowledgement without prior approval, excluding third-party material. Only original editorial reporting of the Indian government’s own announcements in PRIDs 2348691, 2348278, 2347826, 2347914, 2343758, 2336762 and 2335416 and four associated scheduled dates were cleared. Original ministry links and PIB attribution retained. No automated PIB job.
+- [RBI terms](https://www.rbi.org.in/Scripts/Disclaimer.aspx) allow accurate, unchanged RBI material with attribution and no endorsement. A separate manual source scope (rbi_notices) covers seven factual write-ups with original analysis and 13 unchanged schedule facts from releases 64116, 64170, 64172, 64182, 64187, 64188 and 64189. No verbatim excerpts, third-party material or inferred release times. The RBI RSS source and OGD catalogue remain private discovery only. Their AI and display switches remain off.
+- Two more BLS schedule facts were verified from the [official calendar](https://www.bls.gov/schedule/news_release/bls.ics). The 16 and 18 December releases each start at 10 am Eastern, 8:30 pm IST. No automatic public release of later imports.
+
+## Pre-publication assessment and limitations
 
 | Source and evidence | Decision |
 | --- | --- |

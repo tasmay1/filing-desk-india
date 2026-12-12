@@ -2,6 +2,16 @@
 
 Start with this file and the latest Git diff. Existing beta stays noindex, invitation-only and free of paid features.
 
+## Current handoff · initial publication, 13 December 2026 IST
+
+Owner authorized publication of this batch without a further editorial review. [News](https://web-staging-0695b24d.up.railway.app/news) and [the calendar](https://web-staging-0695b24d.up.railway.app/calendar?date=2026-12-14) are public on beta revision 6d729cb. Content was released directly in Supabase. No new build or hosting upgrade was needed.
+
+- [x] Published 7 original PIB-backed stories and 7 RBI-backed stories. Corrected internal editorial notes, checked release dates, preserved AI flags, attributed the sources and linked primary notices. No new automated publication permission.
+- [x] Published 13 RBI and 4 PIB Indian dates and 2 BLS US dates. There are 49 public calendar entries including the prior 30. Verified with anonymous queries and mobile Chromium. Homepage, all 14 news links in the feed, two article details with official citations, and the 14 December calendar passed. Five HTTP 200 responses, no overflow or runtime errors. Noindex remained active.
+- [ ] One imported Fed write-up needs the existing MFA publication workflow. Fourteen raw Fed headlines are private. Eight MoSPI calendar candidates and seven IPO records need source-specific rights. Quotes, filing syndication, public signup, payments, advice and GMP stay off.
+- Next action is to verify TOTP on the already confirmed owner account. Match the exact user before any role grant. Monitor daily feed retries and recheck time-sensitive reports against the next official releases.
+- Changed hosted articles, calendar entries and source scopes. Updated TASKS.md, SOURCE_PERMISSIONS.md, OWNER_ACTIONS.md and PRODUCTION_CHECKLIST.md. Earlier counts below are historical.
+
 ## Checkpoint 1 · private intake and controls
 
 - Completed on top of main ea2f3e6. Private hosted counts are 7 RBI reviews, 6 SEBI prospectus records, 13 India calendar entries and 12 research links. Anonymous checks returned zero of these. No new public records. Existing public calendar has 30 US dates.
@@ -41,7 +51,7 @@ Next action is to normalize PR #1 at 1ff9c00, reconcile duplicate sources, impor
 - Changed apps/web/lib/{feed,ingestion,bls.test}.ts for transparent daily client identification, bounded error codes and an automatic pause after two consecutive failures. The targeted feed suite, lint and type checks passed. No additional external requests were forced. A successful scheduled refresh for the two daily sources is still unverified.
 - Next action is to deploy the targeted collection fix, verify the public release and wait for owner confirmation and TOTP before any role change.
 
-## Current handoff · live beta verified 13 December 2026 IST
+## Checkpoint 6 · pre-publication baseline, 13 December 2026 IST
 
 **Phase:** owner verification and private editorial review. [Open the public beta](https://web-staging-0695b24d.up.railway.app/). Railway web, staging environment, deployment f7a11430-466c-42ae-92bf-5b81c58c72fd serves **6d729cbc792e42cc93ef5f829cd7a074c74d425d**. This documentation handoff does not change the running code.
 

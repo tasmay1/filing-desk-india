@@ -12,11 +12,13 @@ export function Calculators({
   initial,
   price,
   shares,
+  lots,
   sample,
 }: {
   initial: CalculatorKind;
   price?: string;
   shares?: string;
+  lots?: string;
   sample: boolean;
 }) {
   const [kind, setKind] = useState<CalculatorKind>(initial);
@@ -34,6 +36,7 @@ export function Calculators({
     target: k === "brokerage" ? "0" : "1000000",
     step: "10",
     shares: shares ?? "10",
+    lots: lots ?? "1",
     frequency: "12",
     charges: "0.1",
   });
@@ -52,6 +55,7 @@ export function Calculators({
             price +
             "&shares=" +
             shares +
+            (lots ? "&lots=" + lots : "") +
             (sample ? "&sample=1" : "")
           : ""),
     );
@@ -78,7 +82,7 @@ export function Calculators({
           type="number"
           min="0"
           max={max}
-          step={["years", "shares"].includes(name) ? "1" : "any"}
+          step={["years", "shares", "lots"].includes(name) ? "1" : "any"}
           value={inputs[name]}
           onChange={(e) => setInputs({ ...inputs, [name]: e.target.value })}
         />
@@ -150,7 +154,12 @@ export function Calculators({
                     : "Fixed charges and taxes (₹)",
                 1e12,
               )}
-            {kind === "ipo" && field("shares", "Shares per lot", 1e7)}
+            {kind === "ipo" && (
+              <>
+                {field("shares", "Shares per lot", 1e7)}
+                {field("lots", "Application lots", 100000)}
+              </>
+            )}
             {kind === "brokerage" &&
               field("charges", "Combined percentage charges (%)", 100)}
             {kind === "compound" && (
@@ -265,7 +274,7 @@ export function Calculators({
           {kind === "brokerage"
             ? "Enter your broker’s current combined percentage charges and fixed charges or taxes for this transaction. Exchange or tax rates are not embedded."
             : kind === "ipo"
-              ? "Price per share × shares per lot. This estimates one lot only. Check the issue’s minimum application quantity. Fees and taxes are excluded."
+              ? "Price per share × shares per lot × application lots. Check the issue’s minimum application quantity. Fees and taxes are excluded."
               : kind === "emi"
                 ? "Fixed annual rate with monthly repayments. Fees, insurance, prepayments and lender rounding are excluded."
                 : kind === "cagr"

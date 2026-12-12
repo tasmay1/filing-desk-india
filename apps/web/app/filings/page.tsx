@@ -3,6 +3,7 @@ import { FilingDesk } from "@/components/desks";
 import { desk } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = {
+  alternates: { canonical: "/filings" },
   title: "Corporate Filings",
   description:
     "Search original company disclosures by company, sector, announcement type and date.",

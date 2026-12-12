@@ -3,6 +3,7 @@ import { IpoDesk } from "@/components/issues";
 import { desk } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = {
+  alternates: { canonical: "/ipos" },
   title: "IPO Tracker",
   description:
     "Follow mainboard and SME offers from opening through allotment and listing.",

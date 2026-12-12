@@ -21,7 +21,11 @@
     "test:db": "bash scripts/test-database.sh",
     "test:integration": "node scripts/test-integration.mjs",
     "test:production": "node scripts/test-production.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "check:secrets": "node scripts/secrets.mjs",
+    "test:scheduler": "node --test apps/scheduler/*.test.mjs",
+    "test:hosted": "node scripts/test-hosted.mjs",
+    "test:backup": "bash scripts/test-backup.sh"
   },
   "devDependencies": {
     "@playwright/test": "1.66.0",

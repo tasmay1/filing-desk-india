@@ -130,6 +130,13 @@ export default async function Page({
         </section>
         <section className="panel pad">
           <h2>{id === "new" ? "Create record" : "Edit record"}</h2>
+          {type === "news" && current.data?.collected_at && (
+            <p className="notice">
+              {current.data.ai_generated ? "AI draft · " : "Imported · "}Check
+              every fact against the linked original. Collected{" "}
+              {current.data.collected_at}.
+            </p>
+          )}
           {current.error ? (
             <p>Record unavailable.</p>
           ) : id === "new" || current.data ? (

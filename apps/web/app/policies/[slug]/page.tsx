@@ -23,8 +23,8 @@ const policies: Record<string, { title: string; paragraphs: string[] }> = {
     paragraphs: [
       "Filing Desk India uses browser storage to remember the selected theme. The labelled development preview can also store saved stories, IPOs and companies in the current browser.",
       "When Supabase account services are configured, account data includes your email, profile preferences, saved stories, tracked IPOs and watchlist symbols. Sign-in uses session cookies. A configured Google sign-in option redirects you to Google.",
-      "You can permanently delete your account and associated profile, saved items and watchlists through Account settings. Provider logs and backup retention require a published retention policy before public launch.",
-      "The operator must complete this notice with its identity, support contact, purposes, retention periods, processor details and applicable consent choices before launching accounts publicly. Advertising and analytics integrations remain disabled.",
+      "You can permanently delete your account and associated profile, saved items and watchlists through Account settings. An account remains active until deletion. Residual copies in backups are subject to the publisher’s approved retention schedule.",
+      "We use account data to sign you in, synchronize saved items and prevent abuse. Supabase processes account and database information. Optional sign-in, email delivery and security providers process the data required for those functions. We do not run advertising or audience tracking. Use the publisher contact below for access or correction requests.",
     ],
   },
   terms: {
@@ -50,6 +50,12 @@ const policies: Record<string, { title: string; paragraphs: string[] }> = {
       "Advertising and sponsorship policies require operator review before launch. Sponsored content follows the same source verification and correction requirements as other coverage.",
     ],
   },
+  grievance: {
+    title: "Grievance redressal",
+    paragraphs: [
+      "To raise a complaint, identify the article, include its URL and publication date, and describe the correction or action requested. Include a contact address for our reply. Please omit account credentials and financial identifiers.",
+    ],
+  },
   contact: {
     title: "Contact",
     paragraphs: [
@@ -66,7 +72,7 @@ export async function generateMetadata({
   const key = (await params).slug;
   return {
     title: Object.hasOwn(policies, key) ? policies[key].title : "Policies",
-    robots: { index: false, follow: true },
+    alternates: { canonical: "/policies/" + key },
   };
 }
 export default async function Page({
@@ -82,7 +88,8 @@ export default async function Page({
     <Shell>
       <article className="width policy">
         <h1>{policy.title}</h1>
-        {slug === "contact" && contact.email ? (
+        {slug !== "contact" && policy.paragraphs.map((p) => <p key={p}>{p}</p>)}
+        {contact.email && contact.operator && contact.address ? (
           <p>
             {contact.operator}
             <br />
@@ -91,9 +98,21 @@ export default async function Page({
             </a>
             <br />
             {contact.address}
+            <br />
+            {contact.grievance_officer && contact.grievance_email && (
+              <>
+                Grievance officer · {contact.grievance_officer} ·{" "}
+                <a className="link" href={"mailto:" + contact.grievance_email}>
+                  {contact.grievance_email}
+                </a>
+              </>
+            )}
           </p>
         ) : (
-          policy.paragraphs.map((p) => <p key={p}>{p}</p>)
+          <p>
+            Pre-launch draft. Publisher identity and contact details await
+            verification.
+          </p>
         )}
       </article>
     </Shell>

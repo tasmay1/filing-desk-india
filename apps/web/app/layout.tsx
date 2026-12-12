@@ -4,7 +4,8 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { siteOrigin } from "@/lib/config";
-import { isDemo } from "@/lib/demo";
+import { headers } from "next/headers";
+import { canIndex } from "@/lib/config";
 import "./globals.css";
 import "./desk.css";
 import "./research.css";
@@ -21,9 +22,14 @@ export const metadata: Metadata = {
     title: "Filing Desk India",
   },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
-  robots: isDemo() ? { index: false, follow: false } : undefined,
+  robots: !canIndex() ? { index: false, follow: false } : undefined,
 };
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
   return (
     <html
       lang="en-IN"
@@ -31,7 +37,23 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       suppressHydrationWarning
     >
       <body>
+        {origin && (
+          <script
+            nonce={nonce}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify({
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: "Filing Desk India",
+                url: origin,
+                logo: origin + "/icon.svg",
+              }).replace(/</g, "\\u003c"),
+            }}
+          />
+        )}
         <Script
+          nonce={nonce}
           id="desk-theme"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{

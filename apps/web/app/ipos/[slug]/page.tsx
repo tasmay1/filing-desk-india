@@ -1,3 +1,4 @@
+import { canIndex } from "@/lib/config";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator } from "lucide-react";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: i ? i.company_name + " IPO" : "IPOs",
     description: i?.description ?? undefined,
     alternates: { canonical: i ? "/ipos/" + i.slug : undefined },
-    robots: { index: !isDemo() && Boolean(i), follow: !isDemo() },
+    robots: { index: canIndex() && Boolean(i), follow: canIndex() },
   };
 }
 export default async function Page({ params }: Props) {
@@ -39,6 +40,11 @@ export default async function Page({ params }: Props) {
     Status: ipoStatus(i.status),
     Exchange: i.exchange,
     "Price band": band(i.price_low, i.price_high),
+    "Minimum lots": i.minimum_lots ?? null,
+    "Minimum at cap":
+      i.minimum_lots && i.price_high && i.lot_size
+        ? rupees(i.minimum_lots * i.price_high * i.lot_size)
+        : null,
     "Lot size": i.lot_size,
     "One lot at cap":
       i.price_high && i.lot_size ? rupees(i.price_high * i.lot_size) : null,
@@ -82,6 +88,7 @@ export default async function Page({ params }: Props) {
               i.price_high +
               "&shares=" +
               i.lot_size +
+              (i.minimum_lots ? "&lots=" + i.minimum_lots : "") +
               (demo ? "&sample=1" : "")
             }
           >

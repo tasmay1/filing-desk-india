@@ -66,3 +66,7 @@ No live provider, payment, external deployment or hosted authentication is claim
 - Real local GoTrue sessions, PostgREST, database migration and SQL policy tests passed. The integration run covered profile creation, sign-out and sign-in, ordinary reader restrictions, personal preferences, saved records, the admin review dashboard, publication, quote display, source withdrawal and account deletion.
 - ESLint, both TypeScript workspaces and the optimized Next.js build passed. Production isolation covered 12 pages, three fictional detail paths, the private development archive route, public API and collection endpoint.
 - The local demo can be started with `npm run demo` after dependency installation.
+
+## Phase 2 release candidate · 12 December 2026
+
+The current status is tracked in [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md). This supersedes the earlier restoration notes. The project now has a hosted Supabase database, mandatory admin MFA, a recovery flow, an authenticated staging mode, CI and manual deployment configuration, a disabled 15-minute Worker, RSS and Atom adapters, an optional quota-limited Gemini drafting workflow, operations controls, multi-lot IPO calculations and staging-only Razorpay integration. Production content, live delivery services, billing and a public release still require their respective verification and authorization.

@@ -21,3 +21,15 @@ for migration in "$project_root"/supabase/migrations/*.sql; do
   docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$migration"
 done
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/access.sql"
+docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/controls.sql"
+if [[ "${CHECK_RESTORE:-}" = "1" ]]; then
+  docker_local exec "$container_name" sh -ec '
+    pg_dump -U postgres -Fc -f /tmp/backup.dump postgres
+    createdb -U postgres recovery
+    pg_restore -U postgres --exit-on-error -d recovery /tmp/backup.dump
+  '
+  for test in access controls; do
+    docker_local exec -i "$container_name" psql -U postgres -d recovery -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/$test.sql"
+  done
+  echo "PASS restored local PostgreSQL archive and rechecked access and quotas"
+fi

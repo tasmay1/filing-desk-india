@@ -10,11 +10,18 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run check:secrets
+      - run: npm audit --audit-level=high
+      - run: npm run test:scheduler
+      - run: npm run test:backup
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

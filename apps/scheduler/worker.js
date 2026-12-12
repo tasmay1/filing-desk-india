@@ -1,12 +1,24 @@
-const scheduler={
- async scheduled(_event,env,context){
-  context.waitUntil((async()=>{
-   if(!env.SITE_ORIGIN||!env.CRON_SECRET)throw new Error('Scheduler is not configured')
-   const origin=new URL(env.SITE_ORIGIN)
-   if(origin.protocol!=='https:')throw new Error('HTTPS site required')
-   const response=await fetch(new URL('/api/jobs/collect',origin),{method:'POST',redirect:'error',headers:{Authorization:'Bearer '+env.CRON_SECRET},signal:AbortSignal.timeout(240000)})
-   if(!response.ok)throw new Error('Collection failed with HTTP '+response.status)
-  })())
- }
+export async function trigger(env, send = fetch) {
+  if (env.PAUSED !== "false") return "paused";
+  if (!env.SITE_ORIGIN || !env.CRON_SECRET || env.CRON_SECRET.length < 32)
+    throw Error("Scheduler configuration missing");
+  const u = new URL(env.SITE_ORIGIN);
+  if (u.protocol !== "https:" || u.origin !== env.SITE_ORIGIN)
+    throw Error("Expected a bare HTTPS origin");
+  const res = await send(new URL("/api/jobs/collect", u), {
+    method: "POST",
+    headers: { Authorization: "Bearer " + env.CRON_SECRET },
+    redirect: "error",
+    signal: AbortSignal.timeout(125000),
+  });
+  if (!res.ok) throw Error("Collection HTTP " + res.status);
+  const { state } = await res.json();
+  if (!["complete", "paused"].includes(state))
+    throw Error("Collection incomplete. Review jobs.");
+  return state;
 }
-export default scheduler
+export default {
+  scheduled(_event, env, context) {
+    context.waitUntil(trigger(env));
+  },
+};

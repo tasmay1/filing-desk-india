@@ -1,0 +1,229 @@
+import { createHash } from "node:crypto";
+import { lookup } from "node:dns/promises";
+import { get } from "node:https";
+import { BlockList, isIP } from "node:net";
+import { SaxesParser } from "saxes";
+export type Format = "rss" | "atom" | "json";
+const blocked = new BlockList();
+for (const [net, len] of [
+  ["0.0.0.0", 8],
+  ["10.0.0.0", 8],
+  ["100.64.0.0", 10],
+  ["127.0.0.0", 8],
+  ["169.254.0.0", 16],
+  ["172.16.0.0", 12],
+  ["192.0.0.0", 24],
+  ["192.0.2.0", 24],
+  ["192.88.99.0", 24],
+  ["192.168.0.0", 16],
+  ["198.18.0.0", 15],
+  ["198.51.100.0", 24],
+  ["203.0.113.0", 24],
+  ["224.0.0.0", 4],
+  ["240.0.0.0", 4],
+] as const)
+  blocked.addSubnet(net, len);
+function endpointUrl(endpoint: string, allowed: string[]) {
+  const url = new URL(endpoint);
+  if (
+    url.protocol !== "https:" ||
+    url.username ||
+    url.password ||
+    url.port ||
+    url.hash ||
+    isIP(url.hostname) ||
+    url.hostname.includes(":") ||
+    !allowed.includes(url.hostname)
+  )
+    throw Error("HOST_NOT_APPROVED");
+  return url;
+}
+export function pin(endpoint: string, allowed: string[], ips: string[]) {
+  const url = endpointUrl(endpoint, allowed);
+  if (!ips.length || ips.some((ip) => isIP(ip) !== 4 || blocked.check(ip)))
+    throw Error("HOST_NOT_PUBLIC");
+  return { url, address: ips[0] };
+}
+function plain(value: string) {
+  return value
+    .replace(/<[^>]{0,2000}>/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+export function parseFeed(
+  body: string,
+  format: Format,
+): Record<string, unknown>[] {
+  if (Buffer.byteLength(body) > 2_000_000) throw Error("FEED_TOO_LARGE");
+  if (format === "json") {
+    const data = JSON.parse(body);
+    if (
+      !Array.isArray(data?.items) ||
+      data.items.length > 100 ||
+      data.items.some(
+        (v: unknown) => !v || typeof v !== "object" || Array.isArray(v),
+      )
+    )
+      throw Error("INVALID_FEED");
+    return data.items;
+  }
+  if (
+    !["rss", "atom"].includes(format) ||
+    /<!\s*(?:doctype|entity)\b/i.test(body)
+  )
+    throw Error("UNSAFE_XML");
+  const records: Record<string, unknown>[] = [],
+    stack: string[] = [];
+  const atom = format === "atom",
+    entry = atom ? "entry" : "item";
+  const parser = new SaxesParser({ xmlns: true });
+  let current: Record<string, string> | null = null,
+    element = "",
+    depth = 0,
+    seen = 0;
+  parser.on("doctype", () => {
+    throw Error("UNSAFE_XML");
+  });
+  parser.on("opentag", (tag) => {
+    const name = tag.local;
+    stack.push(name);
+    if (
+      stack.length > 24 ||
+      ++seen > 16000 ||
+      (stack.length === 1 && name !== (atom ? "feed" : "rss"))
+    )
+      throw Error("INVALID_FEED");
+    if (name === entry && !current) {
+      current = Object.create(null);
+      depth = stack.length;
+    } else if (current && stack.length === depth + 1) {
+      element = [
+        "title",
+        "description",
+        "summary",
+        "link",
+        "pubDate",
+        "published",
+        "updated",
+        "content",
+      ].includes(name)
+        ? name
+        : "";
+      if (atom && element === "link") {
+        const rel = tag.attributes.rel?.value;
+        if (!rel || rel === "alternate")
+          current.link = tag.attributes.href?.value || "";
+        element = "";
+      }
+    }
+  });
+  function append(text: string) {
+    if (current && element) current[element] = (current[element] ?? "") + text;
+  }
+  parser.on("text", append);
+  parser.on("cdata", append);
+  parser.on("closetag", () => {
+    if (current && stack.length === depth) {
+      const headline = plain(current.title || "").slice(0, 200),
+        link = new URL((current.link || "").trim());
+      const stamp = current.published || current.pubDate || current.updated;
+      if (
+        !headline ||
+        link.protocol !== "https:" ||
+        link.username ||
+        link.password ||
+        !stamp ||
+        !/(?:Z|[+-]\d\d:?\d\d|GMT|UTC)\s*$/i.test(stamp) ||
+        !Number.isFinite(Date.parse(stamp)) ||
+        records.length >= 100
+      )
+        throw Error("INVALID_FEED_ITEM");
+      const hash = createHash("sha256").update(link.href).digest("hex");
+      records.push({
+        headline,
+        slug: "release-" + hash.slice(0, 24),
+        summary:
+          plain(
+            current.description ||
+              current.summary ||
+              current.content ||
+              headline,
+          ).slice(0, 2000) || headline,
+        category: "economy",
+        source_url: link.href,
+        dedupe_key: hash,
+        source_published_at: new Date(stamp).toISOString(),
+      });
+      current = null;
+    }
+    if (stack.length === depth + 1) element = "";
+    stack.pop();
+  });
+  parser.write(body).close();
+  if (!seen) throw Error("INVALID_FEED");
+  return records;
+}
+export async function readFeed(endpoint: string, format: Format) {
+  const allowed = (process.env.FEED_ALLOWED_HOSTS ?? "")
+    .split(",")
+    .map((h) => h.trim())
+    .filter(Boolean);
+  const url = endpointUrl(endpoint, allowed);
+  const signal = AbortSignal.timeout(12000);
+  const ips = await Promise.race([
+    lookup(url.hostname, { family: 4, all: true }),
+    new Promise<never>((_, reject) =>
+      signal.addEventListener("abort", () => reject(Error("DNS_TIMEOUT")), {
+        once: true,
+      }),
+    ),
+  ]);
+  const { address } = pin(
+    endpoint,
+    allowed,
+    ips.map((r) => r.address),
+  );
+  // Dial only the verified address. The original host remains the TLS and HTTP identity.
+  const body = await new Promise<string>((resolve, reject) => {
+    const req = get(
+      url,
+      {
+        agent: false,
+        family: 4,
+        lookup: (_host, _opts, cb) => cb(null, address, 4),
+        servername: url.hostname,
+        signal,
+        headers: {
+          Accept:
+            "application/rss+xml, application/atom+xml, application/json, application/xml, text/xml",
+          "Accept-Encoding": "identity",
+        },
+      },
+      (res) => {
+        res.on("error", reject);
+        if (
+          res.statusCode !== 200 ||
+          (res.headers["content-encoding"] &&
+            res.headers["content-encoding"] !== "identity") ||
+          Number(res.headers["content-length"]) > 2_000_000
+        ) {
+          res.destroy();
+          reject(Error("FEED_HTTP_ERROR"));
+          return;
+        }
+        const chunks: Buffer[] = [];
+        let bytes = 0;
+        res.on("data", (b: Buffer) => {
+          bytes += b.length;
+          if (bytes > 2_000_000) {
+            res.destroy();
+            reject(Error("FEED_TOO_LARGE"));
+          } else chunks.push(b);
+        });
+        res.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
+      },
+    );
+    req.on("error", reject);
+  });
+  return parseFeed(body, format);
+}

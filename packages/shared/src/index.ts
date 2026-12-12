@@ -41,6 +41,7 @@ export type Ipo = {
   price_low: number | null;
   price_high: number | null;
   lot_size: number | null;
+  minimum_lots?: number | null;
   issue_size_rupees: number | null;
   fresh_issue_rupees: number | null;
   offer_for_sale_rupees: number | null;
@@ -179,6 +180,7 @@ export function calculate(
     step = 0,
     frequency = 12,
     shares = 1,
+    lots = 1,
     charges = 0,
   } = p;
   if (Object.values(p).some((v) => !Number.isFinite(v) || v < 0))
@@ -204,19 +206,22 @@ export function calculate(
     if (
       amount <= 0 ||
       shares < 1 ||
+      lots < 1 ||
+      lots > 100000 ||
+      !Number.isInteger(lots) ||
       !Number.isInteger(shares) ||
       Math.abs(amount * 100 - Math.round(amount * 100)) > 0.000001
     )
       throw new Error(
         "Enter a positive price with up to two decimals and a whole number of shares.",
       );
-    const totalPaise = Math.round(amount * 100) * shares;
+    const totalPaise = Math.round(amount * 100) * shares * lots;
     if (!Number.isSafeInteger(totalPaise))
       throw new Error(
         "The lot cost exceeds the supported precision. Reduce the inputs.",
       );
     value = totalPaise / 100;
-    label = "Cost of one lot";
+    label = lots === 1 ? "Cost of one lot" : "Application amount";
   } else if (kind === "brokerage") {
     value = (amount * charges) / 100 + target;
     label = "Estimated transaction charges";

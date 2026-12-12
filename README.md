@@ -2,6 +2,8 @@
 
 **Financial Markets. Simplified.**
 
+For the release candidate, start with [Production checklist](PRODUCTION_CHECKLIST.md), [Deployment](DEPLOYMENT.md), [Source permissions](SOURCE_PERMISSIONS.md) and [Market data](MARKET_DATA_PROVIDERS.md).
+
 A responsive financial news and IPO research website with a shared Supabase backend, original editorial dashboard design, public research pages, financial calculators, account tools and a protected publishing workspace.
 
 ## Run locally
@@ -48,6 +50,8 @@ npm run lint
 npm run typecheck
 npm test
 npm run test:db
+npm run test:backup
+npm run test:scheduler
 npm run build
 npm run test:production
 npx playwright install chromium
@@ -71,7 +75,7 @@ See [ROADMAP.md](ROADMAP.md) for verification results and remaining release work
 
 ## Configuration still required
 
-Hosted Supabase, Google OAuth, authorized financial providers, notification delivery, payments, advertising, AI processing and production deployment require configuration and verification. Android remains a separate planned phase. Review [DATA_SOURCES.md](DATA_SOURCES.md), [COMPLIANCE.md](COMPLIANCE.md), [COST_ESTIMATE.md](COST_ESTIMATE.md) and [ARCHITECTURE.md](ARCHITECTURE.md) before release.
+The connected Supabase project has the schema. A new installation needs its own environment variables. Hosted email delivery, Google OAuth, authorized financial providers, notifications, payments, advertising, AI processing and production deployment still need verification. Android remains a separate planned phase. Review [DATA_SOURCES.md](DATA_SOURCES.md), [COMPLIANCE.md](COMPLIANCE.md), [COST_ESTIMATE.md](COST_ESTIMATE.md) and [ARCHITECTURE.md](ARCHITECTURE.md) before release.
 
 ## Save or restore a local copy
 

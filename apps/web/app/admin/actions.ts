@@ -26,6 +26,14 @@ export async function saveContent(
     version = String(form.get("version") ?? "");
   if (id && !/^[0-9a-f-]{36}$/i.test(id))
     return { ok: false, message: "Invalid record ID." };
+  if (id && type === "news") {
+    const { data } = await a.client
+      .from("articles")
+      .select("collected_at")
+      .eq("id", id)
+      .maybeSingle();
+    if (data?.collected_at) delete record.source_published_at;
+  }
   const query = id
     ? a.client
         .from(spec.table)
@@ -65,6 +73,39 @@ export async function saveSettings(
   const a = await account();
   if (a.state !== "authenticated" || !a.admin)
     return { ok: false, message: "Administrator access required." };
+  if (form.get("action") === "controls") {
+    const monthly_calls = Number(form.get("monthly_calls")),
+      monthly_inr = Number(form.get("monthly_inr"));
+    if (
+      !Number.isInteger(monthly_calls) ||
+      monthly_calls < 0 ||
+      monthly_calls > 1550 ||
+      !Number.isInteger(monthly_inr) ||
+      monthly_inr < 0 ||
+      monthly_inr > 1500
+    )
+      return { ok: false, message: "Check monthly limits." };
+    const { error } = await a.client
+      .from("site_settings")
+      .update({
+        value: {
+          monthly_calls,
+          monthly_inr,
+          collect: form.has("collect"),
+          ai: form.has("ai"),
+          ads_home: form.has("ads_home"),
+          ads_news: form.has("ads_news"),
+        },
+      })
+      .eq("key", "operations")
+      .select("key")
+      .single();
+    revalidatePath("/admin");
+    return {
+      ok: !error,
+      message: error ? "Controls could not be saved." : "Controls saved.",
+    };
+  }
   if (form.get("action") === "cost") {
     const amount = Number(form.get("amount")),
       category = String(form.get("category")),
@@ -93,7 +134,10 @@ export async function saveSettings(
     annual = Number(form.get("annual")),
     limit = Number(form.get("budget")),
     email = String(form.get("email") ?? "").trim();
+  const grievance_email = String(form.get("grievance_email") ?? "").trim();
   if (
+    limit > 1500 ||
+    (grievance_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(grievance_email)) ||
     ![monthly, annual, limit].every(
       (n) => Number.isFinite(n) && n >= 0 && n <= 1e6,
     ) ||
@@ -116,6 +160,10 @@ export async function saveSettings(
       .update({
         value: {
           email,
+          grievance_email,
+          grievance_officer: String(form.get("grievance_officer") ?? "")
+            .trim()
+            .slice(0, 160),
           operator: String(form.get("operator") ?? "").slice(0, 200),
           address: String(form.get("address") ?? "").slice(0, 500),
         },

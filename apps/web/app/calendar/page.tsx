@@ -4,6 +4,7 @@ import { desk } from "@/lib/data";
 import { istDate, validDate } from "@/lib/format";
 export const dynamic = "force-dynamic";
 export const metadata = {
+  alternates: { canonical: "/calendar" },
   title: "Economic Calendar",
   description: "Policy meetings, economic releases and IPO milestones in IST.",
 };

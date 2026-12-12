@@ -98,6 +98,8 @@ export function SettingsForm({
   email = "",
   operator = "",
   address = "",
+  grievance_email = "",
+  grievance_officer = "",
 }: {
   monthly?: number;
   annual?: number;
@@ -105,6 +107,8 @@ export function SettingsForm({
   email?: string;
   operator?: string;
   address?: string;
+  grievance_email?: string;
+  grievance_officer?: string;
 }) {
   const [state, action, pending] = useActionState(saveSettings, {
     ok: false,
@@ -141,6 +145,18 @@ export function SettingsForm({
       <label>
         Public address
         <textarea name="address" defaultValue={address} />
+      </label>
+      <label>
+        Grievance officer
+        <input name="grievance_officer" defaultValue={grievance_officer} />
+      </label>
+      <label>
+        Grievance email
+        <input
+          type="email"
+          name="grievance_email"
+          defaultValue={grievance_email}
+        />
       </label>
       <button className="button primary" type="submit" disabled={pending}>
         Save settings
@@ -247,5 +263,69 @@ export function SocialDraft({
       </button>
       <p role="status">{message}</p>
     </section>
+  );
+}
+export function Controls({
+  values,
+}: {
+  values: Record<string, number | boolean>;
+}) {
+  const [status, action, pending] = useActionState(saveSettings, {
+    ok: false,
+    message: "",
+  });
+  return (
+    <form className="form" action={action}>
+      <input type="hidden" name="action" value="controls" />
+      <h2>Publishing controls</h2>
+      <p>
+        Clear either switch to stop new work. Server permissions and source
+        licences still apply.
+      </p>
+      {Object.entries({
+        collect: "Allow scheduled imports",
+        ai: "Allow free-tier AI drafts",
+        ads_home: "Reserve homepage ad space for review",
+        ads_news: "Reserve article ad space for review",
+      }).map(([k, label]) => (
+        <label key={k}>
+          <input type="checkbox" name={k} defaultChecked={values[k] === true} />
+          {label}
+        </label>
+      ))}
+      <p>
+        Placement preferences are saved for review. Ad delivery is disabled.
+      </p>
+      <label>
+        AI requests per month (0 stops AI)
+        <input
+          name="monthly_calls"
+          type="number"
+          min="0"
+          max="1550"
+          defaultValue={Number(values.monthly_calls ?? 0)}
+          required
+        />
+      </label>
+      <label>
+        Monthly AI budget (₹)
+        <input
+          name="monthly_inr"
+          type="number"
+          min="0"
+          max="1500"
+          defaultValue={Number(values.monthly_inr ?? 0)}
+          required
+        />
+      </label>
+      <p>
+        Up to 50 requests per day IST. Paid models and automatic upgrades are
+        unavailable.
+      </p>
+      <button className="button primary" disabled={pending}>
+        Save controls
+      </button>
+      <p role="status">{status.message}</p>
+    </form>
   );
 }

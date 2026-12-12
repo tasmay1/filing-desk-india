@@ -287,3 +287,19 @@ test("browser interests persist and filter the reader's feed", async ({
   await page.getByRole("button", { name: "All stories" }).click();
   await expect(page.locator(".stories .entry")).toHaveCount(8);
 });
+
+test("multi-lot applications and private route controls", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/calculators?tool=ipo&price=108.50&shares=1200&lots=2");
+  await expect(page.getByLabel("Application lots")).toHaveValue("2");
+  await expect(page.getByText(/2,60,400/).first()).toBeVisible();
+  const res = await request.get("/profile");
+  expect(res.headers()["x-robots-tag"]).toContain("noindex");
+  expect(
+    (await request.post("/api/payments/subscription?action=monthly")).status(),
+  ).toBe(404);
+  expect((await request.post("/api/payments/webhook")).status()).toBe(404);
+  expect((await request.get("/api/health")).status()).toBe(200);
+});

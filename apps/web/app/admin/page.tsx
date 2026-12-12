@@ -25,6 +25,60 @@ export default async function Page() {
       </Section>
     );
   if (!a.admin) notFound();
+  const day = new Date(new Date().getTime() + 19800000).toISOString().slice(0, 10);
+  const month = day.slice(0, 7) + "-01";
+  const [
+    published,
+    active,
+    failed,
+    today,
+    monthly,
+    storage,
+    expenses,
+    sources,
+    controls,
+  ] = await Promise.all([
+    a.client
+      .from("articles")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "published"),
+    a.client
+      .from("sources")
+      .select("id", { count: "exact", head: true })
+      .eq("is_enabled", true)
+      .eq("public_display_allowed", true)
+      .or(
+        "authorized_until.is.null,authorized_until.gt." +
+          new Date().toISOString(),
+      ),
+    a.client
+      .from("feed_jobs")
+      .select("id", { count: "exact", head: true })
+      .gt("failures", 0),
+    a.client
+      .from("ai_usage")
+      .select("article_id", { count: "exact", head: true })
+      .gte("created_at", day + "T00:00:00+05:30"),
+    a.client
+      .from("ai_usage")
+      .select("article_id", { count: "exact", head: true })
+      .gte("created_at", month + "T00:00:00+05:30"),
+    a.client.rpc("storage_bytes"),
+    a.client.from("cost_entries").select("amount").eq("month", month),
+    a.client
+      .from("sources")
+      .select(
+        "id,name,authorization_status,authorized_until,public_display_allowed,ai_allowed,last_success_at",
+      )
+      .order("authorized_until", { nullsFirst: false })
+      .limit(20),
+    a.client
+      .from("site_settings")
+      .select("value")
+      .eq("key", "operations")
+      .maybeSingle(),
+  ]);
+  const ops = controls.data?.value;
   const [users, news, ipos, filings, runs, flags, logs, queue, jobs] =
     await Promise.all([
       a.client.from("profiles").select("id", { count: "exact", head: true }),
@@ -75,6 +129,10 @@ export default async function Page() {
       </div>
       <div className="metrics">
         {[
+          ["Published articles", published],
+          ["Active sources", active],
+          ["Failed jobs", failed],
+          ["AI requests today", today],
           ["Total users", users],
           ["News in review", news],
           ["IPO records", ipos],
@@ -215,6 +273,74 @@ export default async function Page() {
             ) : (
               <p>No audit events recorded.</p>
             )}
+          </div>
+        </section>
+        <section className="panel pad">
+          <h2>Operations · IST</h2>
+          <p>
+            Imports ·{" "}
+            {process.env.COLLECTION_ENABLED === "true" && ops?.collect
+              ? "Allowed"
+              : "Paused"}
+          </p>
+          <p>
+            AI this month · {monthly.count ?? "Unavailable"} /{" "}
+            {ops?.monthly_calls ?? "—"} attempts
+          </p>
+          <p>
+            Free AI drafts ·{" "}
+            {ops?.ai &&
+            process.env.AI_ENABLED === "true" &&
+            process.env.GEMINI_FREE_PROJECT_CONFIRMED === "true" &&
+            process.env.GEMINI_API_KEY
+              ? "Subject to limits"
+              : "Paused"}
+          </p>
+          <p>
+            Database ·{" "}
+            {storage.error || storage.data == null
+              ? "Unavailable"
+              : (Number(storage.data) / 1e6).toFixed(1) + " MB of 500 MB"}
+          </p>
+          <p>
+            Monthly expenses entered manually ·{" "}
+            {expenses.error
+              ? "Unavailable"
+              : "₹" +
+                (expenses.data ?? [])
+                  .reduce((n, e) => n + Number(e.amount), 0)
+                  .toFixed(2)}
+          </p>
+          <p>Planning target ₹500. No provider billing connection.</p>
+          <div className="actions">
+            <Link href="/admin/settings">Pause collection or AI</Link>
+          </div>
+        </section>
+        <section className="panel pad">
+          <h2>Permissions and refreshes</h2>
+          <div className="list">
+            {sources.data?.map((s) => (
+              <article key={s.id}>
+                <Link href={"/admin/content/sources?id=" + s.id}>{s.name}</Link>
+                <p>
+                  {s.authorization_status} ·{" "}
+                  {s.authorized_until
+                    ? "Expires " + istDate(s.authorized_until)
+                    : "No expiry supplied"}{" "}
+                  · AI {s.ai_allowed ? "permitted" : "off"}
+                </p>
+                <p>
+                  {s.last_success_at
+                    ? "Last success " +
+                      istDate(s.last_success_at) +
+                      " " +
+                      istTime(s.last_success_at) +
+                      " IST"
+                    : "No successful refresh"}
+                </p>
+              </article>
+            ))}
+            {!sources.data?.length && <p>No sources available.</p>}
           </div>
         </section>
         <section className="panel pad">

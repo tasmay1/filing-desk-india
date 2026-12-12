@@ -55,3 +55,12 @@ test("public client rejects malformed and unexpected responses", async () => {
   );
   await assert.rejects(() => client.snapshot());
 });
+test("IPO application covers multiple required lots", () => {
+  assert.equal(
+    calculate("ipo", { amount: 108.5, shares: 1200, lots: 2 }).value,
+    260400,
+  );
+  assert.throws(() =>
+    calculate("ipo", { amount: 108.5, shares: 1200, lots: 1.5 }),
+  );
+});

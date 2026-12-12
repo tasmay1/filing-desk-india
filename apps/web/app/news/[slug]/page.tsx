@@ -1,3 +1,4 @@
+import { canIndex, siteOrigin } from "@/lib/config";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -15,8 +16,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: a?.headline ?? "News",
     description: a?.summary,
     alternates: { canonical: a ? "/news/" + a.slug : undefined },
-    robots: { index: !isDemo() && Boolean(a), follow: !isDemo() },
-    openGraph: { type: "article", title: a?.headline, description: a?.summary },
+    robots: { index: canIndex() && Boolean(a), follow: canIndex() },
+    openGraph: {
+      type: "article",
+      publishedTime: a?.published_at,
+      modifiedTime: a?.updated_at,
+      url: a ? "/news/" + a.slug : undefined,
+      images: a ? [storyPhoto(a.category)] : undefined,
+      title: a?.headline,
+      description: a?.summary,
+    },
   };
 }
 export default async function Page({ params }: Props) {
@@ -34,6 +43,11 @@ export default async function Page({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: a.headline,
+    author: { "@type": "Organization", name: "Filing Desk India" },
+    image: siteOrigin() ? siteOrigin() + storyPhoto(a.category) : undefined,
+    mainEntityOfPage: siteOrigin()
+      ? siteOrigin() + "/news/" + a.slug
+      : undefined,
     description: a.summary,
     datePublished: a.published_at,
     dateModified: a.updated_at,

@@ -18,6 +18,13 @@ function Compare({ items, clear }: { items: Ipo[]; clear: () => void }) {
     ["Price band", (i) => band(i.price_low, i.price_high)],
     ["Shares per lot", (i) => String(i.lot_size ?? "—")],
     ["One lot at cap", investment],
+    [
+      "Minimum at cap",
+      (i) =>
+        i.minimum_lots && i.price_high && i.lot_size
+          ? rupees(i.minimum_lots * i.price_high * i.lot_size)
+          : "—",
+    ],
     ["Issue size", (i) => rupees(i.issue_size_rupees)],
     ["Fresh issue", (i) => rupees(i.fresh_issue_rupees)],
     ["Offer for sale", (i) => rupees(i.offer_for_sale_rupees)],

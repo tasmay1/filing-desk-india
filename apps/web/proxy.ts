@@ -1,41 +1,140 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
-import { supabaseConfig } from "./lib/config";
-export async function proxy(request: NextRequest) {
-  const config = supabaseConfig();
-  if (!config) return NextResponse.next();
-  let response = NextResponse.next({ request });
-  const client = createServerClient(config.url, config.key, {
-    cookieOptions: {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-    },
-    cookies: {
-      getAll: () => request.cookies.getAll(),
-      setAll(values) {
-        for (const c of values) request.cookies.set(c.name, c.value);
-        const previous = response.cookies.getAll();
-        response = NextResponse.next({ request });
-        for (const c of previous) response.cookies.set(c);
-        for (const c of values)
-          response.cookies.set(c.name, c.value, c.options);
-        response.headers.set("Cache-Control", "private, no-store");
-      },
-    },
-  });
-  try {
-    await client.auth.getClaims();
-  } catch {
-    /* Protected pages verify the user independently. */
+import { timingSafeEqual, randomBytes } from "node:crypto";
+import { supabaseConfig, canIndex } from "./lib/config";
+import { isIP } from "node:net";
+const buckets = new Map<string, { count: number; end: number }>();
+function limited(request: NextRequest, path: string) {
+  const auth =
+    path.startsWith("/auth/") ||
+    (request.method === "POST" && !path.startsWith("/api/"));
+  const api = path.startsWith("/api/");
+  if (!auth && !api) return false;
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",").at(-1)?.trim() ?? "";
+  const id =
+    (auth ? "auth:" : "api:") +
+    (process.env.TRUST_PROXY_IP === "true" && isIP(ip) ? ip : "shared");
+  const now = Date.now();
+  if (buckets.size >= 10000) {
+    for (const [k, v] of buckets) if (v.end <= now) buckets.delete(k);
   }
+  if (buckets.size >= 10000 && !buckets.has(id)) return true;
+  let v = buckets.get(id);
+  if (!v || now >= v.end) {
+    v = { count: 0, end: now + 60000 };
+    buckets.set(id, v);
+  }
+  return ++v.count > (auth ? 20 : 90);
+}
+function stageAccess(req: NextRequest) {
+  const password = process.env.STAGING_PASSWORD;
+  if (!password || password.length < 24) return false;
+  const expected = Buffer.from(
+    "Basic " + Buffer.from("review:" + password).toString("base64"),
+  );
+  const provided = Buffer.from(req.headers.get("authorization") || "");
+  return (
+    provided.length === expected.length && timingSafeEqual(provided, expected)
+  );
+}
+export async function proxy(request: NextRequest) {
+  const path = request.nextUrl.pathname;
+  const prod = process.env.NODE_ENV === "production";
+  const staging = process.env.DEPLOYMENT_STAGE === "staging";
+  const health = path === "/api/health";
+  const privatePage =
+    /^\/(admin|account|auth|profile|watchlist|api|download)(\/|$)/.test(path);
+  const restricted = {
+    "Cache-Control": "private, no-store",
+    "X-Robots-Tag": "noindex, nofollow",
+  };
+  if (!health && limited(request, path))
+    return new NextResponse("Too many requests", {
+      status: 429,
+      headers: { ...restricted, "Retry-After": "60" },
+    });
+  if (
+    staging &&
+    !health &&
+    !["/api/jobs/collect", "/api/payments/webhook", "/robots.txt"].includes(
+      path,
+    ) &&
+    !stageAccess(request)
+  )
+    return new NextResponse("Private staging", {
+      status: 401,
+      headers: { ...restricted, "WWW-Authenticate": 'Basic realm="Staging"' },
+    });
+  if (process.env.DEPLOYMENT_STAGE === "production" && !canIndex() && !health)
+    return new NextResponse("Release pending", {
+      status: 503,
+      headers: restricted,
+    });
+  const nonce = randomBytes(18).toString("base64");
+  const policy =
+    "default-src 'self'; script-src 'self' 'nonce-" +
+    nonce +
+    "' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+  const config = supabaseConfig();
+  const headers = new Headers(request.headers);
+  headers.delete("x-nonce");
+  headers.delete("content-security-policy");
+  if (staging && headers.get("authorization")?.startsWith("Basic "))
+    headers.delete("authorization");
+  if (prod) {
+    headers.set("x-nonce", nonce);
+    headers.set("Content-Security-Policy", policy);
+  }
+  const responseCookies: {
+    name: string;
+    value: string;
+    options: import("@supabase/ssr").CookieOptions;
+  }[] = [];
+  if (config && /^\/(account|profile|admin|watchlist|news)(\/|$)/.test(path)) {
+    const client = createServerClient(config.url, config.key, {
+      global: {
+        fetch: (url, opts) =>
+          fetch(url, {
+            ...opts,
+            cache: "no-store",
+            signal: AbortSignal.timeout(7500),
+          }),
+      },
+      cookieOptions: { httpOnly: true, sameSite: "lax", secure: prod },
+      cookies: {
+        getAll: () => request.cookies.getAll(),
+        setAll(values) {
+          for (const c of values) {
+            request.cookies.set(c.name, c.value);
+            responseCookies.push(c);
+          }
+          headers.set("cookie", request.cookies.toString());
+        },
+      },
+    });
+    try {
+      await client.auth.getClaims();
+    } catch {
+      /* Each protected page verifies the user again. */
+    }
+  }
+  const response = NextResponse.next({ request: { headers } });
+  for (const c of responseCookies)
+    response.cookies.set(c.name, c.value, c.options);
+  if (prod) response.headers.set("Content-Security-Policy", policy);
+  if (privatePage || !canIndex())
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (
+    responseCookies.length ||
+    staging ||
+    (privatePage && !path.startsWith("/api/"))
+  )
+    response.headers.set("Cache-Control", "private, no-store");
+  if (path.startsWith("/auth/"))
+    response.headers.set("Referrer-Policy", "no-referrer");
   return response;
 }
 export const config = {
-  matcher: [
-    "/profile/:path*",
-    "/account/:path*",
-    "/admin/:path*",
-    "/watchlist/:path*",
-    "/news/:path*",
-  ],
+  matcher: ["/((?!_next/static|_next/image|images/|favicon.ico|icon.svg).*)"],
 };

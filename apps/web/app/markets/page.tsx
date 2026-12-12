@@ -3,7 +3,10 @@ import { Markets } from "@/components/markets";
 import { desk } from "@/lib/data";
 import { seriesFor } from "@/lib/markets";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Market Overview" };
+export const metadata = {
+  alternates: { canonical: "/markets" },
+  title: "Market Overview",
+};
 export default async function Page({
   searchParams,
 }: {

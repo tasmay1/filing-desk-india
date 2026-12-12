@@ -8,7 +8,16 @@ export async function authClient() {
   if (!config) return null;
   const store = await cookies();
   return createServerClient(config.url, config.key, {
+    global: {
+      fetch: (url, options) =>
+        fetch(url, {
+          ...options,
+          cache: "no-store",
+          signal: AbortSignal.timeout(10000),
+        }),
+    },
     cookieOptions: {
+      sameSite: "lax",
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
     },

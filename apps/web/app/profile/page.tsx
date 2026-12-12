@@ -2,7 +2,8 @@ import Link from "next/link";
 import { isDemo, demoNews } from "@/lib/demo";
 import { LocalProfile } from "@/components/personal";
 import { Section } from "@/components/shell";
-import { AuthForm } from "@/components/auth-form";
+import { headers } from "next/headers";
+import { AuthForm, SecurityForm } from "@/components/auth-form";
 import { account } from "@/lib/auth";
 import { siteOrigin } from "@/lib/config";
 import { signOut } from "./actions";
@@ -18,6 +19,12 @@ export default async function Page({
 }) {
   const a = await account(),
     query = await searchParams;
+  const factors =
+    a.state === "authenticated" ? await a.client.auth.mfa.listFactors() : null;
+  const aal =
+    a.state === "authenticated"
+      ? await a.client.auth.mfa.getAuthenticatorAssuranceLevel()
+      : null;
   return (
     <Section
       active="/profile"
@@ -42,7 +49,8 @@ export default async function Page({
           </h2>
           {query.auth && (
             <p className="notice" role="status">
-              {query.auth === "confirmed" && a.state === "authenticated"
+              {["confirmed", "recovery"].includes(query.auth) &&
+              a.state === "authenticated"
                 ? "Account confirmed."
                 : "The sign-in request could not be completed. Try again."}
             </p>
@@ -50,6 +58,11 @@ export default async function Page({
           {a.state === "authenticated" ? (
             <>
               <p>{a.user.email}</p>
+              <SecurityForm
+                factor={factors?.data?.totp[0]?.id}
+                verified={aal?.data?.currentLevel === "aal2"}
+                recovery={query.auth === "recovery"}
+              />
               <p>{a.admin ? "Administrator" : "Reader"}</p>
               <div className="actions">
                 <Link href="/account">Account settings</Link>
@@ -74,6 +87,8 @@ export default async function Page({
                 </p>
               )}
               <AuthForm
+                siteKey={process.env.TURNSTILE_SITE_KEY}
+                nonce={(await headers()).get("x-nonce") ?? undefined}
                 ready={a.state === "anonymous"}
                 google={
                   process.env.AUTH_GOOGLE_ENABLED === "true" &&

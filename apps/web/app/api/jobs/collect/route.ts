@@ -18,7 +18,9 @@ export async function POST(request: Request) {
   )
     return Response.json({ error: "Unauthorized" }, { status: 401 });
   try {
-    return Response.json(await collectFeeds(), {
+    const result = await collectFeeds();
+    return Response.json(result, {
+      status: result.state === "partial" ? 503 : 200,
       headers: { "Cache-Control": "no-store" },
     });
   } catch {

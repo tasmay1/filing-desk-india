@@ -2,6 +2,7 @@ import { calculatorNames, type CalculatorKind } from "@filing-desk/shared";
 import { Section } from "@/components/shell";
 import { Calculators } from "@/components/calculators";
 export const metadata = {
+  alternates: { canonical: "/calculators" },
   title: "Financial Calculators",
   description:
     "Ten investment, borrowing and financial planning calculators with transparent assumptions.",
@@ -13,6 +14,7 @@ export default async function Page({
     tool?: string;
     price?: string;
     shares?: string;
+    lots?: string;
     sample?: string;
   }>;
 }) {
@@ -29,6 +31,10 @@ export default async function Page({
     tool === "ipo" && /^[0-9]{1,8}$/.test(query.shares ?? "")
       ? query.shares
       : undefined;
+  const lots =
+    tool === "ipo" && /^[1-9]\d{0,5}$/.test(query.lots ?? "")
+      ? query.lots
+      : undefined;
   return (
     <Section
       active="/calculators"
@@ -36,7 +42,8 @@ export default async function Page({
       description="Use your own inputs to explore financial estimates."
     >
       <Calculators
-        key={[tool, price, shares].join("-")}
+        lots={lots}
+        key={[tool, price, shares, lots].join("-")}
         initial={tool}
         price={price}
         shares={shares}

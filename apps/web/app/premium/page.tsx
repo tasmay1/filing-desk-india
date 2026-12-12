@@ -4,6 +4,7 @@ import { settings } from "@/lib/data";
 import { rupees } from "@/lib/format";
 export const dynamic = "force-dynamic";
 export const metadata = {
+  alternates: { canonical: "/premium" },
   title: "Filing Desk Pro",
   description: "Compare free access and planned Filing Desk Pro features.",
 };

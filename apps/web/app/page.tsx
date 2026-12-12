@@ -26,6 +26,7 @@ import {
   istDate,
   shortDate,
 } from "@/lib/format";
+export const metadata = { alternates: { canonical: "/" } };
 export const dynamic = "force-dynamic";
 function More({ to, name }: { to: string; name: string }) {
   return (

@@ -1,3 +1,4 @@
+import { canIndex } from "@/lib/config";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowUpRight, FileText } from "lucide-react";
@@ -15,7 +16,7 @@ export async function generateMetadata({ params }: Props) {
     title: f ? f.company_name + " · " + f.title : "Filing",
     description: f?.summary,
     alternates: { canonical: f ? "/filings/" + f.id : undefined },
-    robots: { index: !!f && !isDemo(), follow: !isDemo() },
+    robots: { index: !!f && canIndex(), follow: canIndex() },
   };
 }
 export default async function Page({ params }: Props) {

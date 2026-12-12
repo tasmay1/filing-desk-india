@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 import { publicDesk } from "@/lib/data";
-import { siteOrigin } from "@/lib/config";
+import { canIndex, siteOrigin } from "@/lib/config";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteOrigin();
-  if (!origin || !origin.startsWith("https://")) return [];
+  if (!canIndex() || !origin || !origin.startsWith("https://")) return [];
   const data = await publicDesk();
   return [
     ...[

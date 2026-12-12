@@ -111,6 +111,7 @@ export const ipo = cache(async (slug: string): Promise<Ipo | null> => {
 });
 export async function subscriptions(id: string): Promise<Subscription[]> {
   if (isDemo()) return demoSubscriptions(id);
+  if (process.env.IPO_SUBSCRIPTIONS_ENABLED !== "true") return [];
   const c = publicClient();
   if (!c) return [];
   const { data, error } = await c
@@ -126,7 +127,13 @@ export async function settings() {
   const c = publicClient();
   const defaults = {
     plans: { monthly: 99, annual: 999 },
-    contact: { email: "", operator: "", address: "" },
+    contact: {
+      email: "",
+      operator: "",
+      address: "",
+      grievance_officer: "",
+      grievance_email: "",
+    },
   };
   if (!c) return defaults;
   const { data } = await c

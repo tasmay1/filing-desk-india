@@ -110,6 +110,8 @@ try {
       GOTRUE_JWT_DEFAULT_GROUP_NAME: "authenticated",
       GOTRUE_EXTERNAL_EMAIL_ENABLED: "true",
       GOTRUE_MAILER_AUTOCONFIRM: "true",
+      GOTRUE_MFA_TOTP_ENROLL_ENABLED: "true",
+      GOTRUE_MFA_TOTP_VERIFY_ENABLED: "true",
     },
     9999,
   );
@@ -240,7 +242,33 @@ try {
   );
   await credentials();
   await button("Sign in").click();
+  await visible(button("Set up authenticator"));
+  assert.equal(
+    await page.getByRole("link", { name: "Admin workspace" }).count(),
+    0,
+  );
+  await button("Set up authenticator").click();
+  const seed = await page.getByTestId("setup-key").textContent();
+  const bits = [...seed.toUpperCase().replace(/=+$/, "")]
+    .map((c) =>
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567"
+        .indexOf(c)
+        .toString(2)
+        .padStart(5, "0"),
+    )
+    .join("");
+  const key = Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)));
+  if (Date.now() % 30000 > 27000) await sleep(3200);
+  const count = Buffer.alloc(8);
+  count.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
+  const hash = createHmac("sha1", key).update(count).digest();
+  const otp = ((hash.readUInt32BE(hash[19] & 15) & 0x7fffffff) % 1000000)
+    .toString()
+    .padStart(6, "0");
+  await page.getByLabel("Authenticator code").fill(otp);
+  await button("Verify code").click();
   await visible(page.getByRole("link", { name: "Admin workspace" }));
+  console.log("PASS authenticator enrollment, TOTP and AAL2 admin access");
   console.log(
     "PASS reader isolation, watchlist, preferences, sign out, sign in and role checks",
   );
@@ -256,14 +284,16 @@ try {
     dedupe_key: "local-test",
   }))
     await page.locator('[name="' + name + '"]').fill(value);
-  await page.locator('select[name="source_id"]').selectOption({ index: 1 });
+  await page
+    .locator('select[name="source_id"]')
+    .selectOption({ label: "Local fixture · approved" });
   await page.locator('select[name="status"]').selectOption("published");
   await button("Save record").click();
   await visible(page.getByText(/Record saved/));
   const result = await (await fetch(base + "/api/v1/desk")).json();
   assert.equal(result.news[0].slug, "local-test");
   sql(
-    "insert into public.market_quotes(symbol,display_name,value,change_percent,frequency,observed_at,source_id,verified_at) select 'CHECK','Local observation',100.45,-0.35,'delayed',now(),id,now() from public.sources;",
+    "insert into public.market_quotes(symbol,display_name,value,change_percent,frequency,observed_at,source_id,verified_at) select 'CHECK','Local observation',100.45,-0.35,'delayed',now(),id,now() from public.sources where key='local';",
   );
   const snapshot = await (await fetch(base + "/api/v1/desk")).json();
   assert.equal(typeof snapshot.quotes[0].value, "string");

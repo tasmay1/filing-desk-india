@@ -25,7 +25,7 @@ with zipfile.ZipFile(target) as archive:
     if archive.testzip() is not None:
         raise RuntimeError("Source archive integrity check failed")
     names = set(archive.namelist())
-    for required in ["package-lock.json", "README.md", ".env.example", "apps/web/app/page.tsx", "supabase/migrations/20261212000100_website.sql"]:
+    for required in ["package-lock.json", "README.md", ".env.example", "apps/web/app/page.tsx", "supabase/migrations/20261212064533_website.sql"]:
         if "filing-desk-india/" + required not in names:
             raise RuntimeError("Missing required source file: " + required)
 print(f"Saved {target} with {len(names)} source files")

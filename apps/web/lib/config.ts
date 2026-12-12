@@ -46,3 +46,13 @@ export function siteOrigin() {
   } catch {}
   return null;
 }
+
+export function canIndex() {
+  return (
+    process.env.NODE_ENV === "production" &&
+    process.env.DEPLOYMENT_STAGE === "production" &&
+    process.env.RELEASE_APPROVED === "true" &&
+    !!siteOrigin() &&
+    !!supabaseConfig()
+  );
+}

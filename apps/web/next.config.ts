@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
+  experimental: { serverActions: { bodySizeLimit: "256kb" } },
   devIndicators: false,
   transpilePackages: ["@filing-desk/shared"],
   allowedDevOrigins: (
@@ -25,10 +27,6 @@ const config: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(),microphone=(),geolocation=()",
-          },
-          {
-            key: "Content-Security-Policy",
-            value: "base-uri 'self';object-src 'none';frame-ancestors 'none'",
           },
           ...(process.env.NODE_ENV === "production"
             ? [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]

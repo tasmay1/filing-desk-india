@@ -51,6 +51,18 @@ export const resources: Record<
         type: "select",
         options: ["draft", "in_review", "published", "retracted"],
       },
+      {
+        key: "importance",
+        name: "Importance",
+        type: "select",
+        options: ["medium", "high", "low"],
+      },
+      field(
+        "source_published_at",
+        "Original publication time (UTC)",
+        "datetime-local",
+      ),
+      field("verified_at", "Editor verification time (UTC)", "datetime-local"),
       field("published_at", "Publication time (UTC)", "datetime-local"),
       field("is_breaking", "Breaking news", "checkbox"),
       field("is_sponsored", "Sponsored", "checkbox"),
@@ -102,6 +114,11 @@ export const resources: Record<
       field("promoters", "Promoters (JSON array)", "json"),
       field("lead_managers", "Lead managers (JSON array)", "json"),
       field("registrar", "Registrar"),
+      field(
+        "minimum_lots",
+        "Minimum application lots from the prospectus",
+        "number",
+      ),
       field("purpose", "Use of proceeds", "textarea"),
       field("rhp_url", "RHP URL", "url"),
       field("drhp_url", "DRHP URL", "url"),
@@ -227,6 +244,14 @@ export const resources: Record<
         "Commercial public display permitted",
         "checkbox",
       ),
+      field("ai_allowed", "AI processing permitted", "checkbox"),
+      field("rights_review_url", "Source terms URL", "url"),
+      field("ai_reference", "AI permission reference", "textarea"),
+      field(
+        "min_interval_minutes",
+        "Provider minimum interval in minutes (default 15)",
+        "number",
+      ),
       field("is_enabled", "Source enabled", "checkbox"),
     ],
   },
@@ -235,7 +260,13 @@ export const resources: Record<
     table: "feed_jobs",
     fields: [
       source,
-      field("endpoint", "Authorized JSON feed URL", "url", true),
+      {
+        key: "format",
+        name: "Feed format",
+        type: "select",
+        options: ["json", "rss", "atom"],
+      },
+      field("endpoint", "Authorized HTTPS feed URL", "url", true),
       {
         key: "kind",
         name: "Feed type",
@@ -251,7 +282,7 @@ export const resources: Record<
       },
       field(
         "interval_minutes",
-        "Refresh interval (2–1440 minutes)",
+        "Refresh interval (5–1440 minutes)",
         "number",
         true,
       ),
@@ -272,6 +303,10 @@ export function parseRecord(type: string, form: FormData) {
     if (value.length > 100000) throw new Error("Input is too long.");
     if (f.type === "checkbox") {
       record[f.key] = form.get(f.key) === "on";
+      continue;
+    }
+    if (!value && f.key === "min_interval_minutes") {
+      record[f.key] = 15;
       continue;
     }
     if (!value) {

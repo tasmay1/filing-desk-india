@@ -101,6 +101,7 @@ export async function Shell({
                 "terms",
                 "disclaimer",
                 "advertising",
+                "grievance",
                 "contact",
               ].map((p) => (
                 <Link key={p} href={"/policies/" + p}>

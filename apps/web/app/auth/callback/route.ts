@@ -16,6 +16,7 @@ export async function GET(request: Request) {
     hash = incoming.searchParams.get("token_hash"),
     type = incoming.searchParams.get("type");
   let success = false;
+  const recovery = type === "recovery";
   if (code) {
     const { error } = await client.auth.exchangeCodeForSession(code);
     success = !error;
@@ -38,6 +39,10 @@ export async function GET(request: Request) {
     success = !error;
   }
   return NextResponse.redirect(
-    new URL("/profile?auth=" + (success ? "confirmed" : "failed"), origin),
+    new URL(
+      "/profile?auth=" +
+        (success ? (recovery ? "recovery" : "confirmed") : "failed"),
+      origin,
+    ),
   );
 }

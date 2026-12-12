@@ -1,5 +1,6 @@
 begin;
 insert into auth.users(id) values('11000000-0000-0000-0000-000000000001'),('11000000-0000-0000-0000-000000000002'),('11000000-0000-0000-0000-000000000003');
+insert into auth.sessions(id,user_id) values('15000000-0000-0000-0000-000000000001','11000000-0000-0000-0000-000000000001');
 insert into public.user_roles(user_id,role) values('11000000-0000-0000-0000-000000000001','admin');
 insert into public.sources(id,key,name,homepage_url,reliability,authorization_status,authorization_reference,public_display_allowed,is_enabled) values
  ('12000000-0000-0000-0000-000000000001','test-source','Test source','https://example.invalid','official','approved','fixture permission',true,true),
@@ -24,17 +25,23 @@ do $$begin
  if(select count(*) from public.watchlist_items)<>1 then raise exception 'Watchlist isolation failed';end if;
  begin insert into public.market_quotes(symbol,display_name,value,frequency,observed_at,source_id) values('BLOCKED','No',1,'delayed',now(),'12000000-0000-0000-0000-000000000001');raise exception 'Reader edited a quote';exception when insufficient_privilege then null;end;
  if public.is_admin() then raise exception 'Reader became admin';end if;
- begin insert into public.user_roles(user_id,role) values('11000000-0000-0000-0000-000000000002','admin');raise exception 'Role escalation allowed';exception when insufficient_privilege then null;end;
+ begin insert into auth.sessions(id,user_id) values('15000000-0000-0000-0000-000000000001','11000000-0000-0000-0000-000000000001');
+insert into public.user_roles(user_id,role) values('11000000-0000-0000-0000-000000000002','admin');raise exception 'Role escalation allowed';exception when insufficient_privilege then null;end;
  begin insert into public.articles(slug,headline,summary,category,source_id,source_url,dedupe_key) values('blocked','Blocked','Example','economy','12000000-0000-0000-0000-000000000001','https://example.invalid','blocked');raise exception 'Reader wrote editorial content';exception when insufficient_privilege then null;end;
 end$$;
 select set_config('request.jwt.claim.sub','11000000-0000-0000-0000-000000000001',true);
-do $$begin
+do $$begin if public.is_admin() then raise exception 'MFA bypass';end if; end$$;
+select set_config('request.jwt.claims','{"aal":"aal2","session_id":"15000000-0000-0000-0000-000000000001"}',true);
+do $$begin if not public.is_admin() then raise exception 'AAL2 admin denied';end if;
  begin update public.articles set summary='Changed' where slug='test-published';raise exception 'Correction check missing';
  exception when raise_exception then if sqlerrm<>'A correction or retraction note is required' then raise;end if;end;
 end$$;
 update public.articles set summary='Corrected',correction_note='Fixture correction' where slug='test-published';
 do $$begin if(select count(*) from public.article_revisions where reason='Fixture correction')<>1 then raise exception 'Revision missing';end if;end$$;
 update public.sources set is_enabled=false where key='test-source';
+select public.delete_my_account();
+reset role;
+do $$begin if exists(select from auth.users where id='11000000-0000-0000-0000-000000000001') then raise exception 'MFA admin deletion failed';end if;end$$;
 reset role;
 set local role anon;
 do $$begin if exists(select 1 from public.articles) or exists(select 1 from public.market_quotes) then raise exception 'Revoked source still public';end if;end$$;

@@ -1,24 +1,41 @@
 "use client";
-import { useActionState, useState } from "react";
-import { authenticate, googleSignIn } from "@/app/profile/actions";
+import { useActionState, useState, useEffect } from "react";
+import Script from "next/script";
+import {
+  verifyFactor,
+  changePassword,
+  authenticate,
+  googleSignIn,
+} from "@/app/profile/actions";
 export function AuthForm({
   ready,
   google,
+  siteKey,
+  nonce,
 }: {
   ready: boolean;
   google: boolean;
+  siteKey?: string;
+  nonce?: string;
 }) {
   const [mode, setMode] = useState("signin"),
     [state, action, pending] = useActionState(authenticate, {
       ok: false,
       message: "",
     });
+  useEffect(() => {
+    if (!pending && siteKey)
+      (
+        window as Window & { turnstile?: { reset: () => void } }
+      ).turnstile?.reset();
+  }, [pending, siteKey]);
   return (
     <>
       <div className="pills" style={{ marginBottom: 22 }}>
         {[
           ["signin", "Sign in"],
           ["signup", "Create account"],
+          ["recover", "Forgot password"],
         ].map(([v, n]) => (
           <button
             className="pill"
@@ -43,20 +60,32 @@ export function AuthForm({
             disabled={!ready}
           />
         </label>
-        <label>
-          Password
-          <input
-            name="password"
-            type="password"
-            autoComplete={
-              mode === "signup" ? "new-password" : "current-password"
-            }
-            minLength={8}
-            maxLength={128}
-            required
-            disabled={!ready}
-          />
-        </label>
+        {mode !== "recover" && (
+          <label>
+            Password
+            <input
+              name="password"
+              type="password"
+              autoComplete={
+                mode === "signup" ? "new-password" : "current-password"
+              }
+              minLength={8}
+              maxLength={128}
+              required
+              disabled={!ready}
+            />
+          </label>
+        )}
+        {ready && siteKey && (
+          <>
+            <div className="cf-turnstile" data-sitekey={siteKey} />
+            <Script
+              nonce={nonce}
+              src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+              strategy="afterInteractive"
+            />
+          </>
+        )}
         <button
           className="button primary"
           type="submit"
@@ -64,9 +93,11 @@ export function AuthForm({
         >
           {pending
             ? "Please wait…"
-            : mode === "signup"
-              ? "Create account"
-              : "Sign in"}
+            : mode === "recover"
+              ? "Send recovery link"
+              : mode === "signup"
+                ? "Create account"
+                : "Sign in"}
         </button>
         <p role="status">{state.message}</p>
       </form>
@@ -75,6 +106,102 @@ export function AuthForm({
           <button disabled={!ready}>Continue with Google</button>
         </form>
       )}
+    </>
+  );
+}
+
+export function SecurityForm({
+  factor,
+  verified,
+  recovery,
+}: {
+  factor?: string;
+  verified: boolean;
+  recovery: boolean;
+}) {
+  const [auth, action, pending] = useActionState(
+    async (_prev: Awaited<ReturnType<typeof verifyFactor>>, f: FormData) =>
+      verifyFactor({ message: "" }, f),
+    { message: "" },
+  );
+  const [status, change, busy] = useActionState(changePassword, {
+    ok: false,
+    message: "",
+  });
+  const id = factor || auth.factor;
+  return (
+    <>
+      {!verified && (
+        <form className="form" action={action}>
+          <h3>Two-step verification</h3>
+          {auth.secret && (
+            <code data-testid="setup-key" style={{ overflowWrap: "anywhere" }}>
+              {auth.secret}
+            </code>
+          )}
+          {id ? (
+            <>
+              <input type="hidden" name="factor" value={id} />
+              <label>
+                Authenticator code
+                <input
+                  inputMode="numeric"
+                  name="otp"
+                  autoComplete="one-time-code"
+                  required
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                />
+              </label>
+              <button className="button primary" disabled={pending}>
+                Verify code
+              </button>
+            </>
+          ) : (
+            <button
+              className="button"
+              name="setup"
+              value="start"
+              disabled={pending}
+            >
+              Set up authenticator
+            </button>
+          )}
+          <p role="status">{auth.message}</p>
+        </form>
+      )}
+      {verified && <p className="notice">Two-step verification complete.</p>}
+      <details open={recovery}>
+        <summary>Change password</summary>
+        <form className="form" action={change}>
+          <label>
+            New password
+            <input
+              name="new_password"
+              type="password"
+              autoComplete="new-password"
+              minLength={12}
+              maxLength={128}
+              required
+            />
+          </label>
+          <label>
+            Confirm new password
+            <input
+              name="repeat_password"
+              type="password"
+              autoComplete="new-password"
+              minLength={12}
+              maxLength={128}
+              required
+            />
+          </label>
+          <button className="button primary" disabled={busy}>
+            Update password
+          </button>
+          <p role="status">{status.message}</p>
+        </form>
+      </details>
     </>
   );
 }

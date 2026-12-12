@@ -4,6 +4,7 @@ import { account } from "@/lib/auth";
 import { desk } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = {
+  alternates: { canonical: "/news" },
   title: "Live News",
   description:
     "Original briefings and verified announcements from Indian and global financial markets.",

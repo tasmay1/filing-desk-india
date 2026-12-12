@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { account } from "@/lib/auth";
 import { Section } from "@/components/shell";
-import { SettingsForm, CostForm } from "@/components/editor";
+import { SettingsForm, CostForm, Controls } from "@/components/editor";
 import { money } from "@/lib/format";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -12,7 +12,8 @@ export default async function Page() {
   const a = await account();
   if (a.state !== "authenticated") redirect("/profile");
   if (!a.admin) notFound();
-  const month = new Date().toISOString().slice(0, 7) + "-01";
+  const month =
+    new Date(new Date().getTime() + 19800000).toISOString().slice(0, 7) + "-01";
   const [settings, costs] = await Promise.all([
     a.client.from("site_settings").select("key,value"),
     a.client
@@ -55,6 +56,8 @@ export default async function Page() {
           />
         </section>
         <section className="panel pad">
+          <Controls values={values.operations ?? {}} />
+          <hr />
           <CostForm />
           <div className="list" style={{ marginTop: 24 }}>
             {costs.data?.map((r) => (

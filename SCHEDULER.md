@@ -37,3 +37,7 @@ npx wrangler@4.173.1 secret put CRON_SECRET
 ## Pause and recovery
 
 Clear the global collection switch first. Set the Worker PAUSED=true and stop the trigger for prolonged outages. Clear AI separately. If the database is unavailable, set COLLECTION_ENABLED=false in Railway and redeploy. This stops new imports. A job already running can finish. Review drafts and run logs, verify licences and rotate access keys if required. Resume only after a single controlled test. A non-2xx or partial response raises a Worker error. Do not add uncontrolled Worker retries.
+
+### Daily source failures
+
+The two daily imports stop after two consecutive failures. They identify the beta and its contact page on requests. A rejection logs only a status code, unsupported encoding or size error. Never follow an unexpected redirect, spoof a client, relax TLS or route around a denial. On 13 December the first Cloudflare tick successfully refreshed RBI metadata. Railway could not retrieve either daily endpoint even though manual imports succeeded. Review the next run after 01:38 IST on 14 December. After two failures use the approved bulk workflow while checking provider support. Never enable a replacement host without review.

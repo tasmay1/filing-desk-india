@@ -4,7 +4,7 @@ import { indiaProvider } from "./india";
 import { boardFeed, boardMetadata } from "./board";
 import { service } from "./service";
 import { parseRecord, resource } from "./editor";
-import { readFeed, type Format } from "./feed";
+import { dailyFeed, readFeed, type Format } from "./feed";
 import { summarize } from "./newsroom";
 import { normalizeQuote } from "./providers";
 type Job = {
@@ -133,7 +133,8 @@ export async function collectFeeds() {
         }
       } catch (e) {
         failure =
-          e instanceof Error && /^[A-Z_]{1,60}$/.test(e.message)
+          e instanceof Error &&
+          /^(?:[A-Z_]{1,60}|FEED_HTTP_[0-9]{3})$/.test(e.message)
             ? e.message
             : "COLLECTION_FAILED";
         console.error(
@@ -144,6 +145,22 @@ export async function collectFeeds() {
         p_lease: job.lease_id,
         p_error: failure,
       });
+      // Only stop the original daily job after two consecutive failed attempts.
+      // Do not touch a newer lease, an edited endpoint or a recovered job.
+      if (failure && done.data === true && dailyFeed(job.endpoint)) {
+        const { error: pauseError } = await db
+          .from("feed_jobs")
+          .update({ enabled: false })
+          .eq("id", job.id)
+          .eq("source_id", job.source_id)
+          .eq("endpoint", job.endpoint)
+          .is("lease_id", null)
+          .gte("failures", 2);
+        if (pauseError)
+          console.error(
+            JSON.stringify({ event: "feed_pause_failed", job: job.id }),
+          );
+      }
       return !failure && !done.error && done.data === true;
     }),
   );

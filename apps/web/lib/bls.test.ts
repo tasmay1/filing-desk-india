@@ -29,3 +29,18 @@ test("BLS release keys match existing entries, with Eastern DST and no approval"
     ),
   );
 });
+
+import { dailyFeed, feedError } from "./feed.ts";
+import { blsFeed } from "./bls.ts";
+import { indiaFeeds } from "./india.ts";
+test("daily provider limits are exact and only diagnostic codes leave the HTTP client", () => {
+  assert.equal(dailyFeed(blsFeed), true);
+  assert.equal(dailyFeed(indiaFeeds.ogd), true);
+  assert.equal(dailyFeed(indiaFeeds.rbi), false);
+  assert.equal(dailyFeed(blsFeed + "?q=1"), false);
+  assert.equal(feedError(403), "FEED_HTTP_403");
+  assert.equal(feedError(302), "FEED_HTTP_302");
+  assert.equal(feedError(200, "gzip"), "UNSUPPORTED_ENCODING");
+  assert.equal(feedError(200, "identity", "2000001"), "FEED_TOO_LARGE");
+  assert.equal(feedError(200), undefined);
+});

@@ -141,7 +141,9 @@ try {
   assert.equal(sql("select count(*) from auth.users"), "0");
   assert.equal(sql("select public.registration_guard_active()"), "t");
   console.log("PASS local direct signup denied");
-  sql("alter table auth.users disable trigger filing_invitation_only, disable trigger filing_invitation_commit");
+  sql(
+    "alter table auth.users disable trigger filing_invitation_only, disable trigger filing_invitation_commit",
+  );
   sql(`insert into public.sources(key,name,homepage_url,reliability,authorization_status,authorization_reference,public_display_allowed,is_enabled)
  values('local','Local fixture','https://example.invalid','official','approved','isolated test',true,true);`);
   run(

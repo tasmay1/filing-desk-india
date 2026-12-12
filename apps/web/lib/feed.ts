@@ -1,5 +1,5 @@
 import { blsCalendar, blsFeed } from "./bls.ts";
-import { indiaMetadata, indiaProvider } from "./india.ts";
+import { indiaMetadata, indiaProvider, indiaFeeds } from "./india.ts";
 import { createHash } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { get } from "node:https";
@@ -165,6 +165,20 @@ export function parseFeed(
   if (!seen) throw Error("INVALID_FEED");
   return records;
 }
+export function dailyFeed(endpoint: string) {
+  return endpoint === blsFeed || endpoint === indiaFeeds.ogd;
+}
+
+export function feedError(
+  status: number | undefined,
+  encoding?: string,
+  size?: string,
+) {
+  if (status !== 200) return "FEED_HTTP_" + (status ?? "UNKNOWN");
+  if (encoding && encoding !== "identity") return "UNSUPPORTED_ENCODING";
+  if (Number(size) > 2_000_000) return "FEED_TOO_LARGE";
+}
+
 // Short, bounded retry cache. Check the current host policy on every call.
 const snapshots = new Map<
   string,
@@ -236,6 +250,12 @@ export async function readFeed(endpoint: string, format: Format) {
         servername: url.hostname,
         signal,
         headers: {
+          ...(dailyFeed(endpoint)
+            ? {
+                "User-Agent":
+                  "FilingDeskIndia/1.0 (+https://web-staging-0695b24d.up.railway.app/policies/contact)",
+              }
+            : {}),
           ...(recent?.etag ? { "If-None-Match": recent.etag } : {}),
           ...(recent?.modified ? { "If-Modified-Since": recent.modified } : {}),
           Accept: calendar
@@ -257,14 +277,14 @@ export async function readFeed(endpoint: string, format: Format) {
         }
         etag = res.headers.etag;
         modified = res.headers["last-modified"];
-        if (
-          res.statusCode !== 200 ||
-          (res.headers["content-encoding"] &&
-            res.headers["content-encoding"] !== "identity") ||
-          Number(res.headers["content-length"]) > 2_000_000
-        ) {
+        const errorCode = feedError(
+          res.statusCode,
+          res.headers["content-encoding"],
+          res.headers["content-length"],
+        );
+        if (errorCode) {
           res.destroy();
-          reject(Error("FEED_HTTP_ERROR"));
+          reject(Error(errorCode));
           return;
         }
         const chunks: Buffer[] = [];

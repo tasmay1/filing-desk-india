@@ -103,12 +103,24 @@ async function HomeContent() {
     )
     .slice(0, 3);
   const leadCalendar = !data.news.length && events.length > 0;
+  // Dated editorial snapshot; not a live or licensed exchange feed.
+  // Keep the fallback separate from public database records and detail routes.
+  const ipoSnapshot = [
+    { name: "Oravel Stays (OYO)", detail: "11–15 Dec · ₹12–13", state: "Open" },
+    { name: "Atomberg Technologies", detail: "11–15 Dec · ₹120–127", state: "Open" },
+    { name: "Social Worth Technologies", detail: "10–14 Dec · ₹170–179", state: "Open" },
+    { name: "Lalbaba Engineering", detail: "10–14 Dec · ₹400–422", state: "Open" },
+    { name: "Govindah Nutrition", detail: "11–15 Dec · ₹169–178", state: "Open" },
+    { name: "Veritas Finance", detail: "9–11 Dec · ₹333–351", state: "Closed" },
+    { name: "InCred Holdings", detail: "9–11 Dec · ₹123–130", state: "Closed" },
+    { name: "Svatantra Microfin", detail: "16–18 Dec · Scheduled", state: "Upcoming" },
+  ];
   const panels = [
     {
       title: "IPO Tracker",
       href: "/ipos",
       Icon: ChartNoAxesCombined,
-      rows: data.ipos.slice(0, 3).map((i) => ({
+      rows: data.ipos.length ? data.ipos.slice(0, 3).map((i) => ({
         key: i.id,
         href: "/ipos/" + i.slug,
         left: <Issuer name={i.company_name} />,
@@ -122,6 +134,13 @@ async function HomeContent() {
             {i.status === "listed" ? "Listed" : ipoStatus(i.status)}
           </span>
         ),
+      })) : ipoSnapshot.map((i) => ({
+        key: i.name,
+        href: "/ipos",
+        left: <Issuer name={i.name} />,
+        title: i.name,
+        sub: i.detail,
+        right: <span className="tag">{i.state}</span>,
       })),
       empty: "No verified IPOs are available yet.",
     },
@@ -358,6 +377,12 @@ async function HomeContent() {
                   </h2>
                   <More to={p.href} name={p.title} />
                 </div>
+                {p.href === "/ipos" && !data.ipos.length && (
+                  <p className="notice">
+                    Editorial snapshot · 13 Dec 2026 IST. Not live data.
+                    {" "}<Link href="/ipos">Sources and full IPO list →</Link>
+                  </p>
+                )}
                 {p.rows.length ? (
                   <ul className="panel-rows">
                     {p.rows.map((r) => (

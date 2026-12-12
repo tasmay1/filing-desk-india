@@ -1,3 +1,4 @@
+import { snapshotEntries } from "@/lib/ipo-snapshot";
 import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import type { Metadata } from "next";
@@ -22,7 +23,10 @@ import { Share } from "@/components/share";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const i = await ipo((await params).slug);
+  const slug = (await params).slug;
+  const snapshot = snapshotEntries.find((entry) => entry.slug === slug);
+  if (snapshot) return { title: snapshot.company + " IPO | Editorial reference", robots: { index: false, follow: true } };
+  const i = await ipo(slug);
   return {
     title: i ? i.company_name + " IPO" : "IPOs",
     description: i?.description ?? undefined,
@@ -40,7 +44,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 export default async function Page({ params }: Props) {
-  const i = await ipo((await params).slug);
+  const slug = (await params).slug;
+  const snapshot = snapshotEntries.find((entry) => entry.slug === slug);
+  if (snapshot) return <SnapshotDetail entry={snapshot} />;
+  const i = await ipo(slug);
   if (!i) notFound();
   const demo = isDemo(),
     rows = await subscriptions(i.id),
@@ -298,5 +305,47 @@ function Figure({ value, depth = 0 }: { value: unknown; depth?: number }) {
         </div>
       ))}
     </div>
+  );
+}
+
+function SnapshotDetail({ entry }: { entry: (typeof snapshotEntries)[number] }) {
+  const [window, price, shares, listing] = entry.details;
+  const facts = [
+    ["Status in dated reference", entry.group],
+    ["Offer window (2026)", window],
+    ["Reported price band per share", price],
+    ["Reported shares per lot", shares],
+    ["Scheduled / reported listing date (2026)", listing],
+    ["Allotment date", "Check current official notice"],
+    ["Issue size", "Not yet verified"],
+    ["Subscription", "Not yet verified"],
+    ["GMP", "Not published"],
+  ];
+  return (
+    <Section active="/ipos" title={entry.company + " IPO"} parent={{ href: "/ipos", title: "IPO Tracker" }}>
+      <p className="notice">Editorial reference dated 13 December 2026 (IST), not a verified or live record. Dates and offer terms are reported figures; confirm them in the latest official documents before applying. No investment recommendation.</p>
+      <div className="two-columns">
+        <section className="panel pad">
+          <h2>Issue details</h2>
+          <dl className="facts">
+            {facts.map(([name, value]) => <div key={name}><dt>{name}</dt><dd>{value === "—" ? "Not confirmed" : value}</dd></div>)}
+          </dl>
+        </section>
+        <section className="panel pad detail">
+          <h2>Official offer documents</h2>
+          <p>Read the latest prospectus, risk factors, financial statements and applicable offer conditions. Earlier drafts do not establish final offer terms.</p>
+          <p><a className="link" href={`https://www.sebi.gov.in/filings/public-issues/${entry.path}`} target="_blank" rel="noopener noreferrer">{entry.type} ↗</a></p>
+          <p><a className="link" href="https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=3&ssid=15" target="_blank" rel="noopener noreferrer">SEBI public issues directory ↗</a></p>
+          <h2>Reported data references</h2>
+          <p><a className="link" href="https://www.indmoney.com/ipo/mainboard" target="_blank" rel="noopener noreferrer">INDmoney mainboard IPO tracker ↗</a></p>
+          <p><a className="link" href="https://www.ipomarket.in/ipo-calendar/december-2026" target="_blank" rel="noopener noreferrer">December 2026 IPO calendar ↗</a></p>
+        </section>
+      </div>
+      <section className="panel pad" style={{ marginTop: 24 }}>
+        <h2>Company research and financials</h2>
+        <p>Business overview, revenue, profit, issue proceeds and company-specific risks will appear when independently verified and cleared for publication. Consult the linked prospectus in the meantime.</p>
+        <Link className="link" href="/ipos">← All IPOs</Link>
+      </section>
+    </Section>
   );
 }

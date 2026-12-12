@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { storyPhoto, istTime, label } from "@/lib/format";
 import type { Article } from "@filing-desk/shared";
@@ -27,13 +27,17 @@ export function Featured({
   const a = articles[index] ?? articles[0],
     n = articles.length;
   const move = (by: number) => setIndex((index + n + by) % n);
+  const photo = storyPhoto(a?.category ?? "corporate");
   return (
     <article
       className="hero"
-      style={{
-        backgroundImage:
-          'url("' + storyPhoto(a?.category ?? "corporate") + '")',
-      }}
+      style={
+        {
+          "--wide-art": 'url("' + photo + '")',
+          "--compact-art":
+            'url("' + photo.replace(".webp", "-compact.avif") + '")',
+        } as CSSProperties
+      }
       aria-label="Featured briefings"
       aria-roledescription="carousel"
     >

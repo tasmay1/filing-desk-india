@@ -23,7 +23,7 @@
     "test:production": "node scripts/test-production.mjs",
     "demo": "node scripts/demo.mjs",
     "check:secrets": "node scripts/secrets.mjs",
-    "test:scheduler": "node --test apps/scheduler/*.test.mjs",
+    "test:scheduler": "node --test apps/scheduler/*.test.mjs scripts/invite-owner.test.mjs",
     "test:beta": "node scripts/test-beta.mjs",
     "test:hosted": "node scripts/test-hosted.mjs",
     "test:backup": "bash scripts/test-backup.sh"

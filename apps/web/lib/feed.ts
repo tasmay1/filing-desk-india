@@ -1,3 +1,4 @@
+import { indiaMetadata, indiaProvider } from "./india.ts";
 import { createHash } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { get } from "node:https";
@@ -177,6 +178,16 @@ export async function readFeed(endpoint: string, format: Format) {
     .split(",")
     .map((h) => h.trim())
     .filter(Boolean);
+  const india = indiaProvider(endpoint);
+  if (india) {
+    if (
+      process.env.INDIA_RSS_ENABLED !== "true" ||
+      process.env.DEPLOYMENT_STAGE !== "beta" ||
+      format !== "rss"
+    )
+      throw Error("INDIA_FEED_DISABLED");
+    allowed.push(new URL(endpoint).hostname);
+  }
   const url = endpointUrl(endpoint, allowed);
   if (
     recent?.endpoint === endpoint &&
@@ -240,6 +251,7 @@ export async function readFeed(endpoint: string, format: Format) {
     );
     req.on("error", reject);
   });
+  if (india) return indiaMetadata(body, india);
   const records = parseFeed(body, format);
   if (
     format === "rss" &&

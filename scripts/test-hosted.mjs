@@ -72,6 +72,7 @@ for (const table of [
   "ingestion_runs",
   "cost_entries",
   "article_revisions",
+  "india_source_leads",
 ]) {
   const res = await get("/rest/v1/" + table + "?select=*&limit=1");
   assert.ok([401, 403].includes(res.status), table + " HTTP " + res.status);

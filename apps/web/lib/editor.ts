@@ -35,6 +35,11 @@ export const resources: Record<
       field("category", "Category key", "text", true),
       source,
       field("source_url", "Original announcement URL", "url", true),
+      field(
+        "source_day",
+        "Official release date (when time is unknown)",
+        "date",
+      ),
       field("dedupe_key", "Unique source reference", "text", true),
       field("what_happened", "What happened", "textarea"),
       field("why_it_matters", "Why it matters", "textarea"),

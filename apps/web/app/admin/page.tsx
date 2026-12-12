@@ -25,7 +25,9 @@ export default async function Page() {
       </Section>
     );
   if (!a.admin) notFound();
-  const day = new Date(new Date().getTime() + 19800000).toISOString().slice(0, 10);
+  const day = new Date(new Date().getTime() + 19800000)
+    .toISOString()
+    .slice(0, 10);
   const month = day.slice(0, 7) + "-01";
   const [
     published,
@@ -79,7 +81,7 @@ export default async function Page() {
       .maybeSingle(),
   ]);
   const ops = controls.data?.value;
-  const [users, news, ipos, filings, runs, flags, logs, queue, jobs] =
+  const [users, news, ipos, filings, runs, flags, logs, queue, jobs, leads] =
     await Promise.all([
       a.client.from("profiles").select("id", { count: "exact", head: true }),
       a.client
@@ -112,6 +114,11 @@ export default async function Page() {
         )
         .order("next_run_at")
         .limit(10),
+      a.client
+        .from("india_source_leads")
+        .select("title,source_url,source_day")
+        .order("source_day", { ascending: false })
+        .limit(20),
     ]);
   return (
     <Section
@@ -177,6 +184,41 @@ export default async function Page() {
               All in review
             </Link>
             <Link href="/admin/content/news?id=new">New article</Link>
+          </div>
+        </section>
+        <section className="panel pad">
+          <h2>Indian research leads</h2>
+          <p>
+            Private links only. Dates refer to the original release or catalogue
+            entry. Check the source and reuse rights before drafting.
+          </p>
+          <div className="list">
+            {leads.data?.map((lead) => (
+              <article key={lead.source_url}>
+                <h3>
+                  <a
+                    href={lead.source_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {lead.title}
+                  </a>
+                </h3>
+                <p>
+                  {lead.source_url.startsWith("https://www.rbi.org.in/")
+                    ? "RBI"
+                    : "Data.gov.in catalogue"}{" "}
+                  · {lead.source_day}
+                </p>
+              </article>
+            ))}
+            {!leads.data?.length && (
+              <p>
+                {leads.error
+                  ? "Research queue unavailable."
+                  : "No Indian research leads yet."}
+              </p>
+            )}
           </div>
         </section>
         <section className="panel pad">

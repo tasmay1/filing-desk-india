@@ -64,3 +64,29 @@ do $$begin
 end$$;
 select 'PASS test-only subscription isolation and replay protection';
 rollback;
+
+begin;
+update public.site_settings set value='{"collect":true}' where key='operations';
+update public.sources set authorization_status='approved',authorization_reference='test',is_enabled=true where key='rbi';
+insert into public.feed_jobs(source_id,endpoint,kind,format,enabled,interval_minutes)
+select id,'https://www.rbi.org.in/pressreleases_rss.xml?extra','news','rss',true,60 from public.sources where key='rbi';
+set local role service_role;
+do $$begin
+ if exists(select from public.claim_feed_jobs()) then raise exception 'Loose feed match';end if;
+ update public.feed_jobs set endpoint='https://www.rbi.org.in/pressreleases_rss.xml' where endpoint like '%?extra';
+ update public.sources set authorized_until=now()-interval '1 hour' where key='rbi';
+ if exists(select from public.claim_feed_jobs()) then raise exception 'Expired feed';end if;
+ update public.sources set authorized_until=null where key='rbi';
+ if (select count(*) from public.claim_feed_jobs())<>1 then raise exception 'Private claim failed';end if;
+ insert into public.india_source_leads(source_url,source_day,source_stamp,source_id,title)
+ select 'https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116',current_date,current_date::text,id,'Private test' from public.sources where key='rbi';
+end$$;
+set local role authenticated;
+do $$begin
+ if exists(select from public.india_source_leads) or exists(select from public.sources where key='rbi') then raise exception 'Private research leaked';end if;
+end$$;
+set local role anon;
+do $$begin
+ begin perform 1 from public.india_source_leads; raise exception 'Anonymous access to leads';exception when insufficient_privilege then null;end;
+end$$;
+rollback;

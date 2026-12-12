@@ -1,4 +1,5 @@
 import "server-only";
+import { indiaProvider } from "./india";
 import { boardFeed, boardMetadata } from "./board";
 import { service } from "./service";
 import { parseRecord, resource } from "./editor";
@@ -48,12 +49,12 @@ function prepare(job: Job, input: Record<string, unknown>) {
 }
 export async function collectFeeds() {
   const beta = process.env.DEPLOYMENT_STAGE === "beta";
-  const boardOnly =
+  const scopedBeta =
     beta &&
     process.env.BOARD_RSS_ENABLED === "true" &&
     process.env.FEED_ALLOWED_HOSTS === "www.federalreserve.gov" &&
     process.env.AI_ENABLED !== "true";
-  if (beta ? !boardOnly : process.env.COLLECTION_ENABLED !== "true")
+  if (beta ? !scopedBeta : process.env.COLLECTION_ENABLED !== "true")
     return { state: "paused", processed: 0 };
   const db = service();
   if (!db) throw Error("SERVICE_UNCONFIGURED");
@@ -64,9 +65,12 @@ export async function collectFeeds() {
     jobs.map(async (job) => {
       let failure: string | null = null;
       try {
-        if (boardOnly) {
+        const india = indiaProvider(job.endpoint);
+        if (india && (!scopedBeta || process.env.INDIA_RSS_ENABLED !== "true"))
+          throw Error("INDIA_FEED_DISABLED");
+        if (scopedBeta) {
           if (
-            job.endpoint !== boardFeed ||
+            (!india && job.endpoint !== boardFeed) ||
             job.format !== "rss" ||
             job.kind !== "news"
           )
@@ -74,18 +78,21 @@ export async function collectFeeds() {
           const { data: source } = await db
             .from("sources")
             .select("id")
-            .eq("key", "fed")
+            .eq("key", india ?? "fed")
             .eq("id", job.source_id)
             .eq("is_enabled", true)
-            .eq("public_display_allowed", true)
+            .eq("public_display_allowed", !india)
             .eq("authorization_status", "approved")
             .eq("ai_allowed", false)
             .maybeSingle();
-          if (!source) throw Error("BOARD_APPROVAL_REQUIRED");
+          if (!source) throw Error("SOURCE_APPROVAL_REQUIRED");
         }
         const feed = await readFeed(job.endpoint, job.format);
-        const items = boardOnly ? boardMetadata(feed) : feed;
-        const records = items.map((item) => prepare(job, item));
+        const records = india
+          ? feed.map((lead) => ({ ...lead, source_id: job.source_id }))
+          : (scopedBeta ? boardMetadata(feed) : feed).map((item) =>
+              prepare(job, item),
+            );
         if (records.length) {
           const { data: active } = await db
             .from("feed_jobs")
@@ -94,18 +101,20 @@ export async function collectFeeds() {
             .eq("enabled", true)
             .maybeSingle();
           if (!active) throw Error("LEASE_CHANGED");
-          const query = db.from(resource(job.kind)!.table).upsert(records, {
-            onConflict: conflicts[job.kind],
-            ignoreDuplicates: true,
-            defaultToNull: false,
-          });
-          if (job.kind === "news") {
+          const query = db
+            .from(india ? "india_source_leads" : resource(job.kind)!.table)
+            .upsert(records, {
+              onConflict: india ? "source_url" : conflicts[job.kind],
+              ignoreDuplicates: true,
+              defaultToNull: false,
+            });
+          if (!india && job.kind === "news") {
             const { data: inserted, error } = await query.select(
               "id,headline,summary,source_url,updated_at",
             );
             if (error) throw Error("INVALID_FEED_RECORD");
             // Bound calls per invocation. The database reserves quota before every outbound call.
-            if (!boardOnly)
+            if (!scopedBeta)
               for (const draft of (inserted ?? []).slice(0, 3))
                 await summarize(db, draft);
           } else if ((await query).error) throw Error("INVALID_FEED_RECORD");

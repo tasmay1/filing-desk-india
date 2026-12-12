@@ -29,11 +29,13 @@ done
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/access.sql"
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/controls.sql"
 if [[ "${CHECK_RESTORE:-}" = "1" ]]; then
-  docker_local exec "$container_name" sh -ec '
-    pg_dump -U postgres -Fc -f /tmp/backup.dump postgres
-    createdb -U postgres recovery
-    pg_restore -U postgres --exit-on-error -d recovery /tmp/backup.dump
-  '
+  docker_local exec "$container_name" pg_dump -U postgres -Fc postgres | bash scripts/archive-database.sh --test-stream
+  archive=("$BACKUP_DIRECTORY"/filing-desk-*)
+  (cd "${archive[0]}"; sha256sum -c SHA256SUMS)
+  docker_local exec "$container_name" createdb -U postgres recovery
+  gpg --batch --decrypt "${archive[0]}/app.dump.gpg" | docker_local exec -i "$container_name" pg_restore -U postgres --exit-on-error -d recovery
+  printf x >> "${archive[0]}/app.dump.gpg"
+  if (cd "${archive[0]}"; sha256sum -c SHA256SUMS >/dev/null 2>&1); then exit 1; fi
   for test in access controls; do
     docker_local exec -i "$container_name" psql -U postgres -d recovery -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/$test.sql"
   done

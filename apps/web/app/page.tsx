@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { Brand } from "@/components/header";
+import { isBeta } from "@/lib/config";
 import Link from "next/link";
 import {
   Activity,
@@ -35,7 +38,49 @@ function More({ to, name }: { to: string; name: string }) {
     </Link>
   );
 }
-export default async function Home() {
+// Stream the navigation frame and stylesheet while public RLS queries run.
+// Financial records are still checked on each request, including withdrawals.
+export default function Home() {
+  return (
+    <>
+      {isBeta() && (
+        <link
+          rel="preload"
+          href="/images/mumbai-compact.avif"
+          as="image"
+          type="image/avif"
+          media="(max-width: 850px)"
+          fetchPriority="high"
+        />
+      )}
+      <Suspense
+        fallback={
+          <div className="home-launch" aria-busy="true">
+            <div className="site-header">
+              <div className="width header-inner">
+                <Brand beta={isBeta()} />
+              </div>
+            </div>
+            <div className="ticker">
+              <div className="width ticker-inner" role="status">
+                Loading the desk…
+              </div>
+            </div>
+            <div className="width home" aria-hidden="true">
+              <div className="lead">
+                <div className="hero" />
+                <div className="panel" />
+              </div>
+            </div>
+          </div>
+        }
+      >
+        <HomeContent />
+      </Suspense>
+    </>
+  );
+}
+async function HomeContent() {
   const data = await desk(),
     demo = data.state === "demo",
     now = new Date(),

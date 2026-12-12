@@ -92,3 +92,7 @@ The current status is tracked in [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.
 - [x] Public signup blocked at the app and database. Existing user access and MFA controls remain in place.
 - [x] Tested the local production bundle against hosted Supabase. See [operator checks](PUBLIC_BETA.md) and [release checklist](PRODUCTION_CHECKLIST.md).
 - [ ] Sender verification, publisher and grievance information, approved content, source rights and operational review remain open for full production.
+
+## 13 December 2026 · India coverage
+
+See [TASKS.md](TASKS.md) for current counts, release evidence and blockers. Private India discovery, editorial records, mobile delivery changes and encrypted restore testing are implemented. [Deferred features](FUTURE_FEATURES.md) remain outside the beta.

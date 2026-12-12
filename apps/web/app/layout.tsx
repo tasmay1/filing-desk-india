@@ -2,7 +2,7 @@ import "@fontsource-variable/source-serif-4";
 import Script from "next/script";
 import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
-import { GeistMono } from "geist/font/mono";
+import localFont from "next/font/local";
 import { siteOrigin } from "@/lib/config";
 import { headers } from "next/headers";
 import { canIndex } from "@/lib/config";
@@ -10,6 +10,13 @@ import "./globals.css";
 import "./desk.css";
 import "./research.css";
 import "./sprint.css";
+const GeistMono = localFont({
+  src: "../../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
+  variable: "--font-geist-mono",
+  weight: "100 900",
+  preload: false,
+  display: "swap",
+});
 const origin = siteOrigin();
 export const viewport = { themeColor: "#0c2037" };
 export const metadata: Metadata = {

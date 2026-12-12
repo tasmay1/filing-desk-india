@@ -53,6 +53,14 @@ if (stage === "beta") {
   ])
     assert.ok(env[key] !== "true", key + " must remain disabled in beta");
 }
+if (env.INDIA_RSS_ENABLED === "true") {
+  assert.equal(stage, "beta");
+  assert.equal(
+    env.BOARD_RSS_ENABLED,
+    "true",
+    "Require scoped beta feed controls",
+  );
+}
 if (env.BOARD_RSS_ENABLED === "true") {
   assert.equal(stage, "beta");
   requireSetting("SUPABASE_SERVICE_ROLE_KEY", 24);

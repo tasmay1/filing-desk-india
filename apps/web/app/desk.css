@@ -248,6 +248,7 @@ button:focus-visible {
   position: relative;
   isolation: isolate;
   background: #0c1e30 center top/cover no-repeat;
+  background-image:var(--wide-art, none);
   min-height: 405px;
   display: flex;
   flex-direction: column;
@@ -1156,4 +1157,10 @@ button:focus-visible {
   padding: 2px 6px;
   border-radius: 4px;
   background: color-mix(in srgb, var(--teal) 11%, transparent);
+}
+
+
+.home-launch .ticker-inner {color:#f3f7fa;font-size:14px}
+@media (max-width:850px) {
+ .hero { background-image: image-set(var(--compact-art) type("image/avif"),var(--wide-art) type("image/webp")); }
 }

@@ -1,0 +1,7 @@
+name = "filing-desk-scheduler"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+# Configure SITE_ORIGIN and CRON_SECRET before deployment.
+# Enable after licensed feed contract and quotas are verified.
+# [triggers]
+# crons = ["*/5 * * * *"]

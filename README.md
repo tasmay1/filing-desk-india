@@ -2,22 +2,68 @@
 
 **Financial Markets. Simplified.**
 
-A financial news and IPO intelligence platform for Indian markets, with news briefings, IPO research, corporate disclosures, an economic calendar and financial calculators.
+A responsive financial news and IPO research website with a shared Supabase backend, original editorial dashboard design, public research pages, financial calculators, account tools and a protected publishing workspace.
 
-## Repository status
+## Run locally
 
-This private repository has been initialized. The application source is awaiting transfer from the existing Codex Cloud workspace. That workspace is currently unavailable because its execution server fails to start.
+Use Node 24 LTS and npm 11.
 
-The application files were developed under `/workspace/work/filing-desk-india`. The last verified local foundation commit is `536c666`. Additional website work was implemented afterward and still requires final verification before upload.
+```sh
+npm ci
+cp .env.example apps/web/.env.local
+npm run dev
+```
 
-## Verified foundation
+Open http://localhost:3000. To view the labelled demonstration, set `FILING_DESK_DEMO=true` in the web environment file and restart the development server. That flag is honored only in development. Production leaves unconfigured financial data unavailable.
 
-The Phase 1 foundation includes a Next.js and TypeScript website, responsive layouts, light and dark modes, news and IPO interfaces, a filings interface, an economic calendar, Supabase authentication and administration foundations, shared contracts, database migrations and CI configuration.
+Supabase is optional for browsing public interfaces and calculators. Account synchronization, publishing, verified financial records and administration require the database and auth setup in [DEPLOYMENT.md](DEPLOYMENT.md).
 
-The Phase 1 production build, lint and type checks, seven unit tests and 18 desktop and mobile browser tests passed before the additional website work began.
+## Website features
 
-## Integration status
+- Responsive homepage with light and dark modes, search, news, IPOs, filings and a calendar.
+- Searchable news and company disclosures with source links, original summaries and IST times.
+- IPO issue research, documents, risks, strengths, financial fields and verified subscription observations.
+- Monthly, weekly and daily calendar views, region and importance filters, Google Calendar links and downloadable reminders.
+- Ten calculators with validated inputs and explicit assumptions.
+- Email and optional Google authentication, saved articles, tracked IPOs, company watchlists, preferences and account deletion.
+- Protected editorial forms, draft/review/publish/retract states, revision history, source permissions, schedule configuration, editable social drafts, prices and expense tracking.
+- Versioned public API, SEO metadata, robots, sitemap and an independent scheduler adapter.
 
-Hosted authentication requires a configured Supabase project and provider settings. Live financial feeds require verified data permissions and provider configuration. Payments, advertisements and grey market premium remain disabled. Android and production deployment are pending.
+## Verification
 
-Demonstration financial data is explicitly labelled and restricted to development. Production must show unavailable data states when authorized sources have not been configured.
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+When using an existing compatible Chromium, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its executable path. Browser tests start a separate server on port 3100.
+
+## Project structure
+
+| Directory         | Purpose                                                        |
+| ----------------- | -------------------------------------------------------------- |
+| `apps/web`        | Next.js App Router website and server endpoints                |
+| `packages/shared` | Domain types, API client and calculator logic                  |
+| `supabase`        | PostgreSQL migration, local configuration and SQL access tests |
+| `apps/scheduler`  | Cloudflare scheduled worker adapter                            |
+| `tests`           | Desktop and mobile browser tests                               |
+
+The restored Cloud environment did not contain the previous project directory. This revision was rebuilt from the saved project brief and the approved design. Its checks are recorded in [ROADMAP.md](ROADMAP.md).
+
+## Configuration still required
+
+Hosted Supabase, Google OAuth, authorized financial providers, notification delivery, payments, advertising, AI processing and production deployment require configuration and verification. Android remains a separate planned phase. Review [DATA_SOURCES.md](DATA_SOURCES.md), [COMPLIANCE.md](COMPLIANCE.md), [COST_ESTIMATE.md](COST_ESTIMATE.md) and [ARCHITECTURE.md](ARCHITECTURE.md) before release.
+
+## Save or restore a local copy
+
+The project files are stored locally in the execution workspace. Create an independent source archive with Python 3.
+
+```sh
+python scripts/package-source.py ../filing-desk-india-source.zip
+```
+
+Extract the ZIP on your computer, open the `filing-desk-india` folder, then follow the local setup instructions above. The archive excludes credentials, installed dependencies and generated build output. In the development preview, the footer's **Download project files** link serves the prepared ZIP when the source archive path is configured.

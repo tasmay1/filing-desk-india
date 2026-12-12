@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+set -euo pipefail
+project_root="$(cd "$(dirname "$0")/.." && pwd)"
+container_name="filing-desk-policy-test-$$"
+docker_local() {
+  env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --host=unix:///var/run/docker.sock "$@"
+}
+cleanup() {
+  docker_local rm -f "$container_name" >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
+docker_local run -d --name "$container_name" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine >/dev/null
+for attempt in {1..30}; do
+  if docker_local exec "$container_name" pg_isready -U postgres >/dev/null 2>&1; then
+    break
+  fi
+  sleep 1
+done
+docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/bootstrap.sql"
+for migration in "$project_root"/supabase/migrations/*.sql; do
+  docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$migration"
+done
+docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/access.sql"

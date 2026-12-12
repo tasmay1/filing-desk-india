@@ -1,0 +1,241 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ipo, subscriptions } from "@/lib/data";
+import { isDemo } from "@/lib/demo";
+import {
+  money,
+  label,
+  ipoStatus,
+  istDate,
+  istTime,
+  safeUrl,
+} from "@/lib/format";
+import { Section, DemoNotice } from "@/components/shell";
+import { Save } from "@/components/personal";
+import { Share } from "@/components/share";
+export const dynamic = "force-dynamic";
+type Props = { params: Promise<{ slug: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const i = await ipo((await params).slug);
+  return {
+    title: i ? i.company_name + " IPO" : "IPOs",
+    description: i?.description ?? undefined,
+    alternates: { canonical: i ? "/ipos/" + i.slug : undefined },
+    robots: { index: !isDemo() && Boolean(i), follow: !isDemo() },
+  };
+}
+export default async function Page({ params }: Props) {
+  const i = await ipo((await params).slug);
+  if (!i) notFound();
+  const demo = isDemo(),
+    rows = await subscriptions(i.id),
+    latest = rows.at(-1);
+  const facts: Record<string, string | number | null> = {
+    Segment: i.segment === "sme" ? "SME" : "Mainboard",
+    Status: ipoStatus(i.status),
+    Exchange: i.exchange,
+    "Price band":
+      i.price_low == null
+        ? null
+        : money(i.price_low) + "–" + money(i.price_high),
+    "Lot size": i.lot_size,
+    "Minimum investment":
+      i.price_high && i.lot_size ? money(i.price_high * i.lot_size) : null,
+    "Issue size": money(i.issue_size_rupees),
+    "Fresh issue": money(i.fresh_issue_rupees),
+    "Offer for sale": money(i.offer_for_sale_rupees),
+    Opens: i.open_date,
+    Closes: i.close_date,
+    Allotment: i.allotment_date,
+    Listing: i.listing_date,
+    Registrar: i.registrar,
+  };
+  const links = [
+    ["RHP", i.rhp_url],
+    ["DRHP", i.drhp_url],
+    ["Official allotment status", i.official_allotment_url],
+    ["Original source", i.source_url],
+  ];
+  return (
+    <Section
+      active="/ipos"
+      title={i.company_name + " IPO"}
+      parent={{ href: "/ipos", title: "IPO Tracker" }}
+    >
+      {demo && <DemoNotice />}
+      <div className="actions">
+        <Save
+          demo={demo}
+          entry={{
+            id: i.id,
+            kind: "ipo",
+            title: i.company_name,
+            href: "/ipos/" + i.slug,
+          }}
+        />
+        <Share title={i.company_name + " IPO"} />
+      </div>
+      <div className="two-columns">
+        <section className="panel pad">
+          <h2>Issue details</h2>
+          <dl className="facts">
+            {Object.entries(facts).map(([k, v]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{v ?? "Unavailable"}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section className="panel pad detail">
+          <h2>Business overview</h2>
+          <p className="prose">
+            {i.description ?? "No verified overview supplied."}
+          </p>
+          <h2>Use of proceeds</h2>
+          <p>
+            {i.purpose ?? "Unavailable until confirmed in the offer document."}
+          </p>
+          <h2>Offer documents</h2>
+          <div className="actions">
+            {links
+              .filter(([, u]) => safeUrl(u))
+              .map(([n, u]) => (
+                <a
+                  key={n}
+                  href={safeUrl(u)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {n} ↗
+                </a>
+              ))}
+          </div>
+          {!links.some(([, u]) => safeUrl(u)) && (
+            <p>No verified document links supplied.</p>
+          )}
+          <p className="note">
+            {demo
+              ? "Illustrative record"
+              : "Verified " +
+                istDate(i.verified_at) +
+                " · " +
+                istTime(i.verified_at) +
+                " IST · " +
+                i.source?.name}
+          </p>
+        </section>
+      </div>
+      <section className="panel pad" style={{ marginTop: 24 }}>
+        <h2>Subscription tracker</h2>
+        {latest ? (
+          <>
+            <p>
+              Last verified {istDate(latest.verified_at)} ·{" "}
+              {istTime(latest.verified_at)} IST
+            </p>
+            <div className="bars">
+              {(["retail", "qib", "nii", "employee", "total"] as const).map(
+                (k) => {
+                  const v = latest[(k + "_multiple") as keyof typeof latest];
+                  return (
+                    <div key={k}>
+                      <span>{k.toUpperCase()}</span>
+                      <meter
+                        min={0}
+                        max={Math.max(
+                          Number(v ?? 0),
+                          Number(latest.total_multiple ?? 0),
+                          1,
+                        )}
+                        value={Number(v ?? 0)}
+                      />
+                      <span>{v == null ? "Unavailable" : v + "×"}</span>
+                    </div>
+                  );
+                },
+              )}
+            </div>
+            <div className="table-scroll">
+              <table className="table">
+                <thead>
+                  <tr>
+                    {[
+                      "Observed (IST)",
+                      "Retail",
+                      "QIB",
+                      "NII",
+                      "Employee",
+                      "Total",
+                    ].map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r.id}>
+                      <td>
+                        {istDate(r.observed_at)} {istTime(r.observed_at)}
+                      </td>
+                      {[
+                        r.retail_multiple,
+                        r.qib_multiple,
+                        r.nii_multiple,
+                        r.employee_multiple,
+                        r.total_multiple,
+                      ].map((v, n) => (
+                        <td key={n}>{v == null ? "—" : v + "×"}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ) : (
+          <p>Verified subscription observations are unavailable.</p>
+        )}
+      </section>
+      <div className="two-columns">
+        {[
+          ["Key strengths", i.strengths],
+          ["Risk factors", i.risks],
+          ["Promoters", i.promoters],
+          ["Lead managers", i.lead_managers],
+        ].map(([title, values]) => (
+          <section className="panel pad" key={String(title)}>
+            <h2>{String(title)}</h2>
+            {(values as string[]).length ? (
+              <ul className="bullets">
+                {(values as string[]).map((v) => (
+                  <li key={v}>{v}</li>
+                ))}
+              </ul>
+            ) : (
+              <p>Not supplied in the verified record.</p>
+            )}
+          </section>
+        ))}
+      </div>
+      <section className="panel pad" style={{ marginTop: 24 }}>
+        <h2>Financial history and peer comparison</h2>
+        {Object.keys(i.financials).length ? (
+          <dl className="facts">
+            {Object.entries(i.financials).map(([k, v]) => (
+              <div key={k}>
+                <dt>{label(k)}</dt>
+                <dd>{typeof v === "object" ? JSON.stringify(v) : String(v)}</dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p>
+            Revenue, profit, debt, financial ratios, peer comparison and listing
+            performance will appear when verified financials are supplied.
+          </p>
+        )}
+      </section>
+    </Section>
+  );
+}

@@ -1,0 +1,140 @@
+import "server-only";
+import { createClient } from "@supabase/supabase-js";
+import { cache } from "react";
+import type {
+  Desk,
+  Article,
+  Ipo,
+  Filing,
+  CalendarEvent,
+  Quote,
+  Subscription,
+} from "@filing-desk/shared";
+import { blankDesk } from "@filing-desk/shared";
+import { supabaseConfig } from "./config";
+import { isDemo, demoDesk } from "./demo";
+export function publicClient() {
+  const c = supabaseConfig();
+  return c
+    ? createClient(c.url, c.key, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false,
+          detectSessionInUrl: false,
+        },
+        global: {
+          fetch: (url, options) =>
+            fetch(url, {
+              ...options,
+              cache: "no-store",
+              signal: AbortSignal.timeout(10000),
+            }),
+        },
+      })
+    : null;
+}
+const join = "*,source:sources!inner(id,name,homepage_url,reliability)";
+export async function publicDesk(): Promise<Desk> {
+  const client = publicClient();
+  if (!client) return blankDesk("unconfigured");
+  try {
+    const [news, ipos, filings, events, quotes] = await Promise.all([
+      client
+        .from("articles")
+        .select(join)
+        .eq("status", "published")
+        .order("published_at", { ascending: false })
+        .limit(250),
+      client
+        .from("ipos")
+        .select(join)
+        .order("verified_at", { ascending: false })
+        .limit(250),
+      client
+        .from("filings")
+        .select(join)
+        .order("announced_at", { ascending: false })
+        .limit(250),
+      client
+        .from("calendar_events")
+        .select(join)
+        .gte("starts_at", new Date(Date.now() - 365 * 86400000).toISOString())
+        .order("starts_at")
+        .limit(500),
+      client
+        .from("market_quotes")
+        .select(
+          "symbol,display_name,value::text,change_percent::text,currency,frequency,observed_at,source_id,source:sources!inner(id,name,homepage_url,reliability)",
+        )
+        .order("observed_at", { ascending: false })
+        .limit(250),
+    ]);
+    if ([news, ipos, filings, events, quotes].some((r) => r.error))
+      return blankDesk("unavailable");
+    return {
+      state: "available",
+      news: news.data as unknown as Article[],
+      ipos: ipos.data as unknown as Ipo[],
+      filings: filings.data as unknown as Filing[],
+      events: events.data as unknown as CalendarEvent[],
+      quotes: quotes.data as unknown as Quote[],
+    };
+  } catch {
+    return blankDesk("unavailable");
+  }
+}
+export const desk = cache(async () => (isDemo() ? demoDesk : publicDesk()));
+export const article = cache(async (slug: string): Promise<Article | null> => {
+  if (isDemo()) return demoDesk.news.find((a) => a.slug === slug) ?? null;
+  const c = publicClient();
+  if (!c) return null;
+  const { data, error } = await c
+    .from("articles")
+    .select(join)
+    .eq("slug", slug)
+    .eq("status", "published")
+    .maybeSingle();
+  if (error) throw new Error("Article service unavailable");
+  return data as unknown as Article | null;
+});
+export const ipo = cache(async (slug: string): Promise<Ipo | null> => {
+  if (isDemo()) return demoDesk.ipos.find((i) => i.slug === slug) ?? null;
+  const c = publicClient();
+  if (!c) return null;
+  const { data, error } = await c
+    .from("ipos")
+    .select(join)
+    .eq("slug", slug)
+    .maybeSingle();
+  if (error) throw new Error("IPO service unavailable");
+  return data as unknown as Ipo | null;
+});
+export async function subscriptions(id: string): Promise<Subscription[]> {
+  if (isDemo()) return [];
+  const c = publicClient();
+  if (!c) return [];
+  const { data, error } = await c
+    .from("ipo_subscriptions")
+    .select("*")
+    .eq("ipo_id", id)
+    .order("observed_at")
+    .limit(100);
+  if (error) throw new Error("Subscriptions unavailable");
+  return data ?? [];
+}
+export async function settings() {
+  const c = publicClient();
+  const defaults = {
+    plans: { monthly: 99, annual: 999 },
+    contact: { email: "", operator: "", address: "" },
+  };
+  if (!c) return defaults;
+  const { data } = await c
+    .from("site_settings")
+    .select("key,value")
+    .in("key", ["plans", "contact"]);
+  return {
+    ...defaults,
+    ...Object.fromEntries((data ?? []).map((r) => [r.key, r.value])),
+  } as typeof defaults;
+}

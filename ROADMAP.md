@@ -1,0 +1,48 @@
+# Website checklist
+
+## Implemented in the restored revision
+
+- [x] Next.js, TypeScript and Tailwind monorepo with shared contracts and calculator logic.
+- [x] Approved editorial homepage with responsive layouts, search, light/dark modes and explicit demo boundaries.
+- [x] Database-backed public news, IPOs, filings, economic calendar and market overview.
+- [x] Article detail pages, original source links, context, important numbers, sponsorship and correction displays.
+- [x] IPO details, document links, risk/strength fields, financial fields and subscription observation tables and charts.
+- [x] Calendar month/week/day, filters, linked dates, Google Calendar links and ICS reminder exports.
+- [x] All ten financial calculators with assumptions and validation.
+- [x] Supabase account flows, saved stories, company watchlists, tracked IPOs, preferences and self-deletion.
+- [x] Protected publishing forms, draft/review/publish/retract states, revisions, permissions and audit history.
+- [x] Operator contact settings, proposed Pro prices, monthly budget and expense recording.
+- [x] Editable social captions and scripts from published coverage, with manual copying.
+- [x] Protected collection endpoint, job leases, unique imports, bounded requests and exponential retries.
+- [x] Independent scheduled worker adapter with cron disabled until configuration.
+- [x] Metadata, source-safe JSON-LD, sitemap, robots and policy drafts.
+- [x] Environment template, database migration, SQL tests, unit tests, browser checks and CI.
+
+## Still pending configuration or further implementation
+
+- [ ] Hosted Supabase project, verified email delivery and Google OAuth.
+- [ ] Independently reviewed financial data rights and tested live feed adapters.
+- [ ] Real-time market histories and charts, full provider pagination and licensed exports.
+- [ ] Full local or hosted Supabase Auth integration tests and independent security review.
+- [ ] Push notification delivery, AI summarization with provider budgets, analytics and automated backup recovery.
+- [ ] Payment verification, subscription entitlements/restoration, AdSense, AdMob and revenue reconciliation.
+- [ ] Expo Android application, device testing and Play Store preparation.
+- [ ] Owner-reviewed production policies, publisher identity, contact details and legal requirements.
+- [ ] Production hosting, domain and approved launch.
+
+## Recovery and verification
+
+On 12 December 2026 the execution environment became available again with the old project directory absent. GitHub contained its initialization README. This revision was rebuilt from the saved brief and approved visual direction.
+
+Verification results will be recorded after the current checks finish. No live provider, payment, external deployment or hosted authentication has been claimed as verified.
+
+## Verified results · 12 December 2026
+
+- Lint and TypeScript checks passed.
+- All 11 unit tests passed.
+- All 14 Playwright browser tests passed across desktop and Pixel 7 viewports, covering search, themes, navigation, research pages, browser saves, calendar exports, calculator validation, filters and unconfigured account/scheduler behavior.
+- The migration and SQL access suite passed on real PostgreSQL 17 with Supabase authentication/role contract stubs. Tests cover publication visibility, immediate source revocation, personal-row isolation, administrator role protection, editor permissions, correction revisions, self-deletion and the GMP release gate.
+- The production build passed with FILING_DESK_DEMO=true. Ten public/account/admin routes returned expected content without sample financial records. Fictional article and IPO slugs and the development source-download route returned 404. The API stayed empty and uncached without configuration, and the unconfigured auth callback returned 503.
+- The homepage was checked at 320, 390, 820 and 1440 pixels with no horizontal page overflow or page errors.
+- Source files are saved in the workspace. The local source archive includes the full project, migration, tests and documentation and excludes credentials, dependencies and build output.
+- Hosted Supabase, Google OAuth, licensed feeds and external integrations remain unverified. Database contract tests do not exercise a live GoTrue service.

@@ -1,0 +1,312 @@
+export type Field = {
+  key: string;
+  name: string;
+  type:
+    | "text"
+    | "textarea"
+    | "url"
+    | "date"
+    | "datetime-local"
+    | "number"
+    | "select"
+    | "checkbox"
+    | "json";
+  required?: boolean;
+  options?: string[];
+};
+const field = (
+  key: string,
+  name: string,
+  type: Field["type"] = "text",
+  required = false,
+): Field => ({ key, name, type, required });
+const source = field("source_id", "Source ID", "text", true);
+export const resources: Record<
+  string,
+  { name: string; table: string; fields: Field[] }
+> = {
+  news: {
+    name: "Newsroom",
+    table: "articles",
+    fields: [
+      field("headline", "Headline", "text", true),
+      field("slug", "URL slug", "text", true),
+      field("summary", "Original summary", "textarea", true),
+      field("category", "Category key", "text", true),
+      source,
+      field("source_url", "Original announcement URL", "url", true),
+      field("dedupe_key", "Unique source reference", "text", true),
+      field("what_happened", "What happened", "textarea"),
+      field("why_it_matters", "Why it matters", "textarea"),
+      field("companies", "Companies (JSON array)", "json"),
+      field("sectors", "Sectors (JSON array)", "json"),
+      field(
+        "important_numbers",
+        "Important numbers (JSON array of label/value objects)",
+        "json",
+      ),
+      {
+        key: "status",
+        name: "Editorial status",
+        type: "select",
+        options: ["draft", "in_review", "published", "retracted"],
+      },
+      field("published_at", "Publication time (UTC)", "datetime-local"),
+      field("is_breaking", "Breaking news", "checkbox"),
+      field("is_sponsored", "Sponsored", "checkbox"),
+      field("sponsor_disclosure", "Sponsor disclosure"),
+      field("correction_note", "Correction or retraction note", "textarea"),
+    ],
+  },
+  ipos: {
+    name: "IPO management",
+    table: "ipos",
+    fields: [
+      field("company_name", "Company name", "text", true),
+      field("slug", "URL slug", "text", true),
+      source,
+      field("source_url", "Original source URL", "url", true),
+      {
+        key: "segment",
+        name: "Segment",
+        type: "select",
+        options: ["mainboard", "sme"],
+      },
+      {
+        key: "status",
+        name: "Issue status",
+        type: "select",
+        options: [
+          "upcoming",
+          "open",
+          "closed",
+          "allotment_awaited",
+          "listing_upcoming",
+          "listed",
+        ],
+      },
+      field("description", "Business overview", "textarea"),
+      field("exchange", "Exchange"),
+      field("open_date", "Opening date", "date"),
+      field("close_date", "Closing date", "date"),
+      field("allotment_date", "Allotment date", "date"),
+      field("listing_date", "Listing date", "date"),
+      ...[
+        "price_low",
+        "price_high",
+        "lot_size",
+        "issue_size_rupees",
+        "fresh_issue_rupees",
+        "offer_for_sale_rupees",
+      ].map((k) => field(k, k.replaceAll("_", " "), "number")),
+      field("promoters", "Promoters (JSON array)", "json"),
+      field("lead_managers", "Lead managers (JSON array)", "json"),
+      field("registrar", "Registrar"),
+      field("purpose", "Use of proceeds", "textarea"),
+      field("rhp_url", "RHP URL", "url"),
+      field("drhp_url", "DRHP URL", "url"),
+      field("official_allotment_url", "Official allotment URL", "url"),
+      field(
+        "financials",
+        "Financial history, ratios and peer comparison (JSON object)",
+        "json",
+      ),
+      field("strengths", "Strengths (JSON array)", "json"),
+      field("risks", "Risks (JSON array)", "json"),
+      field("verified_at", "Verified (UTC)", "datetime-local"),
+    ],
+  },
+  filings: {
+    name: "Corporate disclosures",
+    table: "filings",
+    fields: [
+      field("company_name", "Company name", "text", true),
+      field("symbol", "Exchange symbol"),
+      field("sector", "Sector"),
+      field("category", "Category key", "text", true),
+      field("title", "Title", "text", true),
+      field("summary", "Original summary", "textarea", true),
+      source,
+      field("document_url", "Original document URL", "url", true),
+      field("dedupe_key", "Unique source reference", "text", true),
+      field("announced_at", "Announced (UTC)", "datetime-local", true),
+      field("verified_at", "Verified (UTC)", "datetime-local"),
+    ],
+  },
+  calendar: {
+    name: "Calendar management",
+    table: "calendar_events",
+    fields: [
+      field("title", "Event title", "text", true),
+      field("category", "Category key", "text", true),
+      source,
+      field("source_url", "Source URL", "url", true),
+      field("source_event_key", "Unique source event reference", "text", true),
+      {
+        key: "region",
+        name: "Region",
+        type: "select",
+        options: ["india", "international"],
+      },
+      {
+        key: "importance",
+        name: "Importance",
+        type: "select",
+        options: ["low", "medium", "high"],
+      },
+      field("starts_at", "Starts (UTC)", "datetime-local", true),
+      field("ends_at", "Ends (UTC)", "datetime-local"),
+      field("previous_value", "Previous"),
+      field("consensus_value", "Consensus"),
+      field("actual_value", "Actual"),
+      field("verified_at", "Verified (UTC)", "datetime-local"),
+    ],
+  },
+  subscriptions: {
+    name: "Subscription observations",
+    table: "ipo_subscriptions",
+    fields: [
+      field("ipo_id", "IPO record ID", "text", true),
+      source,
+      field("source_url", "Original source URL", "url", true),
+      field("observed_at", "Observed (UTC)", "datetime-local", true),
+      field("verified_at", "Verified (UTC)", "datetime-local"),
+      ...["retail", "qib", "nii", "employee", "total"].map((k) =>
+        field(k + "_multiple", k + " multiple", "number"),
+      ),
+    ],
+  },
+  sources: {
+    name: "Source permissions",
+    table: "sources",
+    fields: [
+      field("name", "Source name", "text", true),
+      field("key", "Source key", "text", true),
+      field("homepage_url", "Homepage URL", "url", true),
+      {
+        key: "reliability",
+        name: "Reliability",
+        type: "select",
+        options: ["official", "licensed", "unverified"],
+      },
+      {
+        key: "authorization_status",
+        name: "Permission status",
+        type: "select",
+        options: ["pending", "approved", "denied"],
+      },
+      field(
+        "authorization_reference",
+        "Permission or licence reference",
+        "textarea",
+      ),
+      field("authorized_until", "Permission expiry (UTC)", "datetime-local"),
+      field(
+        "public_display_allowed",
+        "Commercial public display permitted",
+        "checkbox",
+      ),
+      field("is_enabled", "Source enabled", "checkbox"),
+    ],
+  },
+  jobs: {
+    name: "Scheduled data feeds",
+    table: "feed_jobs",
+    fields: [
+      source,
+      field("endpoint", "Authorized JSON feed URL", "url", true),
+      {
+        key: "kind",
+        name: "Feed type",
+        type: "select",
+        options: ["news", "ipos", "filings", "calendar", "subscriptions"],
+      },
+      field(
+        "interval_minutes",
+        "Refresh interval (2–1440 minutes)",
+        "number",
+        true,
+      ),
+      field("enabled", "Enable collection", "checkbox"),
+    ],
+  },
+};
+export function resource(name: string) {
+  return Object.hasOwn(resources, name) ? resources[name] : null;
+}
+export function parseRecord(type: string, form: FormData) {
+  const spec = resource(type);
+  if (!spec) throw new Error("Unknown resource.");
+  const record: Record<string, unknown> = {};
+  for (const f of spec.fields) {
+    const value = String(form.get(f.key) ?? "").trim();
+    if (f.required && !value) throw new Error(f.name + " is required.");
+    if (value.length > 100000) throw new Error("Input is too long.");
+    if (f.type === "checkbox") {
+      record[f.key] = form.get(f.key) === "on";
+      continue;
+    }
+    if (!value) {
+      if (f.type === "json") continue;
+      record[f.key] = null;
+      continue;
+    }
+    if (f.key === "source_id" || f.key === "ipo_id") {
+      if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(value))
+        throw new Error("Enter a valid record ID.");
+    }
+    if (f.type === "url") {
+      const u = new URL(value);
+      if (u.protocol !== "https:" || u.username || u.password)
+        throw new Error("Source URLs must use HTTPS without credentials.");
+    }
+    if (f.type === "select" && !f.options?.includes(value))
+      throw new Error("Choose a valid option.");
+    if (f.type === "number") {
+      if (!Number.isFinite(Number(value)) || Number(value) < 0)
+        throw new Error("Enter a valid non-negative number.");
+      record[f.key] = Number(value);
+      continue;
+    }
+    if (f.type === "datetime-local") {
+      const d = new Date(
+        /(?:Z|[+-]\d{2}:\d{2})$/.test(value) ? value : value + "Z",
+      );
+      if (!Number.isFinite(d.getTime())) throw new Error("Invalid UTC time.");
+      record[f.key] = d.toISOString();
+      continue;
+    }
+    if (f.type === "json") {
+      const parsed: unknown = JSON.parse(value);
+      if (
+        f.key === "financials"
+          ? parsed === null ||
+            typeof parsed !== "object" ||
+            Array.isArray(parsed)
+          : !Array.isArray(parsed)
+      )
+        throw new Error("Check the required JSON structure.");
+      if (Array.isArray(parsed)) {
+        if (f.key === "important_numbers") {
+          if (
+            !parsed.every(
+              (p) =>
+                p &&
+                typeof p === "object" &&
+                typeof p.label === "string" &&
+                typeof p.value === "string",
+            )
+          )
+            throw new Error("Important numbers need label and value strings.");
+        } else if (!parsed.every((p) => typeof p === "string"))
+          throw new Error("Use a JSON array of strings.");
+      }
+      record[f.key] = parsed;
+      continue;
+    }
+    record[f.key] = value;
+  }
+  if (type === "news" && record.status === "published" && !record.published_at)
+    record.published_at = new Date().toISOString();
+  return record;
+}

@@ -1,0 +1,29 @@
+import type { MetadataRoute } from "next";
+import { publicDesk } from "@/lib/data";
+import { siteOrigin } from "@/lib/config";
+export const dynamic = "force-dynamic";
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const origin = siteOrigin();
+  if (!origin || !origin.startsWith("https://")) return [];
+  const data = await publicDesk();
+  return [
+    ...[
+      "/",
+      "/news",
+      "/ipos",
+      "/filings",
+      "/calendar",
+      "/markets",
+      "/calculators",
+      "/premium",
+    ].map((p) => ({ url: new URL(p, origin).href })),
+    ...data.news.map((a) => ({
+      url: new URL("/news/" + a.slug, origin).href,
+      lastModified: a.updated_at,
+    })),
+    ...data.ipos.map((i) => ({
+      url: new URL("/ipos/" + i.slug, origin).href,
+      lastModified: i.verified_at,
+    })),
+  ];
+}

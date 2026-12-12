@@ -1,3 +1,4 @@
+import { snapshotEntries, snapshotHref } from "@/lib/ipo-snapshot";
 import { Suspense } from "react";
 import { Brand } from "@/components/header";
 import { isBeta } from "@/lib/config";
@@ -105,16 +106,11 @@ async function HomeContent() {
   const leadCalendar = !data.news.length && events.length > 0;
   // Dated editorial snapshot; not a live or licensed exchange feed.
   // Keep the fallback separate from public database records and detail routes.
-  const ipoSnapshot = [
-    { name: "Oravel Stays (OYO)", detail: "11–15 Dec · ₹12–13", state: "Open" },
-    { name: "Atomberg Technologies", detail: "11–15 Dec · ₹120–127", state: "Open" },
-    { name: "Social Worth Technologies", detail: "10–14 Dec · ₹170–179", state: "Open" },
-    { name: "Lalbaba Engineering", detail: "10–14 Dec · ₹400–422", state: "Open" },
-    { name: "Govindah Nutrition", detail: "11–15 Dec · ₹169–178", state: "Open" },
-    { name: "Veritas Finance", detail: "9–11 Dec · ₹333–351", state: "Closed" },
-    { name: "InCred Holdings", detail: "9–11 Dec · ₹123–130", state: "Closed" },
-    { name: "Svatantra Microfin", detail: "16–18 Dec · Scheduled", state: "Upcoming" },
-  ];
+  const ipoSnapshot = snapshotEntries.filter((entry, index) => index < 5 || index === 5 || index === 8 || index === 9).map(entry => ({
+    name: entry.company,
+    detail: entry.details[0] + " · " + entry.details[1],
+    state: entry.group.startsWith("Open") ? "Open" : entry.group.startsWith("Upcoming") ? "Upcoming" : entry.group.startsWith("Recently") ? "Closed" : "Listing",
+  }));
   const panels = [
     {
       title: "IPO Tracker",
@@ -136,7 +132,7 @@ async function HomeContent() {
         ),
       })) : ipoSnapshot.map((i) => ({
         key: i.name,
-        href: "/ipos",
+        href: snapshotHref(i.name),
         left: <Issuer name={i.name} />,
         title: i.name,
         sub: i.detail,
@@ -379,7 +375,7 @@ async function HomeContent() {
                 </div>
                 {p.href === "/ipos" && !data.ipos.length && (
                   <p className="notice">
-                    Editorial snapshot · 13 Dec 2026 IST. Not live data.
+                    Editorial reference · 13 Dec 2026 IST. Reported, not officially verified or live.
                     {" "}<Link href="/ipos">Sources and full IPO list →</Link>
                   </p>
                 )}

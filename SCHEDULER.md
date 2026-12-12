@@ -2,11 +2,15 @@
 
 ## Current status
 
-The existing Cloudflare account is connected. The Worker named filing-desk-scheduler passed a Wrangler dry run. Cloudflare refused deployment with error 10034 pending account email verification. The Railway staging service has an encrypted cron secret and a host allowlist. The worker has no deployed binding until upload succeeds. Database and web switches start off. The first job targets the Board's monetary policy RSS feed and is paused.
+Cloudflare has the scheduled-only Worker **filing-desk-scheduler** and the 15-minute cron expression `*/15 * * * *`. The account subdomain filing-desk-india.workers.dev is reserved. This Worker has no public or preview URL. The staging origin is `https://web-staging-0695b24d.up.railway.app`. The staging credential is a secret binding, shared only with the Railway server. The trigger, secret name, origin and disabled public routes were read back through the Cloudflare API.
 
-## Deployment procedure
+Collection is paused. The Worker exits before any network request while PAUSED is true. The independently executed handler returned paused from the protected Railway endpoint using the correct bearer token. An unsigned request returned HTTP 401. These checks do not establish a successful scheduled import. The web and database switches also remain off. The first job points to the Board's monetary policy feed. The server still needs the private Supabase credential and a reviewed source before collection.
 
-1. Verify the Cloudflare email under [My Profile](https://dash.cloudflare.com/profile). Use Workers Free. The Worker needs script and schedule management only. Do not upgrade the plan. Confirm actual quotas and outbound CPU use.
+## Activation and redeployment
+
+The staging upload is complete. Steps 1–4 describe verification or a future redeployment. Do not replace the configured origin with the blank template.
+
+1. Stay on Workers Free. The Worker needs script and schedule management only. Confirm actual quotas and outbound CPU use.
 2. Confirm the web service is healthy over HTTPS and that the production domain does not redirect this endpoint. Use the exact origin without a path or trailing slash for SITE_ORIGIN in apps/scheduler/wrangler.toml. Keep PAUSED set to the string true. Do not commit a credential or place a token in the URL.
 3. Set the web service's SUPABASE_SERVICE_ROLE_KEY through the host's encrypted Variables panel. Prefer the project-specific server secret key. It must never appear under a NEXT_PUBLIC name. The web server needs a random CRON_SECRET of at least 32 characters. Generate a distinct secret for each environment and set the exact same value on the matching Worker. Do not share production secrets with staging. Only the collector needs this server key for launch. Manual publishing uses the authenticated administrator.
 4. From apps/scheduler run the commands below. The final secret command prompts for the protected value. Set it in the Cloudflare dashboard instead if preferred.

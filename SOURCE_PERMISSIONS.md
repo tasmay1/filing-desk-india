@@ -13,6 +13,17 @@ Reviewed 12 December 2026. The database has eight candidate identities. All eigh
 | Federal Reserve Board | [Press RSS](https://www.federalreserve.gov/feeds/press_all.xml) returned XML. A local parser checked 20 entries without storing them. | [Board policy](https://www.federalreserve.gov/disclaimer.htm) generally permits distribution of Board public-domain material with citation. Screen joint releases, third-party material and trademarks separately. No permission inferred for AI services. |
 | Infosys investor relations | [Issuer newsroom](https://www.infosys.com/newsroom/press-releases.html) returned HTML | [Terms](https://www.infosys.com/terms-of-use.html) grant limited rights. Request written syndication and processing rights. Repeat for each issuer. |
 
+## Indian source checks on 12 December 2026
+
+The [RBI RSS guide](https://www.rbi.org.in/Scripts/Rss.aspx) identifies press releases as an RSS offering. The two references below were matched to the RBI pages by date, title and link. These are source leads for editorial review. Their RSS timestamps have no UTC offset and are preserved verbatim. The importer requires an unambiguous instant and rejected these entries. Neither was published, sent to Gemini or assigned an inferred time zone.
+
+| Official reference | Unmodified RSS pubDate | Evidence still needed |
+| --- | --- | --- |
+| [RBI release 2026-2027/1547](https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64025) | Mon, 23 Nov 2026 16:30:00 | Time zone and authorization for intended use |
+| [RBI release 2026-2027/1548](https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64026) | Mon, 23 Nov 2026 16:35:00 | Time zone and authorization for intended use |
+
+The [Bajaj Housing Finance offer-document page](https://www.bajajhousingfinance.in/offer-documents) presents access and distribution restrictions. No certification was made and no document behind that notice was accessed. Do not infer IPO data from generic investor relations pages. Obtain the applicable public prospectus and reuse rights before entering offer figures.
+
 ## Operating procedure
 
 1. An MFA-verified administrator opens Source permissions. Record the official URL, reliability, contract reference, approved use, expiry in UTC, and the provider minimum interval. Store contracts separately. Do not paste credentials or signed URLs into these fields.

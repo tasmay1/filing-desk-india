@@ -69,4 +69,12 @@ No live provider, payment, external deployment or hosted authentication is claim
 
 ## Phase 2 release candidate · 12 December 2026
 
-The current status is tracked in [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md). This supersedes the earlier restoration notes. The project now has a hosted Supabase database, mandatory admin MFA, a recovery flow, an authenticated staging mode, CI and manual deployment configuration, a disabled 15-minute Worker, RSS and Atom adapters, an optional quota-limited Gemini drafting workflow, operations controls, multi-lot IPO calculations and staging-only Razorpay integration. Production content, live delivery services, billing and a public release still require their respective verification and authorization.
+The current status is tracked in [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.md). This supersedes the earlier restoration notes. The project now has a hosted Supabase database, mandatory admin MFA, a recovery flow, an authenticated staging mode, CI and manual deployment configuration, a deployed 15-minute Worker with imports paused, RSS and Atom adapters, an optional quota-limited Gemini drafting workflow, operations controls, multi-lot IPO calculations and staging-only Razorpay integration. Production content, live delivery services, billing and a public release still require their respective verification and authorization.
+
+
+### Hosted staging verification
+
+- [x] Connected the private repository to Railway, deployed the approved design to [password-protected staging](https://web-staging-0695b24d.up.railway.app), and verified desktop and mobile access with hosted Supabase data.
+- [x] Verified Cloudflare trigger configuration and secret binding, external scheduler rejection without authorization and a paused response with valid authorization.
+- [x] Extended the deployment probe to check the data service, private route protection, HTTPS, content security policy, robots and sitemap. Production additionally requires real reviewed article and IPO pages in the sitemap.
+- [ ] Complete owner sign-in, verified sender delivery, source approvals, live job verification, approved content, publisher information and operational sign-off. Public launch is pending.

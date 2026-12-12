@@ -1,13 +1,8 @@
-import { canIndex, supabaseConfig } from "@/lib/config";
+import { deploymentReady } from "@/lib/config";
 export const dynamic = "force-dynamic";
 export async function GET() {
   const stage = process.env.DEPLOYMENT_STAGE || "local";
-  const ready =
-    stage === "local" ||
-    (stage === "staging" &&
-      !!supabaseConfig() &&
-      (process.env.STAGING_PASSWORD?.length ?? 0) >= 24) ||
-    canIndex();
+  const ready = deploymentReady();
   return Response.json(
     {
       status: ready ? "ok" : "unready",

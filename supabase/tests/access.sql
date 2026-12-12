@@ -1,5 +1,19 @@
 begin;
-insert into auth.users(id) values('11000000-0000-0000-0000-000000000001'),('11000000-0000-0000-0000-000000000002'),('11000000-0000-0000-0000-000000000003');
+set local role anon;
+do $$begin
+ if not public.registration_guard_active() then raise exception 'Missing registration guard';end if;
+end$$;
+reset role;
+do $$begin
+ begin
+   insert into auth.users(id,raw_user_meta_data)
+   values(gen_random_uuid(),'{"invited_at":"2020-01-01","role":"admin"}');
+   raise exception 'Public signup was accepted';
+ exception when insufficient_privilege then
+   if sqlerrm <> 'Public registration is closed' then raise;end if;
+ end;
+end$$;
+insert into auth.users(id,invited_at) values('11000000-0000-0000-0000-000000000001',now()),('11000000-0000-0000-0000-000000000002',now()),('11000000-0000-0000-0000-000000000003',now());
 insert into auth.sessions(id,user_id) values('15000000-0000-0000-0000-000000000001','11000000-0000-0000-0000-000000000001');
 insert into public.user_roles(user_id,role) values('11000000-0000-0000-0000-000000000001','admin');
 insert into public.sources(id,key,name,homepage_url,reliability,authorization_status,authorization_reference,public_display_allowed,is_enabled) values

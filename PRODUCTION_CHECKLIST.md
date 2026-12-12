@@ -1,14 +1,15 @@
 # Production checklist
 
-Updated 12 December 2026, India time. **Private staging is online. Public production is pending.** The source archive is available only through the owner's separate backup channel.
+Updated 12 December 2026, India time. **Public beta** is the current release mode. Full production approval is pending. [Open the website](https://web-staging-0695b24d.up.railway.app) and check the [active stage and revision](https://web-staging-0695b24d.up.railway.app/api/health).
 
-## Open the current deployment
+## Public beta
 
-1. Open [Railway web → Variables](https://railway.com/project/5aaf29f5-66bd-411c-be66-795284e11358/service/433234ed-c5f5-42cb-aa95-691cd394af67?environmentId=3463ef36-74de-4ea8-9ac2-6e33b2b52689) and reveal `STAGING_PASSWORD` privately. Use username **review** at [Filing Desk India staging](https://web-staging-0695b24d.up.railway.app).
-2. [Health](https://web-staging-0695b24d.up.railway.app/api/health) reported stage staging and application revision `a84678244836` at verification. The latest documentation and external checks can change independently of the deployed web application.
-3. Use [Owner actions](OWNER_ACTIONS.md) for exact callback URLs, credentials and approvals. Follow [Deployment and rollback](DEPLOYMENT.md) for the release procedure.
+- [x] Implemented the non-indexed public beta separately from the Basic-protected staging mode and approved production mode. The financial data permission checks are unchanged.
+- [x] Applied the sixth migration. Confirmed the live invitation-only guard, zero anonymous write grants, zero visible articles and two private drafts. The Supabase security advisor returned no findings.
+- [x] Checked the optimized beta build against hosted Supabase using 14 anonymous page checks, both Chromium widths, archive denial, noindex, private routes, scheduler security and registration restrictions. The local staging challenge and production isolation tests also passed.
+- [ ] Before full production release, complete the remaining checks below. [Beta runbook](PUBLIC_BETA.md) includes the actual hosted verification commands, access controls and rollback.
 
-## Verified on hosted staging
+## Earlier private staging verification
 
 - [x] Railway connected to the private main branch and reported SUCCESS after a build and a subsequent credential update. The external HTTPS address returned 401 without the review password. With that login, the home page and desk API returned 200. The API returned the available state with zero items across all five collections. The two private drafts did not appear.
 - [x] Verified matching revision, HSTS, CSP nonce, noindex, robots exclusion, an empty staging sitemap, anonymous admin redirect, ZIP denial and disabled billing. The public scheduler endpoint rejected an unsigned POST with 401. A sampled set of 81 service requests had zero 5xx responses. The deployment log sample had two npm configuration warnings and no detected raw staging credentials.
@@ -35,7 +36,7 @@ Updated 12 December 2026, India time. **Private staging is online. Public produc
 
 - [ ] Verify custom SMTP, real signup, confirmation, recovery, CAPTCHA, owner TOTP and deletion in a controlled hosted test. Configure optional Google sign-in if credentials are provided. Confirm HTTPS callback allowlists.
 - [ ] Verify the supplied editorial mailbox and obtain publisher identity, address, jurisdiction, grievance contacts, retention policy, approved policy text and applicable legal review. Supply reviewed Indian news and prospectus-backed IPO records. Validate publication rights for article pages and the public API. No automatic publication.
-- [ ] Set the server-only Supabase secret in Railway and verify provider permissions. Exercise a permitted feed through the protected endpoint, observe two scheduled executions, measure CPU, review failure alerts and check the emergency pause.
+- [ ] The server secret is configured. Verify provider permissions before enabling collection in a separately reviewed environment. Exercise a permitted feed through the protected endpoint, observe two scheduled executions, measure CPU, review failure alerts and check the emergency pause.
 - [ ] Confirm external backup and recovery of real managed Auth, storage and data, abuse controls, log redaction, cost alerts, production load, SEO schema checks and field Core Web Vitals including INP.
 - [ ] Approve release revision and create the production deployment. Verify an independent public browser before sharing its URL. Configure Search Console and submit the sitemap only then.
 - [ ] Optional after separate authorization, test Google AI Studio with permitted source content, Razorpay sandbox, licensed market data and monetization. No live AI, ads, payments, trading recommendations, GMP or unlicensed feeds were enabled.

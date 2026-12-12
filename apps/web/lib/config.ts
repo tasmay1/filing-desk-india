@@ -52,7 +52,51 @@ export function canIndex() {
     process.env.NODE_ENV === "production" &&
     process.env.DEPLOYMENT_STAGE === "production" &&
     process.env.RELEASE_APPROVED === "true" &&
+    process.env.SECURITY_REVIEWED === "true" &&
+    process.env.CONTENT_APPROVED === "true" &&
+    process.env.POLICIES_APPROVED === "true" &&
+    !!process.env.TURNSTILE_SITE_KEY &&
     !!siteOrigin() &&
     !!supabaseConfig()
+  );
+}
+
+export function isBeta() {
+  return process.env.DEPLOYMENT_STAGE === "beta";
+}
+
+export function registrationOpen() {
+  const stage = process.env.DEPLOYMENT_STAGE;
+  if (stage === "beta") return false;
+  if ((!stage || stage === "local") && process.env.NODE_ENV === "development")
+    return true;
+  return (
+    (stage === "staging" || canIndex()) &&
+    process.env.REGISTRATION_ENABLED === "true"
+  );
+}
+
+// Only explicit hosting modes can serve visitors. Indexing is a separate decision.
+export function deploymentReady() {
+  const stage = process.env.DEPLOYMENT_STAGE;
+  if (!stage) return process.env.NODE_ENV !== "production";
+  if (stage === "local") return !process.env.RAILWAY_ENVIRONMENT_ID;
+  if (stage === "production") return canIndex();
+  if (!siteOrigin() || !supabaseConfig()) return false;
+  if (stage === "staging")
+    return (process.env.STAGING_PASSWORD?.trim().length ?? 0) >= 24;
+  return (
+    isBeta() &&
+    process.env.RELEASE_APPROVED === "false" &&
+    !!process.env.TURNSTILE_SITE_KEY?.trim() &&
+    (process.env.CRON_SECRET?.trim().length ?? 0) >= 32 &&
+    process.env.REGISTRATION_ENABLED !== "true" &&
+    process.env.AUTH_GOOGLE_ENABLED !== "true" &&
+    process.env.FILING_DESK_DEMO !== "true" &&
+    process.env.COLLECTION_ENABLED !== "true" &&
+    process.env.AI_ENABLED !== "true" &&
+    process.env.IPO_SUBSCRIPTIONS_ENABLED !== "true" &&
+    process.env.RAZORPAY_TEST_ENABLED !== "true" &&
+    !process.env.SOURCE_ARCHIVE_PATH
   );
 }

@@ -1142,3 +1142,18 @@ button:focus-visible {
   background: var(--soft);
   border-radius: 6px;
 }
+
+/* The beta badge occupies the existing rule beside INDIA at every width. */
+.brand small.with-beta::after {
+  display: none;
+}
+.beta-label {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  font-weight: 700;
+  color: var(--teal);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--teal) 11%, transparent);
+}

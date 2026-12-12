@@ -4,7 +4,7 @@
 
 Cloudflare has the scheduled-only Worker **filing-desk-scheduler** and the 15-minute cron expression `*/15 * * * *`. The account subdomain filing-desk-india.workers.dev is reserved. This Worker has no public or preview URL. The staging origin is `https://web-staging-0695b24d.up.railway.app`. The staging credential is a secret binding, shared only with the Railway server. The trigger, secret name, origin and disabled public routes were read back through the Cloudflare API.
 
-Collection is paused. The Worker exits before any network request while PAUSED is true. The independently executed handler returned paused from the protected Railway endpoint using the correct bearer token. An unsigned request returned HTTP 401. These checks do not establish a successful scheduled import. The web and database switches also remain off. The first job points to the Board's monetary policy feed. The server still needs the private Supabase credential and a reviewed source before collection.
+Collection is paused. The Worker exits before any network request while PAUSED is true. The independently executed handler returned paused from the protected Railway endpoint using the correct bearer token. An unsigned request returned HTTP 401. These checks do not establish a successful scheduled import. The web and database switches also remain off. The first job points to the Board's monetary policy feed. The Railway server variable is present. A Cloudflare scheduled invocation completed while paused. The beta preflight requires collection to stay disabled. Only activate a reviewed source outside beta after permissions and credential testing.
 
 ## Activation and redeployment
 

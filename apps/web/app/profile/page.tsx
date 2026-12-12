@@ -5,7 +5,7 @@ import { Section } from "@/components/shell";
 import { headers } from "next/headers";
 import { AuthForm, SecurityForm } from "@/components/auth-form";
 import { account } from "@/lib/auth";
-import { siteOrigin } from "@/lib/config";
+import { registrationOpen, siteOrigin } from "@/lib/config";
 import { signOut } from "./actions";
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -87,10 +87,12 @@ export default async function Page({
                 </p>
               )}
               <AuthForm
+                allowRegistration={registrationOpen()}
                 siteKey={process.env.TURNSTILE_SITE_KEY}
                 nonce={(await headers()).get("x-nonce") ?? undefined}
                 ready={a.state === "anonymous"}
                 google={
+                  registrationOpen() &&
                   process.env.AUTH_GOOGLE_ENABLED === "true" &&
                   Boolean(siteOrigin())
                 }

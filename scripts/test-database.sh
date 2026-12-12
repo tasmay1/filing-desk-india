@@ -6,7 +6,7 @@ docker_local() {
   env -u DOCKER_HOST -u DOCKER_CONTEXT -u DOCKER_TLS -u DOCKER_TLS_VERIFY -u DOCKER_CERT_PATH docker --host=unix:///var/run/docker.sock "$@"
 }
 cleanup() {
-  docker_local rm -f "$container_name" >/dev/null 2>&1 || true
+  docker_local rm --volumes --force "$container_name" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 docker_local run -d --network none --name "$container_name" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine >/dev/null

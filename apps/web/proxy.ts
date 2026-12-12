@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { timingSafeEqual, randomBytes } from "node:crypto";
-import { supabaseConfig, canIndex } from "./lib/config";
+import { supabaseConfig, canIndex, deploymentReady } from "./lib/config";
 import { isIP } from "node:net";
 const buckets = new Map<string, { count: number; end: number }>();
 function limited(request: NextRequest, path: string) {
@@ -66,7 +66,7 @@ export async function proxy(request: NextRequest) {
       status: 401,
       headers: { ...restricted, "WWW-Authenticate": 'Basic realm="Staging"' },
     });
-  if (process.env.DEPLOYMENT_STAGE === "production" && !canIndex() && !health)
+  if (!health && !deploymentReady())
     return new NextResponse("Release pending", {
       status: 503,
       headers: restricted,

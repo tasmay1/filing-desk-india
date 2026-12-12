@@ -8,11 +8,13 @@ import {
   googleSignIn,
 } from "@/app/profile/actions";
 export function AuthForm({
+  allowRegistration,
   ready,
   google,
   siteKey,
   nonce,
 }: {
+  allowRegistration: boolean;
   ready: boolean;
   google: boolean;
   siteKey?: string;
@@ -34,7 +36,7 @@ export function AuthForm({
       <div className="pills" style={{ marginBottom: 22 }}>
         {[
           ["signin", "Sign in"],
-          ["signup", "Create account"],
+          ...(allowRegistration ? [["signup", "Create account"]] : []),
           ["recover", "Forgot password"],
         ].map(([v, n]) => (
           <button
@@ -47,6 +49,9 @@ export function AuthForm({
           </button>
         ))}
       </div>
+      {!allowRegistration && (
+        <p className="notice">Registration is closed. You can browse without an account.</p>
+      )}
       <form className="form" action={action}>
         <input type="hidden" name="mode" value={mode} />
         <label>

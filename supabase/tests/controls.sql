@@ -46,7 +46,7 @@ reset role;
 select 'PASS: lease fencing, retry ceiling, permission, monthly, daily and duplicate limits';
 rollback;
 begin;
-insert into auth.users(id) values('11000000-0000-0000-0000-000000000001'),('11000000-0000-0000-0000-000000000002');
+insert into auth.users(id,invited_at) values('11000000-0000-0000-0000-000000000001',now()),('11000000-0000-0000-0000-000000000002',now());
 set local role service_role;
 insert into public.test_subscriptions(provider_id,user_id,plan) values('sub_ABC','11000000-0000-0000-0000-000000000001','monthly');
 do $$begin

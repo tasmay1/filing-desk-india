@@ -78,3 +78,10 @@ The current status is tracked in [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.
 - [x] Verified Cloudflare trigger configuration and secret binding, external scheduler rejection without authorization and a paused response with valid authorization.
 - [x] Extended the deployment probe to check the data service, private route protection, HTTPS, content security policy, robots and sitemap. Production additionally requires real reviewed article and IPO pages in the sitemap.
 - [ ] Complete owner sign-in, verified sender delivery, source approvals, live job verification, approved content, publisher information and operational sign-off. Public launch is pending.
+
+## Public beta · 12 December 2026
+
+- [x] Password-free browsing on the existing Railway host, subtle badge, empty sitemap, noindex and anonymous deployment probes.
+- [x] Public signup blocked at the app and database. Existing user access and MFA controls remain in place.
+- [x] Tested the local production bundle against hosted Supabase. See [operator checks](PUBLIC_BETA.md) and [release checklist](PRODUCTION_CHECKLIST.md).
+- [ ] Sender verification, publisher and grievance information, approved content, source rights and operational review remain open for full production.

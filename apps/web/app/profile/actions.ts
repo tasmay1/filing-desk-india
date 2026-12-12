@@ -1,7 +1,7 @@
 "use server";
 import { redirect } from "next/navigation";
 import { authClient } from "@/lib/auth";
-import { siteOrigin } from "@/lib/config";
+import { registrationOpen, siteOrigin } from "@/lib/config";
 export type FormState = { ok: boolean; message: string };
 export async function authenticate(
   _state: FormState,
@@ -21,6 +21,8 @@ export async function authenticate(
       ok: false,
       message: "Enter a valid email and an 8–128 character password.",
     };
+  if (mode === "signup" && !registrationOpen())
+    return { ok: false, message: "Registration is closed." };
   const client = await authClient();
   if (!client) return { ok: false, message: "Account access is unavailable." };
   try {
@@ -93,7 +95,7 @@ export async function authenticate(
 export async function googleSignIn() {
   const client = await authClient(),
     origin = siteOrigin();
-  if (!client || !origin || process.env.AUTH_GOOGLE_ENABLED !== "true")
+  if (!registrationOpen() || !client || !origin || process.env.AUTH_GOOGLE_ENABLED !== "true")
     redirect("/profile?auth=unavailable");
   const { data, error } = await client.auth.signInWithOAuth({
     provider: "google",

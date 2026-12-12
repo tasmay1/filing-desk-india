@@ -4,9 +4,11 @@ import { setTimeout as delay } from "node:timers/promises";
 
 const { SITE_URL, STAGING_PASSWORD, EXPECT_STAGE, GITHUB_SHA } = process.env;
 assert.ok(/^https:\/\/[\w.-]+$/.test(SITE_URL), "Expected bare HTTPS origin");
-assert.ok(["staging", "production"].includes(EXPECT_STAGE));
+assert.ok(["staging", "beta", "production"].includes(EXPECT_STAGE));
 assert.ok(/^[a-f0-9]{40}$/.test(GITHUB_SHA), "Expected full reviewed revision");
 const staging = EXPECT_STAGE === "staging";
+const beta = EXPECT_STAGE === "beta";
+const privateIndex = staging || beta;
 if (staging) assert.ok(STAGING_PASSWORD?.length >= 24, "Missing staging login");
 
 function request(path, { auth = true, method = "GET" } = {}) {
@@ -45,7 +47,7 @@ if (staging) {
 }
 assert.equal((await request("/download")).status, 404, "Source ZIP exposed");
 const job = await request("/api/jobs/collect", { auth: false, method: "POST" });
-assert.ok([401, 503].includes(job.status), "Unexpected public scheduler response");
+assert.ok((beta ? [401] : [401, 503]).includes(job.status), "Unexpected public scheduler response");
 const admin = await request("/admin");
 assert.ok([303, 307].includes(admin.status), "Admin route accessible without sign-in");
 assert.match(admin.headers.get("x-robots-tag") ?? "", /noindex/);
@@ -62,15 +64,26 @@ assert.equal(home.status, 200);
 assert.match(home.headers.get("strict-transport-security") ?? "", /max-age=[1-9]/i);
 const nonce = home.headers.get("content-security-policy")?.match(/'nonce-([^']+)'/)?.[1];
 assert.ok(nonce && (await home.text()).includes('nonce="' + nonce + '"'), "Missing matching nonce");
-assert.equal((home.headers.get("x-robots-tag") ?? "").includes("noindex"), staging);
+assert.equal((home.headers.get("x-robots-tag") ?? "").includes("noindex"), privateIndex);
+if (beta) {
+  assert.ok(!home.headers.has("www-authenticate"));
+  const profile = await request("/profile");
+  assert.equal(profile.status, 200);
+  const html = await profile.text();
+  assert.ok(html.includes("Registration is closed") && !html.includes("Create account"));
+  assert.ok(html.includes('class="beta-label"'));
+  assert.ok(/<meta name="robots" content="noindex, nofollow"/.test(html));
+  assert.equal((await request("/account")).status, 307);
+  assert.equal((await request("/api/payments/webhook", { method: "POST" })).status, 404);
+}
 const robots = await request("/robots.txt", { auth: false });
 const sitemap = await request("/sitemap.xml");
 assert.equal(robots.status, 200);
 assert.equal(sitemap.status, 200);
 const rules = await robots.text(), xml = await sitemap.text();
-assert.equal(/^Disallow: \/\s*$/m.test(rules), staging, "Incorrect robots policy");
-if (staging) {
-  assert.ok(!xml.includes("<loc>"), "Staging leaked sitemap entries");
+assert.equal(/^Disallow: \/\s*$/m.test(rules), privateIndex, "Incorrect robots policy");
+if (privateIndex) {
+  assert.ok(!xml.includes("<loc>"), "Non-production sitemap leaked entries");
 } else {
   assert.ok(rules.includes("Sitemap: " + SITE_URL + "/sitemap.xml"));
   assert.ok(xml.includes("<loc>" + SITE_URL + "/</loc>"));

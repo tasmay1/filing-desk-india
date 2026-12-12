@@ -4,7 +4,7 @@ import { ArrowUpRight, ChevronRight, Info } from "lucide-react";
 import { istDate } from "@/lib/format";
 import { seriesFor } from "@/lib/markets";
 import { calculatorNames } from "@filing-desk/shared";
-import { siteOrigin } from "@/lib/config";
+import { isBeta, siteOrigin } from "@/lib/config";
 import { isDemo } from "@/lib/demo";
 import { desk } from "@/lib/data";
 import { Header, Brand } from "./header";
@@ -61,7 +61,7 @@ export async function Shell({
       <a className="skip" href="#main-content">
         Skip to content
       </a>
-      <Header active={active} entries={entries} />
+      <Header active={active} entries={entries} beta={isBeta()} />
       <main id="main-content">{children}</main>
       <footer className="footer">
         <div className="width">

@@ -19,7 +19,7 @@ const settings = await get("/auth/v1/settings");
 assert.equal(settings.status, 200);
 const s = await settings.json();
 console.log("Auth settings", {
-  signup: !s.disable_signup,
+  authProviderSignupSetting: !s.disable_signup,
   email: s.external.email,
   emailVerification: !s.mailer_autoconfirm,
   google: s.external.google,
@@ -28,10 +28,15 @@ console.log("Auth settings", {
 assert.ok(
   s.external.email &&
     !s.mailer_autoconfirm &&
-    !s.disable_signup &&
     !s.external.anonymous,
 );
 assert.ok([401, 403].includes((await get("/auth/v1/user")).status));
+if (process.env.EXPECT_STAGE === "beta") {
+  const guard = await get("/rest/v1/rpc/registration_guard_active");
+  assert.equal(guard.status, 200);
+  assert.equal(await guard.json(), true, "Missing database signup guard");
+  console.log("PASS database registration guard active");
+}
 for (const table of [
   "articles",
   "ipos",

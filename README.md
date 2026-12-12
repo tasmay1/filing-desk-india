@@ -2,7 +2,7 @@
 
 **Financial Markets. Simplified.**
 
-For the release candidate, start with [Production checklist](PRODUCTION_CHECKLIST.md), [Deployment](DEPLOYMENT.md), [Source permissions](SOURCE_PERMISSIONS.md) and [Market data](MARKET_DATA_PROVIDERS.md).
+For the current [public beta](PUBLIC_BETA.md), start with [Production checklist](PRODUCTION_CHECKLIST.md), [Deployment](DEPLOYMENT.md), [Source permissions](SOURCE_PERMISSIONS.md) and [Market data](MARKET_DATA_PROVIDERS.md).
 
 A responsive financial news and IPO research website with a shared Supabase backend, original editorial dashboard design, public research pages, financial calculators, account tools and a protected publishing workspace.
 

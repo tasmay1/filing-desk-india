@@ -126,6 +126,22 @@ try {
     .filter((n) => n.endsWith(".sql"))
     .sort())
     sql(readFileSync("supabase/migrations/" + file));
+  // Verify direct GoTrue signup is blocked before the disposable stack
+  // exercises the separate, registration-enabled lifecycle.
+  const blocked = await fetch("http://127.0.0.1:" + authPort + "/signup", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      email: "closed@example.invalid",
+      password,
+      data: { role: "admin", invited_at: new Date().toISOString() },
+    }),
+  });
+  assert.ok(!blocked.ok);
+  assert.equal(sql("select count(*) from auth.users"), "0");
+  assert.equal(sql("select public.registration_guard_active()"), "t");
+  console.log("PASS local direct signup denied");
+  sql("alter table auth.users disable trigger filing_invitation_only");
   sql(`insert into public.sources(key,name,homepage_url,reliability,authorization_status,authorization_reference,public_display_allowed,is_enabled)
  values('local','Local fixture','https://example.invalid','official','approved','isolated test',true,true);`);
   run(
@@ -334,7 +350,7 @@ try {
   gateway?.close();
   for (const name of ["api", "auth", "db"])
     try {
-      docker(["rm", "-f", prefix + "-" + name]);
+      docker(["rm", "--volumes", "--force", prefix + "-" + name]);
     } catch {}
   try {
     docker(["network", "rm", prefix]);

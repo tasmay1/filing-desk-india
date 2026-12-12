@@ -40,3 +40,65 @@ Next action is to normalize PR #1 at 1ff9c00, reconcile duplicate sources, impor
 - After a transient 502 during instance replacement, the fresh release probe passed HTTPS, revision, CSP, API, indexing, guard and hosted Auth checks. On 13 December at 01:38 IST, RBI ingestion succeeded and retained 10 unique links. OGD and BLS returned FEED_HTTP_ERROR from Railway on their first tick. Their initial manual imports remain intact. Both are next due on 14 December around 01:38 IST. The existing Board job last succeeded at 01:23 IST and was deferred by the three-lease concurrency cap.
 - Changed apps/web/lib/{feed,ingestion,bls.test}.ts for transparent daily client identification, bounded error codes and an automatic pause after two consecutive failures. The targeted feed suite, lint and type checks passed. No additional external requests were forced. A successful scheduled refresh for the two daily sources is still unverified.
 - Next action is to deploy the targeted collection fix, verify the public release and wait for owner confirmation and TOTP before any role change.
+
+## Current handoff · live beta verified 13 December 2026 IST
+
+**Phase:** owner verification and private editorial review. [Open the public beta](https://web-staging-0695b24d.up.railway.app/). Railway web, staging environment, deployment f7a11430-466c-42ae-92bf-5b81c58c72fd serves **6d729cbc792e42cc93ef5f829cd7a074c74d425d**. This documentation handoff does not change the running code.
+
+- [x] [GitHub regression run](https://github.com/tasmay1/filing-desk-india/actions/runs/49020718233) succeeded before promotion to beta. The final remote probe confirmed HTTPS, exact release, access controls, data API, CSP, noindex, Auth and database guard. Desktop and mobile checks and throttled measurements in checkpoint 4 used identical frontend code.
+- [x] Supabase final count is 22 drafts (8 original and 14 metadata shells), 7 original stories in review, 7 private IPOs, 25 private Indian and 2 private US schedule records, plus 12 private links. Anonymous totals are 30 pre-existing US dates, zero articles, IPOs, Indian dates, quotes or filings. No content was published this sprint.
+- [x] Trial bill and projection $0, $0.03 metered Railway resource use, $5 balance at last check. No purchases. The checks are alerts only.
+- [ ] **Exact next action:** owner accepts the invitation, sets a password and verifies TOTP. Independently match the confirmed UUID before the manual role grant. Do not grant from an email string or a pending invitation. Then review the CPI and wholesale price previews against the 14 December notices first.
+- [ ] Check Data.gov.in and BLS on the next daily tick. If paused, review the bounded error code with the operator. Do not attempt to evade a denial. Verify revised dates and filings manually until permission and compatible endpoints are available.
+- [ ] [Owner checklist](OWNER_ACTIONS.md) covers provider signup setting, email recovery, legal details, approvals and real offsite backup. Registration is blocked at application and database level. Live managed restoration, field performance, listing and allotment evidence, free exchange redistribution and production sign-off remain outstanding.
+
+### Changed paths since ea2f3e6
+
+```text
+.env.example
+BACKUP.md
+DEPLOYMENT.md
+EDITORIAL_IMPORT.md
+FUTURE_FEATURES.md
+MARKET_DATA_PROVIDERS.md
+OWNER_ACTIONS.md
+PRODUCTION_CHECKLIST.md
+PUBLIC_BETA.md
+ROADMAP.md
+SCHEDULER.md
+SOURCE_PERMISSIONS.md
+TASKS.md
+apps/web/app/admin/page.tsx
+apps/web/app/desk.css
+apps/web/app/layout.tsx
+apps/web/app/page.tsx
+apps/web/components/featured.tsx
+apps/web/lib/bls.test.ts
+apps/web/lib/bls.ts
+apps/web/lib/editor.ts
+apps/web/lib/feed.ts
+apps/web/lib/india.test.ts
+apps/web/lib/india.ts
+apps/web/lib/ingestion.ts
+apps/web/public/images/market-tower-compact.avif
+apps/web/public/images/mumbai-compact.avif
+apps/web/public/images/policy-compact.avif
+package.json
+scripts/archive-database.sh
+scripts/editorial-import.mjs
+scripts/editorial-import.test.mjs
+scripts/invite-owner.mjs
+scripts/invite-owner.test.mjs
+scripts/mobile-lab.mjs
+scripts/preflight.mjs
+scripts/test-backup.sh
+scripts/test-database.sh
+scripts/test-hosted.mjs
+scripts/test-integration.mjs
+supabase/migrations/20261212155003_india_editorial_intake.sql
+supabase/migrations/20261212195617_scheduled_windows.sql
+supabase/migrations/20261212200337_invitation_commit_guard.sql
+supabase/tests/access.sql
+supabase/tests/bootstrap.sql
+supabase/tests/controls.sql
+```

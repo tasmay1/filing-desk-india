@@ -52,18 +52,38 @@ const groups = [
   },
 ];
 
+const snapshotDetails: Record<string, [string, string, string, string]> = {
+  "Oravel Stays (OYO)": ["11–15 Dec","₹12–13","1,153","18 Dec"],
+  "Atomberg Technologies": ["11–15 Dec","₹120–127","118","18 Dec"],
+  "Social Worth Technologies (Fibe)": ["10–14 Dec","₹170–179","83","17 Dec"],
+  "Lalbaba Engineering": ["10–14 Dec","₹400–422","35","17 Dec"],
+  "Govindah Nutrition": ["11–15 Dec","₹169–178","800","18 Dec"],
+  "Svatantra Microfin": ["16–18 Dec","—","—","23 Dec"],
+  "Sillverton Industries": ["16–18 Dec","—","—","23 Dec"],
+  "APPL Containers": ["17–21 Dec","—","—","24 Dec"],
+  "Veritas Finance": ["9–11 Dec","₹333–351","42","16 Dec"],
+  "InCred Holdings": ["9–11 Dec","₹123–130","115","16 Dec"],
+  "Mehta Hitech Industries": ["8–10 Dec","₹225–240","60","15 Dec"],
+  "Gujarat Victory Forgings": ["7–9 Dec","₹142–152","98","14 Dec"],
+  "Aditya Creative Ornaments": ["9–11 Dec","₹101–106","1,200","16 Dec"],
+  "TMC Transformers (India)": ["4–8 Dec","₹611–642","23","11 Dec"],
+  "Travelstack Tech": ["4–8 Dec","₹166–175","85","11 Dec"],
+  "Integris Medtech": ["4–8 Dec","₹450–473","31","11 Dec"],
+  "Encube Ethicals": ["3–7 Dec","₹625–657","22","10 Dec"],
+};
+
 function OfficialDocumentDirectory() {
   return (
     <div className="stack">
       <section className="panel">
         <div className="panel-head">
-          <h2>IPO document directory</h2>
+          <h2>IPO editorial snapshot and document directory</h2>
         </div>
         <p className="notice">
-          Selected issues, checked on 13 December 2026 (IST). This is a dated
+          Selected issues cross-checked against public reporting on 13 December 2026 (IST). This is a dated
           reference list, not a live bidding feed. For the latest dates, price
           bands, application sizes and allotment information, consult the
-          current issuer documents and exchange announcements. Some links point
+          current issuer documents and exchange announcements. Upcoming price bands are omitted where reports conflict. Listing dates for unlisted issues are scheduled, not guaranteed. Some links point
           to earlier drafts; these do not establish final offer terms.
         </p>
         <p className="notice">
@@ -72,7 +92,9 @@ function OfficialDocumentDirectory() {
           </a>{" · "}
           <a href="https://groww.in/ipo" target="_blank" rel="noopener noreferrer">
             External IPO tracker ↗
-          </a>
+          </a>{" · "}
+          <a href="https://www.indmoney.com/ipo/mainboard" target="_blank" rel="noopener noreferrer">Mainboard cross-check ↗</a>{" · "}
+          <a href="https://www.ipomarket.in/ipo-calendar/december-2026" target="_blank" rel="noopener noreferrer">Offer dates and lot sizes ↗</a>
         </p>
       </section>
       {groups.map((group) => (
@@ -80,11 +102,12 @@ function OfficialDocumentDirectory() {
           <div className="panel-head"><h2>{group.label}</h2></div>
           <div className="table-scroll" tabIndex={0} role="region" aria-label={group.label}>
             <table className="table">
-              <thead><tr><th>Company</th><th>Official SEBI link</th></tr></thead>
+              <thead><tr><th>Company</th><th>Offer window (2026)</th><th>Price band (per share)</th><th>Shares per lot</th><th>Listing date (2026)</th><th>Official SEBI link</th></tr></thead>
               <tbody>
                 {group.entries.map(([company, path, type]) => (
                   <tr key={path}>
                     <td>{company}</td>
+                    {(snapshotDetails[company] ?? ["—", "—", "—", "—"]).map((value, index) => <td key={index}>{value}</td>)}
                     <td>
                       <a href={`https://www.sebi.gov.in/filings/public-issues/${path}`} target="_blank" rel="noopener noreferrer">
                         {type} ↗

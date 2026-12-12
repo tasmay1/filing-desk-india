@@ -63,3 +63,24 @@ export const snapshotHref = (company: string) => "/ipos/" + snapshotSlug(company
 export const snapshotEntries = groups.flatMap(group => group.entries.map(([company, path, type]) => ({
   company, path, type, group: group.label, slug: snapshotSlug(company), details: snapshotDetails[company] ?? ["—", "—", "—", "—"],
 })));
+
+const reportedExtras: Record<string, { allotment?: string; issueSize?: string }> = {
+  "Oravel Stays (OYO)": { allotment: "16 Dec", issueSize: "₹3,350 cr" },
+  "Atomberg Technologies": { allotment: "16 Dec", issueSize: "₹1,329.57 cr" },
+  "Social Worth Technologies (Fibe)": { allotment: "15 Dec", issueSize: "₹1,418.39 cr" },
+  "Lalbaba Engineering": { allotment: "15 Dec", issueSize: "₹967 cr" },
+  "Govindah Nutrition": { issueSize: "₹72 cr" },
+};
+export type SnapshotEntry = (typeof snapshotEntries)[number];
+export const snapshotSegment = (entry: SnapshotEntry) =>
+  ["Govindah Nutrition", "Aditya Creative Ornaments"].includes(entry.company) ? "SME" : "Mainboard";
+export const snapshotStatus = (entry: SnapshotEntry) =>
+  entry.group.startsWith("Open") ? "Open" : entry.group.startsWith("Upcoming") ? "Upcoming" : entry.group.startsWith("Recently") ? "Closed" : "Listed";
+export const snapshotExtra = (entry: SnapshotEntry) => reportedExtras[entry.company] ?? {};
+export function snapshotCost(entry: SnapshotEntry) {
+  const [ , band, shares ] = entry.details;
+  const prices = band.replaceAll(",", "").match(/\d+(?:\.\d+)?/g);
+  const lot = Number(shares.replaceAll(",", ""));
+  if (!prices || !Number.isFinite(lot) || lot <= 0) return "Not confirmed";
+  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(Number(prices.at(-1)) * lot);
+}

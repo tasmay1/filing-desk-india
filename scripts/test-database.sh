@@ -9,10 +9,16 @@ cleanup() {
   docker_local rm -f "$container_name" >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
-docker_local run -d --name "$container_name" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine >/dev/null
+docker_local run -d --network none --name "$container_name" -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine >/dev/null
+# During initdb the image starts a temporary server on the Unix socket.
+# Only the final server accepts TCP on the container's loopback interface.
 for attempt in {1..30}; do
-  if docker_local exec "$container_name" pg_isready -U postgres >/dev/null 2>&1; then
+  if docker_local exec "$container_name" pg_isready -h 127.0.0.1 -U postgres >/dev/null 2>&1; then
     break
+  fi
+  if (( attempt == 30 )); then
+    echo "Local PostgreSQL did not start within 30 seconds" >&2
+    exit 1
   fi
   sleep 1
 done

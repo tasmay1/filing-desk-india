@@ -43,3 +43,16 @@ test("one authenticated call and surfaced failures", async () => {
     /incomplete/,
   );
 });
+
+test("the Cloudflare runtime supports rejecting redirects and defaults to a private paused timer", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const config = await readFile(new URL("./wrangler.toml", import.meta.url), "utf8");
+  assert.match(config, /^compatibility_flags\s*=\s*\[.*"fetch_redirect_error".*\]/m);
+  assert.match(config, /^workers_dev\s*=\s*false$/m);
+  assert.match(config, /^preview_urls\s*=\s*false$/m);
+  assert.match(config, /^PAUSED\s*=\s*"true"$/m);
+  const minutes = config.match(/^crons = \["([\d,]+) \* \* \* \*"\]$/m)[1].split(",").map(Number);
+  assert.equal(minutes.length, 4);
+  minutes.forEach((n,i) => assert.equal((minutes[(i+1)%4]-n+60)%60,15));
+  await assert.rejects(trigger(env, () => new Response(null, { status: 302 })), /302/);
+});

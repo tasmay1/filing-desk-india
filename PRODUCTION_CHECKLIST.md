@@ -4,6 +4,11 @@ Updated 12 December 2026, India time. **Public beta** is the current release mod
 
 ## Research beta sprint
 
+- [x] Confirmed an authenticated scheduled Board RSS import at 20:53 IST with Cloudflare, Railway and Supabase. The 15-minute schedule is active. Fifteen private records remained deduplicated. All other news collection, AI and automatic publication remain off.
+
+- [x] Deployed [3505609](https://github.com/tasmay1/filing-desk-india/commit/35056094c18f1d0252d5cf20d313ea5be42f0173) to the existing Railway beta. [Website checks](https://github.com/tasmay1/filing-desk-india/actions/runs/48987579081) passed. External probes confirmed the revision, 16 public routes, account and archive restrictions, noindex, offline controls, working calendar reminders and 30 distinct sourced calendar entries.
+
+- [x] Verified 23 public tables with RLS enabled, 34 policies and no anonymous write grants. Security and health advisors reported no findings. Fifteen release drafts remained private during live URL checks.
 - [x] Applied the seventh additive migration, rehearsed a disposable database restore, verified registration guard and RLS, and recorded the [source scope](SOURCE_PERMISSIONS.md).
 - [x] Updated calculators, research, filing and news filters, preferences, PWA, social previews and private draft handling. See [sprint report](SPRINT.md).
 - [ ] Verify outbound mail, hosted invitation and recovery, first admin MFA and emergency recovery before considering registration.
@@ -28,7 +33,7 @@ Updated 12 December 2026, India time. **Public beta** is the current release mod
 - [x] The staging server rejected a missing CAPTCHA token. An empty callback returned the failure state. Hosted Supabase read-only Auth and REST tests passed again. The supplied editorial email was saved without inferring a publisher identity or grievance contact.
 - [x] Cloudflare accepted the scheduled-only Worker. Read back a 15-minute cron, secret binding, correct HTTPS origin, disabled public routes and PAUSED=true. The handler run independently against Railway authenticated and returned paused. No actual import is claimed.
 
-## Verified locally and in connected services
+## Earlier baseline verification · historical counts
 
 - [x] Audited the existing checkout at d4c2297. Preserved Git history and the original design. Confirmed a private GitHub repository and pushed the release branch. Added history scanning, CI and a manually gated deployment workflow. Both GitHub Actions push runs for the deployed revision a846782 passed. Results for later updates are available in the repository Actions tab.
 - [x] Supabase Free, existing Tokyo region, PostgreSQL 17.12. Verified no existing app tables, migrations or accounts before setup. Applied the two original migrations in order and three additional migrations. Version prefixes match hosted history.

@@ -6,7 +6,7 @@
 
 ## Set up authentication
 
-1. In [Supabase URL Configuration](https://supabase.com/dashboard/project/abqnflbykuoytalagqcu/auth/url-configuration) use the following Site URL for staging.
+1. In Supabase Authentication, disable **Allow new users to sign up**. Keep the invitation-only guard in place. In [Supabase URL Configuration](https://supabase.com/dashboard/project/abqnflbykuoytalagqcu/auth/url-configuration) use the following Site URL for staging.
 
    `https://web-staging-0695b24d.up.railway.app`
 
@@ -22,6 +22,6 @@
 ## Finish content and publishing setup
 
 - The supplied editorial email is saved in the hosted public contact setting. Confirm it receives corrections. Under Admin → Plans and costs enter the publisher's legal name, business address, grievance officer and grievance email. Confirm jurisdiction and data retention periods and review the policy text before release.
-- Review the two private Federal Reserve items in Admin → Newsroom → Draft. The RSS descriptions repeat the titles. Check the original releases, prepare original reporting, attribute sources, verify dates and complete editorial review. Review [Indian release links and source permissions](SOURCE_PERMISSIONS.md). Supply authorized prospectus-backed IPO evidence, including minimum lots, dates and registrar links. Approve each record independently. Do not publish imported headlines as finished reporting.
-- Railway has the server-only Supabase variable. Follow [Scheduler](SCHEDULER.md) for activation after rights review. The staging cron secret and Worker binding must stay private. Beta requires collection to remain off.
+- Review private Federal Reserve items in Admin → Newsroom → Draft. The RSS descriptions repeat the titles. Check the original releases, prepare original reporting, attribute sources, verify dates and complete editorial review. Review [Indian release links and source permissions](SOURCE_PERMISSIONS.md). Supply authorized prospectus-backed IPO evidence, including minimum lots, dates and registrar links. Approve each record independently. Do not publish imported headlines as finished reporting.
+- The [scheduler runbook](SCHEDULER.md) describes the beta exception for Board metadata and the emergency pause. Keep general collection and AI off. Never place the matching scheduler secrets in chat or source control.
 - Confirm a real backup and restoration drill, review the [remaining release checks](PRODUCTION_CHECKLIST.md) and approve the precise release revision only after review. Set up Search Console on the final production origin and submit its sitemap once public. Google sign-in, AI, licensed prices and billing are optional. Keep paid features and ads disabled unless separately approved.

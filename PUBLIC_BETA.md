@@ -46,7 +46,7 @@ EXPECT_STAGE=beta node --env-file=.env.hosted.local scripts/test-hosted.mjs
 node --env-file=.env.hosted.local scripts/test-beta.mjs
 node --env-file=.env.hosted.local scripts/test-staging.mjs
 export SITE_URL=https://web-staging-0695b24d.up.railway.app
-GITHUB_SHA=d83e9432e4dad18298692400be5e11e6c3f36928 EXPECT_STAGE=beta node scripts/probe.mjs
+GITHUB_SHA=35056094c18f1d0252d5cf20d313ea5be42f0173 EXPECT_STAGE=beta node scripts/probe.mjs
 BETA_URL="$SITE_URL" npm run test:beta
 ```
 

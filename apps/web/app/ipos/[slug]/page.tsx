@@ -1,4 +1,4 @@
-import { snapshotEntries } from "@/lib/ipo-snapshot";
+import { snapshotEntries, snapshotCost, snapshotExtra, snapshotSegment } from "@/lib/ipo-snapshot";
 import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import type { Metadata } from "next";
@@ -310,14 +310,17 @@ function Figure({ value, depth = 0 }: { value: unknown; depth?: number }) {
 
 function SnapshotDetail({ entry }: { entry: (typeof snapshotEntries)[number] }) {
   const [window, price, shares, listing] = entry.details;
+  const extra = snapshotExtra(entry);
   const facts = [
     ["Status in dated reference", entry.group],
+    ["Segment", snapshotSegment(entry)],
     ["Offer window (2026)", window],
     ["Reported price band per share", price],
     ["Reported shares per lot", shares],
     ["Scheduled / reported listing date (2026)", listing],
-    ["Allotment date", "Check current official notice"],
-    ["Issue size", "Not yet verified"],
+    ["One lot at upper price", snapshotCost(entry)],
+    ["Reported allotment date", extra.allotment ?? "Check current official notice"],
+    ["Reported issue size", extra.issueSize ?? "Not yet verified"],
     ["Subscription", "Not yet verified"],
     ["GMP", "Not published"],
   ];
@@ -341,6 +344,23 @@ function SnapshotDetail({ entry }: { entry: (typeof snapshotEntries)[number] }) 
           <p><a className="link" href="https://www.ipomarket.in/ipo-calendar/december-2026" target="_blank" rel="noopener noreferrer">December 2026 IPO calendar ↗</a></p>
         </section>
       </div>
+      <section className="panel pad" style={{ marginTop: 24 }}>
+        <h2>IPO timeline</h2>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(130px,1fr))",gap:12}}>
+          {[["Bidding window",window],["Allotment",extra.allotment ?? "Not confirmed"],["Listing",listing]].map(([step,value]) => <div key={step} className="panel pad"><small>{step}</small><p><strong>{value === "—" ? "Not confirmed" : value}</strong></p></div>)}
+        </div>
+      </section>
+      <section className="panel pad" style={{ marginTop: 24 }}>
+        <h2>Subscription status</h2>
+        <dl className="facts">
+          {["QIB", "NII", snapshotSegment(entry) === "SME" ? "Individual" : "Retail", "Total"].map(category => <div key={category}><dt>{category}</dt><dd>Not available</dd></div>)}
+        </dl>
+        <p className="note">No authorized verified subscription data currently available.</p>
+        <div className="actions">
+          <a href="https://www.nseindia.com/market-data/issue-information" target="_blank" rel="noopener noreferrer">Exchange issue information ↗</a>
+          <a href="https://www.bseindia.com/investors/appli_check.aspx" target="_blank" rel="noopener noreferrer">Check BSE application status ↗</a>
+        </div>
+      </section>
       <section className="panel pad" style={{ marginTop: 24 }}>
         <h2>Company research and financials</h2>
         <p>Business overview, revenue, profit, issue proceeds and company-specific risks will appear when independently verified and cleared for publication. Consult the linked prospectus in the meantime.</p>

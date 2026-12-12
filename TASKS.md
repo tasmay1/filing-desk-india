@@ -112,3 +112,21 @@ supabase/tests/access.sql
 supabase/tests/bootstrap.sql
 supabase/tests/controls.sql
 ```
+
+## 13 December · public branding
+
+Removed the visible deployment badge from the header, loading shell and offline cache. Updated the accessible name, app metadata, policy wording, offline cache version and release assertions. Internal stage, registration, authentication and indexing gates remain independent of the public identity. Next up are company links, scoped widget placement and release verification.
+
+## 13 December · market and company placement
+
+Added public company routes built from the anonymous desk, metadata, gated sitemap entries and search links. Scoped TradingView panels use the existing isolated loader. The public stage rejects every embed. No permission, quote or freshness was inferred from a reachable symbol page. Technical signals remain locked. Next action is isolated integration and browser checks.
+
+## 13 December · launch candidate tested
+
+- Website build, lint, types and 52 unit tests passed. The hosted-data loopback browser suite passed at 390 and 1440 pixels, including branding, offline fallback, draft denials, private routes, robots and the empty gated sitemap. The staging challenge and offline lazy frame creation passed with no layout overflow. A simulated vendor script timed out. Live TradingView rendering and price freshness remain unverified and blocked. See SOURCE_PERMISSIONS.md for the individual instrument checks.
+- Company pages use only records from publicDesk. MTNL is linked from approved news. No change to the IPO tracker design, no release of the private offers, no new source permissions or financial records. Added a link to company coverage from approved IPO and filing details.
+- Changed public branding, offline assets, scoped widget components, company routes and metadata, search and sitemap, tests, and release documentation. Next action is to deploy after GitHub validation, then probe the live pages and confirm the release ID.
+
+## 13 December · main reconciliation
+
+Retained the parallel IPO commits and the SEBI notice. Public listings, homepage and detail metadata now exclude unverified snapshots even when there are no approved issues. Local review of the snapshot dashboard also requires development demo mode and IPO_SNAPSHOT_REVIEW=true. Added a regression check for a direct snapshot URL. No IPOji work was requested for this release.

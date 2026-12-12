@@ -22,7 +22,7 @@ const policies: Record<string, { title: string; paragraphs: string[] }> = {
   privacy: {
     title: "Privacy notice",
     paragraphs: [
-      "Filing Desk India uses browser storage to remember the selected theme and cache the offline notice and app icons. Research queries are processed on your device. The feedback form prepares an email for you to review and send. The labelled development preview can also store saved stories, IPOs and companies in the current browser.",
+      "Filing Desk India uses browser storage to remember the selected theme and cache the offline notice and app icons. Research queries are processed on your device. The feedback form prepares an email for you to review and send. When you save stories, IPOs or companies on this device, those selections are stored in your browser.",
       "When Supabase account services are configured, account data includes your email, profile preferences, saved stories, tracked IPOs and watchlist symbols. Sign-in uses session cookies. A configured Google sign-in option redirects you to Google.",
       "You can permanently delete your account and associated profile, saved items and watchlists through Account settings. An account remains active until deletion. Residual copies in backups are subject to the publisher’s approved retention schedule.",
       "We use account data to sign you in, synchronize saved items and prevent abuse. Supabase processes account and database information. Optional sign-in, email delivery and security providers process the data required for those functions. We do not run advertising or audience tracking. Use the publisher contact below for access or correction requests.",

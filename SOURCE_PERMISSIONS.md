@@ -73,3 +73,30 @@ The [Bajaj Housing Finance offer-document page](https://www.bajajhousingfinance.
 | NSE:RELIANCE | 200 | Excluded, widget availability unconfirmed |
 
 Only HTTP accessibility was checked for symbol pages and the ten official embed scripts. No data extraction or redistribution. Each combination still needs provider confirmation and visual inspection, including third-party cookies, timing labels and attribution. Only after written permission, use a protected staging instance with TRADINGVIEW_APPROVED=true and separate comma-separated TRADINGVIEW_WIDGETS and TRADINGVIEW_SYMBOLS allowlists. Market-wide widgets including global groups, the US heatmap, screener, news and events need approval for everything they expose. The public beta and production reject all embeds. No recommendation widget is registered.
+
+## 13 December 2026 · launch widget checks
+
+No commercial agreement was supplied. Public rendering stays off for all symbols and widgets. No TradingView API or exchange price feed is accessed. The checks below used the previous symbol inventory for the first three entries and one public page header request per new candidate. HTTP availability does not validate embeddability, a quote, its age or a data licence.
+
+| Instrument | Candidate identifier | Public page | Widget availability and timing |
+| --- | --- | --- | --- |
+| Nifty 50 | NSE:NIFTY | 200 | Unconfirmed, disabled |
+| Bank Nifty | NSE:BANKNIFTY | 200 | Unconfirmed, disabled |
+| Sensex | BSE:SENSEX | 200 | Venue listed as EOD. Symbol and freshness unconfirmed, disabled |
+| GIFT Nifty continuous futures | NSEIX:NIFTY1! | 200 | Unconfirmed, disabled |
+| S&P 500 | SP:SPX | Redirect | Unconfirmed, disabled |
+| Nasdaq 100 | NASDAQ:NDX | 200 | Unconfirmed, disabled |
+| Dow Jones Industrial Average | DJ:DJI | 200 | Unconfirmed, disabled |
+| USD/INR | FX_IDC:USDINR | Redirect | Unconfirmed, disabled |
+| Gold | TVC:GOLD | Redirect | Unconfirmed, disabled |
+| Silver | TVC:SILVER | Redirect | Unconfirmed, disabled |
+| WTI crude oil continuous futures | NYMEX:CL1! | 200 | Unconfirmed, disabled |
+| Bitcoin / USD | BITSTAMP:BTCUSD | Redirect | Unconfirmed, disabled |
+| Ethereum / USD | BITSTAMP:ETHUSD | Redirect | Unconfirmed, disabled |
+| MTNL | BSE:MTNL | 200 | BSE EOD only. Symbol and freshness unconfirmed, disabled |
+
+Official script URLs for forex cross rates, crypto heatmap and technical analysis responded with HTTP 200. The technical ratings widget remains blocked by the recommendations restriction. Do not enable it through a generic permission switch.
+
+Protected tests use the existing staging-only widget and symbol gates. TRADINGVIEW_VERIFIED_TIMINGS accepts explicitly reviewed, comma-separated identifier=timing entries with real_time, delayed or end_of_day. Broad collections need their own timing entry under the widget name and full coverage approval. Leave mixed, unsupported or undocumented sets disabled. BSE remains EOD. The ticker, market overview and market quotes use only allowed instruments. There is no implicit symbol substitution. The sector heatmap scope is the S&P 500, the screener scope is India. No company chart appears without an exact issuer match.
+
+An isolated script simulation timed out. The offline frame test verified placement, user activation, nonce, sandbox, mobile sizing, attribution and close behavior. Vendor rendering and timing remain unverified. Before any public integration, obtain the agreement, verify each symbol and timestamp against the licensed venue inside an authorized widget, and review the public stage and CSP changes separately.

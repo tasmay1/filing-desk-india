@@ -32,7 +32,7 @@ const tools = [
   ["Calculators", "/calculators"],
   ["Profile", "/profile"],
 ];
-export function Brand({ beta = false }: { beta?: boolean }) {
+export function Brand() {
   return (
     <Link href="/" className="brand" aria-label="Filing Desk India home">
       <span className="brand-symbol">
@@ -46,27 +46,15 @@ export function Brand({ beta = false }: { beta?: boolean }) {
       </span>
       <span>
         <strong>Filing Desk</strong>
-        <small className={beta ? "with-beta" : undefined}>
-          INDIA
-          {beta && (
-            <span
-              className="beta-label"
-              title="Filing Desk India is under active development"
-            >
-              Beta
-            </span>
-          )}
-        </small>
+        <small>INDIA</small>
       </span>
     </Link>
   );
 }
 export function Header({
-  beta,
   active,
   entries,
 }: {
-  beta: boolean;
   active: string;
   entries: { title: string; href: string; type: string }[];
 }) {
@@ -137,7 +125,7 @@ export function Header({
     <>
       <header className="site-header">
         <div className="width header-inner">
-          <Brand beta={beta} />
+          <Brand />
           <nav className="desktop-nav" aria-label="Main navigation">
             {navigation.map(([name, path]) => (
               <Link

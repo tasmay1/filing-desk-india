@@ -26,6 +26,7 @@ const GeistMono = localFont({
 const origin = siteOrigin();
 export const viewport = { themeColor: "#0c2037" };
 export const metadata: Metadata = {
+  applicationName: "Filing Desk India",
   icons: { apple: "/desk-192.png" },
   metadataBase: origin ? new URL(origin) : undefined,
   title: { default: "Filing Desk India", template: "%s | Filing Desk India" },

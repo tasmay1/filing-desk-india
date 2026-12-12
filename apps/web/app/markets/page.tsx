@@ -1,5 +1,4 @@
-import { MarketEmbed } from "@/components/market-embed";
-import { widgetPermission } from "@/lib/widgets";
+import { TradingPanel } from "@/components/trading-panel";
 import { Section, DataState, Empty } from "@/components/shell";
 import { Markets } from "@/components/markets";
 import { desk } from "@/lib/data";
@@ -14,12 +13,6 @@ export default async function Page({
 }: {
   searchParams: Promise<{ symbol?: string }>;
 }) {
-  const approved = widgetPermission(
-    process.env.DEPLOYMENT_STAGE,
-    process.env.TRADINGVIEW_APPROVED,
-    process.env.TRADINGVIEW_WIDGETS,
-    process.env.TRADINGVIEW_SYMBOLS,
-  );
   const data = await desk(),
     series = seriesFor(data.quotes),
     { symbol } = await searchParams;
@@ -30,6 +23,7 @@ export default async function Page({
       description="Explore price movements across indices, commodities, currencies and crypto. All times are in IST."
     >
       <DataState state={data.state} />
+      <TradingPanel placement="markets" />
       {series.length ? (
         <Markets
           key={symbol}
@@ -41,13 +35,13 @@ export default async function Page({
         <section className="panel">
           <Empty title="Market data unavailable">
             <p>
-              No authorized observations are currently available for public
-              display.
+              Prices will appear here when verified market data is available.
+              Each quote will show its time and whether it is real-time, delayed
+              or end of day.
             </p>
           </Empty>
         </section>
       )}
-      {approved && <MarketEmbed {...approved} />}
     </Section>
   );
 }

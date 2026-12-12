@@ -1,48 +1,74 @@
 "use client";
-import { useState } from "react";
-import { embed, widgetNames, type WidgetName } from "@/lib/widgets";
+import { useState, useEffect } from "react";
+import {
+  collections,
+  embed,
+  widgetNames,
+  type WidgetName,
+  type Panel,
+  type Placement,
+} from "@/lib/widgets";
+
 export function MarketEmbed({
   names,
   symbols,
-}: {
-  names: WidgetName[];
-  symbols: string[];
-}) {
+  timing,
+  placement,
+}: Panel & { placement: Placement }) {
   const [name, choose] = useState(names[0]),
     [symbol, select] = useState(symbols[0]),
-    [doc, load] = useState("");
+    [nonce, load] = useState(""),
+    [dark, setDark] = useState(false);
+  const grouped = ["ticker-tape", "market-quotes", "market-overview"].includes(
+    name,
+  );
+  const single = !grouped && !collections.has(name);
+  const compact = placement === "ticker" || placement === "compact";
+  useEffect(() => {
+    if (!nonce) return;
+    const observer = new MutationObserver(() =>
+      setDark(document.documentElement.dataset.theme === "dark"),
+    );
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    return () => observer.disconnect();
+  }, [nonce]);
+  const labels = collections.has(name)
+    ? timing[name]
+    : single
+      ? timing[symbol]
+      : Array.from(new Set(symbols.map((s) => timing[s]))).length === 1
+        ? timing[symbol]
+        : symbols.map((s) => s + " · " + timing[s]).join(" / ");
   return (
-    <section className="panel pad market-embed">
-      <h2>TradingView</h2>
-      <p>
-        Loading this panel connects to TradingView. BSE coverage is end of day.
-        Other venues may be delayed or real time as labelled by the provider.
-        Check the exchange and timestamp before using a quote.
-      </p>
+    <section
+      className={"panel pad market-embed tv-" + placement}
+      aria-label={widgetNames[name]}
+    >
+      <h2>{widgetNames[name]}</h2>
+      <p className="note">TradingView · {labels}</p>
       <div className="examples">
-        <select
-          aria-label="Widget"
-          value={name}
-          onChange={(e) => {
-            choose(e.target.value as WidgetName);
-            load("");
-          }}
-        >
-          {names.map((n) => (
-            <option key={n} value={n}>
-              {widgetNames[n]}
-            </option>
-          ))}
-        </select>
-        {![
-          "events",
-          "timeline",
-          "market-quotes",
-          "screener",
-          "stock-heatmap",
-        ].includes(name) && (
+        {names.length > 1 && (
           <select
-            aria-label="BSE symbol"
+            aria-label="Widget"
+            value={name}
+            onChange={(e) => {
+              choose(e.target.value as WidgetName);
+              load("");
+            }}
+          >
+            {names.map((n) => (
+              <option key={n} value={n}>
+                {widgetNames[n]}
+              </option>
+            ))}
+          </select>
+        )}
+        {single && (
+          <select
+            aria-label="Instrument"
             value={symbol}
             onChange={(e) => {
               select(e.target.value);
@@ -55,42 +81,50 @@ export function MarketEmbed({
           </select>
         )}
         <button
+          type="button"
           onClick={() => {
-            const nonce =
+            if (nonce) {
+              load("");
+              return;
+            }
+            const token =
               document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce;
-            if (nonce)
-              load(
-                embed(
-                  name,
-                  symbol,
-                  document.documentElement.dataset.theme === "dark",
-                  nonce,
-                ),
-              );
+            if (token) {
+              setDark(document.documentElement.dataset.theme === "dark");
+              load(token);
+            }
           }}
         >
-          Load widget
+          {nonce ? "Close widget" : "Load from TradingView"}
         </button>
       </div>
-      {doc && (
+      {nonce && (
         <iframe
           title={widgetNames[name]}
           loading="lazy"
           width="100%"
-          height={name === "ticker-tape" ? 130 : 550}
+          height={name === "ticker-tape" ? 130 : compact ? 360 : 550}
           sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
           referrerPolicy="no-referrer"
-          srcDoc={doc}
+          srcDoc={embed(
+            name,
+            symbol,
+            dark,
+            nonce,
+            grouped ? symbols : [symbol],
+          )}
         />
       )}
-      <a
-        className="link"
-        rel="noopener noreferrer"
-        target="_blank"
-        href="https://www.tradingview.com/"
-      >
-        Widget unavailable? Visit TradingView ↗
-      </a>
+      {nonce && (
+        <a
+          className="link"
+          rel="noopener noreferrer"
+          target="_blank"
+          href="https://www.tradingview.com/"
+        >
+          Open TradingView ↗
+        </a>
+      )}
     </section>
   );
 }

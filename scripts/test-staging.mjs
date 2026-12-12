@@ -1,3 +1,4 @@
+import {checkWidgetLoader} from "./check-widget-loader.mjs"
 // Local production bundle + read-only hosted Supabase queries. Only a publishable key is required.
 import assert from 'node:assert/strict'
 import {spawn,execFileSync} from 'node:child_process'
@@ -7,6 +8,7 @@ import {setTimeout as sleep} from 'node:timers/promises'
 import {chromium} from '@playwright/test'
 const password=randomBytes(32).toString('hex'),origin='http://127.0.0.1:3218'
 const env={...process.env,PORT:'3218',NEXT_PUBLIC_SITE_URL:'https://staging.example.invalid',DEPLOYMENT_STAGE:'staging',STAGING_PASSWORD:password,RELEASE_APPROVED:'false',COLLECTION_ENABLED:'false',FILING_DESK_DEMO:'false',SOURCE_ARCHIVE_PATH:'',AI_ENABLED:'false',SUPABASE_SERVICE_ROLE_KEY:'',RAZORPAY_TEST_ENABLED:'false'}
+Object.assign(env,{TRADINGVIEW_APPROVED:'true',TRADINGVIEW_WIDGETS:'ticker-tape,market-overview,market-quotes,advanced-chart,financials,technical-analysis',TRADINGVIEW_SYMBOLS:'BSE:SENSEX,BSE:MTNL'})
 execFileSync(process.execPath,['scripts/preflight.mjs'],{env,stdio:'inherit'})
 const server=spawn(process.execPath,[resolve('node_modules/next/dist/bin/next'),'start','-H','127.0.0.1'],{cwd:'apps/web',env,stdio:'inherit'})
 let browser
@@ -40,6 +42,7 @@ try{
  console.log('Local sample',width,stats)
  assert.equal(stats.overflow,false)
  assert.deepEqual(stats.violations,[])
+ if(width===390 && data.news.some(a=>a.companies.includes("MTNL")))await checkWidgetLoader(page,origin)
  await page.goto(origin+'/profile')
  await page.getByRole('button',{name:'Forgot password'}).click()
  await page.getByRole('button',{name:'Send recovery link'}).waitFor()

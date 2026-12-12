@@ -1,3 +1,4 @@
+import { companies, companyPath } from "@/lib/companies";
 import { Install } from "./install";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -22,6 +23,11 @@ export async function Shell({
       title,
       href: "/calculators?tool=" + key,
       type: "Calculator",
+    })),
+    ...Array.from(companies(data).values(), (title) => ({
+      title,
+      href: companyPath(title),
+      type: "Company",
     })),
     ...data.news.map((a) => ({
       title: a.headline,
@@ -62,7 +68,7 @@ export async function Shell({
       <a className="skip" href="#main-content">
         Skip to content
       </a>
-      <Header active={active} entries={entries} beta={isBeta()} />
+      <Header active={active} entries={entries} />
       <main id="main-content">{children}</main>
       <footer className="footer">
         <div className="width">

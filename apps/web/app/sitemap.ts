@@ -1,3 +1,4 @@
+import { companies, companyPath } from "@/lib/companies";
 import type { MetadataRoute } from "next";
 import { publicDesk } from "@/lib/data";
 import { canIndex, siteOrigin } from "@/lib/config";
@@ -18,6 +19,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/research",
       "/premium",
     ].map((p) => ({ url: new URL(p, origin).href })),
+    ...Array.from(companies(data).values(), (name) => ({
+      url: new URL(companyPath(name), origin).href,
+    })),
     ...data.news.map((a) => ({
       url: new URL("/news/" + a.slug, origin).href,
       lastModified: a.updated_at,

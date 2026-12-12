@@ -137,3 +137,35 @@
   border-top: 1px solid var(--line);
   font-size: 0.88rem;
 }
+
+.market-embed {
+  min-width: 0;
+  max-width: 100%;
+}
+.market-embed iframe {
+  display: block;
+  border: 0;
+  margin-block: 12px;
+}
+.market-embed .examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.market-embed select { max-width: 100%; }
+.tv-ticker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.tv-ticker :is(h2, .examples, .note) { margin: 0; }
+.tv-ticker h2 { font-size: 1rem; }
+.lead-feature { display: contents; }
+.lead-feature:has(.tv-compact) {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}

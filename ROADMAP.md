@@ -96,3 +96,7 @@ The current status is tracked in [PRODUCTION_CHECKLIST.md](PRODUCTION_CHECKLIST.
 ## 13 December 2026 · India coverage
 
 See [TASKS.md](TASKS.md) for current counts, release evidence and blockers. Private India discovery, editorial records, mobile delivery changes and encrypted restore testing are implemented. [Deferred features](FUTURE_FEATURES.md) remain outside the beta.
+
+## Public identity and market coverage
+
+Filing Desk India branding is independent of the internal release environment. Company pages resolve from approved records only. TradingView panels remain off publicly pending commercial terms, instrument and timing verification. See [release status](TASKS.md) and the [symbol inventory](SOURCE_PERMISSIONS.md).

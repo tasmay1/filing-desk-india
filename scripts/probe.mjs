@@ -71,7 +71,7 @@ if (beta) {
   assert.equal(profile.status, 200);
   const html = await profile.text();
   assert.ok(html.includes("Registration is closed") && !html.includes("Create account"));
-  assert.ok(html.includes('class="beta-label"'));
+  assert.ok(html.includes('aria-label="Filing Desk India home"') && !html.includes('class="beta-label"'));
   assert.ok(/<meta name="robots" content="noindex, nofollow"/.test(html));
   assert.equal((await request("/account")).status, 307);
   assert.equal((await request("/api/payments/webhook", { method: "POST" })).status, 404);

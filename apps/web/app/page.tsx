@@ -1,4 +1,5 @@
 import { snapshotEntries, snapshotHref } from "@/lib/ipo-snapshot";
+import { TradingPanel } from "@/components/trading-panel";
 import { Suspense } from "react";
 import { Brand } from "@/components/header";
 import { isBeta } from "@/lib/config";
@@ -59,7 +60,7 @@ export default function Home() {
           <div className="home-launch" aria-busy="true">
             <div className="site-header">
               <div className="width header-inner">
-                <Brand beta={isBeta()} />
+                <Brand />
               </div>
             </div>
             <div className="ticker">
@@ -106,7 +107,7 @@ async function HomeContent() {
   const leadCalendar = !data.news.length && events.length > 0;
   // Dated editorial snapshot; not a live or licensed exchange feed.
   // Keep the fallback separate from public database records and detail routes.
-  const ipoSnapshot = snapshotEntries.filter((entry, index) => index < 5 || index === 5 || index === 8 || index === 9).map(entry => ({
+  const ipoSnapshot = (demo ? snapshotEntries : []).filter((entry, index) => index < 5 || index === 5 || index === 8 || index === 9).map(entry => ({
     name: entry.company,
     detail: entry.details[0] + " · " + entry.details[1],
     state: entry.group.startsWith("Open") ? "Open" : entry.group.startsWith("Upcoming") ? "Upcoming" : entry.group.startsWith("Recently") ? "Closed" : "Listing",
@@ -197,57 +198,62 @@ async function HomeContent() {
     };
   return (
     <Shell>
-      <h1 className="sr-only">Market Desk.</h1>
-      <section className="ticker" aria-label="Market snapshot">
-        <div className="width ticker-inner">
-          <Link href="/markets" className="ticker-title">
-            <span>
-              <Activity size={16} /> Markets <ArrowUpRight size={13} />
-            </span>
-            <small>
-              {demo
-                ? "Demo data"
-                : quotes.length
-                  ? "Source times in IST"
-                  : "Data unavailable"}
-            </small>
-          </Link>
-          <div className="ticker-quotes">
-            {quotes.map((s) => {
-              const q = s.last;
-              return (
-                <Link
-                  prefetch={false}
-                  className="quote"
-                  key={q.symbol}
-                  href={"/markets?symbol=" + encodeURIComponent(q.symbol)}
-                  data-trend={Number(q.change_percent) < 0 ? "down" : "up"}
-                >
-                  <div>
-                    <small>{q.display_name}</small>
-                    <p>
-                      <strong>{quoteNumber(q.value)}</strong>
-                      <span>{change(q.change_percent)}</span>
-                    </p>
-                    {!demo && (
-                      <small className="q-time">
-                        {label(q.frequency)} · {shortDate(q.observed_at)}{" "}
-                        {istTime(q.observed_at)} IST
-                      </small>
-                    )}
-                  </div>
-                  <Sparkline series={s} />
-                </Link>
-              );
-            })}
-            {!quotes.length && (
-              <Link className="ticker-empty" href="/markets">
-                Market data unavailable <ArrowUpRight size={16} />
+      <h1 className="sr-only">Filing Desk India</h1>
+      <TradingPanel
+        placement="ticker"
+        fallback={
+          <section className="ticker" aria-label="Market snapshot">
+            <div className="width ticker-inner">
+              <Link href="/markets" className="ticker-title">
+                <span>
+                  <Activity size={16} /> Markets <ArrowUpRight size={13} />
+                </span>
+                <small>
+                  {demo
+                    ? "Demo data"
+                    : quotes.length
+                      ? "Source times in IST"
+                      : "Data unavailable"}
+                </small>
               </Link>
-            )}
-          </div>
-        </div>
-      </section>
+              <div className="ticker-quotes">
+                {quotes.map((s) => {
+                  const q = s.last;
+                  return (
+                    <Link
+                      prefetch={false}
+                      className="quote"
+                      key={q.symbol}
+                      href={"/markets?symbol=" + encodeURIComponent(q.symbol)}
+                      data-trend={Number(q.change_percent) < 0 ? "down" : "up"}
+                    >
+                      <div>
+                        <small>{q.display_name}</small>
+                        <p>
+                          <strong>{quoteNumber(q.value)}</strong>
+                          <span>{change(q.change_percent)}</span>
+                        </p>
+                        {!demo && (
+                          <small className="q-time">
+                            {label(q.frequency)} · {shortDate(q.observed_at)}{" "}
+                            {istTime(q.observed_at)} IST
+                          </small>
+                        )}
+                      </div>
+                      <Sparkline series={s} />
+                    </Link>
+                  );
+                })}
+                {!quotes.length && (
+                  <Link className="ticker-empty" href="/markets">
+                    Market data unavailable <ArrowUpRight size={16} />
+                  </Link>
+                )}
+              </div>
+            </div>
+          </section>
+        }
+      />
       <div className="width home">
         {(breaking || demo) && (
           <div className="bulletin">
@@ -264,28 +270,31 @@ async function HomeContent() {
           <p className="notice">The data service is temporarily unavailable.</p>
         )}
         <div className="lead">
-          <Featured
-            demo={demo}
-            articles={featured.map(
-              ({
-                slug,
-                id,
-                headline,
-                summary,
-                category,
-                published_at,
-                is_sponsored,
-              }) => ({
-                slug,
-                id,
-                headline,
-                summary,
-                category,
-                published_at,
-                is_sponsored,
-              }),
-            )}
-          />
+          <div className="lead-feature">
+            <Featured
+              demo={demo}
+              articles={featured.map(
+                ({
+                  slug,
+                  id,
+                  headline,
+                  summary,
+                  category,
+                  published_at,
+                  is_sponsored,
+                }) => ({
+                  slug,
+                  id,
+                  headline,
+                  summary,
+                  category,
+                  published_at,
+                  is_sponsored,
+                }),
+              )}
+            />
+            <TradingPanel placement="compact" />
+          </div>
           {leadCalendar ? (
             <section className="panel live" aria-label="Upcoming events">
               <div className="panel-head">
@@ -362,6 +371,7 @@ async function HomeContent() {
             </section>
           )}
         </div>
+        <TradingPanel placement="global" />
         <section className="intelligence" aria-label="Market intelligence">
           <div className="three-columns">
             {panels.map((p) => (
@@ -373,7 +383,7 @@ async function HomeContent() {
                   </h2>
                   <More to={p.href} name={p.title} />
                 </div>
-                {p.href === "/ipos" && !data.ipos.length && (
+                {demo && p.href === "/ipos" && !data.ipos.length && (
                   <p className="notice">
                     Editorial reference · 13 Dec 2026 IST. Reported, not officially verified or live.
                     {" "}<Link href="/ipos">Sources and full IPO list →</Link>

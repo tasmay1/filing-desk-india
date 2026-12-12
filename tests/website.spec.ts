@@ -6,7 +6,7 @@ test("dashboard stays within viewport and demo API stays empty", async ({
   await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(
-    page.getByRole("heading", { name: "Market Desk." }),
+    page.getByRole("heading", { name: "Filing Desk India" }),
   ).toBeVisible();
   await expect(
     page.getByText(

@@ -1,51 +1,152 @@
 export const widgetNames = {
-  "ticker-tape": "Ticker tape",
+  "ticker-tape": "Market ticker",
   "advanced-chart": "Interactive chart",
   "market-overview": "Market overview",
-  "stock-heatmap": "Stock heatmap",
+  "stock-heatmap": "Sector heatmap",
   screener: "Stock screener",
+  "forex-cross-rates": "Forex overview",
+  "crypto-coins-heatmap": "Crypto overview",
   "symbol-info": "Symbol information",
-  financials: "Fundamentals",
+  financials: "Company financials",
+  "technical-analysis": "Technical analysis",
   events: "Economic calendar",
   "market-quotes": "Global markets",
   timeline: "Financial news",
 } as const;
 export type WidgetName = keyof typeof widgetNames;
-const candidates = ["BSE:SENSEX", "BSE:RELIANCE", "BSE:TCS", "BSE:INFY"];
+
+// Identifiers are candidates only. Venue coverage and quote timing must be verified separately.
+export const instruments = [
+  ["NSE:NIFTY", "Nifty 50", "Indices"],
+  ["NSE:BANKNIFTY", "Bank Nifty", "Indices"],
+  ["BSE:SENSEX", "Sensex", "Indices"],
+  ["NSEIX:NIFTY1!", "GIFT Nifty futures", "Indices"],
+  ["SP:SPX", "S&P 500", "Indices"],
+  ["NASDAQ:NDX", "Nasdaq 100", "Indices"],
+  ["DJ:DJI", "Dow Jones Industrial Average", "Indices"],
+  ["FX_IDC:USDINR", "USD/INR", "Currencies"],
+  ["TVC:GOLD", "Gold", "Commodities"],
+  ["TVC:SILVER", "Silver", "Commodities"],
+  ["NYMEX:CL1!", "WTI crude oil futures", "Commodities"],
+  ["BITSTAMP:BTCUSD", "Bitcoin / USD", "Crypto"],
+  ["BITSTAMP:ETHUSD", "Ethereum / USD", "Crypto"],
+  ["BSE:RELIANCE", "Reliance Industries", "Companies"],
+  ["BSE:TCS", "TCS", "Companies"],
+  ["BSE:INFY", "Infosys", "Companies"],
+  ["BSE:MTNL", "MTNL", "Companies"],
+] as const;
+const candidates = new Map<string, (typeof instruments)[number]>(
+  instruments.map((i) => [i[0], i]),
+);
+const placements = {
+  ticker: ["ticker-tape"],
+  compact: ["market-overview"],
+  global: ["market-quotes"],
+  markets: [
+    "advanced-chart",
+    "market-quotes",
+    "screener",
+    "stock-heatmap",
+    "forex-cross-rates",
+    "crypto-coins-heatmap",
+    "market-overview",
+    "symbol-info",
+    "events",
+    "timeline",
+  ],
+  company: ["advanced-chart", "financials", "technical-analysis"],
+} as const;
+export type Placement = keyof typeof placements;
+export const collections = new Set<WidgetName>([
+  "stock-heatmap",
+  "screener",
+  "forex-cross-rates",
+  "crypto-coins-heatmap",
+  "events",
+  "timeline",
+]);
+const timingLabels = {
+  real_time: "Real-time",
+  delayed: "Delayed",
+  end_of_day: "End of day",
+} as const;
+export type Panel = {
+  names: WidgetName[];
+  symbols: string[];
+  timing: Record<string, string>;
+};
+
 export function widgetPermission(
   stage: string | undefined,
   approved: string | undefined,
   widgets = "",
   symbols = "",
-) {
+  reviewedTimings = "",
+  placement: Placement = "markets",
+  company?: string,
+): Panel | null {
   if (stage !== "staging" || approved !== "true") return null;
-  const names = Object.keys(widgetNames).filter((n) =>
-    widgets.split(",").includes(n),
-  ) as WidgetName[];
-  const allowed = candidates.filter((s) => symbols.split(",").includes(s));
-  if (!names.length || !allowed.length) return null;
-  return { names, symbols: allowed };
+  const timing: Record<string, string> = {};
+  for (const pair of reviewedTimings.split(",")) {
+    const [key, frequency, ...extra] = pair.split("=");
+    if (
+      !extra.length &&
+      Object.hasOwn(timingLabels, frequency) &&
+      (candidates.has(key) || collections.has(key as WidgetName))
+    )
+      timing[key] = timingLabels[frequency as keyof typeof timingLabels];
+  }
+  const allowed = instruments
+    .filter(([id, title, group]) => {
+      if (!symbols.split(",").includes(id)) return false;
+      // NSE widget availability is unresolved. No identifier fallback or venue substitution.
+      if (id.startsWith("NSE:") || id.startsWith("NSEIX:")) return false;
+      if (id.startsWith("BSE:")) timing[id] = timingLabels.end_of_day;
+      if (!timing[id]) return false;
+      if (placement === "company")
+        return (
+          group === "Companies" &&
+          title.toLowerCase() === company?.trim().toLowerCase()
+        );
+      return placement !== "global" || group !== "Companies";
+    })
+    .map(([id]) => id);
+  if (!allowed.length) return null;
+  const names = placements[placement].filter(
+    (name) =>
+      widgets.split(",").includes(name) &&
+      name !== "technical-analysis" &&
+      (!collections.has(name) || timing[name]),
+  );
+  if (!names.length) return null;
+  return { names, symbols: allowed, timing };
 }
+
 export function embed(
   name: WidgetName,
   symbol: string,
   dark: boolean,
   nonce: string,
+  group: string[] = [symbol],
 ) {
   if (
     !Object.hasOwn(widgetNames, name) ||
-    !candidates.includes(symbol) ||
+    name === "technical-analysis" ||
+    !candidates.has(symbol) ||
+    !group.includes(symbol) ||
+    !group.every((id) => candidates.has(id)) ||
     !/^[-a-zA-Z0-9+/=_]{12,120}$/.test(nonce)
   )
     throw Error("Unapproved widget parameters");
-  const symbols = [{ s: symbol, d: symbol }],
-    tabs = [{ title: "India", symbols }],
-    common = {
-      width: "100%",
-      height: "100%",
-      locale: "en",
-      colorTheme: dark ? "dark" : "light",
-    };
+  const chosen = group.map((id) => candidates.get(id)!);
+  const symbols = chosen.map(([s, d]) => ({ s, d }));
+  const tabs = [{ title: "Markets", symbols }];
+  const common = {
+    width: "100%",
+    height: "100%",
+    locale: "en",
+    colorTheme: dark ? "dark" : "light",
+  };
   const options = {
     "advanced-chart": {
       symbol,
@@ -57,7 +158,7 @@ export function embed(
       hide_side_toolbar: true,
     },
     "ticker-tape": {
-      symbols: [{ proName: symbol, title: symbol }],
+      symbols: chosen.map(([proName, title]) => ({ proName, title })),
       displayMode: "adaptive",
     },
     "market-overview": { tabs, showChart: true },
@@ -72,16 +173,22 @@ export function embed(
       defaultScreen: "most_capitalized",
       defaultColumn: "overview",
     },
+    "forex-cross-rates": { currencies: ["USD", "INR", "EUR", "GBP", "JPY"] },
+    "crypto-coins-heatmap": {
+      dataSource: "Crypto",
+      blockSize: "market_cap_calc",
+      blockColor: "change",
+    },
     "symbol-info": { symbol },
     financials: { symbol, displayMode: "regular" },
     events: { countryFilter: "in,us", importanceFilter: "0,1" },
     "market-quotes": {
-      symbolsGroups: [
-        {
-          name: "Indices",
-          symbols: [{ name: "FOREXCOM:SPXUSD" }, { name: "FOREXCOM:UKXGBP" }],
-        },
-      ],
+      symbolsGroups: Array.from(new Set(chosen.map((i) => i[2])), (name) => ({
+        name,
+        symbols: chosen
+          .filter((i) => i[2] === name)
+          .map(([id, displayName]) => ({ name: id, displayName })),
+      })),
     },
     timeline: { feedMode: "market", market: "stock", displayMode: "regular" },
   }[name];

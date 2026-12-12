@@ -1,3 +1,4 @@
+import { companyPath } from "@/lib/companies";
 import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import { notFound } from "next/navigation";
@@ -86,6 +87,7 @@ export default async function Page({ params }: Props) {
             <h2>Follow {f.company_name}</h2>
             {f.symbol && <FollowCompany symbol={f.symbol} demo={demo} />}
             <div className="actions">
+              <Link href={companyPath(f.company_name)}>Company page</Link>
               <Link
                 href={"/filings?company=" + encodeURIComponent(f.company_name)}
               >

@@ -1,5 +1,6 @@
 import { IpoOverview, IpoDemand, IpoLot, milestone } from "@/components/ipo-detail-overview";
 import { snapshotEntries, snapshotCost, snapshotExtra, snapshotSegment, snapshotStatus } from "@/lib/ipo-snapshot";
+import { companyPath } from "@/lib/companies";
 import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import type { Metadata } from "next";
@@ -25,7 +26,7 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug;
-  const snapshot = snapshotEntries.find((entry) => entry.slug === slug);
+  const snapshot = isDemo() && snapshotEntries.find((entry) => entry.slug === slug);
   if (snapshot) return { title: snapshot.company + " IPO | Editorial reference", robots: { index: false, follow: true } };
   const i = await ipo(slug);
   return {
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 export default async function Page({ params }: Props) {
   const slug = (await params).slug;
-  const snapshot = snapshotEntries.find((entry) => entry.slug === slug);
+  const snapshot = isDemo() && snapshotEntries.find((entry) => entry.slug === slug);
   if (snapshot) return <SnapshotDetail entry={snapshot} />;
   const i = await ipo(slug);
   if (!i) notFound();
@@ -137,6 +138,7 @@ export default async function Page({ params }: Props) {
             Calculate lot cost
           </Link>
         ) : null}
+        <Link href={companyPath(i.company_name)}>Company page</Link>
         <Link href={"/filings?company=" + encodeURIComponent(i.company_name)}>
           Company filings
         </Link>

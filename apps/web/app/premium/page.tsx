@@ -24,7 +24,7 @@ export default async function Page() {
     >
       {preview.pro && (
         <p className="notice">
-          Staging preview ·{" "}
+          Included features ·{" "}
           {[
             preview.adFree && "Ad-free",
             preview.advancedAlerts && "Advanced alerts",

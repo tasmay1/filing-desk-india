@@ -1,3 +1,4 @@
+import { companyPath } from "@/lib/companies";
 import { canIndex, siteOrigin } from "@/lib/config";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -93,7 +94,7 @@ export default async function Page({ params }: Props) {
                 <Link
                   key={c}
                   className="pill"
-                  href={"/news?company=" + encodeURIComponent(c)}
+                  href={companyPath(c)}
                 >
                   {c}
                 </Link>

@@ -1,5 +1,5 @@
 // Cache only this explicit list of static files. No application response is stored.
-const name = "filing-desk-static-v1";
+const name = "filing-desk-static-v2";
 const assets = [
   "/offline.html",
   "/desk-192.png",

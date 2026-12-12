@@ -121,9 +121,12 @@ try {
     );
     const body = await res.text();
     inspect(body, path);
+    if (path === "/" || path === "/ipos")
+      assert.doesNotMatch(body, /Editorial reference|\/ipos\/snapshot-|Reported, not officially verified/i);
     assert.ok(
-      body.includes('class="beta-label"'),
-      "Missing Beta badge " + path,
+      body.includes('aria-label="Filing Desk India home"') &&
+        !body.includes('class="beta-label"'),
+      "Unexpected branding " + path,
     );
     assert.ok(
       /<meta name="robots" content="noindex, nofollow"/.test(body),
@@ -148,7 +151,7 @@ try {
   console.log(
     "PASS",
     paths.length,
-    "public pages, no Basic challenge, badge, noindex, nonce, registration UI",
+    "public pages, no Basic challenge, brand, noindex, nonce, registration UI",
   );
   for (const path of [
     "/account",
@@ -169,6 +172,8 @@ try {
     "/filing-desk-india-source.zip",
     "/news/not-a-published-record",
     "/ipos/not-a-reviewed-record",
+    "/ipos/snapshot-oravel-stays-oyo",
+    "/companies/not-a-public-company",
   ])
     assert.equal((await request(path)).status, 404, path);
   for (const path of ["/api/payments/webhook", "/api/payments/subscription"])
@@ -190,6 +195,12 @@ try {
   assert.equal(desk.state, "available");
   assert.ok(desk.news.every((x) => x.status === "published"));
   assert.ok(desk.ipos.every((x) => x.verified_at));
+  const company = desk.news
+    .flatMap((a) => a.companies)
+    .find((name) => name === "MTNL");
+  if (company) await check("/companies/mtnl");
+  const firstStory = desk.news[0];
+  if (firstStory) await check("/news/" + firstStory.slug);
   assert.match(
     await (await request("/robots.txt")).text(),
     /^Disallow: \/\s*$/m,
@@ -221,10 +232,20 @@ try {
             .catch(() => errors.push("script check")),
         );
     });
+    const vendorRequests = [];
+    await page.route(/https?:\/\/[^/]*tradingview[^/]*\//i, (route) => {
+      vendorRequests.push(route.request().url());
+      return route.abort();
+    });
     const result = await page.goto(origin, { waitUntil: "domcontentloaded" });
     assert.equal(result.status(), 200);
     await page.waitForSelector("html[data-ready]");
-    await page.locator("header .beta-label").waitFor();
+    await page
+      .locator('header a[aria-label="Filing Desk India home"]')
+      .waitFor();
+    assert.equal(await page.title(), "Filing Desk India");
+    const launchLabels = /\b(?:beta|staging|preview|under development)\b/i;
+    assert.doesNotMatch(await page.locator("body").innerText(), launchLabels);
     assert.equal(
       await page.evaluate(
         () => document.documentElement.scrollWidth > innerWidth,
@@ -239,6 +260,22 @@ try {
       .first()
       .click();
     await page.waitForURL("**/calculators");
+    for (const path of ["/markets", ...(company ? ["/companies/mtnl"] : [])]) {
+      await page.goto(origin + path, { waitUntil: "domcontentloaded" });
+      await page.waitForSelector("html[data-ready]");
+      assert.equal(
+        await page.locator(".market-embed,iframe[srcdoc]").count(),
+        0,
+      );
+      assert.doesNotMatch(await page.locator("body").innerText(), launchLabels);
+      assert.equal(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        ),
+        false,
+      );
+    }
+    assert.deepEqual(vendorRequests, []);
     await page.goto(origin + "/research", { waitUntil: "domcontentloaded" });
     await page.waitForSelector("html[data-ready]");
     await page.getByRole("button", { name: "CPI", exact: true }).click();
@@ -270,7 +307,7 @@ try {
       { timeout: 15000 },
     );
     const cached = await page.evaluate(async () => {
-      const c = await caches.open("filing-desk-static-v1");
+      const c = await caches.open("filing-desk-static-v2");
       return (await c.keys()).map((r) => new URL(r.url).pathname).sort();
     });
     assert.deepEqual(cached, [
@@ -286,6 +323,7 @@ try {
       waitUntil: "domcontentloaded",
     });
     await page.getByText("You’re offline").waitFor();
+    assert.doesNotMatch(await page.locator("body").innerText(), launchLabels);
     assert.equal(
       await page.evaluate(() =>
         fetch("/api/health")

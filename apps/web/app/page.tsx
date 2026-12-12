@@ -66,9 +66,13 @@ export default function Home() {
                 Loading the desk…
               </div>
             </div>
-            <div className="width home" aria-hidden="true">
+            <div className="width home">
               <div className="lead">
-                <div className="hero" />
+                {isBeta() ? (
+                  <Featured demo={false} articles={[]} />
+                ) : (
+                  <div className="hero" />
+                )}
                 <div className="panel" />
               </div>
             </div>

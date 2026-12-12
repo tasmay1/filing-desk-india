@@ -20,3 +20,10 @@ Next action is to normalize PR #1 at 1ff9c00, reconcile duplicate sources, impor
 - Hosted PR #1 import added 7 PIB drafts and expanded the existing Fed headline. Checked individual PIB releases 2348278 and 2348691 for the two index leads. Added 12 Indian calendar candidates. All 5 US checks matched dates and times. Two IPOs already existed. Social Worth was added from the 540-page RHP and its retail correction. No new publication.
 - Current totals are 15 original articles (8 drafts and 7 reviews), 14 other Fed metadata drafts, 7 IPOs (3 open windows, 3 upcoming, 1 closed), 25 private Indian dates, 12 discovery links and 30 public US dates. No approved allotment or listed evidence supplied.
 - Next action is to connect the scoped refresh and check the mobile beta. No additional Deep Research library was supplied.
+
+## Checkpoint 3 · release candidate
+
+- Completed conditional GET for scoped feeds, daily official BLS iCalendar intake and hourly private IPO date rollover. Two more US releases are private, five deduplicated. No automatic listing or allocation inference. No new rights or subscriptions. Existing RLS handles editor-approved timed releases. Filing jobs wait on commercial permission.
+- Changed the feed and BLS parsers, job gates, preflight, editor, mobile landing fallback, font priorities, scheduled_windows migration, SQL policies tests and scheduler, backup, owner, market and permission documentation. Added support for existing underscore BLS keys to the offline import tool. Targeted replay passed. Both new migrations applied.
+- Final suite passed lint, type checks, 34 unit and 6 operational tests, PostgreSQL controls, encrypted backup restore, production build and isolation, 26 browser tests, GoTrue and PostgREST integration including TOTP, hosted RLS, staging and local beta. No paid-service activation.
+- Next action is to pin the tested release on Railway, request the authorized single invitation, recheck public routes and mobile performance, then enable scoped jobs. Full launch remains on hold.

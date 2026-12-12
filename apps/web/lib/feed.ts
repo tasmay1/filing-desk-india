@@ -1,10 +1,11 @@
+import { blsCalendar, blsFeed } from "./bls.ts";
 import { indiaMetadata, indiaProvider } from "./india.ts";
 import { createHash } from "node:crypto";
 import { lookup } from "node:dns/promises";
 import { get } from "node:https";
 import { BlockList, isIP } from "node:net";
 import { SaxesParser } from "saxes";
-export type Format = "rss" | "atom" | "json";
+export type Format = "rss" | "atom" | "json" | "ics";
 const blocked = new BlockList();
 for (const [net, len] of [
   ["0.0.0.0", 8],
@@ -165,14 +166,15 @@ export function parseFeed(
   return records;
 }
 // Short, bounded retry cache. Check the current host policy on every call.
-let recent:
-  | {
-      endpoint: string;
-      format: Format;
-      until: number;
-      records: Record<string, unknown>[];
-    }
-  | undefined;
+const snapshots = new Map<
+  string,
+  {
+    until: number;
+    etag?: string;
+    modified?: string;
+    records: Record<string, unknown>[];
+  }
+>();
 export async function readFeed(endpoint: string, format: Format) {
   const allowed = (process.env.FEED_ALLOWED_HOSTS ?? "")
     .split(",")
@@ -188,13 +190,27 @@ export async function readFeed(endpoint: string, format: Format) {
       throw Error("INDIA_FEED_DISABLED");
     allowed.push(new URL(endpoint).hostname);
   }
+  const calendar = endpoint === blsFeed;
+  if (calendar || format === "ics") {
+    if (
+      !calendar ||
+      format !== "ics" ||
+      process.env.DEPLOYMENT_STAGE !== "beta" ||
+      process.env.BLS_CALENDAR_ENABLED !== "true"
+    )
+      throw Error("CALENDAR_DISABLED");
+    allowed.push("www.bls.gov");
+  }
   const url = endpointUrl(endpoint, allowed);
-  if (
-    recent?.endpoint === endpoint &&
-    recent.format === format &&
-    recent.until > Date.now()
-  )
+  const cacheable =
+    calendar ||
+    !!india ||
+    (format === "rss" &&
+      endpoint === "https://www.federalreserve.gov/feeds/press_monetary.xml");
+  const recent = cacheable ? snapshots.get(endpoint) : undefined;
+  if (recent && recent.until > Date.now())
     return structuredClone(recent.records);
+  let etag: string | undefined, modified: string | undefined;
   const signal = AbortSignal.timeout(12000);
   const ips = await Promise.race([
     lookup(url.hostname, { family: 4, all: true }),
@@ -210,7 +226,7 @@ export async function readFeed(endpoint: string, format: Format) {
     ips.map((r) => r.address),
   );
   // Dial only the verified address. The original host remains the TLS and HTTP identity.
-  const body = await new Promise<string>((resolve, reject) => {
+  const body = await new Promise<string | null>((resolve, reject) => {
     const req = get(
       url,
       {
@@ -220,13 +236,27 @@ export async function readFeed(endpoint: string, format: Format) {
         servername: url.hostname,
         signal,
         headers: {
-          Accept:
-            "application/rss+xml, application/atom+xml, application/json, application/xml, text/xml",
+          ...(recent?.etag ? { "If-None-Match": recent.etag } : {}),
+          ...(recent?.modified ? { "If-Modified-Since": recent.modified } : {}),
+          Accept: calendar
+            ? "text/calendar"
+            : "application/rss+xml, application/atom+xml, application/json, application/xml, text/xml",
           "Accept-Encoding": "identity",
         },
       },
       (res) => {
         res.on("error", reject);
+        if (
+          recent &&
+          res.statusCode === 304 &&
+          (recent.etag || recent.modified)
+        ) {
+          res.resume();
+          resolve(null);
+          return;
+        }
+        etag = res.headers.etag;
+        modified = res.headers["last-modified"];
         if (
           res.statusCode !== 200 ||
           (res.headers["content-encoding"] &&
@@ -251,17 +281,27 @@ export async function readFeed(endpoint: string, format: Format) {
     );
     req.on("error", reject);
   });
-  if (india) return indiaMetadata(body, india);
-  const records = parseFeed(body, format);
-  if (
-    format === "rss" &&
-    endpoint === "https://www.federalreserve.gov/feeds/press_monetary.xml"
-  )
-    recent = {
-      endpoint,
-      format,
+  if (body === null && recent) {
+    const items = calendar
+      ? recent.records.filter(
+          (x) => Date.parse(String(x.starts_at)) > Date.now(),
+        )
+      : recent.records;
+    if (!items.length) throw Error("NO_FUTURE_RELEASES");
+    return structuredClone(items);
+  }
+  if (body === null) throw Error("INVALID_FEED");
+  const records = calendar
+    ? blsCalendar(body)
+    : india
+      ? indiaMetadata(body, india)
+      : parseFeed(body, format);
+  if (cacheable)
+    snapshots.set(endpoint, {
+      etag,
+      modified,
       records: structuredClone(records),
       until: Date.now() + 60000,
-    };
+    });
   return records;
 }

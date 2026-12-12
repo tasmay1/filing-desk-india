@@ -53,7 +53,7 @@ if (stage === "beta") {
   ])
     assert.ok(env[key] !== "true", key + " must remain disabled in beta");
 }
-if (env.INDIA_RSS_ENABLED === "true") {
+if (env.INDIA_RSS_ENABLED === "true" || env.BLS_CALENDAR_ENABLED === "true") {
   assert.equal(stage, "beta");
   assert.equal(
     env.BOARD_RSS_ENABLED,

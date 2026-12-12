@@ -1,16 +1,18 @@
 # Scheduled collection
 
-## Current status
+## Current scoped beta
 
-The hosted Worker is active. On 12 December 2026 at 20:53 IST Cloudflare recorded a successful run, Railway returned 200, and the database recorded success with zero failures. The protected worker bindings are in provider settings. Do not overwrite those settings with the blank local template.
+Cloudflare checks the authenticated Railway collector every 15 minutes at minutes 08, 23, 38 and 53 UTC. Jobs are leased by Supabase with one lease per source, at most three claims per tick, source throttles, exponential backoff and disablement after five failures. A delayed fourth job is eligible on the next tick. Keep the Worker schedule, secret and protected endpoint. The service reports partial failures as 503. Existing health probes and the scheduled collector monitor availability. Review failed jobs and last success in Admin.
 
-For an authorized beta redeployment, keep COLLECTION_ENABLED=false and AI_ENABLED=false. The narrow importer uses BOARD_RSS_ENABLED=true and FEED_ALLOWED_HOSTS=www.federalreserve.gov. The Worker uses PAUSED=false. No other jobs should be enabled.
+| Gate | Exact scope | Result |
+| --- | --- | --- |
+| BOARD_RSS_ENABLED and FEED_ALLOWED_HOSTS=www.federalreserve.gov | Existing Board monetary feed, 15 minutes | Private headline shells with original timestamps. |
+| INDIA_RSS_ENABLED | RBI press RSS hourly and Data.gov.in catalogue daily | Only private leads for MFA reviewers. India source approval never grants display. No bodies or inferred timezones. Check actual release dates. |
+| BLS_CALENDAR_ENABLED | [BLS iCalendar](https://www.bls.gov/schedule/news_release/bls.ics), daily | Match supported public series in US Eastern time, next 120 days. Keep existing source keys and reviews. New dates are unverified. Check any change or cancellation manually before replacing an existing date. |
 
-Cloudflare has the scheduled-only Worker **filing-desk-scheduler** and the 15-minute cron expression `8,23,38,53 * * * *`. The minute offset spreads requests away from the hour. The repository template matches the timing and is paused by default. Keep the fetch_redirect_error compatibility flag. Without it the Worker rejects redirect mode error before connecting. Never follow redirects on a bearer-authenticated request. The account subdomain filing-desk-india.workers.dev is reserved. This Worker has no public or preview URL. The staging origin is `https://web-staging-0695b24d.up.railway.app`. The staging credential is a secret binding, shared only with the Railway server. The trigger, secret name, origin and disabled public routes were read back through the Cloudflare API.
+The hourly RBI lease also advances private SEBI prospectus windows using the Indian date, without inferring allotment, listing or trading. Verified IPO milestones feed the calendar on read. Public articles require an editor's published state, a due publication timestamp and a permitted active source. RLS enforces the time at read without a publish job. Corrections and withdrawals take effect on the next read. Company discovery is ready in the general filing adapter but no permitted endpoint is configured. Existing health and lease controls require no new infrastructure.
 
-The general importer remains disabled on beta. A separate BOARD_RSS_ENABLED flag accepts only the Federal Reserve Board monetary RSS endpoint and only when AI is off, FEED_ALLOWED_HOSTS is exactly www.federalreserve.gov, a service key exists and the Board has active permissions. The check never grants publication. The Worker must have PAUSED=false, database operations.collect must be true and the one approved job must be due. See [sprint status](SPRINT.md) for deployment evidence.
-
-The 15-minute timer is independent of the database lease. Only the Board job uses a 14-minute eligibility floor so completion latency and timer jitter do not cause the next quarter-hour check to be skipped. Failures extend the retry interval exponentially. Five consecutive failures disable the job. Do not shorten provider limits. The emergency pause is PAUSED=true on the Worker, operations.collect=false in Admin, and BOARD_RSS_ENABLED=false on Railway. Leave other sources disabled.
+General collection, AI and all additional hosts stay disabled. Scoped jobs check the source UUID and exact URL and reject redirects. Per-process conditional GET reuses metadata snapshots when the provider responds 304. Database keys still deduplicate after restarts. Disable each job in Admin before disabling its own flag. The global operations stop prevents new job claims. Do not clear a live lease by hand.
 
 ## General importer outside beta
 

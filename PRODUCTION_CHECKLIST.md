@@ -2,7 +2,14 @@
 
 Updated 12 December 2026, India time. **Public beta** is the current release mode. Full production approval is pending. [Open the website](https://web-staging-0695b24d.up.railway.app) and check the [active stage and revision](https://web-staging-0695b24d.up.railway.app/api/health).
 
-## Research beta sprint
+## 13 December · current controls
+
+- [x] Verified private India and PR #1 intake against anonymous RLS. See [TASKS.md](TASKS.md) for counts, dated test evidence and current deployment.
+- [x] Cloudflare $1 budget alert enabled and a daily Railway cost watch configured. Neither enforces a hard cap.
+- [x] Rehearsed encrypted recovery, checksums and access controls on disposable PostgreSQL. [Hosted backup](BACKUP.md) remains a separate owner dependency.
+- [ ] Complete [owner actions](OWNER_ACTIONS.md) before production. Keep beta noindex, public registration disabled, MFA enforced, paid functions, ads, AI, advice and GMP off.
+
+## Research beta sprint · historical baseline
 
 - [x] Confirmed an authenticated scheduled Board RSS import at 20:53 IST with Cloudflare, Railway and Supabase. The 15-minute schedule is active. Fifteen private records remained deduplicated. All other news collection, AI and automatic publication remain off.
 

@@ -89,7 +89,8 @@ select s.id,${id},'desk-${hash(identity).slice(0, 24)}','${hash(identity)}',${ti
     } else if (type === "event") {
       const day = iso(row.date),
         region = row.region,
-        ref = string(slug(row.key));
+        ref = string(check(row.key, 180));
+      assert.match(row.key, /^[a-z0-9]+([_-][a-z0-9]+)*$/);
       assert.ok(["india", "international"].includes(region));
       const timed = row.time != null;
       if (timed) assert.match(row.time, /^([01]\d|2[0-3]):[0-5]\d$/);

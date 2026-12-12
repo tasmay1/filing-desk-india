@@ -280,7 +280,7 @@ export const resources: Record<
         key: "format",
         name: "Feed format",
         type: "select",
-        options: ["json", "rss", "atom"],
+        options: ["json", "rss", "atom", "ics"],
       },
       field("endpoint", "Authorized HTTPS feed URL", "url", true),
       {

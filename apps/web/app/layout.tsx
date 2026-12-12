@@ -1,7 +1,6 @@
 import "@fontsource-variable/source-serif-4";
 import Script from "next/script";
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
 import localFont from "next/font/local";
 import { siteOrigin } from "@/lib/config";
 import { headers } from "next/headers";
@@ -10,6 +9,13 @@ import "./globals.css";
 import "./desk.css";
 import "./research.css";
 import "./sprint.css";
+const GeistSans = localFont({
+  src: "../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
+  variable: "--font-geist-sans",
+  weight: "100 900",
+  preload: false,
+  display: "swap",
+});
 const GeistMono = localFont({
   src: "../../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Variable.woff2",
   variable: "--font-geist-mono",

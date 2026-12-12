@@ -34,7 +34,7 @@ test("date-only schedules remain untimed, IPOs require RHP references", () => {
     ...article,
     type: "event",
     region: "india",
-    key: "review-2026-12",
+    key: "us_ppi-2026-12-15",
   };
   assert.match(transaction([event]), /23:59:59\+05:30',true/);
   assert.throws(() => transaction([{ ...event, time: "25:10" }]));

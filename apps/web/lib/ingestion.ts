@@ -1,3 +1,4 @@
+import { blsFeed } from "./bls";
 import "server-only";
 import { indiaProvider } from "./india";
 import { boardFeed, boardMetadata } from "./board";
@@ -65,20 +66,30 @@ export async function collectFeeds() {
     jobs.map(async (job) => {
       let failure: string | null = null;
       try {
+        const calendar = job.endpoint === blsFeed;
+        if (
+          calendar &&
+          (!scopedBeta ||
+            job.format !== "ics" ||
+            job.kind !== "calendar" ||
+            process.env.BLS_CALENDAR_ENABLED !== "true")
+        )
+          throw Error("CALENDAR_DISABLED");
         const india = indiaProvider(job.endpoint);
         if (india && (!scopedBeta || process.env.INDIA_RSS_ENABLED !== "true"))
           throw Error("INDIA_FEED_DISABLED");
         if (scopedBeta) {
           if (
-            (!india && job.endpoint !== boardFeed) ||
-            job.format !== "rss" ||
-            job.kind !== "news"
+            !calendar &&
+            ((!india && job.endpoint !== boardFeed) ||
+              job.format !== "rss" ||
+              job.kind !== "news")
           )
             throw Error("OUTSIDE_BETA_SCOPE");
           const { data: source } = await db
             .from("sources")
             .select("id")
-            .eq("key", india ?? "fed")
+            .eq("key", calendar ? "bls_schedule" : (india ?? "fed"))
             .eq("id", job.source_id)
             .eq("is_enabled", true)
             .eq("public_display_allowed", !india)
@@ -88,11 +99,12 @@ export async function collectFeeds() {
           if (!source) throw Error("SOURCE_APPROVAL_REQUIRED");
         }
         const feed = await readFeed(job.endpoint, job.format);
-        const records = india
-          ? feed.map((lead) => ({ ...lead, source_id: job.source_id }))
-          : (scopedBeta ? boardMetadata(feed) : feed).map((item) =>
-              prepare(job, item),
-            );
+        const records =
+          india || calendar
+            ? feed.map((lead) => ({ ...lead, source_id: job.source_id }))
+            : (scopedBeta ? boardMetadata(feed) : feed).map((item) =>
+                prepare(job, item),
+              );
         if (records.length) {
           const { data: active } = await db
             .from("feed_jobs")

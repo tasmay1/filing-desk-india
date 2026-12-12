@@ -1,8 +1,10 @@
-# Filing Desk India launch steps
+# Owner actions · 13 December 2026
 
-## Open the public beta
+[Public beta](https://web-staging-0695b24d.up.railway.app/) · [Current progress](TASKS.md)
 
-[Open Filing Desk India](https://web-staging-0695b24d.up.railway.app). Browsing is password-free in beta. Private accounts require Supabase authentication. The staging password is retained only for rollback. Unverified feeds remain unavailable. See the [public beta runbook](PUBLIC_BETA.md).
+1. **Confirm identity and email.** Check the invitation status before resending. Accept only your own invitation, set a unique password at [Profile](https://web-staging-0695b24d.up.railway.app/profile), enroll TOTP and verify the code. Check the confirmed UUID and use the [single-account grant](DEPLOYMENT.md#supabase) only after verified TOTP. Keep signups off. Finish the exact redirects, email templates, Turnstile and sender steps below. Test recovery with the owner account.
+2. **Review evidence.** Check 15 original drafts, 7 IPOs and 25 Indian dates against the latest official notices. Obtain necessary display permissions, correct time-sensitive text and approve items individually. Provide remaining Deep Research batches, confirmed allotment and listing evidence and any commercial market or filing grants. No unlicensed quotes or corporate syndication.
+3. **Supply publisher and continuity details.** Confirm the editorial mailbox, publisher name, business address, jurisdiction, grievance officer and address, retention policy and legal review. Supply a verified public backup fingerprint and protected offsite destination, arrange managed recovery and rehearse restoration. Check trial expiry and alerts. Keep indexing and full launch on hold.
 
 ## Set up authentication
 
@@ -19,9 +21,7 @@
 3. In [Resend Domains](https://resend.com/domains), verify a sending subdomain of a domain you control. A personal Gmail address can receive replies but cannot authorize DNS or SMTP for gmail.com. The Railway hostname covers the website only. Add only the DNS records Resend issues, then follow the [SMTP instructions](DEPLOYMENT.md#supabase). The default Supabase sender is limited to authorized team addresses. Leave public registration closed to visitors until delivery and recovery work. Do not buy a domain or upgrade a plan without approval.
 4. After verifying email delivery, invite the owner through Supabase Authentication → Users. Accept the invitation, confirm the email and set up TOTP on [Profile](https://web-staging-0695b24d.up.railway.app/profile). Confirm the account identity in Supabase before using the [single-account role grant](DEPLOYMENT.md#supabase). Test an ordinary account separately, including confirmation, sign-out, recovery, deletion and denial of staff access.
 
-## Finish content and publishing setup
 
-- The supplied editorial email is saved in the hosted public contact setting. Confirm it receives corrections. Under Admin → Plans and costs enter the publisher's legal name, business address, grievance officer and grievance email. Confirm jurisdiction and data retention periods and review the policy text before release.
-- Review private Federal Reserve items in Admin → Newsroom → Draft. The RSS descriptions repeat the titles. Check the original releases, prepare original reporting, attribute sources, verify dates and complete editorial review. Review [Indian release links and source permissions](SOURCE_PERMISSIONS.md). Supply authorized prospectus-backed IPO evidence, including minimum lots, dates and registrar links. Approve each record independently. Do not publish imported headlines as finished reporting.
-- The [scheduler runbook](SCHEDULER.md) describes the beta exception for Board metadata and the emergency pause. Keep general collection and AI off. Never place the matching scheduler secrets in chat or source control.
-- Confirm a real backup and restoration drill, review the [remaining release checks](PRODUCTION_CHECKLIST.md) and approve the precise release revision only after review. Set up Search Console on the final production origin and submit its sitemap once public. Google sign-in, AI, licensed prices and billing are optional. Keep paid features and ads disabled unless separately approved.
+Use a Supabase invite template with a direct link to `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=invite` for server-side confirmation. In the recovery template use `type=recovery`. Only use the exact HTTPS beta origin. Never forward an invite link or OTP. Public registration remains closed even if the Auth provider signup toggle still needs to be disabled.
+
+[Backup procedure](BACKUP.md) · [Source rights](SOURCE_PERMISSIONS.md) · [Schedule](SCHEDULER.md)

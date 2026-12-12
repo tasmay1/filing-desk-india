@@ -14,3 +14,14 @@ test("calendar exports UTC event times, escaped titles and a reminder", () => {
   assert.ok(file.includes("TRIGGER:-PT30M"));
   assert.ok(file.endsWith("END:VCALENDAR\r\n"));
 });
+test("date-only reminders preserve the Indian calendar date across midnight and year-end", () => {
+  const item = {
+    id: "date",
+    title: "Date",
+    all_day: true,
+    starts_at: "2026-12-30T18:30:00Z",
+    ends_at: null,
+  };
+  assert.deepEqual(eventTimes(item), { start: "20261231", end: "20270101" });
+  assert.match(calendarFile(item), /DTSTART;VALUE=DATE:20261231/);
+});

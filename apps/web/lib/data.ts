@@ -1,4 +1,5 @@
 import "server-only";
+import { issueDates } from "./milestones";
 import { createClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import type {
@@ -76,7 +77,10 @@ export async function publicDesk(): Promise<Desk> {
       news: news.data as unknown as Article[],
       ipos: ipos.data as unknown as Ipo[],
       filings: filings.data as unknown as Filing[],
-      events: events.data as unknown as CalendarEvent[],
+      events: [
+        ...(events.data as unknown as CalendarEvent[]),
+        ...issueDates(ipos.data as unknown as Ipo[]),
+      ].sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at)),
       quotes: quotes.data as unknown as Quote[],
     };
   } catch {

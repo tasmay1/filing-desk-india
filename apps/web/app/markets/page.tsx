@@ -1,3 +1,5 @@
+import { MarketEmbed } from "@/components/market-embed";
+import { widgetPermission } from "@/lib/widgets";
 import { Section, DataState, Empty } from "@/components/shell";
 import { Markets } from "@/components/markets";
 import { desk } from "@/lib/data";
@@ -12,6 +14,12 @@ export default async function Page({
 }: {
   searchParams: Promise<{ symbol?: string }>;
 }) {
+  const approved = widgetPermission(
+    process.env.DEPLOYMENT_STAGE,
+    process.env.TRADINGVIEW_APPROVED,
+    process.env.TRADINGVIEW_WIDGETS,
+    process.env.TRADINGVIEW_SYMBOLS,
+  );
   const data = await desk(),
     series = seriesFor(data.quotes),
     { symbol } = await searchParams;
@@ -39,6 +47,7 @@ export default async function Page({
           </Empty>
         </section>
       )}
+      {approved && <MarketEmbed {...approved} />}
     </Section>
   );
 }

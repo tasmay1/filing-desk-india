@@ -33,6 +33,7 @@ export function Calendar({
       initialDate ?? (demo && events[0] ? istDate(events[0].starts_at) : today),
     ),
     [view, setView] = useState<View>(initialDate ? "Day" : "Month"),
+    [category, setCategory] = useState(""),
     [region, setRegion] = useState(""),
     [importance, setImportance] = useState(""),
     [selected, setSelected] = useState(initialEvent ?? ""),
@@ -67,6 +68,7 @@ export function Calendar({
       dates.has(istDate(e.starts_at)) &&
       (!filter ||
         e.title.toLowerCase().includes(filter.trim().toLowerCase())) &&
+      (!category || e.category === category) &&
       (!region || e.region === region) &&
       (!importance || e.importance === importance),
   );
@@ -172,6 +174,19 @@ export function Calendar({
           aria-label="Search events in view"
           onChange={(e) => setFilter(e.target.value)}
         />
+        <select
+          className="control"
+          aria-label="Event category"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          <option value="">All event types</option>
+          {[...new Set(events.map((e) => e.category))].sort().map((c) => (
+            <option value={c} key={c}>
+              {label(c)}
+            </option>
+          ))}
+        </select>
         <input
           type="date"
           className="control"
@@ -249,7 +264,9 @@ export function Calendar({
                       );
                   }}
                 >
-                  <span aria-hidden="true">{istTime(e.starts_at)}</span>{" "}
+                  <span aria-hidden="true">
+                    {e.all_day ? "Date only" : istTime(e.starts_at)}
+                  </span>{" "}
                   {e.title}
                 </button>
               ))}
@@ -263,14 +280,26 @@ export function Calendar({
           </span>
           <h3>{selection.title}</h3>
           <p>
-            {istDate(selection.starts_at)} · {istTime(selection.starts_at)} IST
+            {istDate(selection.starts_at)} ·{" "}
+            {selection.all_day
+              ? "Date only"
+              : istTime(selection.starts_at) + " IST"}
             · {label(selection.region)}
           </p>
-          <p>
-            Previous {selection.previous_value ?? "—"} · Consensus{" "}
-            {selection.consensus_value ?? "—"} · Actual{" "}
-            {selection.actual_value ?? "—"}
-          </p>
+          {selection.source && (
+            <p className="note">
+              {selection.source.name} · Verified{" "}
+              {istDate(selection.verified_at)} ·{" "}
+              {istTime(selection.verified_at)} IST
+            </p>
+          )}
+          {!selection.all_day && (
+            <p>
+              Previous {selection.previous_value ?? "—"} · Consensus{" "}
+              {selection.consensus_value ?? "—"} · Actual{" "}
+              {selection.actual_value ?? "—"}
+            </p>
+          )}
           <div className="actions">
             <button onClick={download}>Download reminder (.ics)</button>
             <a href={google} target="_blank" rel="noopener noreferrer">
@@ -287,8 +316,9 @@ export function Calendar({
             )}
           </div>
           <p className="note">
-            Import the calendar file to enable its 30-minute reminder. Events
-            without an end time use a one-hour duration.
+            {selection.all_day
+              ? "Date-only reminder for the preceding day. Check the original source for timings and revisions."
+              : "Import the calendar file for a 30-minute reminder. Events without an end time use a one-hour duration."}
           </p>
         </article>
       )}

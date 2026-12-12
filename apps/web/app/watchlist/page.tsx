@@ -1,3 +1,5 @@
+import { buildBriefing } from "@/lib/digest";
+import { istDate } from "@/lib/format";
 import Link from "next/link";
 import { account } from "@/lib/auth";
 import { isDemo } from "@/lib/demo";
@@ -57,7 +59,12 @@ export default async function Page() {
         )}
       </Section>
     );
-  const [companies, articles, ipos] = await Promise.all([
+  const [profile, companies, articles, ipos] = await Promise.all([
+    a.client
+      .from("profiles")
+      .select("preferences")
+      .eq("id", a.user.id)
+      .maybeSingle(),
     a.client
       .from("watchlist_items")
       .select("symbol,exchange")
@@ -72,18 +79,24 @@ export default async function Page() {
       .eq("user_id", a.user.id),
   ]);
   const stories = articles.data as unknown as
-      | { articles: { id: string; slug: string; headline: string } }[]
-      | null,
+      { articles: { id: string; slug: string; headline: string } }[] | null,
     issues = ipos.data as unknown as
-      | { ipos: { id: string; slug: string; company_name: string } }[]
-      | null;
+      { ipos: { id: string; slug: string; company_name: string } }[] | null;
+  const today = istDate(new Date().toISOString());
+  const alerts = buildBriefing(
+    data,
+    profile.data?.preferences ?? {},
+    (companies.data ?? []).map((c) => c.symbol),
+    (issues ?? []).map((i) => i.ipos.id),
+    today,
+  );
   return (
     <Section
       active="/watchlist"
       title="Your watchlist"
       description="Your saved companies, stories and IPOs."
     >
-      {[companies, articles, ipos].some((r) => r.error) && (
+      {[profile, companies, articles, ipos].some((r) => r.error) && (
         <p className="notice">Some saved items could not be loaded.</p>
       )}
       <div className="two-columns">
@@ -110,6 +123,28 @@ export default async function Page() {
           </div>
         </section>
       </div>
+      <section className="panel pad evidence" style={{ marginTop: 24 }}>
+        <h2>Daily briefing · {today} IST</h2>
+        {alerts.length ? (
+          alerts.map((a) => (
+            <article key={a.href}>
+              <span className="tag">{a.kind}</span>
+              <h3>
+                <Link href={a.href}>{a.title}</Link>
+              </h3>
+            </article>
+          ))
+        ) : (
+          <p>
+            {data.state === "available"
+              ? "No updates match your alerts today."
+              : "Updates are temporarily unavailable."}
+          </p>
+        )}
+        <Link href="/account" className="link">
+          Manage briefing and alerts
+        </Link>
+      </section>
       <CompanyUpdates
         filings={filings}
         symbols={(companies.data ?? []).map((c) => c.symbol)}

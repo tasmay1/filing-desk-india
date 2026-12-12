@@ -64,3 +64,28 @@ test("IPO application covers multiple required lots", () => {
     calculate("ipo", { amount: 108.5, shares: 1200, lots: 1.5 }),
   );
 });
+
+test("simple returns include cash income and permit a total loss", () => {
+  assert.equal(
+    calculate("returns", { amount: 100, target: 90, income: 5 }).value,
+    -5,
+  );
+  assert.equal(calculate("returns", { amount: 100, target: 0 }).value, -100);
+  assert.throws(() => calculate("returns", { amount: 0 }));
+});
+test("retirement withdrawals begin immediately and discount later expenses", () => {
+  assert.equal(
+    calculate("retirement", { amount: 100, years: 2, horizon: 3 }).value,
+    3600,
+  );
+  const plan = calculate("retirement", {
+    amount: 100,
+    years: 1,
+    horizon: 2,
+    inflation: 5,
+    rate: 5,
+  });
+  assert.equal(plan.value, 2520);
+  assert.equal(plan.points.length, 2);
+  assert.throws(() => calculate("retirement", { horizon: 0 }));
+});

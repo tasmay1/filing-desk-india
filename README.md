@@ -1,5 +1,7 @@
 # Filing Desk India
 
+[Current sprint report](SPRINT.md) · [Launch checklist](PRODUCTION_CHECKLIST.md) · [Beta](https://web-staging-0695b24d.up.railway.app)
+
 **Financial Markets. Simplified.**
 
 For the current [public beta](PUBLIC_BETA.md), start with [Production checklist](PRODUCTION_CHECKLIST.md), [Deployment](DEPLOYMENT.md), [Source permissions](SOURCE_PERMISSIONS.md) and [Market data](MARKET_DATA_PROVIDERS.md).
@@ -38,7 +40,8 @@ Supabase is optional for browsing public interfaces and calculators. Account syn
 - Searchable news and company disclosures with source links, original summaries and IST times.
 - IPO issue research, documents, risks, strengths, financial fields and verified subscription observations.
 - Monthly, weekly and daily calendar views, region and importance filters, Google Calendar links and downloadable reminders.
-- Ten calculators with validated inputs and explicit assumptions.
+- Twelve calculators, interactive charts, transparent formulas and a cited research library.
+- Installable beta with an offline notice, private on-page alerts and an optional [Android scaffold](apps/android/README.md).
 - Email and optional Google authentication, saved articles, tracked IPOs, company watchlists, preferences and account deletion.
 - Protected editorial forms, draft/review/publish/retract states, revision history, source permissions, schedule configuration, editable social drafts, prices and expense tracking.
 - Versioned public API, SEO metadata, robots, sitemap and an independent scheduler adapter.

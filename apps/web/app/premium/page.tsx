@@ -1,3 +1,4 @@
+import { previewFeatures } from "@/lib/capabilities";
 import Link from "next/link";
 import { Section } from "@/components/shell";
 import { settings } from "@/lib/data";
@@ -10,12 +11,30 @@ export const metadata = {
 };
 export default async function Page() {
   const { plans } = await settings();
+  const preview = previewFeatures(
+    process.env.DEPLOYMENT_STAGE,
+    process.env.PREVIEW_FEATURES ?? "",
+    true,
+  );
   return (
     <Section
       active="/premium"
       title="Filing Desk Pro"
       description="Compare free access with the planned Pro features."
     >
+      {preview.pro && (
+        <p className="notice">
+          Staging preview ·{" "}
+          {[
+            preview.adFree && "Ad-free",
+            preview.advancedAlerts && "Advanced alerts",
+            preview.documentTools && "Document research",
+          ]
+            .filter(Boolean)
+            .join(" · ")}{" "}
+          · Live billing off
+        </p>
+      )}
       <div className="two-columns plans">
         <section className="panel pad">
           <span className="tag">Free</span>

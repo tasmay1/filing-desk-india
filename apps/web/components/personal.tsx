@@ -243,7 +243,7 @@ export function Preferences({
   preferences = {},
 }: {
   name?: string;
-  preferences?: { categories?: string[]; breaking?: boolean; ipos?: boolean };
+  preferences?: import("@/lib/digest").PreferencesData;
 }) {
   const [state, action, pending] = useActionState(personalAction, {
     ok: false,
@@ -304,16 +304,34 @@ export function Preferences({
             name="ipos"
             defaultChecked={preferences.ipos}
           />{" "}
-          IPO reminders
+          Tracked IPO reminders
         </span>
       </label>
+      {(
+        [
+          ["disclosures", "Company filings for followed symbols"],
+          ["briefing", "Daily briefing with category news and economic events"],
+          ["newsletter", "I want the email newsletter when available"],
+        ] as const
+      ).map(([key, text]) => (
+        <label key={key}>
+          <span>
+            <input
+              type="checkbox"
+              name={key}
+              defaultChecked={preferences[key]}
+            />{" "}
+            {text}
+          </span>
+        </label>
+      ))}
       <button className="button primary" type="submit" disabled={pending}>
         Save preferences
       </button>
       <p role="status">{state.message}</p>
       <p className="note">
-        Preferences are saved to your account. Push delivery requires a
-        configured notification service.
+        View alerts in Watchlist. Email and push delivery are off. Newsletter
+        interest can be withdrawn here at any time.
       </p>
     </form>
   );

@@ -75,6 +75,9 @@ export async function personalAction(
           categories,
           breaking: form.get("breaking") === "on",
           ipos: form.get("ipos") === "on",
+          disclosures: form.get("disclosures") === "on",
+          briefing: form.get("briefing") === "on",
+          newsletter: form.get("newsletter") === "on",
         },
       })
       .eq("id", a.user.id);

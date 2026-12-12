@@ -2,8 +2,14 @@ import type { CalendarEvent } from "@filing-desk/shared";
 const compact = (s: string) =>
   new Date(s).toISOString().replace(/[-:]/g, "").replace(".000", "");
 export function eventTimes(
-  event: Pick<CalendarEvent, "starts_at" | "ends_at">,
+  event: Pick<CalendarEvent, "starts_at" | "ends_at" | "all_day">,
 ) {
+  if (event.all_day) {
+    const date = new Date(Date.parse(event.starts_at) + 330 * 60000);
+    const start = compact(date.toISOString()).slice(0, 8);
+    date.setUTCDate(date.getUTCDate() + 1);
+    return { start, end: compact(date.toISOString()).slice(0, 8) };
+  }
   return {
     start: compact(event.starts_at),
     end: compact(
@@ -13,7 +19,10 @@ export function eventTimes(
   };
 }
 export function calendarFile(
-  event: Pick<CalendarEvent, "id" | "title" | "starts_at" | "ends_at">,
+  event: Pick<
+    CalendarEvent,
+    "id" | "title" | "starts_at" | "ends_at" | "all_day"
+  >,
 ) {
   const { start, end } = eventTimes(event);
   const escape = (s: string) =>
@@ -29,11 +38,11 @@ export function calendarFile(
     "BEGIN:VEVENT",
     "UID:" + escape(event.id) + "@filingdeskindia",
     "DTSTAMP:" + compact(new Date().toISOString()),
-    "DTSTART:" + start,
-    "DTEND:" + end,
+    (event.all_day ? "DTSTART;VALUE=DATE:" : "DTSTART:") + start,
+    (event.all_day ? "DTEND;VALUE=DATE:" : "DTEND:") + end,
     "SUMMARY:" + escape(event.title),
     "BEGIN:VALARM",
-    "TRIGGER:-PT30M",
+    event.all_day ? "TRIGGER:-PT12H" : "TRIGGER:-PT30M",
     "ACTION:DISPLAY",
     "DESCRIPTION:Event reminder",
     "END:VALARM",

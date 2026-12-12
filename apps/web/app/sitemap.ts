@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/calendar",
       "/markets",
       "/calculators",
+      "/research",
       "/premium",
     ].map((p) => ({ url: new URL(p, origin).href })),
     ...data.news.map((a) => ({

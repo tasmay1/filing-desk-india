@@ -107,7 +107,7 @@ test("calendar day links, filters and reminder export work", async ({
   await page.getByLabel("Importance").selectOption("low");
   await expect(page.getByText("0 events shown")).toBeVisible();
 });
-test("all ten calculators render and validate IPO and EMI values", async ({
+test("all twelve calculators render and validate IPO and EMI values", async ({
   page,
 }) => {
   await page.goto("/calculators");
@@ -115,7 +115,7 @@ test("all ten calculators render and validate IPO and EMI values", async ({
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(
     page.getByRole("group", { name: "Choose calculator" }).getByRole("button"),
-  ).toHaveCount(10);
+  ).toHaveCount(12);
   await page
     .getByRole("button", { name: "IPO minimum investment", exact: true })
     .click();

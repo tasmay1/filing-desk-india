@@ -12,7 +12,7 @@ export const metadata = {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ feed?: string }>;
+  searchParams: Promise<{ feed?: string; company?: string }>;
 }) {
   const [data, query] = await Promise.all([desk(), searchParams]);
   const a = data.state === "demo" ? null : await account();
@@ -37,7 +37,10 @@ export default async function Page({
     >
       <DataState state={data.state} />
       <NewsDesk
-        key={query.feed}
+        key={(query.feed ?? "") + (query.company ?? "")}
+        initialCompany={
+          typeof query.company === "string" ? query.company.slice(0, 180) : ""
+        }
         interests={topics}
         initialPersonal={query.feed === "interests"}
         news={data.news}

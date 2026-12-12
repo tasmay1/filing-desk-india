@@ -87,6 +87,25 @@ export default async function Page({ params }: Props) {
           {a.correction_note && (
             <p className="notice">Correction · {a.correction_note}</p>
           )}
+          {!!a.companies.length && (
+            <div className="pills">
+              {a.companies.map((c) => (
+                <Link
+                  key={c}
+                  className="pill"
+                  href={"/news?company=" + encodeURIComponent(c)}
+                >
+                  {c}
+                </Link>
+              ))}
+            </div>
+          )}
+          {a.source_published_at && (
+            <p className="note">
+              Original release · {shortDate(a.source_published_at, true)} ·{" "}
+              {istTime(a.source_published_at)} IST
+            </p>
+          )}
           <h2>In brief</h2>
           <p className="prose">{a.summary}</p>
           <h2>What happened</h2>
@@ -137,7 +156,17 @@ export default async function Page({ params }: Props) {
               href: "/news/" + a.slug,
             }}
           />
-          <Share title={a.headline} />
+          <Share
+            title={a.headline}
+            card={
+              !demo && a.verified_at && !a.is_sponsored
+                ? {
+                    source: a.source?.name ?? "",
+                    published: shortDate(a.published_at, true),
+                  }
+                : undefined
+            }
+          />
           <h2 style={{ marginTop: 24 }}>Companies and sectors</h2>
           <p>
             {[...a.companies, ...a.sectors].map(label).join(" · ") ||

@@ -2,7 +2,14 @@
 
 Updated 12 December 2026, India time. **Public beta** is the current release mode. Full production approval is pending. [Open the website](https://web-staging-0695b24d.up.railway.app) and check the [active stage and revision](https://web-staging-0695b24d.up.railway.app/api/health).
 
-## Public beta
+## Research beta sprint
+
+- [x] Applied the seventh additive migration, rehearsed a disposable database restore, verified registration guard and RLS, and recorded the [source scope](SOURCE_PERMISSIONS.md).
+- [x] Updated calculators, research, filing and news filters, preferences, PWA, social previews and private draft handling. See [sprint report](SPRINT.md).
+- [ ] Verify outbound mail, hosted invitation and recovery, first admin MFA and emergency recovery before considering registration.
+- [ ] Obtain provider rights and verified Indian records. Confirm publisher details and owner release approval before indexing. Keep external AI, payments, ads and commercial widgets off.
+
+## Initial public beta verification
 
 - [x] Implemented the non-indexed public beta separately from the Basic-protected staging mode and approved production mode. The financial data permission checks are unchanged.
 - [x] Applied the sixth migration. Confirmed the live invitation-only guard, zero anonymous write grants, zero visible articles and two private drafts. The Supabase security advisor returned no findings.

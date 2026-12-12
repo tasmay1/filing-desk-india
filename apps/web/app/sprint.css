@@ -1,0 +1,139 @@
+.footer .install-desk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border: 1px solid #74939e;
+  background: transparent;
+  border-radius: 7px;
+  color: inherit;
+  margin-top: 8px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.math-details {
+  margin-top: 24px;
+  padding-block: 14px;
+  border-block: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+.math-details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.math-details p {
+  line-height: 1.6;
+}
+.chart-probe {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chart-probe input {
+  width: 100%;
+  accent-color: var(--teal);
+}
+.research-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(270px, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.research-grid .stack {
+  min-width: 0;
+}
+.research-form,
+.examples {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.research-form input,
+.research-form select,
+.feedback input,
+.feedback textarea,
+.feedback select,
+.market-embed select {
+  font: inherit;
+  min-width: 0;
+  max-width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: 7px;
+}
+.research-form input {
+  flex: 1 1 220px;
+}
+.examples button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--teal);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  cursor: pointer;
+  padding: 6px 14px;
+}
+.examples button:hover {
+  border-color: var(--teal);
+}
+.evidence article {
+  padding-block: 18px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.evidence h3,
+.evidence svg {
+  margin-block: 10px;
+}
+.evidence p,
+.research-grid small,
+.feedback small {
+  color: var(--muted);
+  line-height: 1.65;
+  margin-block: 10px;
+}
+.source-count {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.feedback,
+.feedback label {
+  display: grid;
+  gap: 9px;
+}
+.feedback {
+  margin-top: 18px;
+  gap: 16px;
+}
+.feedback textarea {
+  min-height: 120px;
+}
+@media (max-width: 800px) {
+  .research-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 550px) {
+  .research-form input {
+    flex-basis: 100%;
+  }
+  .research-form select {
+    flex-grow: 1;
+  }
+}
+.research-link {
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+}

@@ -63,17 +63,23 @@ export function NewsDesk({
   demo,
   interests,
   initialPersonal,
+  initialCompany = "",
 }: {
   news: Article[];
   demo: boolean;
   interests: string[];
   initialPersonal: boolean;
+  initialCompany?: string;
 }) {
   const localTopics = useLocalTopics(),
     topics = demo ? localTopics : interests;
+  const [company, setCompany] = useState(initialCompany);
+  const [breaking, setBreaking] = useState(false);
   const [personal, setPersonal] = useState(initialPersonal);
   function feed(enabled: boolean) {
     setPersonal(enabled);
+    setCompany("");
+    setBreaking(false);
     setCategory("");
     setQuery("");
     window.history.replaceState(
@@ -87,6 +93,8 @@ export function NewsDesk({
     [oldest, setOldest] = useState(false);
   const rows = news.filter(
     (a) =>
+      (!company || a.companies.includes(company)) &&
+      (!breaking || a.is_breaking) &&
       (!personal || !topics.length || topics.includes(a.category)) &&
       (!category || label(a.category) === category) &&
       (a.headline + " " + a.summary + " " + a.companies.join(" "))
@@ -139,12 +147,38 @@ export function NewsDesk({
           <option value="new">Newest first</option>
           <option value="old">Oldest first</option>
         </select>
-        {(query || category) && (
+        <Select
+          value={company}
+          onChange={(value) => {
+            setCompany(value);
+            const url = new URL(location.href);
+            if (value) url.searchParams.set("company", value);
+            else url.searchParams.delete("company");
+            window.history.replaceState(null, "", url.pathname + url.search);
+          }}
+          name="All companies"
+          options={[...new Set(news.flatMap((a) => a.companies))].sort()}
+        />
+        <button
+          className="pill"
+          aria-pressed={breaking}
+          onClick={() => setBreaking(!breaking)}
+        >
+          Breaking only
+        </button>
+        {(query || category || breaking || company) && (
           <button
             className="button"
             onClick={() => {
               setQuery("");
               setCategory("");
+              setCompany("");
+              setBreaking(false);
+              window.history.replaceState(
+                null,
+                "",
+                personal ? "/news?feed=interests" : "/news",
+              );
             }}
           >
             Reset filters
@@ -249,7 +283,22 @@ export function FilingDesk({
         <Select
           value={category}
           onChange={setCategory}
-          options={[...new Set(filings.map((f) => label(f.category)))]}
+          options={[
+            ...new Set([
+              "Quarterly Results",
+              "Annual Report",
+              "Major Order",
+              "Acquisition",
+              "Dividend",
+              "Buyback",
+              "Stock Split",
+              "Bonus Issue",
+              "Management Change",
+              "Shareholding Disclosure",
+              "Investor Presentation",
+              ...filings.map((f) => label(f.category)),
+            ]),
+          ].sort()}
           name="All announcement types"
         />
         <input

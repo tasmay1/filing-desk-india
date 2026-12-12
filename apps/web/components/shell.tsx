@@ -1,10 +1,11 @@
+import { Install } from "./install";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Info } from "lucide-react";
 import { istDate } from "@/lib/format";
 import { seriesFor } from "@/lib/markets";
 import { calculatorNames } from "@filing-desk/shared";
-import { isBeta, siteOrigin } from "@/lib/config";
+import { isBeta, siteOrigin, canIndex } from "@/lib/config";
 import { isDemo } from "@/lib/demo";
 import { desk } from "@/lib/data";
 import { Header, Brand } from "./header";
@@ -69,6 +70,7 @@ export async function Shell({
             <div>
               <Brand />
               <p>Financial Markets. Simplified.</p>
+              {(isBeta() || canIndex()) && <Install />}
             </div>
             <nav aria-label="Footer navigation">
               {[
@@ -78,6 +80,7 @@ export async function Shell({
                 ["Economic Calendar", "/calendar"],
                 ["Markets", "/markets"],
                 ["Calculators", "/calculators"],
+                ["Research", "/research"],
                 ["Watchlist", "/watchlist"],
                 ["Pro", "/premium"],
               ].map(([n, p]) => (

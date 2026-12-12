@@ -5,7 +5,7 @@ export const metadata = {
   alternates: { canonical: "/calculators" },
   title: "Financial Calculators",
   description:
-    "Ten investment, borrowing and financial planning calculators with transparent assumptions.",
+    "Twelve investment, borrowing and financial planning calculators with transparent assumptions.",
 };
 export default async function Page({
   searchParams,

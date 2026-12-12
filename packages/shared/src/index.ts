@@ -5,6 +5,8 @@ export type Source = {
   reliability: string;
 };
 export type Article = {
+  verified_at?: string | null;
+  source_published_at?: string | null;
   id: string;
   slug: string;
   headline: string;
@@ -26,7 +28,21 @@ export type Article = {
   status: string;
   source?: Source;
 };
+export type DocumentReference = {
+  metric?: {
+    name: string;
+    period: string;
+    unit: string;
+    basis: string;
+    value: string;
+  };
+  topic: string;
+  page: number;
+  document: "RHP" | "DRHP" | "filing";
+  excerpt: string;
+};
 export type Ipo = {
+  document_references?: DocumentReference[];
   id: string;
   slug: string;
   company_name: string;
@@ -61,6 +77,7 @@ export type Ipo = {
   source?: Source;
 };
 export type Filing = {
+  document_references?: DocumentReference[];
   id: string;
   company_name: string;
   symbol: string | null;
@@ -75,6 +92,7 @@ export type Filing = {
   source?: Source;
 };
 export type CalendarEvent = {
+  all_day?: boolean;
   id: string;
   title: string;
   category: string;
@@ -160,6 +178,8 @@ export const calculatorNames = {
   ipo: "IPO minimum investment",
   brokerage: "Brokerage and charges",
   goal: "Investment goal planning",
+  returns: "Total return",
+  retirement: "Retirement corpus",
 };
 export type CalculatorKind = keyof typeof calculatorNames;
 export type Calculation = {
@@ -182,6 +202,9 @@ export function calculate(
     shares = 1,
     lots = 1,
     charges = 0,
+    income = 0,
+    horizon = 20,
+    inflation = 0,
   } = p;
   if (Object.values(p).some((v) => !Number.isFinite(v) || v < 0))
     throw new Error("Enter finite, non-negative values.");
@@ -189,6 +212,8 @@ export function calculate(
     throw new Error("Duration must be a whole number between 1 and 50 years.");
   if (
     rate > 100 ||
+    inflation > 100 ||
+    income > 1e12 ||
     step > 100 ||
     charges > 100 ||
     amount > 1e10 ||
@@ -202,7 +227,24 @@ export function calculate(
   let value = amount,
     invested = amount,
     label = "Estimated future value";
-  if (kind === "ipo") {
+  if (kind === "returns") {
+    if (amount <= 0) throw new Error("Enter a positive starting value.");
+    value = ((target + income - amount) / amount) * 100;
+    label = "Total holding-period return";
+  } else if (kind === "retirement") {
+    if (!Number.isInteger(horizon) || horizon < 1 || horizon > 60)
+      throw new Error("Retirement duration must be 1 to 60 whole years.");
+    // Real spending stays constant. First annual withdrawal is at retirement.
+    const first = amount * 12 * (1 + inflation / 100) ** years;
+    const ratio = (1 + inflation / 100) / (1 + rate / 100);
+    value = 0;
+    invested = first;
+    for (let y = 0; y < horizon; y++) {
+      value += first * ratio ** y;
+      points.push({ year: y + 1, value });
+    }
+    label = "Corpus needed at retirement";
+  } else if (kind === "ipo") {
     if (
       amount <= 0 ||
       shares < 1 ||
@@ -231,12 +273,19 @@ export function calculate(
     value = (Math.pow(target / amount, 1 / years) - 1) * 100;
     label = "Annualized growth rate";
   } else if (kind === "goal") {
-    const factor = r === 0 ? months : (Math.pow(1 + r, months) - 1) / r;
+    const factor = r === 0 ? months : Math.expm1(months * Math.log1p(r)) / r;
     value = target / factor;
     label = "Monthly investment required";
+    for (let y = 1; y <= years; y++)
+      points.push({
+        year: y,
+        value: value * (r ? Math.expm1(12 * y * Math.log1p(r)) / r : 12 * y),
+      });
   } else if (kind === "emi") {
     value =
-      r === 0 ? amount / months : (amount * r) / (1 - Math.pow(1 + r, -months));
+      r === 0
+        ? amount / months
+        : (amount * r) / -Math.expm1(-months * Math.log1p(r));
     label = "Monthly EMI";
     invested = value * months - amount;
     let balance = amount;

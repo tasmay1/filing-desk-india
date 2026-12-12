@@ -72,3 +72,21 @@ do $$begin
 end$$;
 select 'PASS: public visibility, source revocation, user isolation, role protection, editorial authorization, correction history, data deletion and GMP release gate';
 rollback;
+begin;
+set local role anon;
+do $$begin
+ if has_table_privilege('anon','public.listing_observations','SELECT,INSERT,DELETE,UPDATE') then
+   raise exception 'Unreleased listing data exposed';
+ end if;
+end$$;
+reset role;
+set local role authenticated;
+do $$begin
+ if exists(select from public.listing_observations) then raise exception 'Reader listing exposure';end if;
+ begin
+  insert into public.listing_observations(ipo_id,source_id,source_url,exchange,observed_at,issue_price,listing_price)
+  values(gen_random_uuid(),gen_random_uuid(),'https://example.invalid','BSE',now(),1,1);
+  raise exception 'Reader listing write permitted';
+ exception when insufficient_privilege then null;end;
+end$$;
+rollback;

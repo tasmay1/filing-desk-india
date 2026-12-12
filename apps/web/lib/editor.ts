@@ -120,6 +120,11 @@ export const resources: Record<
         "number",
       ),
       field("purpose", "Use of proceeds", "textarea"),
+      field(
+        "document_references",
+        "Page references (JSON array with document, page, topic and excerpt)",
+        "json",
+      ),
       field("rhp_url", "RHP URL", "url"),
       field("drhp_url", "DRHP URL", "url"),
       field("official_allotment_url", "Official allotment URL", "url"),
@@ -144,6 +149,11 @@ export const resources: Record<
       field("title", "Title", "text", true),
       field("summary", "Original summary", "textarea", true),
       source,
+      field(
+        "document_references",
+        "Page references (JSON array with document, page, topic and excerpt)",
+        "json",
+      ),
       field("document_url", "Original document URL", "url", true),
       field("dedupe_key", "Unique source reference", "text", true),
       field("announced_at", "Announced (UTC)", "datetime-local", true),
@@ -171,6 +181,7 @@ export const resources: Record<
         type: "select",
         options: ["low", "medium", "high"],
       },
+      field("all_day", "Date only (Indian calendar date)", "checkbox"),
       field("starts_at", "Starts (UTC)", "datetime-local", true),
       field("ends_at", "Ends (UTC)", "datetime-local"),
       field("previous_value", "Previous"),
@@ -358,7 +369,49 @@ export function parseRecord(type: string, form: FormData) {
       )
         throw new Error("Check the required JSON structure.");
       if (Array.isArray(parsed)) {
-        if (f.key === "important_numbers") {
+        if (f.key === "document_references") {
+          if (
+            parsed.length > 80 ||
+            !parsed.every(
+              (r) =>
+                r &&
+                typeof r === "object" &&
+                Number.isSafeInteger(r.page) &&
+                r.page > 0 &&
+                r.page <= 10000 &&
+                (type === "ipos"
+                  ? ["RHP", "DRHP"].includes(r.document)
+                  : r.document === "filing") &&
+                [r.topic, r.excerpt].every(
+                  (t) => typeof t === "string" && t.trim(),
+                ) &&
+                r.topic.length <= 120 &&
+                r.excerpt.length <= 1400 &&
+                (r.metric === undefined ||
+                  (r.metric &&
+                    Object.keys(r.metric).length === 5 &&
+                    [
+                      r.metric.name,
+                      r.metric.unit,
+                      r.metric.period,
+                      r.metric.basis,
+                      r.metric.value,
+                    ].every(
+                      (v) =>
+                        typeof v === "string" && v.trim() && v.length <= 80,
+                    ) &&
+                    /^-?\d+(?:\.\d+)?$/.test(r.metric.value))) &&
+                Object.keys(r).every((k) =>
+                  ["topic", "excerpt", "page", "document", "metric"].includes(
+                    k,
+                  ),
+                ),
+            )
+          )
+            throw new Error(
+              "Provide a document, positive page number, short topic and verified excerpt.",
+            );
+        } else if (f.key === "important_numbers") {
           if (
             !parsed.every(
               (p) =>
@@ -376,6 +429,11 @@ export function parseRecord(type: string, form: FormData) {
       continue;
     }
     record[f.key] = value;
+  }
+  if (type === "ipos" && Array.isArray(record.document_references)) {
+    for (const ref of record.document_references)
+      if (!record[ref.document === "RHP" ? "rhp_url" : "drhp_url"])
+        throw new Error("Every cited prospectus requires its original URL.");
   }
   if (type === "news" && record.status === "published" && !record.published_at)
     record.published_at = new Date().toISOString();

@@ -63,7 +63,7 @@ export function Featured({
         </h2>
         <p>
           {a?.summary ??
-            "Plan an investment, estimate a loan payment or check how much one IPO lot costs with ten free calculators."}
+            "Explore 12 free tools for investments, loans, retirement and IPO costs."}
         </p>
         <div className="hero-links">
           <Link

@@ -1,3 +1,4 @@
+import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -77,6 +78,7 @@ export default async function Page({ params }: Props) {
               <p>This example has no exchange document.</p>
             )}
           </div>
+          <References record={f} />
           <Share title={f.title} />
         </article>
         <aside className="stack">

@@ -53,6 +53,7 @@ export default async function Home() {
       (e) => demo || Date.parse(e.ends_at ?? e.starts_at) >= now.getTime(),
     )
     .slice(0, 3);
+  const leadCalendar = !data.news.length && events.length > 0;
   const panels = [
     {
       title: "IPO Tracker",
@@ -108,7 +109,10 @@ export default async function Home() {
           encodeURIComponent(e.id),
         left: <DateTile date={e.starts_at} />,
         title: e.title,
-        sub: istTime(e.starts_at) + " IST · " + label(e.region),
+        sub:
+          (e.all_day ? "Date only" : istTime(e.starts_at) + " IST") +
+          " · " +
+          label(e.region),
         right: (
           <span className="tag" data-kind={e.importance}>
             {label(e.importance)}
@@ -118,6 +122,15 @@ export default async function Home() {
       empty: "No upcoming events are available yet.",
     },
   ];
+  const calendarRows = panels[2].rows;
+  if (leadCalendar)
+    panels[2] = {
+      title: "Live News",
+      href: "/news",
+      Icon: Activity,
+      rows: [],
+      empty: "There are no published briefings yet.",
+    };
   return (
     <Shell>
       <h1 className="sr-only">Market Desk.</h1>
@@ -209,46 +222,81 @@ export default async function Home() {
               }),
             )}
           />
-          <section className="panel live" aria-label="Live News">
-            <div className="panel-head">
-              <h2>
-                <i className="live-dot" /> Live News
-              </h2>
-              <More to="/news" name="news" />
-            </div>
-            {data.news.length ? (
-              <ol className="news-timeline">
-                {data.news
-                  .filter(
-                    (a) => a.id !== featured[0]?.id || data.news.length === 1,
-                  )
-                  .slice(0, 4)
-                  .map((a) => (
-                    <li key={a.id}>
-                      <Link href={"/news/" + a.slug}>
-                        <p>
-                          <time dateTime={a.published_at}>
-                            {!demo && istDate(a.published_at) !== today
-                              ? shortDate(a.published_at) + " · "
-                              : ""}
-                            {istTime(a.published_at)}
-                          </time>
-                          <span>
-                            {a.is_sponsored ? "Sponsored" : label(a.category)}
-                          </span>
-                        </p>
-                        <strong>{a.headline}</strong>
-                      </Link>
-                    </li>
-                  ))}
-              </ol>
-            ) : (
-              <div className="empty">
-                <Activity size={24} />
-                <p>There are no published briefings yet.</p>
+          {leadCalendar ? (
+            <section className="panel live" aria-label="Upcoming events">
+              <div className="panel-head">
+                <h2>
+                  <CalendarDays size={20} /> Up next
+                </h2>
+                <More to="/calendar" name="calendar" />
               </div>
-            )}
-          </section>
+              <ol className="news-timeline">
+                {calendarRows.map((row, i) => (
+                  <li key={row.key}>
+                    <Link href={row.href}>
+                      <p>
+                        <time dateTime={events[i].starts_at}>
+                          {shortDate(events[i].starts_at)}
+                        </time>
+                        <span>
+                          {events[i].all_day
+                            ? "Date only"
+                            : istTime(events[i].starts_at) + " IST"}
+                        </span>
+                      </p>
+                      <strong>{row.title}</strong>
+                    </Link>
+                  </li>
+                ))}
+              </ol>
+              <div className="research-link">
+                <Link className="link" href="/research">
+                  Explore the research library →
+                </Link>
+              </div>
+            </section>
+          ) : (
+            <section className="panel live" aria-label="Live News">
+              <div className="panel-head">
+                <h2>
+                  <i className="live-dot" /> Live News
+                </h2>
+                <More to="/news" name="news" />
+              </div>
+              {data.news.length ? (
+                <ol className="news-timeline">
+                  {data.news
+                    .filter(
+                      (a) => a.id !== featured[0]?.id || data.news.length === 1,
+                    )
+                    .slice(0, 4)
+                    .map((a) => (
+                      <li key={a.id}>
+                        <Link href={"/news/" + a.slug}>
+                          <p>
+                            <time dateTime={a.published_at}>
+                              {!demo && istDate(a.published_at) !== today
+                                ? shortDate(a.published_at) + " · "
+                                : ""}
+                              {istTime(a.published_at)}
+                            </time>
+                            <span>
+                              {a.is_sponsored ? "Sponsored" : label(a.category)}
+                            </span>
+                          </p>
+                          <strong>{a.headline}</strong>
+                        </Link>
+                      </li>
+                    ))}
+                </ol>
+              ) : (
+                <div className="empty">
+                  <Activity size={24} />
+                  <p>There are no published briefings yet.</p>
+                </div>
+              )}
+            </section>
+          )}
         </div>
         <section className="intelligence" aria-label="Market intelligence">
           <div className="three-columns">

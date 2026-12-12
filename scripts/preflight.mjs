@@ -1,46 +1,128 @@
-import assert from 'node:assert/strict'
-const env=process.env
-const stage=env.DEPLOYMENT_STAGE
-const requireSetting=(key,min=1)=>assert.ok((env[key]?.trim().length??0)>=min,'Missing or short '+key)
-assert.equal(process.versions.node.split('.')[0],'24')
-assert.ok(['staging','beta','production'].includes(stage),'Explicit deployment stage required')
-assert.ok(/^https:\/\/[\w.-]+$/.test(env.NEXT_PUBLIC_SITE_URL),'Canonical HTTPS site required')
-assert.ok(/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(env.NEXT_PUBLIC_SUPABASE_URL),'Expected a hosted Supabase origin')
-assert.ok(env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.startsWith('sb_publishable_'),'Use a publishable key')
-assert.ok(env.FILING_DESK_DEMO!=='true'&&!env.SOURCE_ARCHIVE_PATH,'Remove the preview and ZIP settings')
-assert.ok(env.IPO_SUBSCRIPTIONS_ENABLED!=='true','Subscription rights are not released')
-assert.ok(Number.isInteger(Number(env.PORT))&&+env.PORT>0&&+env.PORT<65536,'Require the platform PORT')
-for(const key of Object.keys(env))if(/^NEXT_PUBLIC_.*(SECRET|TOKEN|PASSWORD|SERVICE_ROLE|PRIVATE)/.test(key))throw Error('Privileged configuration in browser environment')
-if(stage==='staging')requireSetting('STAGING_PASSWORD',24)
-if(stage==='beta'){
- assert.equal(env.RELEASE_APPROVED,'false','Beta requires an explicit release hold')
- requireSetting('TURNSTILE_SITE_KEY')
- requireSetting('CRON_SECRET',32)
- for(const key of ['REGISTRATION_ENABLED','AUTH_GOOGLE_ENABLED','COLLECTION_ENABLED','AI_ENABLED','RAZORPAY_TEST_ENABLED'])
-  assert.ok(env[key]!=='true',key+' must remain disabled in beta')
+import assert from "node:assert/strict";
+const env = process.env;
+const stage = env.DEPLOYMENT_STAGE;
+const requireSetting = (key, min = 1) =>
+  assert.ok((env[key]?.trim().length ?? 0) >= min, "Missing or short " + key);
+assert.equal(process.versions.node.split(".")[0], "24");
+assert.ok(
+  ["staging", "beta", "production"].includes(stage),
+  "Explicit deployment stage required",
+);
+assert.ok(
+  /^https:\/\/[\w.-]+$/.test(env.NEXT_PUBLIC_SITE_URL),
+  "Canonical HTTPS site required",
+);
+assert.ok(
+  /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(env.NEXT_PUBLIC_SUPABASE_URL),
+  "Expected a hosted Supabase origin",
+);
+assert.ok(
+  env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.startsWith("sb_publishable_"),
+  "Use a publishable key",
+);
+assert.ok(
+  env.FILING_DESK_DEMO !== "true" && !env.SOURCE_ARCHIVE_PATH,
+  "Remove the preview and ZIP settings",
+);
+assert.ok(
+  env.IPO_SUBSCRIPTIONS_ENABLED !== "true",
+  "Subscription rights are not released",
+);
+assert.ok(
+  Number.isInteger(Number(env.PORT)) && +env.PORT > 0 && +env.PORT < 65536,
+  "Require the platform PORT",
+);
+for (const key of Object.keys(env))
+  if (/^NEXT_PUBLIC_.*(SECRET|TOKEN|PASSWORD|SERVICE_ROLE|PRIVATE)/.test(key))
+    throw Error("Privileged configuration in browser environment");
+if (stage === "staging") requireSetting("STAGING_PASSWORD", 24);
+if (stage === "beta") {
+  assert.equal(
+    env.RELEASE_APPROVED,
+    "false",
+    "Beta requires an explicit release hold",
+  );
+  requireSetting("TURNSTILE_SITE_KEY");
+  requireSetting("CRON_SECRET", 32);
+  for (const key of [
+    "REGISTRATION_ENABLED",
+    "AUTH_GOOGLE_ENABLED",
+    "COLLECTION_ENABLED",
+    "AI_ENABLED",
+    "RAZORPAY_TEST_ENABLED",
+  ])
+    assert.ok(env[key] !== "true", key + " must remain disabled in beta");
 }
-if(stage==='production'){
- for(const key of ['RELEASE_APPROVED','SECURITY_REVIEWED','CONTENT_APPROVED','POLICIES_APPROVED'])assert.ok(env[key]==='true',key+' required')
- requireSetting('TURNSTILE_SITE_KEY')
- assert.ok(env.RAZORPAY_TEST_ENABLED!=='true'&&!env.RAZORPAY_KEY_SECRET,'Remove sandbox billing')
+if (env.BOARD_RSS_ENABLED === "true") {
+  assert.equal(stage, "beta");
+  requireSetting("SUPABASE_SERVICE_ROLE_KEY", 24);
+  assert.equal(env.FEED_ALLOWED_HOSTS, "www.federalreserve.gov");
 }
-if(env.COLLECTION_ENABLED==='true'){requireSetting('CRON_SECRET',32);requireSetting('SUPABASE_SERVICE_ROLE_KEY',24);requireSetting('FEED_ALLOWED_HOSTS')}
-if(env.AI_ENABLED==='true'){requireSetting('GEMINI_API_KEY',20);assert.ok(env.GEMINI_FREE_PROJECT_CONFIRMED==='true'&&env.COLLECTION_ENABLED==='true','Free-only AI must be confirmed')}
-const url=env.NEXT_PUBLIC_SUPABASE_URL
-const get=async path=>{
- const res=await fetch(url+'/rest/v1/'+path,{headers:{apikey:env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY},redirect:'error',signal:AbortSignal.timeout(12000)})
- assert.ok(res.ok,'Check Supabase API and migrations')
- return res.json()
+if (stage === "production") {
+  for (const key of [
+    "RELEASE_APPROVED",
+    "SECURITY_REVIEWED",
+    "CONTENT_APPROVED",
+    "POLICIES_APPROVED",
+  ])
+    assert.ok(env[key] === "true", key + " required");
+  requireSetting("TURNSTILE_SITE_KEY");
+  assert.ok(
+    env.RAZORPAY_TEST_ENABLED !== "true" && !env.RAZORPAY_KEY_SECRET,
+    "Remove sandbox billing",
+  );
 }
-if(stage==='beta'){
- const guarded=await get('rpc/registration_guard_active')
- assert.equal(guarded,true,'Install the invitation-only registration guard before beta')
+if (env.COLLECTION_ENABLED === "true") {
+  requireSetting("CRON_SECRET", 32);
+  requireSetting("SUPABASE_SERVICE_ROLE_KEY", 24);
+  requireSetting("FEED_ALLOWED_HOSTS");
 }
-const settings=await get('site_settings?select=key,value')
-assert.ok(settings.some(s=>s.key==='plans')&&settings.every(s=>['plans','contact'].includes(s.key)),'Check public settings policy')
-if(stage==='production'){
- const contact=settings.find(s=>s.key==='contact')?.value
- for(const k of ['email','operator','address','grievance_email','grievance_officer'])assert.ok(contact?.[k]?.trim(),'Missing publisher field '+k)
- for(const table of ['articles','ipos'])assert.ok((await get(table+'?select=id&limit=1')).length,'Missing reviewed public '+table)
+if (env.AI_ENABLED === "true") {
+  requireSetting("GEMINI_API_KEY", 20);
+  assert.ok(
+    env.GEMINI_FREE_PROJECT_CONFIRMED === "true" &&
+      env.COLLECTION_ENABLED === "true",
+    "Free-only AI must be confirmed",
+  );
 }
-console.log('Configuration checks passed for '+stage)
+const url = env.NEXT_PUBLIC_SUPABASE_URL;
+const get = async (path) => {
+  const res = await fetch(url + "/rest/v1/" + path, {
+    headers: { apikey: env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY },
+    redirect: "error",
+    signal: AbortSignal.timeout(12000),
+  });
+  assert.ok(res.ok, "Check Supabase API and migrations");
+  return res.json();
+};
+if (stage === "beta") {
+  const guarded = await get("rpc/registration_guard_active");
+  assert.equal(
+    guarded,
+    true,
+    "Install the invitation-only registration guard before beta",
+  );
+}
+const settings = await get("site_settings?select=key,value");
+assert.ok(
+  settings.some((s) => s.key === "plans") &&
+    settings.every((s) => ["plans", "contact"].includes(s.key)),
+  "Check public settings policy",
+);
+if (stage === "production") {
+  const contact = settings.find((s) => s.key === "contact")?.value;
+  for (const k of [
+    "email",
+    "operator",
+    "address",
+    "grievance_email",
+    "grievance_officer",
+  ])
+    assert.ok(contact?.[k]?.trim(), "Missing publisher field " + k);
+  for (const table of ["articles", "ipos"])
+    assert.ok(
+      (await get(table + "?select=id&limit=1")).length,
+      "Missing reviewed public " + table,
+    );
+}
+console.log("Configuration checks passed for " + stage);

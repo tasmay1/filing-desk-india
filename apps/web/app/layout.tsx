@@ -9,14 +9,25 @@ import { canIndex } from "@/lib/config";
 import "./globals.css";
 import "./desk.css";
 import "./research.css";
+import "./sprint.css";
 const origin = siteOrigin();
+export const viewport = { themeColor: "#0c2037" };
 export const metadata: Metadata = {
+  icons: { apple: "/desk-192.png" },
   metadataBase: origin ? new URL(origin) : undefined,
   title: { default: "Filing Desk India", template: "%s | Filing Desk India" },
   description:
     "Financial Markets. Simplified. Indian financial news, IPOs, corporate filings and economic events.",
   openGraph: {
     siteName: "Filing Desk India",
+    images: [
+      {
+        url: "/social.png",
+        width: 1200,
+        height: 630,
+        alt: "Filing Desk India",
+      },
+    ],
     type: "website",
     locale: "en_IN",
     title: "Filing Desk India",

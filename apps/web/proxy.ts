@@ -72,10 +72,16 @@ export async function proxy(request: NextRequest) {
       headers: restricted,
     });
   const nonce = randomBytes(18).toString("base64");
+  const widgetFrames =
+    staging && process.env.TRADINGVIEW_APPROVED === "true"
+      ? " https://www.tradingview-widget.com https://www.tradingview.com"
+      : "";
   const policy =
     "default-src 'self'; script-src 'self' 'nonce-" +
     nonce +
-    "' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+    "' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com" +
+    widgetFrames +
+    "; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
   const config = supabaseConfig();
   const headers = new Headers(request.headers);
   headers.delete("x-nonce");
@@ -123,6 +129,17 @@ export async function proxy(request: NextRequest) {
   for (const c of responseCookies)
     response.cookies.set(c.name, c.value, c.options);
   if (prod) response.headers.set("Content-Security-Policy", policy);
+  if (path === "/sw.js") {
+    response.headers.set(
+      "Content-Security-Policy",
+      "default-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'",
+    );
+    response.headers.set(
+      "Cache-Control",
+      "no-cache, no-store, must-revalidate",
+    );
+    response.headers.set("Service-Worker-Allowed", "/");
+  }
   if (privatePage || !canIndex())
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   if (

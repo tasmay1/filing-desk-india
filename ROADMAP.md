@@ -1,5 +1,12 @@
 # Website checklist
 
+## 12 December 2026 · Research and installable beta
+
+- [x] Twelve calculators, cited research, filing categories, breaking and issuer filters, page references, personal briefing preferences, feedback drafts and static-only PWA storage.
+- [x] BLS schedule entries, date-only meetings and automatic milestones from verified IPOs. Separate Board-only draft adapter.
+- [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
+
+
 ## Implemented in the restored revision
 
 - [x] Next.js, TypeScript and Tailwind monorepo with shared contracts and calculator logic.
@@ -8,7 +15,7 @@
 - [x] Article detail pages, original source links, context, important numbers, sponsorship and correction displays.
 - [x] IPO details, document links, risk/strength fields, financial fields and subscription observation tables and charts.
 - [x] Calendar month/week/day, filters, linked dates, Google Calendar links and ICS reminder exports.
-- [x] All ten financial calculators with assumptions and validation.
+- [x] Twelve financial calculators with assumptions and validation.
 - [x] Supabase account flows, saved stories, company watchlists, tracked IPOs, preferences and self-deletion.
 - [x] Protected publishing forms, draft/review/publish/retract states, revisions, permissions and audit history.
 - [x] Operator contact settings, proposed Pro prices, monthly budget and expense recording.

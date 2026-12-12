@@ -1,3 +1,4 @@
+import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -25,6 +26,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: i ? i.company_name + " IPO" : "IPOs",
     description: i?.description ?? undefined,
+    openGraph: i
+      ? {
+          title: i.company_name + " IPO",
+          description: i.description ?? undefined,
+          url: "/ipos/" + i.slug,
+          images: ["/social.png"],
+          type: "website",
+        }
+      : undefined,
     alternates: { canonical: i ? "/ipos/" + i.slug : undefined },
     robots: { index: canIndex() && Boolean(i), follow: canIndex() },
   };
@@ -268,6 +278,7 @@ export default async function Page({ params }: Props) {
           </p>
         )}
       </section>
+      <References record={i} />
     </Section>
   );
 }

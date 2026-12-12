@@ -28,6 +28,7 @@ export const navigation = [
   ["Watchlist", "/watchlist"],
 ];
 const tools = [
+  ["Research", "/research"],
   ["Calculators", "/calculators"],
   ["Profile", "/profile"],
 ];
@@ -48,7 +49,10 @@ export function Brand({ beta = false }: { beta?: boolean }) {
         <small className={beta ? "with-beta" : undefined}>
           INDIA
           {beta && (
-            <span className="beta-label" title="Filing Desk India is under active development">
+            <span
+              className="beta-label"
+              title="Filing Desk India is under active development"
+            >
               Beta
             </span>
           )}

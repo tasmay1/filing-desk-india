@@ -1,4 +1,5 @@
 import "server-only";
+import { boardFeed, boardMetadata } from "./board";
 import { service } from "./service";
 import { parseRecord, resource } from "./editor";
 import { readFeed, type Format } from "./feed";
@@ -46,7 +47,13 @@ function prepare(job: Job, input: Record<string, unknown>) {
   return parsed;
 }
 export async function collectFeeds() {
-  if (process.env.COLLECTION_ENABLED !== "true")
+  const beta = process.env.DEPLOYMENT_STAGE === "beta";
+  const boardOnly =
+    beta &&
+    process.env.BOARD_RSS_ENABLED === "true" &&
+    process.env.FEED_ALLOWED_HOSTS === "www.federalreserve.gov" &&
+    process.env.AI_ENABLED !== "true";
+  if (beta ? !boardOnly : process.env.COLLECTION_ENABLED !== "true")
     return { state: "paused", processed: 0 };
   const db = service();
   if (!db) throw Error("SERVICE_UNCONFIGURED");
@@ -57,7 +64,27 @@ export async function collectFeeds() {
     jobs.map(async (job) => {
       let failure: string | null = null;
       try {
-        const items = await readFeed(job.endpoint, job.format);
+        if (boardOnly) {
+          if (
+            job.endpoint !== boardFeed ||
+            job.format !== "rss" ||
+            job.kind !== "news"
+          )
+            throw Error("OUTSIDE_BETA_SCOPE");
+          const { data: source } = await db
+            .from("sources")
+            .select("id")
+            .eq("key", "fed")
+            .eq("id", job.source_id)
+            .eq("is_enabled", true)
+            .eq("public_display_allowed", true)
+            .eq("authorization_status", "approved")
+            .eq("ai_allowed", false)
+            .maybeSingle();
+          if (!source) throw Error("BOARD_APPROVAL_REQUIRED");
+        }
+        const feed = await readFeed(job.endpoint, job.format);
+        const items = boardOnly ? boardMetadata(feed) : feed;
         const records = items.map((item) => prepare(job, item));
         if (records.length) {
           const { data: active } = await db
@@ -67,21 +94,20 @@ export async function collectFeeds() {
             .eq("enabled", true)
             .maybeSingle();
           if (!active) throw Error("LEASE_CHANGED");
-          const query = db
-            .from(resource(job.kind)!.table)
-            .upsert(records, {
-              onConflict: conflicts[job.kind],
-              ignoreDuplicates: true,
-              defaultToNull: false,
-            });
+          const query = db.from(resource(job.kind)!.table).upsert(records, {
+            onConflict: conflicts[job.kind],
+            ignoreDuplicates: true,
+            defaultToNull: false,
+          });
           if (job.kind === "news") {
             const { data: inserted, error } = await query.select(
               "id,headline,summary,source_url,updated_at",
             );
             if (error) throw Error("INVALID_FEED_RECORD");
             // Bound calls per invocation. The database reserves quota before every outbound call.
-            for (const draft of (inserted ?? []).slice(0, 3))
-              await summarize(db, draft);
+            if (!boardOnly)
+              for (const draft of (inserted ?? []).slice(0, 3))
+                await summarize(db, draft);
           } else if ((await query).error) throw Error("INVALID_FEED_RECORD");
         }
       } catch (e) {

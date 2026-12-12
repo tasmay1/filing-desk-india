@@ -163,12 +163,27 @@ export function parseFeed(
   if (!seen) throw Error("INVALID_FEED");
   return records;
 }
+// Short, bounded retry cache. Check the current host policy on every call.
+let recent:
+  | {
+      endpoint: string;
+      format: Format;
+      until: number;
+      records: Record<string, unknown>[];
+    }
+  | undefined;
 export async function readFeed(endpoint: string, format: Format) {
   const allowed = (process.env.FEED_ALLOWED_HOSTS ?? "")
     .split(",")
     .map((h) => h.trim())
     .filter(Boolean);
   const url = endpointUrl(endpoint, allowed);
+  if (
+    recent?.endpoint === endpoint &&
+    recent.format === format &&
+    recent.until > Date.now()
+  )
+    return structuredClone(recent.records);
   const signal = AbortSignal.timeout(12000);
   const ips = await Promise.race([
     lookup(url.hostname, { family: 4, all: true }),
@@ -225,5 +240,16 @@ export async function readFeed(endpoint: string, format: Format) {
     );
     req.on("error", reject);
   });
-  return parseFeed(body, format);
+  const records = parseFeed(body, format);
+  if (
+    format === "rss" &&
+    endpoint === "https://www.federalreserve.gov/feeds/press_monetary.xml"
+  )
+    recent = {
+      endpoint,
+      format,
+      records: structuredClone(records),
+      until: Date.now() + 60000,
+    };
+  return records;
 }

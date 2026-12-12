@@ -13,3 +13,10 @@ Start with this file and the latest Git diff. Existing beta stays noindex, invit
 ## Current phase · Deep Research intake
 
 Next action is to normalize PR #1 at 1ff9c00, reconcile duplicate sources, import only private rows and check the revised Social Worth offer. Then finish refresh controls, test and deploy to the existing beta.
+
+## Checkpoint 2 · editorial intake complete
+
+- Changed scripts/editorial-import.mjs, its tests, package.json and EDITORIAL_IMPORT.md. The importer validated and replayed the batch twice in disposable PostgreSQL with 8 stories, 12 events and 1 IPO, zero duplicates and zero anonymous records.
+- Hosted PR #1 import added 7 PIB drafts and expanded the existing Fed headline. Checked individual PIB releases 2348278 and 2348691 for the two index leads. Added 12 Indian calendar candidates. All 5 US checks matched dates and times. Two IPOs already existed. Social Worth was added from the 540-page RHP and its retail correction. No new publication.
+- Current totals are 15 original articles (8 drafts and 7 reviews), 14 other Fed metadata drafts, 7 IPOs (3 open windows, 3 upcoming, 1 closed), 25 private Indian dates, 12 discovery links and 30 public US dates. No approved allotment or listed evidence supplied.
+- Next action is to connect the scoped refresh and check the mobile beta. No additional Deep Research library was supplied.

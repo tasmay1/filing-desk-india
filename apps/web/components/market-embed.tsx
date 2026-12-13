@@ -3,11 +3,24 @@ import { useState, useEffect } from "react";
 import {
   collections,
   embed,
+  instruments,
+  tradingViewSymbolUrl,
   widgetNames,
   type WidgetName,
   type Panel,
   type Placement,
 } from "@/lib/widgets";
+
+const instrumentNames = new Map<string, string>(
+  instruments.map(([symbol, title]) => [symbol, title]),
+);
+const heights: Partial<Record<WidgetName, number>> = {
+  "ticker-tape": 112,
+  "market-overview": 410,
+  "symbol-overview": 350,
+  "symbol-info": 210,
+  financials: 570,
+};
 
 export function MarketEmbed({
   names,
@@ -23,7 +36,6 @@ export function MarketEmbed({
     name,
   );
   const single = !grouped && !collections.has(name);
-  const compact = placement === "ticker" || placement === "compact";
   useEffect(() => {
     if (!nonce) return;
     const observer = new MutationObserver(() =>
@@ -41,7 +53,7 @@ export function MarketEmbed({
       ? timing[symbol]
       : Array.from(new Set(symbols.map((s) => timing[s]))).length === 1
         ? timing[symbol]
-        : symbols.map((s) => s + " · " + timing[s]).join(" / ");
+        : symbols.map((s) => instrumentNames.get(s) + " · " + timing[s]).join(" / ");
   return (
     <section
       className={"panel pad market-embed tv-" + placement}
@@ -56,7 +68,6 @@ export function MarketEmbed({
             value={name}
             onChange={(e) => {
               choose(e.target.value as WidgetName);
-              load("");
             }}
           >
             {names.map((n) => (
@@ -66,17 +77,16 @@ export function MarketEmbed({
             ))}
           </select>
         )}
-        {single && (
+        {single && symbols.length > 1 && (
           <select
             aria-label="Instrument"
             value={symbol}
             onChange={(e) => {
               select(e.target.value);
-              load("");
             }}
           >
             {symbols.map((s) => (
-              <option key={s}>{s}</option>
+              <option key={s} value={s}>{instrumentNames.get(s)}</option>
             ))}
           </select>
         )}
@@ -97,13 +107,21 @@ export function MarketEmbed({
         >
           {nonce ? "Close widget" : "Load from TradingView"}
         </button>
+        <a
+          className="link"
+          rel="noopener noreferrer"
+          target="_blank"
+          href={(single && tradingViewSymbolUrl(symbol)) || "https://www.tradingview.com/"}
+        >
+          Open TradingView ↗
+        </a>
       </div>
       {nonce && (
         <iframe
           title={widgetNames[name]}
           loading="lazy"
           width="100%"
-          height={name === "ticker-tape" ? 130 : compact ? 360 : 550}
+          height={heights[name] ?? 530}
           sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
           referrerPolicy="no-referrer"
           srcDoc={embed(
@@ -114,16 +132,6 @@ export function MarketEmbed({
             grouped ? symbols : [symbol],
           )}
         />
-      )}
-      {nonce && (
-        <a
-          className="link"
-          rel="noopener noreferrer"
-          target="_blank"
-          href="https://www.tradingview.com/"
-        >
-          Open TradingView ↗
-        </a>
       )}
     </section>
   );

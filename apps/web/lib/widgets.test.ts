@@ -67,7 +67,8 @@ test("narrow placements, timing labels and attribution survive isolated renderin
   }
   assert.equal(seen.size, Object.keys(widgetNames).length - 1);
   assert.ok(!seen.has("technical-analysis"));
-  assert.throws(() => embed("technical-analysis", "BSE:MTNL", false, nonce));
+  assert.match(embed("technical-analysis", "BSE:MTNL", false, nonce), /embed-widget-technical-analysis/);
+  assert.match(embed("symbol-overview", "BSE:MTNL", false, nonce), /"symbols":\[\["MTNL","BSE:MTNL\|1D"\]\]/);
   assert.throws(() => embed("financials", "<script>", true, nonce));
   assert.equal(
     widgetPermission("staging", "true", "screener", "BSE:TCS"),

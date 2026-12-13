@@ -11,6 +11,7 @@ import {
 import { Section, DemoNotice } from "@/components/shell";
 import { References } from "@/components/references";
 import { TradingPanel } from "@/components/trading-panel";
+import { CompanyMarketReference } from "@/components/market-references";
 import { FollowCompany } from "@/components/personal";
 import { Issuer } from "@/components/identity";
 import {
@@ -168,6 +169,12 @@ export default async function Company(props: Props) {
         )}
       </TerminalPanel>
 
+      <TradingPanel
+        placement="company"
+        company={name}
+        fallback={<CompanyMarketReference company={name} />}
+      />
+
       <div className="two-columns">
         <div className="stack">
           <TerminalPanel ariaLabel="Chronological company timeline">
@@ -315,8 +322,6 @@ export default async function Company(props: Props) {
         </div>
 
         <aside className="stack">
-          <TradingPanel placement="company" company={name} />
-
           <TerminalPanel ariaLabel="Corporate actions and investor relations">
             <PanelHead title={`Research & Investor Links`} />
             <div className="fd-panel-body">

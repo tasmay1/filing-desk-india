@@ -1,4 +1,5 @@
 import { TradingPanel } from "@/components/trading-panel";
+import { MarketReferences } from "@/components/market-references";
 import { Section, DataState, Empty } from "@/components/shell";
 import { Markets } from "@/components/markets";
 import { desk } from "@/lib/data";
@@ -23,7 +24,7 @@ export default async function Page({
       description="Explore price movements across indices, commodities, currencies and crypto. All times are in IST."
     >
       <DataState state={data.state} />
-      <TradingPanel placement="markets" />
+      <TradingPanel placement="markets" fallback={<MarketReferences dashboard />} />
       {series.length ? (
         <Markets
           key={symbol}

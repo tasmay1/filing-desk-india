@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { snapshotEntries, snapshotHref } from "@/lib/ipo-snapshot";
 import { TradingPanel } from "@/components/trading-panel";
+import { MarketReferences, MarketWatchLinks } from "@/components/market-references";
 import { Brand } from "@/components/header";
 import { isBeta } from "@/lib/config";
 import { Shell, DemoNotice } from "@/components/shell";
@@ -216,11 +217,11 @@ async function HomeContent() {
                   {demo
                     ? "Demo data"
                     : tickerQuotes.length
-                      ? "Delayed · IST"
-                      : "Unavailable"}
+                      ? "Verified quotes · IST"
+                      : "External links"}
                 </small>
               </Link>
-              <div className="ticker-quotes">
+              <div className="ticker-quotes" tabIndex={0} role="region" aria-label="Scrollable market watch">
                 {tickerQuotes.map((s) => {
                   const q = s.last;
                   return (
@@ -248,11 +249,7 @@ async function HomeContent() {
                     </Link>
                   );
                 })}
-                {!tickerQuotes.length && (
-                  <Link className="ticker-empty" href="/markets">
-                    Market data unavailable <ArrowUpRight size={15} />
-                  </Link>
-                )}
+                {!tickerQuotes.length && <MarketWatchLinks />}
               </div>
             </div>
           </section>
@@ -304,7 +301,7 @@ async function HomeContent() {
                   }),
                 )}
               />
-              <TradingPanel placement="compact" />
+              <TradingPanel placement="compact" fallback={<MarketReferences />} />
             </div>
 
             <BenchmarkChartWidget series={niftySeries} demo={demo} />

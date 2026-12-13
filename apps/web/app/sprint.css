@@ -163,6 +163,20 @@
 }
 .tv-ticker :is(h2, .examples, .note) { margin: 0; }
 .tv-ticker h2 { font-size: 1rem; }
+.market-embed iframe { width: 100%; }
+.fd-market-reference { color: inherit; white-space: nowrap; }
+.fd-market-references details { border-top: 1px solid var(--line); padding-block: 10px; }
+.fd-market-references summary { cursor: pointer; font-weight: 650; }
+.fd-market-link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+}
+.fd-market-link-list a { display: inline-flex; align-items: center; gap: 5px; }
+.fd-market-link-list a:hover { text-decoration: underline; }
 .lead-feature { display: contents; }
 .lead-feature:has(.tv-compact) {
   display: grid;

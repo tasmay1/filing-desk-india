@@ -147,4 +147,9 @@ The asset isolation test passed. Two browser assertions still expected the previ
 - [x] Anonymous live testing passed for 16 public routes and all 20 detail pages across 14 articles, three filings and three companies. Confirmed the updated identity, 390 and 1440 pixel layouts, search, calculators, offline shell, administrator redirect, snapshot and draft denials, security headers, robots and gated sitemap. Fixed a stale test reference to the MTNL fixture in the standalone hosted check and reran it successfully. No application change after ff21c95.
 - [x] Free trial retained with zero additional charges. No subscription, paid data or public signups enabled.
 - [ ] Written TradingView commercial permission, actual widget rendering, per-symbol coverage and freshness remain unresolved. All public widgets and quotes are off. No verified public IPO records were available.
+
+### TradingView frontend
+
+- [x] Added public market-watch references and expanded the protected widget interface, including the India VIX candidate and company symbol overview. The Markets page links directly to TradingView for gainers, losers and sector performance.
+- [ ] Enable eligible embeds after each widget and symbol is cleared for commercial use and quote timing is verified. Technical ratings also require recommendations clearance.
 - [ ] Complete the publisher, administrator MFA, email recovery, backup and approval items in [Owner actions](OWNER_ACTIONS.md) before enabling indexing. Payments, technical recommendations and GMP remain disabled.

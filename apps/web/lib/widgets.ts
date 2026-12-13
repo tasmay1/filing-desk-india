@@ -7,6 +7,7 @@ export const widgetNames = {
   "forex-cross-rates": "Forex overview",
   "crypto-coins-heatmap": "Crypto overview",
   "symbol-info": "Symbol information",
+  "symbol-overview": "Symbol overview",
   financials: "Company financials",
   "technical-analysis": "Technical analysis",
   events: "Economic calendar",
@@ -20,6 +21,7 @@ export const instruments = [
   ["NSE:NIFTY", "Nifty 50", "Indices"],
   ["NSE:BANKNIFTY", "Bank Nifty", "Indices"],
   ["BSE:SENSEX", "Sensex", "Indices"],
+  ["NSE:INDIAVIX", "India VIX", "Indices"],
   ["NSEIX:NIFTY1!", "GIFT Nifty futures", "Indices"],
   ["SP:SPX", "S&P 500", "Indices"],
   ["NASDAQ:NDX", "Nasdaq 100", "Indices"],
@@ -44,6 +46,7 @@ const placements = {
   global: ["market-quotes"],
   markets: [
     "advanced-chart",
+    "technical-analysis",
     "market-quotes",
     "screener",
     "stock-heatmap",
@@ -54,7 +57,7 @@ const placements = {
     "events",
     "timeline",
   ],
-  company: ["advanced-chart", "financials", "technical-analysis"],
+  company: ["advanced-chart", "symbol-overview", "financials", "technical-analysis"],
 } as const;
 export type Placement = keyof typeof placements;
 export const collections = new Set<WidgetName>([
@@ -70,6 +73,11 @@ const timingLabels = {
   delayed: "Delayed",
   end_of_day: "End of day",
 } as const;
+export function tradingViewSymbolUrl(symbol: string) {
+  if (!candidates.has(symbol)) return null;
+  return "https://www.tradingview.com/symbols/" +
+    encodeURIComponent(symbol.replace(":", "-")) + "/";
+}
 export type Panel = {
   names: WidgetName[];
   symbols: string[];
@@ -131,7 +139,6 @@ export function embed(
 ) {
   if (
     !Object.hasOwn(widgetNames, name) ||
-    name === "technical-analysis" ||
     !candidates.has(symbol) ||
     !group.includes(symbol) ||
     !group.every((id) => candidates.has(id)) ||
@@ -156,6 +163,9 @@ export function embed(
       theme: common.colorTheme,
       allow_symbol_change: false,
       hide_side_toolbar: true,
+      hide_top_toolbar: true,
+      compareSymbols: [],
+      studies: ["STD;Moving_Average"],
     },
     "ticker-tape": {
       symbols: chosen.map(([proName, title]) => ({ proName, title })),
@@ -180,6 +190,12 @@ export function embed(
       blockColor: "change",
     },
     "symbol-info": { symbol },
+    "symbol-overview": {
+      symbols: [[candidates.get(symbol)![1], symbol + "|1D"]],
+      chartType: "area",
+      autosize: true,
+    },
+    "technical-analysis": { symbol, interval: "1D", showIntervalTabs: true, isTransparent: false },
     financials: { symbol, displayMode: "regular" },
     events: { countryFilter: "in,us", importanceFilter: "0,1" },
     "market-quotes": {
@@ -197,7 +213,9 @@ export function embed(
     "\\u003c",
   );
   return (
-    '<!doctype html><html lang="en"><meta charset="utf-8"><style>body{margin:0;height:100vh}.tradingview-widget-container{height:100%}.tradingview-widget-container__widget{height:calc(100% - 34px)}a{color:#4179c9;font:14px sans-serif}</style><body><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener nofollow" target="_blank">Track markets on TradingView</a></div><script async nonce="' +
+    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;height:100vh}.tradingview-widget-container{height:100%}.tradingview-widget-container__widget{height:calc(100% - 32px)}.tradingview-widget-copyright{padding:6px 8px;text-align:center}a{color:' +
+    (dark ? '#8cbaff' : '#245da8') +
+    ';font:13px sans-serif}</style><body><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener noreferrer nofollow" target="_blank"><span class="blue-text">Track markets on TradingView</span></a></div><script async nonce="' +
     nonce +
     '" src="https://s3.tradingview.com/external-embedding/embed-widget-' +
     name +

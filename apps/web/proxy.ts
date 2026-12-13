@@ -44,7 +44,7 @@ export async function proxy(request: NextRequest) {
   const staging = process.env.DEPLOYMENT_STAGE === "staging";
   const health = path === "/api/health";
   const privatePage =
-    /^\/(admin|account|auth|profile|watchlist|api|download)(\/|$)/.test(path);
+    /^\/(admin|account|auth|profile|watchlist|my-desk|portfolio|updates|api|download)(\/|$)/.test(path);
   const restricted = {
     "Cache-Control": "private, no-store",
     "X-Robots-Tag": "noindex, nofollow",
@@ -97,7 +97,7 @@ export async function proxy(request: NextRequest) {
     value: string;
     options: import("@supabase/ssr").CookieOptions;
   }[] = [];
-  if (config && /^\/(account|profile|admin|watchlist|news)(\/|$)/.test(path)) {
+  if (config && /^\/(account|profile|admin|watchlist|my-desk|news)(\/|$)/.test(path)) {
     const client = createServerClient(config.url, config.key, {
       global: {
         fetch: (url, opts) =>

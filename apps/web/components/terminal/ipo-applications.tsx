@@ -31,10 +31,10 @@ export function MyIpoApplications({
     [],
     (v): v is ApplicationEntry[] => Array.isArray(v),
   );
-  const [company, setCompany] = useState(ipoNames[0] ?? "");
+  const [company, setCompany] = useState("");
   const [lots, setLots] = useState("1");
-  const [lotSize, setLotSize] = useState("65");
-  const [pricePerShare, setPricePerShare] = useState("230");
+  const [lotSize, setLotSize] = useState("");
+  const [pricePerShare, setPricePerShare] = useState("");
   const [status, setStatus] = useState<ApplicationEntry["status"]>("Applied");
   const [listingPrice, setListingPrice] = useState("");
   const [error, setError] = useState("");
@@ -71,6 +71,11 @@ export function MyIpoApplications({
       ...entries,
     ].slice(0, 50);
     writeLocalValue(STORAGE_KEY, JSON.stringify(next));
+    setCompany("");
+    setLotSize("");
+    setPricePerShare("");
+    setLots("1");
+    setStatus("Applied");
     setListingPrice("");
   }
 

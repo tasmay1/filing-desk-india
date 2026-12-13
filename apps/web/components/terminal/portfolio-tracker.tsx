@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Briefcase, Plus, Trash2, Download } from "lucide-react";
+import { csvText } from "@/lib/csv";
 import { rupees } from "@/lib/format";
 import { TerminalPanel, PanelHead } from "./panel";
 import { FinancialTable, type Column } from "./financial-table";
@@ -52,10 +53,10 @@ export function PortfolioTracker({
   );
   const [symbol, setSymbol] = useState("");
   const [companyName, setCompanyName] = useState("");
-  const [sector, setSector] = useState("Financials");
-  const [quantity, setQuantity] = useState("10");
-  const [buyPrice, setBuyPrice] = useState("100");
-  const [currentPrice, setCurrentPrice] = useState("112");
+  const [sector, setSector] = useState("Other");
+  const [quantity, setQuantity] = useState("");
+  const [buyPrice, setBuyPrice] = useState("");
+  const [currentPrice, setCurrentPrice] = useState("");
   const [realisedPnl, setRealisedPnl] = useState("0");
   const [dividends, setDividends] = useState("0");
   const [error, setError] = useState("");
@@ -128,9 +129,9 @@ export function PortfolioTracker({
         const inv = h.quantity * h.buyPrice;
         const cur = h.quantity * h.currentPrice;
         return [
-          h.symbol,
-          `"${h.companyName.replaceAll('"', '""')}"`,
-          `"${h.sector.replaceAll('"', '""')}"`,
+          csvText(h.symbol),
+          csvText(h.companyName),
+          csvText(h.sector),
           h.quantity,
           h.buyPrice,
           h.currentPrice,

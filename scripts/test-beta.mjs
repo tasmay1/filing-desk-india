@@ -264,7 +264,7 @@ try {
       .first()
       .click();
     await page.waitForURL("**/calculators");
-    for (const path of ["/markets", ...(company ? ["/companies/mtnl"] : [])]) {
+    for (const path of ["/markets", ...(names.has("MTNL") ? ["/companies/mtnl"] : [])]) {
       await page.goto(origin + path, { waitUntil: "domcontentloaded" });
       await page.waitForSelector("html[data-ready]");
       assert.equal(

@@ -195,10 +195,14 @@ try {
   assert.equal(desk.state, "available");
   assert.ok(desk.news.every((x) => x.status === "published"));
   assert.ok(desk.ipos.every((x) => x.verified_at));
-  const company = desk.news
-    .flatMap((a) => a.companies)
-    .find((name) => name === "MTNL");
-  if (company) await check("/companies/mtnl");
+  const names = new Set([
+    ...desk.news.flatMap((a) => a.companies),
+    ...desk.filings.map((f) => f.company_name),
+    ...desk.ipos.map((i) => i.company_name),
+  ]);
+  for (const name of [...names].filter(Boolean).slice(0, 6)) {
+    await check("/companies/" + encodeURIComponent(name.trim().toLowerCase()));
+  }
   const firstStory = desk.news[0];
   if (firstStory) await check("/news/" + firstStory.slug);
   assert.match(

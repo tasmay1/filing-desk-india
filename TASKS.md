@@ -134,3 +134,9 @@ Retained the parallel IPO commits and the SEBI notice. Public listings, homepage
 ## 13 December · release checks after merge
 
 The asset isolation test passed. Two browser assertions still expected the previous IPO page headings on main. Scoped navigation to the page heading and asserted the subscription summary and history individually. All four desktop and mobile cases passed. The hosted-data tests passed at 390 and 1440 pixels. A private sitemap rehearsal generated valid XML for 29 public paths including three companies and three filings. Live indexing stays locked.
+
+## 13 December · verified release
+
+- [x] GitHub [run 49062336847](https://github.com/tasmay1/filing-desk-india/actions/runs/49062336847) passed for cbec843. All 26 browser cases passed alongside production isolation, PostgreSQL restore, database access controls, TOTP enrollment and second-factor admin access tests.
+- [x] Requested deployment of the verified main commit to the existing Railway web service. The previous deployment remained available during the build. No plan upgrade or paid product was requested.
+- [x] Live HTTPS, gated sitemap, robots, admin redirect, disabled payments, anonymous routes, 390 and 1440 pixel browser checks passed on cbec843. The full detail-page sweep found two 404s for company names containing spaces. Fixed route decoding and expanded the hosted test to check names from filings, IPOs and news. A local production build now returns 200 for ICICI Bank Limited, HDFC Bank Limited and MTNL and 404 for an unknown company.

@@ -12,7 +12,14 @@ type Props = { params: Promise<{ name: string }> };
 
 async function resolveCompany({ params }: Props) {
   const [data, route] = await Promise.all([desk(), params]);
-  const name = companies(data).get(companyKey(route.name));
+  // The App Router can preserve URL escapes in a dynamic segment.
+  let key: string;
+  try {
+    key = companyKey(decodeURIComponent(route.name));
+  } catch {
+    notFound();
+  }
+  const name = companies(data).get(key);
   if (!name) notFound();
   return { data, name };
 }

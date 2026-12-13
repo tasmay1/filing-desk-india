@@ -1,10 +1,11 @@
 # Owner actions · 13 December 2026
 
-[Public beta](https://web-staging-0695b24d.up.railway.app/) · [Current progress](TASKS.md)
+[Filing Desk India](https://web-staging-0695b24d.up.railway.app/) · [Current progress](TASKS.md)
 
 1. **Complete MFA.** The invited email is confirmed. Set a password if needed and verify an authenticator at [Profile](https://web-staging-0695b24d.up.railway.app/profile). Match the confirmed account UUID before the [single-account grant](DEPLOYMENT.md#supabase). Keep signups off. Finish email recovery, Turnstile and sender configuration below.
-2. **Remaining content.** Fourteen articles and 49 events are public. The imported Fed write-up needs MFA and the relevant reporting scope. Obtain evidence for the eight MoSPI schedules and seven issuer profiles before display. Quotes and corporate syndication remain disabled.
-3. **Supply publisher and continuity details.** Confirm the editorial mailbox, publisher name, business address, jurisdiction, grievance officer and address, retention policy and legal review. Supply a verified public backup fingerprint and protected offsite destination, arrange managed recovery and rehearse restoration. Check trial expiry and alerts. Keep indexing and full launch on hold.
+2. **Remaining content.** The public desk returned 14 articles, 54 calendar events and three filings on 13 December. The imported Fed write-up needs MFA and the relevant reporting scope. Obtain evidence for the eight MoSPI schedules and seven issuer profiles before display. Quotes and corporate syndication remain disabled.
+3. **Supply publisher and continuity details.** Confirm the editorial mailbox, publisher name, business address, jurisdiction, grievance officer and address, retention policy and legal review. Supply a verified public backup fingerprint and protected offsite destination, arrange managed recovery and rehearse restoration. Check trial expiry and alerts. Keep indexing on hold until the mandatory approvals are recorded.
+4. **Market widgets.** Obtain written TradingView permission for commercial display on the site, including exchange coverage. Verify each widget and symbol on the protected site with its delay and attribution before enabling public display. See [the permission register](SOURCE_PERMISSIONS.md#13-december-2026--launch-widget-checks). Technical ratings remain restricted.
 
 ## Set up authentication
 

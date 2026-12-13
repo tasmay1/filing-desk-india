@@ -151,5 +151,6 @@ The asset isolation test passed. Two browser assertions still expected the previ
 ### TradingView frontend
 
 - [x] Added public market-watch references and expanded the protected widget interface, including the India VIX candidate and company symbol overview. The Markets page links directly to TradingView for gainers, losers and sector performance.
+- [x] Deployed commit `1fcb9e7` to the existing Railway service. Desktop Chromium and Pixel 7 verified the homepage, Markets and MTNL routes without TradingView network requests. Protected loopback browser checks covered activation, timing labels, attribution, light and dark themes, and responsive sizing with the provider offline.
 - [ ] Enable eligible embeds after each widget and symbol is cleared for commercial use and quote timing is verified. Technical ratings also require recommendations clearance.
 - [ ] Complete the publisher, administrator MFA, email recovery, backup and approval items in [Owner actions](OWNER_ACTIONS.md) before enabling indexing. Payments, technical recommendations and GMP remain disabled.

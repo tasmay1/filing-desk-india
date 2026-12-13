@@ -17,9 +17,13 @@ def screen():
 def lookup(label, tries=3):
     for i in range(tries):
         for node in screen():
-            if label in (node.get('text'), node.get('content-desc')):
+            if any(' '.join(label.split()) == ' '.join(node.get(k,'').split()) for k in ['text','content-desc']):
                 return node
         time.sleep(.5)
+    crashes=adb('logcat','-b','crash','-d')
+    for line in crashes.splitlines():
+        if 'Exception:' in line or 'at in.filingdesk.' in line:
+            print(line[:170])
     raise RuntimeError('Missing UI: ' + label)
 
 

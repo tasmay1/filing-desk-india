@@ -1,5 +1,12 @@
 plugins { id("com.android.application") version "8.9.2" }
+val testAds = providers.gradleProperty("testAds").orNull == "true"
 android {
+    sourceSets.getByName("release").java.srcDir("src/noAds/java")
+    sourceSets.getByName("debug").apply {
+        java.srcDir(if (testAds) "src/testAds/java" else "src/noAds/java")
+        if (testAds) manifest.srcFile("src/testAds/AndroidManifest.xml")
+    }
+    if (testAds) buildTypes.getByName("debug").applicationIdSuffix = ".adtest"
     namespace = "in.filingdesk.beta"
     compileSdk = 36
     val signing = listOf("FDI_UPLOAD_STORE","FDI_UPLOAD_STORE_PASSWORD","FDI_UPLOAD_ALIAS","FDI_UPLOAD_KEY_PASSWORD").map { System.getenv(it) }
@@ -24,6 +31,7 @@ android {
 
 
 dependencies {
+    if (testAds) add("debugImplementation", "com.google.android.gms:play-services-ads:24.9.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.json:json:20250517")
 }

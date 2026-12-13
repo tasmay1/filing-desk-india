@@ -29,6 +29,12 @@ jobs:
       - name: Compile and lint
         working-directory: apps/android
         run: gradle :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:bundleRelease --no-daemon
+      - name: Validate output and inspect lint summary
+        working-directory: apps/android
+        run: |
+          test -s app/build/outputs/bundle/release/app-release.aab
+          tail -1 app/build/reports/lint-results-debug.txt
+          grep -oE '\[[[:alnum:]]+\]$' app/build/reports/lint-results-debug.txt | sort | uniq -c || true
       - uses: actions/upload-artifact@v4
         with:
           name: filing-desk-android-alpha-debug
@@ -41,3 +47,6 @@ jobs:
       - name: Install and exercise Android 16 on an isolated emulator
         working-directory: apps/android
         run: bash checks/emulator.sh
+      - name: Compile optional Google demo units without running ads
+        working-directory: apps/android
+        run: gradle -PtestAds=true :app:compileDebugJavaWithJavac --no-daemon

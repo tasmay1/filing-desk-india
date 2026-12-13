@@ -6,8 +6,16 @@ if [[ ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
 sdk="${ANDROID_HOME}/cmdline-tools/latest/bin"
 image='system-images;android-36;google_apis;x86_64'
 "$sdk/sdkmanager" "emulator" "$image" >/dev/null
+export ANDROID_AVD_HOME="$RUNNER_TEMP/avds"
+mkdir -p "$ANDROID_AVD_HOME"
 echo no | "$sdk/avdmanager" create avd -n DeskTest -k "$image" -d pixel_5 --force
+if [[ ! -s "$ANDROID_AVD_HOME/DeskTest.ini" ]]; then
+  avd=$(find "$HOME" "$RUNNER_TEMP" -name DeskTest.ini -print -quit)
+  test -n "$avd"
+  export ANDROID_AVD_HOME="$(dirname "$avd")"
+fi
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
+emulator -list-avds | grep -x DeskTest
 adb start-server
 "$ANDROID_HOME/emulator/emulator" -avd DeskTest -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none >"$RUNNER_TEMP/desk-emulator.log" 2>&1 &
 pid=$!

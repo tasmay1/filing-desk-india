@@ -436,6 +436,8 @@ public final class MainActivity extends ReaderUI {
         break;
       }
       addCard(selected, o, false);
+      if (selected == NEWS && filter.equals("All") && search.length() == 0 && (n == 5 || n == 13))
+        AdSlots.place(this, n == 13);
     }
     if (n == 0) {
       section("No matching " + LABELS[selected].toLowerCase(Locale.ROOT));
@@ -613,7 +615,11 @@ public final class MainActivity extends ReaderUI {
     JSONArray docs = o.optJSONArray("document_references");
     for (int i = 0; docs != null && i < docs.length(); i++) {
       JSONObject doc = docs.optJSONObject(i);
-      link(refs, first(val(doc, "title"), val(doc, "label"), "Source document"), val(doc, "url"));
+      if (doc == null) continue;
+      String label = first(val(doc, "document"), "Source document") + " · p. " + val(doc, "page");
+      refs.addView(text(label + " · " + pretty(val(doc, "topic")), 13, accent, true));
+      body(refs, val(doc, "excerpt"));
+      facts(refs, doc.optJSONObject("metric"), 0);
     }
     line(refs, "Source published", date(val(o, "source_published_at")));
     line(refs, "Verified", date(val(o, "verified_at")));

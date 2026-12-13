@@ -83,8 +83,9 @@ try {
    assert.doesNotMatch(js, /Oravel Stays \(OYO\)|oravel-stays-limited-rhp_106105/, "Editorial snapshot in browser asset "+f)
    assert.ok(!js.includes(marker)&&!/SUPABASE_SERVICE_ROLE_KEY|GEMINI_API_KEY|RAZORPAY_KEY_SECRET/.test(js),f)
   }
-  for(const path of ["/profile","/account","/admin","/watchlist","/auth/callback"]){
+  for(const path of ["/profile","/account","/admin","/watchlist","/my-desk","/portfolio","/updates","/auth/callback"]){
     const res=await fetch(base+path,{redirect:"manual"})
+    assert.match(res.headers.get("cache-control")??"",/no-store/,path)
     assert.match(res.headers.get("x-robots-tag")??"",/noindex/,path)
   }
   assert.match(await (await fetch(base+"/robots.txt")).text(),/Disallow: \//)

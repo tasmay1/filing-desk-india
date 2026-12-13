@@ -16,7 +16,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/calendar",
       "/markets",
       "/calculators",
+      "/valuation-lab",
+      "/dictionary",
+      "/companies",
+      "/morning-desk",
       "/research",
+      "/android",
       "/premium",
     ].map((p) => ({ url: new URL(p, origin).href })),
     ...Array.from(companies(data).values(), (name) => ({

@@ -46,12 +46,12 @@ test("search, persistent theme and mobile navigation work together", async ({
     await page.getByRole("button", { name: "Open navigation" }).click();
     await page
       .getByRole("navigation", { name: "Mobile navigation" })
-      .getByRole("link", { name: "Live News" })
+      .getByRole("link", { name: "News", exact: true })
       .click();
   } else
     await page
       .getByRole("navigation", { name: "Main navigation" })
-      .getByRole("link", { name: "Live News" })
+      .getByRole("link", { name: "News", exact: true })
       .click();
   await expect(page).toHaveURL("/news");
 });
@@ -237,7 +237,10 @@ test("ticker opens correct chart and keyboard inspection respects timeframe", as
 }) => {
   await page.goto("/");
   await page.waitForSelector("html[data-ready]");
-  await page.getByRole("link", { name: /India VIX/ }).click();
+  await page
+    .getByRole("region", { name: "Market snapshot" })
+    .getByRole("link", { name: /India VIX/ })
+    .click();
   await expect(page.getByRole("heading", { name: "India VIX" })).toBeVisible();
   await page.getByRole("button", { name: "30m" }).click();
   const plot = page.getByRole("slider");
@@ -305,4 +308,50 @@ test("multi-lot applications and private route controls", async ({
   ).toBe(404);
   expect((await request.post("/api/payments/webhook")).status()).toBe(404);
   expect((await request.get("/api/health")).status()).toBe(200);
+});
+
+test("display density, responsive viewports, and new terminal sections work cleanly", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  await page.goto("/");
+  await page.waitForSelector("html[data-ready]");
+  await page.getByRole("button", { name: "Display preferences" }).click();
+  await page.getByRole("button", { name: "Compact", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-density", "compact");
+
+  for (const width of [360, 390, 768, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth,
+    );
+    expect(overflow, `horizontal overflow at ${width}px`).toBe(false);
+  }
+
+  for (const route of [
+    "/my-desk",
+    "/morning-desk",
+    "/companies",
+    "/dictionary",
+    "/portfolio",
+    "/updates",
+    "/valuation-lab",
+    "/android",
+  ]) {
+    const res = await page.goto(route);
+    expect(res?.ok(), `route ${route} failed`).toBe(true);
+    await page.waitForSelector("html[data-ready]");
+  }
+
+  await page.goto("/valuation-lab");
+  await page.getByRole("button", { name: "Graham Number" }).click();
+  await expect(page.getByText(/Graham Number \(Defensive Ceiling\)/)).toBeVisible();
+
+  await page.goto("/dictionary");
+  await page.getByLabel("Search financial dictionary").fill("WACC");
+  await expect(page.getByRole("heading", { name: /Discounted Cash Flow/ })).toBeVisible();
+
+  expect(errors).toEqual([]);
 });

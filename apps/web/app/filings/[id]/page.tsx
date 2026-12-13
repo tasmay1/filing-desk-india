@@ -8,6 +8,7 @@ import { Section, DemoNotice } from "@/components/shell";
 import { Share } from "@/components/share";
 import { Issuer } from "@/components/identity";
 import { FollowCompany } from "@/components/personal";
+import { SourceTrustBar } from "@/components/terminal/verification-drawer";
 import { desk, filing } from "@/lib/data";
 import { isDemo } from "@/lib/demo";
 import { label, shortDate, istTime, safeUrl } from "@/lib/format";
@@ -52,6 +53,16 @@ export default async function Page({ params }: Props) {
               {shortDate(f.announced_at, true)} · {istTime(f.announced_at)} IST
             </time>
           </div>
+          <SourceTrustBar
+            meta={{
+              sourceName: f.source?.name,
+              sourceUrl: f.document_url,
+              publishedAt: f.announced_at,
+              verifiedAt: f.verified_at,
+              demo,
+              citationTitle: `${f.company_name} — ${f.title}`,
+            }}
+          />
           <h2>Disclosure summary</h2>
           <p className="prose">{f.summary}</p>
           <h2>Source document</h2>

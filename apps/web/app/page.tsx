@@ -1,21 +1,21 @@
-import { snapshotEntries, snapshotHref } from "@/lib/ipo-snapshot";
-import { TradingPanel } from "@/components/trading-panel";
 import { Suspense } from "react";
-import { Brand } from "@/components/header";
-import { isBeta } from "@/lib/config";
 import Link from "next/link";
 import {
   Activity,
-  ArrowRight,
   ArrowUpRight,
+  BarChart3,
+  BookOpenText,
   CalendarDays,
   ChartNoAxesCombined,
-  FileText,
-  Calculator,
-  Bookmark,
-  Globe2,
   Clock3,
+  FileText,
+  Radar,
+  Sun,
 } from "lucide-react";
+import { snapshotEntries, snapshotHref } from "@/lib/ipo-snapshot";
+import { TradingPanel } from "@/components/trading-panel";
+import { Brand } from "@/components/header";
+import { isBeta } from "@/lib/config";
 import { Shell, DemoNotice } from "@/components/shell";
 import { Breaking } from "@/components/breaking";
 import { Featured } from "@/components/featured";
@@ -31,17 +31,24 @@ import {
   istDate,
   shortDate,
 } from "@/lib/format";
+import {
+  TerminalPanel,
+  PanelHead,
+  UnavailableModule,
+  SkeletonRows,
+} from "@/components/terminal/panel";
+import { StatusBadge } from "@/components/terminal/status-badge";
+import {
+  BenchmarkChartWidget,
+  MarketBreadthHeatmapWidget,
+  WatchlistSnapshotWidget,
+  SinceLastVisitWidget,
+  PopularCalculatorsWidget,
+} from "@/components/terminal/home-widgets";
+
 export const metadata = { alternates: { canonical: "/" } };
 export const dynamic = "force-dynamic";
-function More({ to, name }: { to: string; name: string }) {
-  return (
-    <Link href={to} aria-label={"View all " + name}>
-      View all <ArrowRight size={14} />
-    </Link>
-  );
-}
-// Stream the navigation frame and stylesheet while public RLS queries run.
-// Financial records are still checked on each request, including withdrawals.
+
 export default function Home() {
   return (
     <>
@@ -58,24 +65,33 @@ export default function Home() {
       <Suspense
         fallback={
           <div className="home-launch" aria-busy="true">
-            <div className="site-header">
+            <div className="site-header fd-header">
               <div className="width header-inner">
                 <Brand />
               </div>
             </div>
-            <div className="ticker">
+            <div className="ticker fd-ticker">
               <div className="width ticker-inner" role="status">
-                Loading the desk…
+                Loading terminal…
               </div>
             </div>
-            <div className="width home">
-              <div className="lead">
-                {isBeta() ? (
-                  <Featured demo={false} articles={[]} />
-                ) : (
-                  <div className="hero" />
-                )}
-                <div className="panel" />
+            <div className="width fd-home">
+              <div className="fd-terminal-grid">
+                <div className="fd-col-left">
+                  <div className="panel fd-panel">
+                    <SkeletonRows count={5} />
+                  </div>
+                </div>
+                <div className="fd-col-center">
+                  <div className="panel fd-panel">
+                    <SkeletonRows count={5} />
+                  </div>
+                </div>
+                <div className="fd-col-right">
+                  <div className="panel fd-panel">
+                    <SkeletonRows count={5} />
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -86,11 +102,13 @@ export default function Home() {
     </>
   );
 }
+
 async function HomeContent() {
-  const data = await desk(),
-    demo = data.state === "demo",
-    now = new Date(),
-    today = istDate(now.toISOString());
+  const data = await desk();
+  const demo = data.state === "demo";
+  const now = new Date();
+  const today = istDate(now.toISOString());
+
   const breaking = data.news.find((a) => a.is_breaking && !a.is_sponsored);
   const featured = data.news
     .filter(
@@ -98,126 +116,111 @@ async function HomeContent() {
         (data.news.length === 1 || a.id !== breaking?.id) && !a.is_sponsored,
     )
     .slice(0, 3);
-  const quotes = seriesFor(data.quotes).slice(0, 5);
+
+  const allSeries = seriesFor(data.quotes);
+  const tickerQuotes = allSeries.slice(0, 12);
+  const niftySeries =
+    allSeries.find((s) => s.last.symbol === "NIFTY") ?? allSeries[0];
+
   const events = data.events
     .filter(
       (e) => demo || Date.parse(e.ends_at ?? e.starts_at) >= now.getTime(),
     )
-    .slice(0, 3);
-  const leadCalendar = !data.news.length && events.length > 0;
-  // Dated editorial snapshot; not a live or licensed exchange feed.
-  // Keep the fallback separate from public database records and detail routes.
-  const ipoSnapshot = (demo ? snapshotEntries : []).filter((entry, index) => index < 5 || index === 5 || index === 8 || index === 9).map(entry => ({
-    name: entry.company,
-    detail: entry.details[0] + " · " + entry.details[1],
-    state: entry.group.startsWith("Open") ? "Open" : entry.group.startsWith("Upcoming") ? "Upcoming" : entry.group.startsWith("Recently") ? "Closed" : "Listing",
-  }));
-  const panels = [
-    {
-      title: "IPO Tracker",
-      href: "/ipos",
-      Icon: ChartNoAxesCombined,
-      rows: data.ipos.length ? data.ipos.slice(0, 3).map((i) => ({
+    .slice(0, 4);
+
+  const todayEvents = data.events.filter(
+    (e) => istDate(e.starts_at) === today,
+  );
+  const activeIpos = data.ipos.filter((i) =>
+    ["open", "closing", "upcoming"].includes(i.status),
+  );
+
+  const ipoSnapshot = (demo ? snapshotEntries : [])
+    .filter((_, index) => index < 4)
+    .map((entry) => ({
+      name: entry.company,
+      detail: `${entry.details[0]} · ${entry.details[1]}`,
+      state: entry.group.startsWith("Open")
+        ? "Open"
+        : entry.group.startsWith("Upcoming")
+          ? "Upcoming"
+          : entry.group.startsWith("Recently")
+            ? "Closed"
+            : "Listing",
+    }));
+
+  const ipoRows = data.ipos.length
+    ? data.ipos.slice(0, 4).map((i) => ({
         key: i.id,
         href: "/ipos/" + i.slug,
         left: <Issuer name={i.company_name} />,
         title: i.company_name,
-        sub:
-          (i.segment === "sme" ? "SME" : "Mainboard") +
-          " · " +
-          band(i.price_low, i.price_high),
+        sub: `${i.segment === "sme" ? "SME" : "Mainboard"} · ${band(i.price_low, i.price_high)}`,
         right: (
           <span className="tag" data-kind={i.status}>
             {i.status === "listed" ? "Listed" : ipoStatus(i.status)}
           </span>
         ),
-      })) : ipoSnapshot.map((i) => ({
+      }))
+    : ipoSnapshot.map((i) => ({
         key: i.name,
         href: snapshotHref(i.name),
         left: <Issuer name={i.name} />,
         title: i.name,
         sub: i.detail,
         right: <span className="tag">{i.state}</span>,
+      }));
+
+  const topStories = data.news
+    .filter((a) => a.id !== featured[0]?.id || data.news.length === 1)
+    .slice(0, 5);
+
+  const recentFilings = data.filings.slice(0, 5);
+
+  const researchItems = [
+    ...data.ipos
+      .filter((i) => i.rhp_url || i.drhp_url)
+      .slice(0, 2)
+      .map((i) => ({
+        key: "ipo-" + i.id,
+        title: `${i.company_name} Prospectus`,
+        sub: i.rhp_url ? "RHP available" : "DRHP available",
+        href: "/ipos/" + i.slug,
+        kind: "Prospectus",
       })),
-      empty: "No verified IPOs are available yet.",
-    },
-    {
-      title: "Corporate Filings",
-      href: "/filings",
-      Icon: FileText,
-      rows: data.filings.slice(0, 3).map((f) => ({
-        key: f.id,
-        href: "/filings/" + f.id,
-        left: null,
-        title: f.company_name,
-        sub: f.title,
-        right: (
-          <time dateTime={f.announced_at}>
-            {demo || istDate(f.announced_at) === today
-              ? istTime(f.announced_at)
-              : shortDate(f.announced_at)}
-          </time>
-        ),
-      })),
-      empty: "No verified filings are available yet.",
-    },
-    {
-      title: "Economic Calendar",
-      href: "/calendar",
-      Icon: CalendarDays,
-      rows: events.map((e) => ({
-        key: e.id,
-        href:
-          "/calendar?date=" +
-          istDate(e.starts_at) +
-          "&event=" +
-          encodeURIComponent(e.id),
-        left: <DateTile date={e.starts_at} />,
-        title: e.title,
-        sub:
-          (e.all_day ? "Date only" : istTime(e.starts_at) + " IST") +
-          " · " +
-          label(e.region),
-        right: (
-          <span className="tag" data-kind={e.importance}>
-            {label(e.importance)}
-          </span>
-        ),
-      })),
-      empty: "No upcoming events are available yet.",
-    },
-  ];
-  const calendarRows = panels[2].rows;
-  if (leadCalendar)
-    panels[2] = {
-      title: "Live News",
-      href: "/news",
-      Icon: Activity,
-      rows: [],
-      empty: "There are no published briefings yet.",
-    };
+    ...data.filings.slice(0, 2).map((f) => ({
+      key: "filing-" + f.id,
+      title: `${f.company_name}: ${f.title}`,
+      sub: label(f.category),
+      href: "/filings/" + f.id,
+      kind: "Filing",
+    })),
+  ].slice(0, 4);
+
   return (
-    <Shell>
+    <Shell active="/">
       <h1 className="sr-only">Filing Desk India</h1>
+
       <TradingPanel
         placement="ticker"
         fallback={
-          <section className="ticker" aria-label="Market snapshot">
+          <section className="ticker fd-ticker" aria-label="Market snapshot">
             <div className="width ticker-inner">
               <Link href="/markets" className="ticker-title">
                 <span>
-                  <Activity size={16} /> Markets <ArrowUpRight size={13} />
+                  <Activity size={15} aria-hidden="true" /> Markets{" "}
+                  <ArrowUpRight size={12} aria-hidden="true" />
                 </span>
                 <small>
                   {demo
                     ? "Demo data"
-                    : quotes.length
-                      ? "Source times in IST"
-                      : "Data unavailable"}
+                    : tickerQuotes.length
+                      ? "Delayed · IST"
+                      : "Unavailable"}
                 </small>
               </Link>
               <div className="ticker-quotes">
-                {quotes.map((s) => {
+                {tickerQuotes.map((s) => {
                   const q = s.last;
                   return (
                     <Link
@@ -244,9 +247,9 @@ async function HomeContent() {
                     </Link>
                   );
                 })}
-                {!quotes.length && (
+                {!tickerQuotes.length && (
                   <Link className="ticker-empty" href="/markets">
-                    Market data unavailable <ArrowUpRight size={16} />
+                    Market data unavailable <ArrowUpRight size={15} />
                   </Link>
                 )}
               </div>
@@ -254,7 +257,8 @@ async function HomeContent() {
           </section>
         }
       />
-      <div className="width home">
+
+      <div className="width fd-home">
         {(breaking || demo) && (
           <div className="bulletin">
             {breaking && (
@@ -266,193 +270,322 @@ async function HomeContent() {
             {demo && <DemoNotice />}
           </div>
         )}
+
         {data.state === "unavailable" && (
-          <p className="notice">The data service is temporarily unavailable.</p>
+          <p className="notice" role="status">
+            The data service is temporarily unavailable.
+          </p>
         )}
-        <div className="lead">
-          <div className="lead-feature">
-            <Featured
-              demo={demo}
-              articles={featured.map(
-                ({
-                  slug,
-                  id,
-                  headline,
-                  summary,
-                  category,
-                  published_at,
-                  is_sponsored,
-                }) => ({
-                  slug,
-                  id,
-                  headline,
-                  summary,
-                  category,
-                  published_at,
-                  is_sponsored,
-                }),
-              )}
+
+        <div className="fd-terminal-grid">
+          {/* LEFT COLUMN (5/12): Lead Story, Nifty Chart, Heatmap, Morning Desk, Since Last Visit */}
+          <div className="fd-col-left">
+            <div className="lead-feature">
+              <Featured
+                demo={demo}
+                articles={featured.map(
+                  ({
+                    slug,
+                    id,
+                    headline,
+                    summary,
+                    category,
+                    published_at,
+                    is_sponsored,
+                  }) => ({
+                    slug,
+                    id,
+                    headline,
+                    summary,
+                    category,
+                    published_at,
+                    is_sponsored,
+                  }),
+                )}
+              />
+              <TradingPanel placement="compact" />
+            </div>
+
+            <BenchmarkChartWidget series={niftySeries} demo={demo} />
+
+            <MarketBreadthHeatmapWidget series={allSeries} demo={demo} />
+
+            <TerminalPanel ariaLabel="Morning Desk briefing">
+              <PanelHead
+                title="Morning Desk"
+                icon={<Sun size={15} aria-hidden="true" />}
+                href="/morning-desk"
+                linkLabel="Full briefing"
+                badge={
+                  <StatusBadge
+                    tone={demo ? "demo" : "confirmed"}
+                    label={`${today} IST`}
+                  />
+                }
+              />
+              <div className="fd-panel-body">
+                <div className="fd-calc-grid">
+                  <Link href="/morning-desk" className="fd-calc-tile">
+                    <span>Top briefings</span>
+                    <StatusBadge tone="neutral" label={String(data.news.length)} />
+                  </Link>
+                  <Link href="/calendar" className="fd-calc-tile">
+                    <span>Today&apos;s events</span>
+                    <StatusBadge
+                      tone={todayEvents.length ? "live" : "neutral"}
+                      label={String(todayEvents.length)}
+                    />
+                  </Link>
+                  <Link href="/ipos" className="fd-calc-tile">
+                    <span>Active IPOs</span>
+                    <StatusBadge
+                      tone={activeIpos.length ? "verified" : "neutral"}
+                      label={String(activeIpos.length)}
+                    />
+                  </Link>
+                  <Link href="/filings" className="fd-calc-tile">
+                    <span>Disclosures</span>
+                    <StatusBadge tone="neutral" label={String(data.filings.length)} />
+                  </Link>
+                </div>
+              </div>
+            </TerminalPanel>
+
+            <SinceLastVisitWidget
+              newsCount={data.news.length}
+              filingsCount={data.filings.length}
+              iposCount={data.ipos.length}
+              eventsCount={data.events.length}
             />
-            <TradingPanel placement="compact" />
           </div>
-          {leadCalendar ? (
-            <section className="panel live" aria-label="Upcoming events">
-              <div className="panel-head">
-                <h2>
-                  <CalendarDays size={20} /> Up next
-                </h2>
-                <More to="/calendar" name="calendar" />
-              </div>
-              <ol className="news-timeline">
-                {calendarRows.map((row, i) => (
-                  <li key={row.key}>
-                    <Link href={row.href}>
-                      <p>
-                        <time dateTime={events[i].starts_at}>
-                          {shortDate(events[i].starts_at)}
-                        </time>
-                        <span>
-                          {events[i].all_day
-                            ? "Date only"
-                            : istTime(events[i].starts_at) + " IST"}
-                        </span>
-                      </p>
-                      <strong>{row.title}</strong>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-              <div className="research-link">
-                <Link className="link" href="/research">
-                  Explore the research library →
-                </Link>
-              </div>
-            </section>
-          ) : (
-            <section className="panel live" aria-label="Live News">
-              <div className="panel-head">
-                <h2>
-                  <i className="live-dot" /> Live News
-                </h2>
-                <More to="/news" name="news" />
-              </div>
-              {data.news.length ? (
+
+          {/* CENTER COLUMN (4/12): Top Stories, Corporate Filings & Radar, Calculators */}
+          <div className="fd-col-center">
+            <TerminalPanel className="live" ariaLabel="Top Stories and Live News">
+              <PanelHead
+                title="Top Stories"
+                icon={<i className="live-dot" aria-hidden="true" />}
+                href="/news"
+                linkLabel="News Desk"
+                badge={
+                  <StatusBadge
+                    tone={demo ? "demo" : data.news.length ? "verified" : "unavailable"}
+                    label={demo ? "Demo" : data.news.length ? "Verified" : "Empty"}
+                  />
+                }
+              />
+              {topStories.length ? (
                 <ol className="news-timeline">
-                  {data.news
-                    .filter(
-                      (a) => a.id !== featured[0]?.id || data.news.length === 1,
-                    )
-                    .slice(0, 4)
-                    .map((a) => (
-                      <li key={a.id}>
-                        <Link href={"/news/" + a.slug}>
-                          <p>
-                            <time dateTime={a.published_at}>
-                              {!demo && istDate(a.published_at) !== today
-                                ? shortDate(a.published_at) + " · "
-                                : ""}
-                              {istTime(a.published_at)}
-                            </time>
-                            <span>
-                              {a.is_sponsored ? "Sponsored" : label(a.category)}
-                            </span>
-                          </p>
-                          <strong>{a.headline}</strong>
-                        </Link>
-                      </li>
-                    ))}
+                  {topStories.map((a) => (
+                    <li key={a.id}>
+                      <Link href={"/news/" + a.slug}>
+                        <p>
+                          <time dateTime={a.published_at}>
+                            {!demo && istDate(a.published_at) !== today
+                              ? shortDate(a.published_at) + " · "
+                              : ""}
+                            {istTime(a.published_at)} IST
+                          </time>
+                          <span>
+                            {a.is_sponsored ? "Sponsored" : label(a.category)}
+                          </span>
+                        </p>
+                        <strong>{a.headline}</strong>
+                      </Link>
+                    </li>
+                  ))}
                 </ol>
               ) : (
-                <div className="empty">
-                  <Activity size={24} />
+                <div className="empty compact">
+                  <Activity size={20} />
                   <p>There are no published briefings yet.</p>
                 </div>
               )}
-            </section>
-          )}
-        </div>
-        <TradingPanel placement="global" />
-        <section className="intelligence" aria-label="Market intelligence">
-          <div className="three-columns">
-            {panels.map((p) => (
-              <section className="panel" key={p.href}>
-                <div className="panel-head">
-                  <h2>
-                    <p.Icon size={20} />
-                    {p.title}
-                  </h2>
-                  <More to={p.href} name={p.title} />
+            </TerminalPanel>
+
+            <TerminalPanel ariaLabel="Corporate Filings and Filing Radar">
+              <PanelHead
+                title="Corporate Filings & Radar"
+                icon={<Radar size={15} aria-hidden="true" />}
+                href="/filings"
+                linkLabel="Filing Radar"
+                badge={
+                  recentFilings.length ? (
+                    <StatusBadge
+                      tone={demo ? "demo" : "verified"}
+                      label={`${recentFilings.length} recent`}
+                    />
+                  ) : undefined
+                }
+              />
+              {recentFilings.length ? (
+                <ul className="panel-rows">
+                  {recentFilings.map((f) => (
+                    <li key={f.id}>
+                      <Link href={"/filings/" + f.id}>
+                        <Issuer name={f.company_name} />
+                        <span className="row-body">
+                          <strong>{f.company_name}</strong>
+                          <small>
+                            {label(f.category)} · {f.title}
+                          </small>
+                        </span>
+                        <time dateTime={f.announced_at}>
+                          {demo || istDate(f.announced_at) === today
+                            ? istTime(f.announced_at)
+                            : shortDate(f.announced_at)}
+                        </time>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="empty compact">
+                  <FileText size={20} />
+                  <p>No verified filings are available yet.</p>
                 </div>
-                {p.href === "/ipos" && data.ipos.slice(0, 3).some((i) => i.source?.name === "The IPO List (theipolist.in)") && (
-                  <p className="muted">Source: <a href="https://theipolist.in/ipo-data" target="_blank" rel="noopener noreferrer">The IPO List (theipolist.in)</a></p>
-                )}
-                {demo && p.href === "/ipos" && !data.ipos.length && (
-                  <p className="notice">
-                    Editorial reference · 13 Dec 2026 IST. Reported, not officially verified or live.
-                    {" "}<Link href="/ipos">Sources and full IPO list →</Link>
-                  </p>
-                )}
-                {p.rows.length ? (
-                  <ul className="panel-rows">
-                    {p.rows.map((r) => (
-                      <li key={r.key}>
-                        <Link href={r.href}>
-                          {r.left}
-                          <span className="row-body">
-                            <strong>{r.title}</strong>
-                            <small>{r.sub}</small>
-                          </span>
-                          {r.right}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="empty compact">
-                    <p.Icon size={20} />
-                    <p>{p.empty}</p>
-                  </div>
-                )}
-              </section>
-            ))}
+              )}
+            </TerminalPanel>
+
+            <PopularCalculatorsWidget />
           </div>
-        </section>
-        <section className="explore" aria-label="More from Filing Desk India">
-          {(
-            [
-              [
-                Globe2,
-                "Market Overview",
-                "Compare indices, currencies and commodities",
-                "/markets",
-              ],
-              [
-                Bookmark,
-                "Watchlist",
-                "Your companies, stories and IPOs",
-                "/watchlist",
-              ],
-              [
-                Calculator,
-                "Calculators",
-                "Plan investments and estimate costs",
-                "/calculators",
-              ],
-            ] as const
-          ).map(([Icon, title, sub, href]) => (
-            <Link key={href} href={href}>
-              <Icon size={22} />
-              <span>
-                <strong>{title}</strong>
-                <small>{sub}</small>
-              </span>
-              <ArrowUpRight size={17} />
-            </Link>
-          ))}
-        </section>
+
+          {/* RIGHT COLUMN (3/12): IPO Tracker, Economic Calendar, Watchlist, Research & Most Active */}
+          <div className="fd-col-right">
+            <TerminalPanel ariaLabel="IPO Tracker">
+              <PanelHead
+                title="IPO Tracker"
+                icon={<ChartNoAxesCombined size={15} aria-hidden="true" />}
+                href="/ipos"
+                linkLabel="IPO Centre"
+              />
+              {demo && !data.ipos.length && (
+                <p className="notice" style={{ marginInline: 12 }}>
+                  Editorial reference · 13 Dec 2026 IST.{" "}
+                  <Link href="/ipos" className="link">
+                    Full list →
+                  </Link>
+                </p>
+              )}
+              {ipoRows.length ? (
+                <ul className="panel-rows">
+                  {ipoRows.map((r) => (
+                    <li key={r.key}>
+                      <Link href={r.href}>
+                        {r.left}
+                        <span className="row-body">
+                          <strong>{r.title}</strong>
+                          <small>{r.sub}</small>
+                        </span>
+                        {r.right}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="empty compact">
+                  <ChartNoAxesCombined size={20} />
+                  <p>No verified IPOs are available yet.</p>
+                </div>
+              )}
+            </TerminalPanel>
+
+            <TerminalPanel ariaLabel="Economic Calendar">
+              <PanelHead
+                title="Economic Calendar"
+                icon={<CalendarDays size={15} aria-hidden="true" />}
+                href="/calendar"
+                linkLabel="Calendar"
+              />
+              {events.length ? (
+                <ul className="panel-rows">
+                  {events.map((e) => (
+                    <li key={e.id}>
+                      <Link
+                        href={`/calendar?date=${istDate(e.starts_at)}&event=${encodeURIComponent(e.id)}`}
+                      >
+                        <DateTile date={e.starts_at} />
+                        <span className="row-body">
+                          <strong>{e.title}</strong>
+                          <small>
+                            {(e.all_day ? "Date only" : istTime(e.starts_at) + " IST") +
+                              " · " +
+                              label(e.region)}
+                          </small>
+                        </span>
+                        <span className="tag" data-kind={e.importance}>
+                          {label(e.importance)}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="empty compact">
+                  <CalendarDays size={20} />
+                  <p>No upcoming events are available yet.</p>
+                </div>
+              )}
+            </TerminalPanel>
+
+            <WatchlistSnapshotWidget demo={demo} />
+
+            <TerminalPanel ariaLabel="Research documents and most active stocks">
+              <PanelHead
+                title="Research & Documents"
+                icon={<BookOpenText size={15} aria-hidden="true" />}
+                href="/research"
+                linkLabel="Library"
+              />
+              {researchItems.length ? (
+                <ul className="fd-feed-list">
+                  {researchItems.map((item) => (
+                    <li key={item.key}>
+                      <Link href={item.href} className="fd-feed-item">
+                        <div className="fd-feed-main">
+                          <span className="fd-feed-title">{item.title}</span>
+                          <span className="fd-feed-sub">{item.sub}</span>
+                        </div>
+                        <StatusBadge tone="neutral" label={item.kind} />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="fd-panel-body">
+                  <UnavailableModule
+                    title="Research index empty"
+                    reason="Verified prospectuses, RBI/SEBI links, and filings appear here once published."
+                    actionHref="/research"
+                    actionLabel="Open Glossary"
+                  />
+                </div>
+              )}
+            </TerminalPanel>
+
+            <TerminalPanel ariaLabel="Most active stocks">
+              <PanelHead
+                title="Most Active Stocks"
+                icon={<BarChart3 size={15} aria-hidden="true" />}
+                href="/markets"
+                linkLabel="Markets"
+                badge={<StatusBadge tone="unavailable" label="Unavailable" />}
+              />
+              <div className="fd-panel-body">
+                <UnavailableModule
+                  title="Intraday volume leaders unavailable"
+                  reason="Awaiting licensed NSE/BSE turnover feed integration from backend."
+                />
+              </div>
+            </TerminalPanel>
+          </div>
+        </div>
+
+        <TradingPanel placement="global" />
+
         <div className="home-foot">
           <span>
-            <Clock3 size={14} />
+            <Clock3 size={14} aria-hidden="true" />
             {now.toLocaleDateString("en-IN", {
               weekday: "long",
               day: "numeric",
@@ -460,7 +593,7 @@ async function HomeContent() {
               year: "numeric",
               timeZone: "Asia/Kolkata",
             })}{" "}
-            · All times in IST
+            · All times in IST · Financial Markets. Simplified.
           </span>
           <Link href="/policies/disclaimer">
             Financial disclaimer <ArrowUpRight size={13} />

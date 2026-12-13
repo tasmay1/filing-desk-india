@@ -1,7 +1,7 @@
 import "server-only";
 import { service } from "./service";
 import {
-  biddingHours, catalogPath, enrichIssue, indiaDay, parseCatalog, parseSubscription,
+  afterLastBidDay, biddingHours, catalogPath, enrichIssue, indiaDay, parseCatalog, parseSubscription,
   providerOrigin, subscriptionsPath, subscriptionTargets, type CatalogRow, type IssueTarget,
 } from "./ipos-markets";
 
@@ -96,7 +96,7 @@ export async function syncIposMarkets(now = new Date()) {
         .limit(200);
       if (stored.error) throw Error("IPO_PROVIDER_ISSUES");
       const active = [...(catalog ?? []), ...stored.data as StoredIssue[]];
-      const eligible = active.filter(i => i.open_date <= today && (i.close_date < today || bidding));
+      const eligible = active.filter(i => i.open_date <= today && (afterLastBidDay(i.close_date, now) || bidding));
       if (eligible.length) {
         const seen = stored.data.length ? await db.from("ipo_subscriptions")
           .select("ipo_id,observed_at,is_final,ipo:ipos!inner(ipo_provider_key)")
@@ -113,7 +113,7 @@ export async function syncIposMarkets(now = new Date()) {
         const candidates = subscriptionTargets(index, active, now, bidding).filter(target => {
           const previous = latest.get(target.slug);
           return !previous || (Date.parse(target.observed) > Date.parse(previous.observed_at) ||
-            (!previous.is_final && target.issue.close_date < today));
+            (!previous.is_final && afterLastBidDay(target.issue.close_date, now)));
         });
         const current = await batches(candidates.slice(0, 40), async ({ path, issue }) => {
           try {

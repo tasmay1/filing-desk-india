@@ -27,11 +27,18 @@ const date = (value: unknown) => {
 };
 export const indiaDay = (now: Date) =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
+const inIndia = (now: Date) => new Date(now.getTime() + 330 * 60_000);
+const cutoffMinutes = 17 * 60 + 30;
+const minutesOfDay = (clock: Date) => clock.getUTCHours() * 60 + clock.getUTCMinutes();
 export function biddingHours(now: Date) {
-  const india = new Date(now.getTime() + 330 * 60_000);
+  const india = inIndia(now);
   const day = india.getUTCDay();
-  const minute = india.getUTCHours() * 60 + india.getUTCMinutes();
-  return day >= 1 && day <= 5 && minute >= 10 * 60 && minute < 17 * 60 + 30;
+  const minute = minutesOfDay(india);
+  return day >= 1 && day <= 5 && minute >= 10 * 60 && minute < cutoffMinutes;
+}
+export function afterLastBidDay(closes: string, now: Date) {
+  const today = indiaDay(now);
+  return closes < today || (closes === today && minutesOfDay(inIndia(now)) >= cutoffMinutes);
 }
 const daysAgo = (now: Date, days: number) => indiaDay(new Date(now.getTime() - days * 86_400_000));
 function prices(value: unknown) {
@@ -102,7 +109,7 @@ export function subscriptionTargets(payload: unknown, issues: IssueTarget[], now
   if (!Array.isArray(data.issues)) throw Error("INVALID_SUBSCRIPTION_INDEX");
   const today = indiaDay(now), cutoff = daysAgo(now, 7);
   const eligible = new Map(issues.filter(i => i.open_date <= today && i.close_date >= cutoff &&
-    (i.close_date < today || bidding)).map(i => [i.slug, i]));
+    (afterLastBidDay(i.close_date, now) || bidding)).map(i => [i.slug, i]));
   return unique(data.issues.flatMap(item => {
     const r = record(item), key = slug(r.slug), issue = key && eligible.get(key);
     const observed = iso(r.as_of, now);

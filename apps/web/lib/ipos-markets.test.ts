@@ -50,4 +50,6 @@ test("polling windows and manifest allowlist exclude offsite paths and closed-ho
     { ...row, path: "https://example.invalid/api/v1/subscription/a.json" }] };
   assert.equal(subscriptionTargets(data, [issue], now, true).length, 1);
   assert.equal(subscriptionTargets(data, [issue], now, false).length, 0);
+  const close = new Date("2026-12-11T12:00:00Z");
+  assert.equal(subscriptionTargets(data, [{ ...issue, close_date: "2026-12-11" }], close, false).length, 1);
 });

@@ -383,6 +383,9 @@ async function HomeContent() {
                   </h2>
                   <More to={p.href} name={p.title} />
                 </div>
+                {p.href === "/ipos" && data.ipos.slice(0, 3).some((i) => i.source?.name === "The IPO List (theipolist.in)") && (
+                  <p className="muted">Source: <a href="https://theipolist.in/ipo-data" target="_blank" rel="noopener noreferrer">The IPO List (theipolist.in)</a></p>
+                )}
                 {demo && p.href === "/ipos" && !data.ipos.length && (
                   <p className="notice">
                     Editorial reference · 13 Dec 2026 IST. Reported, not officially verified or live.

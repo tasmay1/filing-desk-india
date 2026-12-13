@@ -149,8 +149,9 @@ async function HomeContent() {
             : "Listing",
     }));
 
-  const ipoRows = data.ipos.length
-    ? data.ipos.slice(0, 4).map((i) => ({
+  const featuredIpos = data.ipos.slice(0, 4);
+  const ipoRows = featuredIpos.length
+    ? featuredIpos.map((i) => ({
         key: i.id,
         href: "/ipos/" + i.slug,
         left: <Issuer name={i.company_name} />,
@@ -487,6 +488,14 @@ async function HomeContent() {
                   <ChartNoAxesCombined size={20} />
                   <p>No verified IPOs are available yet.</p>
                 </div>
+              )}
+              {featuredIpos.some((i) => i.source?.name === "The IPO List (theipolist.in)") && (
+                <p className="muted" style={{ margin: "0 14px 12px", fontSize: "0.8rem" }}>
+                  Source ·{" "}
+                  <a className="link" href="https://theipolist.in/ipo-data" target="_blank" rel="noopener noreferrer">
+                    The IPO List (theipolist.in)
+                  </a>
+                </p>
               )}
             </TerminalPanel>
 

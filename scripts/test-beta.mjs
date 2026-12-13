@@ -248,6 +248,9 @@ try {
       .locator('header a[aria-label="Filing Desk India home"]')
       .waitFor();
     assert.equal(await page.title(), "Filing Desk India");
+    if (desk.ipos.slice(0, 4).some((i) => i.source?.name === "The IPO List (theipolist.in)")) {
+      await page.locator('[aria-label="IPO Tracker"] a[href="https://theipolist.in/ipo-data"]').waitFor();
+    }
     const launchLabels = /\b(?:beta|staging|preview|under development)\b/i;
     assert.doesNotMatch(await page.locator("body").innerText(), launchLabels);
     assert.equal(

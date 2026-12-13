@@ -9,6 +9,20 @@ import org.junit.Test;
 
 public final class DeskTest {
   @Test
+  public void subscriptionUsesExplicitBasisAndPreservesZero() throws Exception {
+    JSONObject row = new JSONObject()
+        .put("subscription_basis", "lower_bound")
+        .put("total_multiple", 5)
+        .put("lower_bound_multiple", 2.5)
+        .put("retail_multiple", 0);
+    assertEquals("≥ 2.5×", Desk.subscriptionTotal(row));
+    assertEquals("0×", Desk.subscriptionMultiple(row, "retail_multiple"));
+    assertEquals("", Desk.subscriptionMultiple(row, "small_hni_multiple"));
+    row.put("subscription_basis", "bids_only");
+    assertEquals("", Desk.subscriptionTotal(row));
+  }
+
+  @Test
   public void issueConfirmationComesFromDesk() throws Exception {
     JSONObject o =
         new JSONObject()

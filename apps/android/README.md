@@ -18,6 +18,7 @@ Native Java application for Android 7.0 and later. The five main tabs are Home, 
 
 ## Runtime and limitations
 
+- IPO screens read eligible subscription observations from the desk feed and link to the website for history. Times display in IST, and lower bounds are marked ≥. Publication and mobile rights control whether observations appear.
 - The only feed is the existing HTTPS `/api/v1/desk`. The public site enforces publication rights and RLS. The app also checks status, verification and source metadata. Only returned categories and schedules are available. No fabricated quotes, accounts or news.
 - The reader refreshes on foreground after three minutes and checks every three minutes while open. Manual refresh coalesces requests within ten seconds. No permanent content archive. On failure the current process can show the last successful response for up to one hour. Cold offline starts offer retry and local settings.
 - Optional Android jobs check approximately hourly with a network connection. They use the same feed for recent breaking news, the day before selected events and tracked IPO closing dates. All-day dates are calendar milestones, not bid cutoffs. Delivery depends on Android and the network. No Firebase keys, FCM sender, scraping, background collection pipeline, paid service or privileged database key are used.

@@ -490,6 +490,7 @@ public final class MainActivity extends ReaderUI {
       }
       if (n == 0) note("No verified updates available.");
     }
+    command("IPO subscription tracker", () -> browse(SITE + "/ipo-subscriptions"));
     note("For information only. Check original documents before making investment decisions.");
   }
 
@@ -532,6 +533,11 @@ public final class MainActivity extends ReaderUI {
     if (k == IPO) {
       line(c, "Price band", band(o));
       line(c, "Minimum at cap", minimum(o));
+      JSONObject observation = desk.subscription(id);
+      if (observation != null) {
+        line(c, "Subscription", first(subscriptionTotal(observation), "Unavailable"));
+        line(c, "Observed", subscriptionTime(observation));
+      }
     }
     c.addView(text(when(k, o) + "   ·   " + source(o), 12, lead ? 0xffBDD2E0 : muted, false));
     if (lead) {
@@ -707,6 +713,29 @@ public final class MainActivity extends ReaderUI {
     "Listing"
   };
 
+  private void subscriptionDetail(JSONObject issue) {
+    section("IPO subscription");
+    JSONObject observation = desk.subscription(val(issue, "id"));
+    if (observation == null) {
+      note("Verified subscription figures are unavailable.");
+      command("Open subscription tracker", () -> browse(SITE + "/ipo-subscriptions"));
+      return;
+    }
+    LinearLayout table = card();
+    line(table, "Overall", first(subscriptionTotal(observation), "Unavailable"));
+    String[][] categories = {
+      {"QIB", "qib_multiple"}, {"NII / HNI", "nii_multiple"},
+      {"Retail / individual", "retail_multiple"}, {"Small HNI", "small_hni_multiple"},
+      {"Big HNI", "big_hni_multiple"}
+    };
+    for (String[] category : categories) {
+      line(table, category[0], first(subscriptionMultiple(observation, category[1]), "—"));
+    }
+    body(table, subscriptionTime(observation));
+    command("Source · ipos.markets", () -> browse(val(observation, "source_url")));
+    command("View subscription history", () -> browse(path(IPO, issue) + "#subscription-history"));
+  }
+
   private void ipoDetail(JSONObject o) {
     LinearLayout table = card();
     String[] m = metrics(o);
@@ -714,6 +743,7 @@ public final class MainActivity extends ReaderUI {
     for (String f : new String[] {"exchange", "registrar"}) line(table, pretty(f), val(o, f));
     line(table, "Fresh issue", amount(o, "fresh_issue_rupees"));
     line(table, "Offer for sale", amount(o, "offer_for_sale_rupees"));
+    subscriptionDetail(o);
     section("Lot calculator");
     if (!m[5].isEmpty()) {
       LinearLayout calc = card();

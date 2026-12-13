@@ -108,6 +108,45 @@ final class Desk {
     return null;
   }
 
+  JSONObject subscription(String issueId) {
+    if (issueId.isEmpty()) return null;
+    JSONArray rows = body.optJSONArray("ipo_subscriptions");
+    if (rows == null) return null;
+    for (int i = 0; i < rows.length(); i++) {
+      JSONObject row = rows.optJSONObject(i);
+      if (!issueId.equals(val(row, "ipo_id"))) continue;
+      long observed = instant(val(row, "observed_at"));
+      long verified = instant(val(row, "verified_at"));
+      if (observed < 0 || verified < observed || verified > System.currentTimeMillis()) continue;
+      if (!val(row, "source_url").startsWith("https://ipos.markets/ipo/")) continue;
+      if (!Arrays.asList("exact", "lower_bound", "bids_only").contains(val(row, "subscription_basis")))
+        continue;
+      return row;
+    }
+    return null;
+  }
+
+  static String subscriptionMultiple(JSONObject row, String key) {
+    String raw = val(row, key);
+    if (!raw.matches("[0-9]{1,10}(?:\\.[0-9]{1,4})?")) return "";
+    return new BigDecimal(raw).stripTrailingZeros().toPlainString() + "×";
+  }
+
+  static String subscriptionTotal(JSONObject row) {
+    String basis = val(row, "subscription_basis");
+    if (basis.equals("exact")) return subscriptionMultiple(row, "total_multiple");
+    String lowerBound = subscriptionMultiple(row, "lower_bound_multiple");
+    return basis.equals("lower_bound") && !lowerBound.isEmpty() ? "≥ " + lowerBound : "";
+  }
+
+  static String subscriptionTime(JSONObject row) {
+    String observedAt = val(row, "observed_at");
+    String when = date(observedAt);
+    if (when.isEmpty()) return "";
+    if (row.optBoolean("is_final")) return when + " · Final";
+    return when + (System.currentTimeMillis() - instant(observedAt) > 300000 ? " · Delayed" : "");
+  }
+
   static String val(JSONObject o, String k) {
     if (o == null || o.isNull(k)) return "";
     String s = o.optString(k, "").trim();

@@ -164,3 +164,15 @@ Two user-selectable density modes persist in `localStorage` (`desk-density: "com
 - **Touch Targets:** Minimum `36×36px` (`40×40px` on mobile) for icon buttons and bottom-nav items.
 - **Reduced Motion:** `@media (prefers-reduced-motion: reduce)` disables non-essential transitions and pulse animations.
 - **Performance:** Zero external web-font CDNs (all fonts self-hosted), zero client bloat, CSS-driven layout switching, and lightweight skeleton placeholders.
+
+---
+
+## 10. Implemented Web Component References (`apps/web`)
+
+- **CSS Tokens & Stylesheets:** `apps/web/app/globals.css`, `apps/web/app/terminal.css`, `packages/shared/src/tokens.ts`
+- **Navigation & Command Palette:** `apps/web/components/header.tsx`, `apps/web/components/terminal/display-controls.tsx`, `apps/web/components/terminal/back-to-top.tsx`
+- **Terminal Panels & Tables:** `apps/web/components/terminal/panel.tsx`, `apps/web/components/terminal/financial-table.tsx`, `apps/web/components/terminal/status-badge.tsx`
+- **Trust & Verification Drawer:** `apps/web/components/terminal/verification-drawer.tsx`
+- **Homepage Dashboard Widgets:** `apps/web/app/page.tsx`, `apps/web/components/terminal/home-widgets.tsx`
+- **IPO & Filing Modules:** `apps/web/components/issues.tsx`, `apps/web/components/ipo-detail-overview.tsx`, `apps/web/components/terminal/ipo-applications.tsx`, `apps/web/components/desks.tsx`
+- **Calculators, Dictionary & Portfolio:** `apps/web/components/terminal/calculator-suite.tsx`, `apps/web/components/terminal/dictionary-client.tsx`, `apps/web/components/terminal/portfolio-tracker.tsx`

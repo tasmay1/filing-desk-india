@@ -30,14 +30,22 @@
 
 ## Tests Executed & Results
 
+- **Secret & Filename Scan (`npm run check:secrets`):** Passed (`Credential and filename checks passed for 553 Git objects`).
 - **TypeScript (`npm run typecheck`):** Passed across `@filing-desk/web` and `@filing-desk/shared`.
 - **Lint (`npm run lint`):** Passed (`0` errors, `0` warnings).
 - **Unit Tests (`npm run test`):**
   - `@filing-desk/web`: `43/43` passed.
   - `@filing-desk/shared`: `16/16` passed (including 7 new extended financial/valuation/fixed-income suites).
-- **Production Build (`npm run build`):** Passed (`next build` succeeded across all 40 App Router routes).
+- **Production Build (`npm run build`):** Passed (`next build` succeeded across all App Router routes).
 - **Browser E2E (`npm run test:e2e`):** `28/28` passed across `Desktop Chrome` and `Pixel 7` mobile viewports, including responsive zero-overflow verification at `360px`, `390px`, `768px`, `1280px`, `1440px`, and `1920px`.
 - **Visual Verification:** Captured actual desktop (dark & light `1440×900`) and mobile (dark `390×844`) screenshots.
+
+---
+
+## Git Commits (`gemini/frontend`)
+
+- `88e3dd5` — `feat(frontend): P0 Bloomberg-inspired terminal redesign, tokens, nav, and homepage`
+- `c570f77` — `feat(frontend): P1-P4 financial sections, calculators, valuation lab, dictionary, portfolio, SEO, and handoff docs`
 
 ---
 

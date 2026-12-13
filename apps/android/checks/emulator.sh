@@ -4,7 +4,7 @@ set -euo pipefail
 [[ "${GITHUB_ACTIONS:-}" == true && -e /dev/kvm ]]
 if [[ ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
 sdk="${ANDROID_HOME}/cmdline-tools/latest/bin"
-image='system-images;android-36;google_apis;x86_64'
+image='system-images;android-36;default;x86_64'
 "$sdk/sdkmanager" "emulator" "$image" >/dev/null
 export ANDROID_AVD_HOME="$RUNNER_TEMP/avds"
 mkdir -p "$ANDROID_AVD_HOME"
@@ -22,9 +22,10 @@ pid=$!
 trap 'kill "$pid" 2>/dev/null || true' EXIT
 for i in $(seq 1 110);do
   if ! kill -0 "$pid"; then tail -20 "$RUNNER_TEMP/desk-emulator.log";exit 1; fi
-  if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]];then break;fi
+  if [[ "$(timeout 8 adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]];then break;fi
   sleep 2
 done
+test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
 adb shell input keyevent 82
 adb shell wm dismiss-keyguard
 adb shell settings put global window_animation_scale 0

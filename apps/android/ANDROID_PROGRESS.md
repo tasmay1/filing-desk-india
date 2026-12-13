@@ -1,7 +1,12 @@
-# Filing Desk India Android
-- Alpha CI 49068192957 failed before Java compilation. Use the runner SDK path directly and skip installation when API 36 is present.
-- Repaired workflow 49068435222 produced an APK and passed lint. API 36 matches Google Play phone requirements for 31 August 2026.
-- Desk parsing, publication and timestamp checks and lot math passed 5 JVM tests plus a read-only API check against 14 stories, 9 IPOs, 3 filings and 72 events. Next wire these helpers into native navigation and alerts.
-- Native 0.3.0 signed test build passed local compilation and Android signature checks. Added five-section navigation, reader, comparison and lot tool, agenda, locally saved IDs, notification settings and browser-based Supabase account actions. No FCM configuration or native account sync. Next run emulator and release checks.
-- b1e4f3d passed Gradle build, lint and unit tests. Emulator could not locate the generated AVD. Pin its directory and retry. Added disabled-by-default test ad source set isolated from release, plus document page references.
-- The runner created the AVD but its inspection command lacked an absolute emulator path. Corrected it and added cold-start checks. Added private backup exclusions, themed icon, signing and Play materials. Await device results.
+# Filing Desk India Android · 13 December 2026
+
+Branch `android-native-v1` · app `in.filingdesk.beta` · v0.3.0 (3) · API 24–36
+
+## Complete
+
+- Repaired alpha SDK discovery. [Alpha build](https://github.com/tasmay1/filing-desk-india/actions/runs/49068435222) passed.
+- Native home, searchable reader, verified offer details, comparison, calculator, filing filters, calendar, library and device reminders. Supabase account links use the secure website. No private keys, server changes or paid services.
+- Five JVM tests and an independent live contract check passed for 14 articles, nine IPOs, three filings and 72 events. Sources and timestamps verified for presence. Anonymous browser checks passed for sign-in fields, settings redirect, watchlist and policy URLs.
+- [Android build](https://github.com/tasmay1/filing-desk-india/actions/runs/49069668849) produced the signed debug APK and unsigned release AAB. Verified artifact digest, APK signature and bundletool validation. Lint passed with three warnings covering AGP version, legacy backup rules and the older adaptive icon. App backup is disabled and the API 33 resource supplies a monochrome layer.
+- [Website checks](https://github.com/tasmay1/filing-desk-india/actions/runs/49069668909) passed without a website deployment.
+- The APK installed successfully on Android 16. Initial job timed out during UI checks after the emulator download consumed most of the build time. Split emulator, optional test ads and build checks. The emulator now installs the exact uploaded APK.

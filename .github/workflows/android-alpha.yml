@@ -43,10 +43,32 @@ jobs:
             apps/android/app/build/outputs/bundle/release/app-release.aab
             apps/android/app/build/reports/lint-results-debug.txt
           if-no-files-found: error
-          retention-days: 7
-      - name: Install and exercise Android 16 on an isolated emulator
-        working-directory: apps/android
-        run: bash checks/emulator.sh
+          retention-days: 30
+  ad-sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
       - name: Compile optional Google demo units without running ads
         working-directory: apps/android
         run: gradle -PtestAds=true :app:compileDebugJavaWithJavac --no-daemon
+  installed-app:
+    needs: debug-apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: filing-desk-android-alpha-debug
+          path: apps/android/app/build
+      - name: Install and exercise Android 16 on an isolated emulator
+        working-directory: apps/android
+        run: bash checks/emulator.sh

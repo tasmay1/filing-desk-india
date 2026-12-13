@@ -100,3 +100,7 @@ See [TASKS.md](TASKS.md) for current counts, release evidence and blockers. Priv
 ## Public identity and market coverage
 
 Filing Desk India branding is independent of the internal release environment. Company pages resolve from approved records only. TradingView panels remain off publicly pending commercial terms, instrument and timing verification. See [release status](TASKS.md) and the [symbol inventory](SOURCE_PERMISSIONS.md).
+
+## Android · 13 December 2026
+
+The Android branch extends the Java alpha with a native public desk, IPO comparison and calculator, saved selections and local alerts. See [Android progress](apps/android/ANDROID_PROGRESS.md) and the [Play release checklist](apps/android/PLAY_RELEASE.md). Authentication and cloud watchlists use the existing browser account. Mobile redistribution approval, publisher disclosures, private signing material, account testing and device checks are required before release. Public website and Supabase deployment are unchanged.

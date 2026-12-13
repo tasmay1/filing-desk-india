@@ -57,6 +57,42 @@ for (const name of changed) {
         "duplicates",
         result.duplicates,
       );
+    } else if (
+      parsed &&
+      parsed.metadata &&
+      Array.isArray(parsed.publication_ready) &&
+      Array.isArray(parsed.unresolved_permissions)
+    ) {
+      const ready = parsed.publication_ready,
+        blocked = parsed.unresolved_permissions;
+      if (
+        ready.length + blocked.length !== parsed.metadata.total_verified ||
+        ready.length !== parsed.metadata.publication_ready_count ||
+        blocked.length !== parsed.metadata.unresolved_permissions_count
+      )
+        throw Error("Count mismatch");
+      const required = name.includes("news")
+        ? ["headline", "summary", "source_key", "source_url", "verified_at"]
+        : name.includes("calendar")
+          ? ["title", "starts_at", "source_key", "source_url", "verified_at"]
+          : name.includes("ipo")
+            ? ["company_name", "source_key", "source_url"]
+            : ["title", "company_name", "source_key", "source_url"];
+      for (const row of ready)
+        for (const key of required)
+          if (row[key] == null || row[key] === "") throw Error("Missing field");
+      console.log(
+        "Dataset",
+        name,
+        "ready",
+        ready.length,
+        "restricted",
+        blocked.length,
+        "digest",
+        createHash("sha256").update(raw).digest("hex"),
+        "mapping and permission review required",
+      );
+      batches += ready.length ? 1 : 0;
     } else warnings.push("JSON mapping required");
   } catch {
     warnings.push(

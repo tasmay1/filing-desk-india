@@ -35,3 +35,7 @@ gradle :app:testDebugUnitTest :app:assembleDebug :app:lintDebug :app:bundleRelea
 The APK is in `app/build/outputs/apk/debug/`. The default release AAB is unsigned in `app/build/outputs/bundle/release/`. It is not an upload-ready artifact. To sign privately, inject `FDI_UPLOAD_STORE` (absolute keystore path outside Git), `FDI_UPLOAD_STORE_PASSWORD`, `FDI_UPLOAD_ALIAS` and `FDI_UPLOAD_KEY_PASSWORD` via a secure environment or secret manager. All four are required together. Keep the upload key and recovery copy separate from builds. Never sign a release with a debug key.
 
 The CI emulator scripts change system settings on a disposable test machine. Do not run them on a personal device. See [Android progress](ANDROID_PROGRESS.md) for test evidence and blockers.
+
+## Market widgets · controlled test build
+
+Debug build 0.4.4 adds the official branded ticker, interactive chart and S&P 500 heatmap to Home, and a native in-app Markets dashboard. It opens a fixed HTTPS presentation route on the existing website; it does not retrieve or store vendor quotes in the native API or a database. The route obeys the website's free-beta switch. BSE is end-of-day; other prices may be delayed. NSE and NSEIX are excluded. The heatmap is S&P 500, not India. The widgets are debug-only until mobile distribution rights have been reviewed. Release builds remain unchanged in this respect. No advertisements or paid services are enabled.

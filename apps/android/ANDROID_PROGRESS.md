@@ -34,3 +34,8 @@
 1. Confirm mobile rights per source and publish publisher and privacy disclosures. Keep controlled test builds private to testers and do not promote to Play.
 2. Test signed-in Supabase flows, MFA, deletion, TalkBack, Android 7 online behavior and notification delivery on authorized devices. Google login and FCM are unconfigured. Local jobs are approximate. Native account synchronization would need an approved mobile authentication flow.
 3. Confirm the permanent ID and domain, then use an owner-controlled upload key. Complete [Play release gates](PLAY_RELEASE.md). Never commit keys. No paid infrastructure, ads, subscriptions or public releases were activated.
+
+## v0.4.4 (8) · market widgets
+
+- Native Home has an embedded ticker and a dedicated chart and S&P 500 heatmap section. The Markets dashboard opens inside the app with the same website-hosted widgets and attribution.
+- Debug-only private evaluation; HTTPS fixed-route navigation, no native quote collection, no JavaScript bridge, no file/content access, no mixed content. No new provider accounts, public Play release or paid services. Mobile rights and vendor rendering still need validation. CI requested, not yet verified.

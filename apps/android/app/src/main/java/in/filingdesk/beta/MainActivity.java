@@ -9,6 +9,7 @@ import android.text.TextUtils;
 import android.view.*;
 import android.view.inputmethod.*;
 import android.widget.*;
+import android.webkit.WebView;
 import java.util.*;
 import java.util.concurrent.*;
 import org.json.*;
@@ -21,6 +22,7 @@ public final class MainActivity extends ReaderUI {
   private EditText search;
   private ScrollView scroll;
   private Desk desk;
+  private final ArrayList<WebView> marketViews = new ArrayList<>();
   private boolean loading, failed, changing;
   private int selected, limit = 20, previousY;
   private String filter = "All", segment = "All", detail = "", panel = "";
@@ -141,6 +143,7 @@ public final class MainActivity extends ReaderUI {
 
   @Override
   protected void onDestroy() {
+    clearMarketViews();
     network.shutdownNow();
     handler.removeCallbacksAndMessages(null);
     super.onDestroy();
@@ -389,6 +392,7 @@ public final class MainActivity extends ReaderUI {
 
   private void render() {
     if (content == null) return;
+    clearMarketViews();
     content.removeAllViews();
     renderStatus();
     if (detail.isEmpty() && panel.equals("Library")) {
@@ -456,10 +460,27 @@ public final class MainActivity extends ReaderUI {
     }
   }
 
+  private void clearMarketViews() {
+    for (WebView view : marketViews) MarketWidgets.dispose(view);
+    marketViews.clear();
+  }
+
+  private void marketWidget(String title, String mode, int height) {
+    LinearLayout block = card();
+    block.addView(heading(title, 17, ink));
+    WebView view = MarketWidgets.create(this, mode);
+    marketViews.add(view);
+    block.addView(view, new LinearLayout.LayoutParams(-1, dp(height)));
+  }
+
   private void home() {
     TextView t = headline("Today’s briefing", 25, ink);
     t.setPadding(0, dp(5), 0, dp(12));
     content.addView(t);
+    if (MarketWidgets.testBuild(this)) {
+      marketWidget("Market watch", "ticker", 235);
+      command("Markets dashboard", () -> startActivity(new Intent(this, MarketsActivity.class)));
+    }
     List<JSONObject> news = desk.list(NEWS);
     if (!news.isEmpty()) {
       JSONObject lead = news.get(0);
@@ -491,6 +512,13 @@ public final class MainActivity extends ReaderUI {
       if (n == 0) note("No verified updates available.");
     }
     command("IPO subscription tracker", () -> browse(SITE + "/ipo-subscriptions"));
+    if (MarketWidgets.testBuild(this)) {
+      section("Market charts and heatmap");
+      note("TradingView · BSE end-of-day; other quotes may be delayed. Heatmap: S&P 500, not India.");
+      marketWidget("Interactive market chart", "chart", 700);
+      marketWidget("S&P 500 stock heatmap", "heatmap", 700);
+      command("Open all market widgets", () -> startActivity(new Intent(this, MarketsActivity.class)));
+    }
     note("For information only. Check original documents before making investment decisions.");
   }
 

@@ -60,6 +60,9 @@ All existing `authorization_status` decisions in `data/import/source-registry.js
 
 ## 3. Official Market Heatmap Widgets & `₹0` Compliance Verdict
 
+**Confirmed Free Market Widgets With Commercial-Use Rights:** **`0` (None Confirmed).**  
+Across all audited market widget providers (`TradingView`, `Finnhub`, `Investing.com`), zero third-party live/delayed market-quote or stock-heatmap widgets grant free commercial website or Android redistribution rights without a separate written/commercial agreement.
+
 | Provider | Verified Policy / Doc URL | Free Commercial Web/Android Embed? | Indian Equities (NSE / BSE) | Explicit Policy Blockers |
 | --- | --- | --- | --- | --- |
 | **TradingView** (`denied`) | [Policies Sec 3](https://www.tradingview.com/policies/) & [Widget FAQ](https://www.tradingview.com/widget-docs/faq/data/) | **No** | NSE omitted in Asia-Pacific widgets; BSE EOD-only | Section 3 restricts platform & widgets to personal or internal business **display-only** use (*"we do not permit commercial usage of any of our services or APIs"*), bans non-display/AI/MCP client usage, and paid individual plans do not grant commercial widget rights. Commercial customization requires contacting TradingView ([FAQ General](https://www.tradingview.com/widget-docs/faq/general/)). |

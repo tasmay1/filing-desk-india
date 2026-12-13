@@ -4,10 +4,10 @@
     "target_table": "public.calendar_events",
     "window_start": "2026-12-13",
     "window_end": "2027-03-13",
-    "generated_at": "2026-12-13T11:00:00Z",
+    "generated_at": "2026-12-13T16:40:00Z",
     "total_verified": 41,
-    "publication_ready_count": 16,
-    "unresolved_permissions_count": 25,
+    "publication_ready_count": 6,
+    "unresolved_permissions_count": 35,
     "region_breakdown": {
       "india": 23,
       "international": 18
@@ -16,53 +16,9 @@
       "confirmed": 38,
       "tentative": 3
     },
-    "notes": "Covers the exact 90-day window 2026-12-13 to 2027-03-13. All timestamps include explicit UTC offsets. No unverified consensus forecasts are included (consensus_value=null). Previously reported figures are only included where directly verified from official releases."
+    "notes": "Strictly aligns publication_ready (6) with SOURCE_PERMISSIONS.md & legal policies: cleared PIB WPI PRID 2336762 (1), Fed FOMC dates (2), and Jan 2027 BLS release dates (3). RBI internal-link/DB-blocked events (3), Feb/Mar BLS dates awaiting monthly check (6), eaindustry.nic.in unverified host (1), and SEBI/NSE/BSE/MoSPI/ECB/BoE/BoJ/Finance (25) sit in unresolved_permissions."
   },
   "publication_ready": [
-    {
-      "title": "RBI Rs 50,000 crore 14-day Variable Rate Repo (VRR) Auction",
-      "category": "monetary_liquidity",
-      "region": "india",
-      "country": "IN",
-      "importance": "high",
-      "all_day": false,
-      "starts_at": "2026-12-14T09:30:00+05:30",
-      "ends_at": "2026-12-14T10:00:00+05:30",
-      "display_timezone": "Asia/Kolkata",
-      "previous_value": null,
-      "consensus_value": null,
-      "actual_value": null,
-      "confirmation_status": "confirmed",
-      "source_key": "rbi",
-      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64189",
-      "source_event_key": "rbi-vrr-2026-12-14",
-      "verified_at": "2026-12-13T11:00:00Z",
-      "dedupe_key": "cal:rbi:rbi-vrr-2026-12-14",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source rbi."
-    },
-    {
-      "title": "RBI Rs 23,000 crore 91-Day, 182-Day & 364-Day Treasury Bills Auction",
-      "category": "bond_auction",
-      "region": "india",
-      "country": "IN",
-      "importance": "medium",
-      "all_day": false,
-      "starts_at": "2026-12-16T10:30:00+05:30",
-      "ends_at": "2026-12-16T11:30:00+05:30",
-      "display_timezone": "Asia/Kolkata",
-      "previous_value": null,
-      "consensus_value": null,
-      "actual_value": null,
-      "confirmation_status": "confirmed",
-      "source_key": "rbi",
-      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64182",
-      "source_event_key": "rbi-tbills-2026-12-16",
-      "verified_at": "2026-12-13T11:00:00Z",
-      "dedupe_key": "cal:rbi:rbi-tbills-2026-12-16",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source rbi."
-    },
     {
       "title": "US FOMC Minutes Release (December 8-9, 2026 Meeting)",
       "category": "central_bank_minutes",
@@ -82,7 +38,7 @@
       "source_event_key": "fed-fomc-minutes-2026-12-30",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:fed:fed-fomc-minutes-2026-12-30",
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Verified official release schedule from cleared public source fed."
     },
     {
@@ -104,30 +60,8 @@
       "source_event_key": "fed-fomc-decision-2027-01-27",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:fed:fed-fomc-decision-2027-01-27",
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Verified official release schedule from cleared public source fed."
-    },
-    {
-      "title": "RBI 65th Monetary Policy Committee (MPC) Rate Decision",
-      "category": "central_bank_decision",
-      "region": "india",
-      "country": "IN",
-      "importance": "high",
-      "all_day": false,
-      "starts_at": "2027-02-05T10:00:00+05:30",
-      "ends_at": "2027-02-05T10:30:00+05:30",
-      "display_timezone": "Asia/Kolkata",
-      "previous_value": "6.00% Repo Rate",
-      "consensus_value": null,
-      "actual_value": null,
-      "confirmation_status": "confirmed",
-      "source_key": "rbi",
-      "source_url": "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62422",
-      "source_event_key": "rbi-mpc-decision-2027-02-05",
-      "verified_at": "2026-12-13T11:00:00Z",
-      "dedupe_key": "cal:rbi:rbi-mpc-decision-2027-02-05",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source rbi."
     },
     {
       "title": "India Provisional Wholesale Price Index (WPI) for November 2026",
@@ -148,29 +82,7 @@
       "source_event_key": "in-wpi-nov-2026",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:pib:in-wpi-nov-2026",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source pib."
-    },
-    {
-      "title": "India Wholesale Price Index (WPI) for December 2026",
-      "category": "inflation",
-      "region": "india",
-      "country": "IN",
-      "importance": "medium",
-      "all_day": false,
-      "starts_at": "2027-01-14T12:00:00+05:30",
-      "ends_at": "2027-01-14T12:00:00+05:30",
-      "display_timezone": "Asia/Kolkata",
-      "previous_value": null,
-      "consensus_value": null,
-      "actual_value": null,
-      "confirmation_status": "confirmed",
-      "source_key": "pib",
-      "source_url": "https://eaindustry.nic.in/",
-      "source_event_key": "in-wpi-dec-2026",
-      "verified_at": "2026-12-13T11:00:00Z",
-      "dedupe_key": "cal:pib:in-wpi-dec-2026",
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Verified official release schedule from cleared public source pib."
     },
     {
@@ -192,7 +104,7 @@
       "source_event_key": "us-bls-nfp-dec-2026",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-nfp-dec-2026",
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
     },
     {
@@ -214,7 +126,7 @@
       "source_event_key": "us-bls-cpi-dec-2026",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-cpi-dec-2026",
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
     },
     {
@@ -236,8 +148,98 @@
       "source_event_key": "us-bls-ppi-dec-2026",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-ppi-dec-2026",
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
+    }
+  ],
+  "unresolved_permissions": [
+    {
+      "title": "RBI Rs 50,000 crore 14-day Variable Rate Repo (VRR) Auction",
+      "category": "monetary_liquidity",
+      "region": "india",
+      "country": "IN",
+      "importance": "high",
+      "all_day": false,
+      "starts_at": "2026-12-14T09:30:00+05:30",
+      "ends_at": "2026-12-14T10:00:00+05:30",
+      "display_timezone": "Asia/Kolkata",
+      "previous_value": null,
+      "consensus_value": null,
+      "actual_value": null,
+      "confirmation_status": "confirmed",
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64189",
+      "source_event_key": "rbi-vrr-2026-12-14",
+      "verified_at": "2026-12-13T11:00:00Z",
+      "dedupe_key": "cal:rbi:rbi-vrr-2026-12-14",
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "Restricted: production DB currently blocks RBI public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx internal links require prior written permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
+    },
+    {
+      "title": "RBI Rs 23,000 crore 91-Day, 182-Day & 364-Day Treasury Bills Auction",
+      "category": "bond_auction",
+      "region": "india",
+      "country": "IN",
+      "importance": "medium",
+      "all_day": false,
+      "starts_at": "2026-12-16T10:30:00+05:30",
+      "ends_at": "2026-12-16T11:30:00+05:30",
+      "display_timezone": "Asia/Kolkata",
+      "previous_value": null,
+      "consensus_value": null,
+      "actual_value": null,
+      "confirmation_status": "confirmed",
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64182",
+      "source_event_key": "rbi-tbills-2026-12-16",
+      "verified_at": "2026-12-13T11:00:00Z",
+      "dedupe_key": "cal:rbi:rbi-tbills-2026-12-16",
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "Restricted: production DB currently blocks RBI public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx internal links require prior written permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
+    },
+    {
+      "title": "RBI 65th Monetary Policy Committee (MPC) Rate Decision",
+      "category": "central_bank_decision",
+      "region": "india",
+      "country": "IN",
+      "importance": "high",
+      "all_day": false,
+      "starts_at": "2027-02-05T10:00:00+05:30",
+      "ends_at": "2027-02-05T10:30:00+05:30",
+      "display_timezone": "Asia/Kolkata",
+      "previous_value": "6.00% Repo Rate",
+      "consensus_value": null,
+      "actual_value": null,
+      "confirmation_status": "confirmed",
+      "source_key": "rbi",
+      "source_url": "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=62422",
+      "source_event_key": "rbi-mpc-decision-2027-02-05",
+      "verified_at": "2026-12-13T11:00:00Z",
+      "dedupe_key": "cal:rbi:rbi-mpc-decision-2027-02-05",
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "Restricted: production DB currently blocks RBI public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx internal links require prior written permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
+    },
+    {
+      "title": "India Wholesale Price Index (WPI) for December 2026",
+      "category": "inflation",
+      "region": "india",
+      "country": "IN",
+      "importance": "medium",
+      "all_day": false,
+      "starts_at": "2027-01-14T12:00:00+05:30",
+      "ends_at": "2027-01-14T12:00:00+05:30",
+      "display_timezone": "Asia/Kolkata",
+      "previous_value": null,
+      "consensus_value": null,
+      "actual_value": null,
+      "confirmation_status": "confirmed",
+      "source_key": "pib",
+      "source_url": "https://eaindustry.nic.in/",
+      "source_event_key": "in-wpi-dec-2026",
+      "verified_at": "2026-12-13T11:00:00Z",
+      "dedupe_key": "cal:pib:in-wpi-dec-2026",
+      "permission_status": "unverified_non_pib_host",
+      "permission_notes": "Source URL points to https://eaindustry.nic.in/ rather than a cleared pib.gov.in PRID; keep staged until Office of the Economic Adviser copyright & release schedule rights are verified."
     },
     {
       "title": "US BLS Employment Situation (Jan 2027)",
@@ -258,8 +260,8 @@
       "source_event_key": "us-bls-nfp-jan-2027",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-nfp-jan-2027",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
+      "permission_status": "upstream_public_domain_pending_monthly_reconfirmation",
+      "permission_notes": "U.S. BLS schedule date (Feb/Mar 2027) is public domain, but SOURCE_PERMISSIONS.md reviewed Dec 2026/Jan 2027 schedules and requires monthly re-confirmation prior to release."
     },
     {
       "title": "US BLS Consumer Price Index (CPI - Jan 2027)",
@@ -280,8 +282,8 @@
       "source_event_key": "us-bls-cpi-jan-2027",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-cpi-jan-2027",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
+      "permission_status": "upstream_public_domain_pending_monthly_reconfirmation",
+      "permission_notes": "U.S. BLS schedule date (Feb/Mar 2027) is public domain, but SOURCE_PERMISSIONS.md reviewed Dec 2026/Jan 2027 schedules and requires monthly re-confirmation prior to release."
     },
     {
       "title": "US BLS Producer Price Index (PPI - Jan 2027)",
@@ -302,8 +304,8 @@
       "source_event_key": "us-bls-ppi-jan-2027",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-ppi-jan-2027",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
+      "permission_status": "upstream_public_domain_pending_monthly_reconfirmation",
+      "permission_notes": "U.S. BLS schedule date (Feb/Mar 2027) is public domain, but SOURCE_PERMISSIONS.md reviewed Dec 2026/Jan 2027 schedules and requires monthly re-confirmation prior to release."
     },
     {
       "title": "US BLS Employment Situation (Feb 2027)",
@@ -324,8 +326,8 @@
       "source_event_key": "us-bls-nfp-feb-2027",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-nfp-feb-2027",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
+      "permission_status": "upstream_public_domain_pending_monthly_reconfirmation",
+      "permission_notes": "U.S. BLS schedule date (Feb/Mar 2027) is public domain, but SOURCE_PERMISSIONS.md reviewed Dec 2026/Jan 2027 schedules and requires monthly re-confirmation prior to release."
     },
     {
       "title": "US BLS Consumer Price Index (CPI - Feb 2027)",
@@ -346,8 +348,8 @@
       "source_event_key": "us-bls-cpi-feb-2027",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-cpi-feb-2027",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
+      "permission_status": "upstream_public_domain_pending_monthly_reconfirmation",
+      "permission_notes": "U.S. BLS schedule date (Feb/Mar 2027) is public domain, but SOURCE_PERMISSIONS.md reviewed Dec 2026/Jan 2027 schedules and requires monthly re-confirmation prior to release."
     },
     {
       "title": "US BLS Producer Price Index (PPI - Feb 2027)",
@@ -368,11 +370,9 @@
       "source_event_key": "us-bls-ppi-feb-2027",
       "verified_at": "2026-12-13T11:00:00Z",
       "dedupe_key": "cal:bls_schedule:us-bls-ppi-feb-2027",
-      "permission_status": "publication_ready",
-      "permission_notes": "Verified official release schedule from cleared public source bls_schedule."
-    }
-  ],
-  "unresolved_permissions": [
+      "permission_status": "upstream_public_domain_pending_monthly_reconfirmation",
+      "permission_notes": "U.S. BLS schedule date (Feb/Mar 2027) is public domain, but SOURCE_PERMISSIONS.md reviewed Dec 2026/Jan 2027 schedules and requires monthly re-confirmation prior to release."
+    },
     {
       "title": "European Central Bank (ECB) Governing Council Monetary Policy Decision",
       "category": "central_bank_decision",

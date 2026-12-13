@@ -1,8 +1,8 @@
 # Filing Desk India — Financial Data Research & Licensing Progress
 
-- **Branch:** `gemini/financial-data` (PR #3 targeting `main`)
+- **Branch:** `gemini/financial-data` (synced with `origin/main` `566478c`, PR #3)
 - **Worktree:** `C:\Users\LENOVO\.gemini\antigravity\scratch\filing-desk-india-data`
-- **Last Updated:** `2026-12-13T16:30:00Z` (`2026-12-13 22:00 IST`)
+- **Last Updated:** `2026-12-13T16:40:00Z` (`2026-12-13 22:10 IST`)
 
 ## Task Status
 
@@ -10,18 +10,17 @@
 | --- | --- | --- | --- |
 | Task 1: IPO Database | `data/import/ipos.json` | Frozen (pending licensing) | 23 verified / 0 ready / 23 unresolved (no restricted data added) |
 | Task 2: Corporate Filings | `data/import/filings.json` | Frozen (pending licensing) | 47 verified / 0 ready / 47 unresolved |
-| Task 3: Financial News | `data/import/news.json` | Completed | 46 verified / 32 ready / 14 unresolved (filter `rbi` strictly to `rbi_notices`) |
-| Task 4: Economic Calendar | `data/import/economic-calendar.json` | Completed | 41 verified / 16 ready / 25 unresolved |
+| Task 3: Financial News | `data/import/news.json` | Reconciled | 46 verified / **7 strictly cleared** (owner-reviewed English PIB PRIDs) / **39 separated in `unresolved_permissions`** |
+| Task 4: Economic Calendar | `data/import/economic-calendar.json` | Reconciled | 41 verified / **6 strictly cleared** (1 PIB PRID `2336762` + 2 Fed FOMC + 3 Jan 2027 BLS) / **35 separated in `unresolved_permissions`** |
 | Task 5: Source Licensing Registry | `data/import/source-registry.json` | Updated (`39` sources) | `5` baseline approved (unchanged) / `29` pending / `5` denied; 4-way rights separated |
-| Task 6: Licensing Alternatives & Outreach | `PERMISSION_REQUESTS.md` | Completed | Matrix, `₹0` open data, heatmap verdict, PSU vs private terms, 6 outreach emails |
-| Task 7: Updated Data Handover | `DATA_HANDOFF.md` | Updated | PR #3 (`566478c`) compatibility, RBI display/deep-link warnings, `₹0` roadmap |
+| Task 6: Licensing Alternatives & Outreach | `PERMISSION_REQUESTS.md` | Completed | Matrix, `₹0` open data, `0` free commercial widgets verdict, PSU vs private terms, 6 outreach emails |
+| Task 7: Final Handover & PR Sync | `DATA_HANDOFF.md` | Updated | Cleared vs restricted split, licensing evidence, widget compliance, embedded email appendix, `origin/main` (`566478c`) sync |
 
 ## Baseline & Licensing Checks Completed
 
-- Reviewed PR #3 (`gemini/financial-data`) and `origin/main` commit `566478c` (`scripts/check-handoff.mjs`, `MARKET_DATA_COMPLIANCE.md`, `MASTER_PROGRESS.md`, `SOURCE_PERMISSIONS.md`).
-- Audited live terms/policies (`HTTP 200` / status documented): SEBI `website-policy.html`, RBI `Disclaimer.aspx` (incl. Hyper Linking Policy & `helpdoc@rbi.org.in`), PIB `3604_2_CopyrightPolicy.aspx?lang=1&reg=3`, OGD `terms-of-use` / `/Godl` / `eight-core-industries`, MoSPI `esankhyiki.mospi.gov.in`, World Bank `terms-conditions/datasets` (`CC BY 4.0`) + API v2, U.S. Treasury Fiscal Data API (`Public Domain`), `The IPO List` `terms-of-service` Sec 4 & `editorial-policy`, PSU copyright policies (`BHEL`, `POWERGRID`, `GAIL`), RTA terms (`KFinTech`, `MUFG Intime`), and TradingView / Finnhub / Investing.com / FRED / IMF restrictions.
-- Preserved all existing approvals in `SOURCE_PERMISSIONS.md` and `source-registry.json` (`pib`, `rbi`, `fed`, `bls_schedule`, `ogd`) without altering production DB state or frontend/backend code.
+- Audited live terms/policies: SEBI `website-policy.html`, RBI `Disclaimer.aspx` (incl. internal-link ban without written permission & `helpdoc@rbi.org.in`), PIB `3604_2_CopyrightPolicy.aspx?lang=1&reg=3`, OGD `terms-of-use` / `/Godl` / `eight-core-industries`, MoSPI `esankhyiki.mospi.gov.in`, World Bank `terms-conditions/datasets` (`CC BY 4.0`) + API v2, U.S. Treasury Fiscal Data API (`Public Domain`), `The IPO List` `terms-of-service` Sec 4 & `editorial-policy`, PSU copyright policies (`BHEL`, `POWERGRID`, `GAIL`), RTA terms (`KFinTech`, `MUFG Intime`), and TradingView / Finnhub / Investing.com / FRED / IMF restrictions.
+- Moved all unreviewed/internal-link/DB-blocked RBI records (`15` news, `3` calendar), unverified `eaindustry.nic.in` event (`1`), multi-agency Fed rules (`2`), and unreviewed PIB/Fed/BLS batches out of `publication_ready` into `unresolved_permissions`.
 
 ## Next Action
 
-All deliverables validated (`validate_datasets.py`, `node scripts/secrets.mjs`, and `origin/main` `scripts/check-handoff.mjs` envelope dry run). Updates pushed to `gemini/financial-data` (PR #3) for Codex review and email outreach execution.
+All datasets validated (`validate_datasets.py`), credential checks passed (`node scripts/secrets.mjs`), `origin/main` (`566478c`) merged cleanly onto `gemini/financial-data` and validated with `scripts/check-handoff.mjs`, and updates pushed to GitHub (`PR #3`).

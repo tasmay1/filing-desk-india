@@ -2,10 +2,10 @@
   "metadata": {
     "dataset": "news",
     "target_table": "public.articles",
-    "generated_at": "2026-12-13T10:45:00Z",
+    "generated_at": "2026-12-13T16:40:00Z",
     "total_verified": 46,
-    "publication_ready_count": 32,
-    "unresolved_permissions_count": 14,
+    "publication_ready_count": 7,
+    "unresolved_permissions_count": 39,
     "category_breakdown": {
       "government_policy": 5,
       "banking": 5,
@@ -20,84 +20,9 @@
       "ipos": 1,
       "quarterly_results": 3
     },
-    "notes": "Original, non-duplicated factual articles checked against apps/web/lib/demo.ts. All publication_ready articles derive strictly from cleared official English PIB (pib.gov.in), RBI (rbi.org.in), and Federal Reserve Board (federalreserve.gov) releases per SOURCE_PERMISSIONS.md. Articles relying on SEBI circulars/prospectuses or BSE/NSE/exchange statistics are separated under unresolved_permissions."
+    "notes": "Strictly enforces BOTH legal policies and SOURCE_PERMISSIONS.md: publication_ready (7) retains ONLY owner-cleared English PIB PRIDs. Additional upstream open PIB (6) and public-domain Fed (4) items, plus RBI internal-link/DB-blocked (15), multi-agency Fed (2), and SEBI/NSE/BSE/Finance (12) sit in unresolved_permissions."
   },
   "publication_ready": [
-    {
-      "headline": "India and Canada conclude CEPA trade negotiations targeting CAD 70 billion bilateral trade by 2030",
-      "slug": "india-canada-cepa-negotiations-concluded-dec-2026",
-      "summary": "India and Canada formally concluded negotiations for a Comprehensive Economic Partnership Agreement (CEPA) on December 13, 2026, setting a shared bilateral trade target of CAD 70 billion (Rs 4.65 lakh crore) by 2030 ahead of signing in 2027.",
-      "what_happened": "After seven negotiating rounds launched following the March 2, 2026 Terms of Reference, India and Canada finalised CEPA text covering goods, services across 111 sectors, professional mobility, critical minerals, energy, and digital trade. Under the pact, Canada agreed to eliminate tariffs on 97.77% of tariff lines representing 99.64% of trade value, opening zero-duty access for Indian textiles, gems and jewellery, leather, footwear, pharmaceuticals, auto components, and engineering goods while safeguarding dairy and agriculture sensitivities.",
-      "why_it_matters": "Elimination of duties up to 20% in labour-intensive export categories gives Indian manufacturers preferential footing in North America, while predictable critical-mineral and clean-energy trade bolsters industrial supply chains ahead of formal signing in 2027.",
-      "category": "government_policy",
-      "companies": [],
-      "sectors": [
-        "Textiles",
-        "Gems & Jewellery",
-        "Pharmaceuticals",
-        "Auto Components",
-        "Critical Minerals"
-      ],
-      "important_numbers": [
-        {
-          "label": "2030 bilateral trade target",
-          "value": "CAD 70 billion (Rs 4.65 lakh crore)"
-        },
-        {
-          "label": "Canadian tariff lines eliminated",
-          "value": "97.77% (99.64% of trade value)"
-        },
-        {
-          "label": "Services sectors covered",
-          "value": "111 sectors & sub-sectors"
-        }
-      ],
-      "source_key": "pib",
-      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984",
-      "source_day": "2026-12-13",
-      "source_published_at": "2026-12-13T05:32:00Z",
-      "published_at": "2026-12-13T05:32:00Z",
-      "verified_at": "2026-12-13T10:45:00Z",
-      "dedupe_key": "news:pib:india-canada-cepa-negotiations-concluded-dec-2026",
-      "status": "draft",
-      "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
-    },
-    {
-      "headline": "Centre launches National Military Drone Technology Hub at IIT Kanpur with Rs 500 crore initial MoD funding",
-      "slug": "defence-ministry-launches-national-military-drone-hub-iit-kanpur",
-      "summary": "Defence Minister Rajnath Singh and UP Chief Minister Yogi Adityanath inaugurated the National Military Drone Technology Hub at IIT Kanpur on December 13, 2026, backed by Rs 500 crore in initial Ministry of Defence sanction.",
-      "what_happened": "Unveiled during Vimana Sutram 2026, the National Military Drone Technology Hub brings together the Indian armed forces, DRDO, defence startups, private industry, and academic researchers to build indigenous unmanned aerial platforms, jet/propulsion drones, counter-drone systems, electronic warfare subsystems, and secure autonomous communications.",
-      "why_it_matters": "Moving from platform assembly to domestic propulsion, electronic warfare, and counter-UAS subsystem R&D signals sustained multi-year defence capital allocation for listed defence electronics and domestic aerospace suppliers.",
-      "category": "government_policy",
-      "companies": [
-        "HAL",
-        "BEL",
-        "Apollo Micro Systems"
-      ],
-      "sectors": [
-        "Aerospace & Defence",
-        "Defence Electronics"
-      ],
-      "important_numbers": [
-        {
-          "label": "Initial MoD funding sanction",
-          "value": "Rs 500 crore"
-        }
-      ],
-      "source_key": "pib",
-      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349045",
-      "source_day": "2026-12-13",
-      "source_published_at": "2026-12-13T09:13:00Z",
-      "published_at": "2026-12-13T09:13:00Z",
-      "verified_at": "2026-12-13T10:45:00Z",
-      "dedupe_key": "news:pib:defence-ministry-launches-national-military-drone-hub-iit-kanpur",
-      "status": "draft",
-      "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
-    },
     {
       "headline": "NABARD and AIIB sign USD 200 million loan agreement for India climate mitigation infrastructure",
       "slug": "nabard-aiib-sign-200-million-green-transition-loan",
@@ -128,7 +53,7 @@
       "dedupe_key": "news:pib:nabard-aiib-sign-200-million-green-transition-loan",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
     },
     {
@@ -171,44 +96,7 @@
       "dedupe_key": "news:pib:india-adb-sign-366-million-state-development-loans-dec-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
-    },
-    {
-      "headline": "Indian Railways maps nearly 3 lakh residential PNG connections with Rs 200 crore deposit backing",
-      "slug": "indian-railways-png-transition-3-lakh-connections",
-      "summary": "At the PNG Transition Conclave 2026 alongside MoPNG, BPCL, and PNGRB, Indian Railways outlined an institutional shift from LPG cylinders to Piped Natural Gas across colonies and production units.",
-      "what_happened": "Released alongside a national feasibility and activation guidebook on December 10–11, 2026, the Railway Board sanctioned approximately Rs 200 crore toward security deposits for nearly 3 lakh domestic PNG connections across residential quarters, while planning gradual commercial PNG adoption across station kitchens, workshops, and running rooms.",
-      "why_it_matters": "Bulk residential and commercial fuel switching across railway townships adds predictable baseload PNG demand for authorised City Gas Distribution utilities nationwide.",
-      "category": "government_policy",
-      "companies": [
-        "BPCL"
-      ],
-      "sectors": [
-        "City Gas Distribution",
-        "Railways",
-        "Oil & Gas"
-      ],
-      "important_numbers": [
-        {
-          "label": "Identified residential PNG connections",
-          "value": "Nearly 3 lakh"
-        },
-        {
-          "label": "Approved deposit allocation",
-          "value": "Rs 200 crore"
-        }
-      ],
-      "source_key": "pib",
-      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348388",
-      "source_day": "2026-12-11",
-      "source_published_at": "2026-12-11T11:04:00Z",
-      "published_at": "2026-12-11T11:04:00Z",
-      "verified_at": "2026-12-13T10:45:00Z",
-      "dedupe_key": "news:pib:indian-railways-png-transition-3-lakh-connections",
-      "status": "draft",
-      "is_breaking": false,
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
     },
     {
@@ -239,7 +127,7 @@
       "dedupe_key": "news:pib:14th-india-uk-economic-financial-dialogue-new-delhi",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
     },
     {
@@ -276,76 +164,7 @@
       "dedupe_key": "news:pib:nlmc-completes-1166-crore-mtnl-asset-monetisation",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
-    },
-    {
-      "headline": "CCEA clears Rs 5,451 crore Gumani-Malda Town 3rd and 4th rail line with new Ganga bridge",
-      "slug": "ccea-approves-5451-crore-gumani-malda-rail-multitracking",
-      "summary": "The Cabinet Committee on Economic Affairs approved a 59 km four-line expansion and River Ganga bridge across West Bengal and Jharkhand targeted for completion by 2029-30.",
-      "what_happened": "Cleared on December 9, 2026 under the PM-Gati Shakti National Master Plan, the Gumani–Malda Town capacity project expands freight corridors carrying coal, cement, dolomite, petroleum products, and flyash along the busy eastern rail artery.",
-      "why_it_matters": "Four-tracking along eastern mineral and northeast gateway corridors creates medium-term engineering and heavy civil bridge-construction EPC visibility through 2029-30.",
-      "category": "government_policy",
-      "companies": [
-        "RVNL",
-        "IRCON"
-      ],
-      "sectors": [
-        "Railways",
-        "Infrastructure",
-        "Cement & Logistics"
-      ],
-      "important_numbers": [
-        {
-          "label": "Estimated project cost",
-          "value": "Rs 5,451 crore"
-        },
-        {
-          "label": "Network length added",
-          "value": "Approx. 59 km"
-        }
-      ],
-      "source_key": "pib",
-      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347441",
-      "source_day": "2026-12-09",
-      "source_published_at": "2026-12-09T10:18:00Z",
-      "published_at": "2026-12-09T10:18:00Z",
-      "verified_at": "2026-12-13T10:45:00Z",
-      "dedupe_key": "news:pib:ccea-approves-5451-crore-gumani-malda-rail-multitracking",
-      "status": "draft",
-      "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
-    },
-    {
-      "headline": "Rajasthan merchandise exports reach five-year high of Rs 98,696 crore ahead of FTA market push",
-      "slug": "rajasthan-merchandise-exports-hit-98696-crore-fy26",
-      "summary": "Commerce Minister Piyush Goyal spotlighted Rajasthan's Rs 98,696 crore export milestone in 2025-26 during Pravasi Rajasthani Divas 2026 in Jaipur.",
-      "what_happened": "Speaking on December 11, 2026, Union Minister Piyush Goyal noted that bilateral Free Trade Agreements and state-centre industrial corridors are opening global access for gems, textiles, handicrafts, engineering goods, and startups as Rajasthan targets a USD 4 trillion state economy vision by 2047.",
-      "why_it_matters": "Rising state-level merchandise exports underscore broadening non-coastal manufacturing participation as India operationalises new preferential trade corridors.",
-      "category": "economy",
-      "companies": [],
-      "sectors": [
-        "Exports & Logistics",
-        "Gems & Jewellery",
-        "Textiles"
-      ],
-      "important_numbers": [
-        {
-          "label": "FY 2025-26 Rajasthan exports",
-          "value": "Rs 98,696 crore (5-year high)"
-        }
-      ],
-      "source_key": "pib",
-      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348153",
-      "source_day": "2026-12-11",
-      "source_published_at": "2026-12-11T06:06:00Z",
-      "published_at": "2026-12-11T06:06:00Z",
-      "verified_at": "2026-12-13T10:45:00Z",
-      "dedupe_key": "news:pib:rajasthan-merchandise-exports-hit-98696-crore-fy26",
-      "status": "draft",
-      "is_breaking": false,
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
     },
     {
@@ -384,7 +203,7 @@
       "dedupe_key": "news:pib:mospi-q2-fy27-real-gdp-grows-7-9-percent",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
     },
     {
@@ -424,7 +243,7 @@
       "dedupe_key": "news:pib:october-2026-wpi-inflation-rises-12-29-percent",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
     },
     {
@@ -463,8 +282,191 @@
       "dedupe_key": "news:pib:october-2026-cpi-inflation-breaches-6-percent-band",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
+      "permission_status": "cleared",
       "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    }
+  ],
+  "unresolved_permissions": [
+    {
+      "headline": "India and Canada conclude CEPA trade negotiations targeting CAD 70 billion bilateral trade by 2030",
+      "slug": "india-canada-cepa-negotiations-concluded-dec-2026",
+      "summary": "India and Canada formally concluded negotiations for a Comprehensive Economic Partnership Agreement (CEPA) on December 13, 2026, setting a shared bilateral trade target of CAD 70 billion (Rs 4.65 lakh crore) by 2030 ahead of signing in 2027.",
+      "what_happened": "After seven negotiating rounds launched following the March 2, 2026 Terms of Reference, India and Canada finalised CEPA text covering goods, services across 111 sectors, professional mobility, critical minerals, energy, and digital trade. Under the pact, Canada agreed to eliminate tariffs on 97.77% of tariff lines representing 99.64% of trade value, opening zero-duty access for Indian textiles, gems and jewellery, leather, footwear, pharmaceuticals, auto components, and engineering goods while safeguarding dairy and agriculture sensitivities.",
+      "why_it_matters": "Elimination of duties up to 20% in labour-intensive export categories gives Indian manufacturers preferential footing in North America, while predictable critical-mineral and clean-energy trade bolsters industrial supply chains ahead of formal signing in 2027.",
+      "category": "government_policy",
+      "companies": [],
+      "sectors": [
+        "Textiles",
+        "Gems & Jewellery",
+        "Pharmaceuticals",
+        "Auto Components",
+        "Critical Minerals"
+      ],
+      "important_numbers": [
+        {
+          "label": "2030 bilateral trade target",
+          "value": "CAD 70 billion (Rs 4.65 lakh crore)"
+        },
+        {
+          "label": "Canadian tariff lines eliminated",
+          "value": "97.77% (99.64% of trade value)"
+        },
+        {
+          "label": "Services sectors covered",
+          "value": "111 sectors & sub-sectors"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984",
+      "source_day": "2026-12-13",
+      "source_published_at": "2026-12-13T05:32:00Z",
+      "published_at": "2026-12-13T05:32:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:india-canada-cepa-negotiations-concluded-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "upstream_open_pending_owner_review",
+      "permission_notes": "Upstream English PIB Copyright Policy (pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=3) permits accurate reproduction without prior approval, but this PRID is outside the 7 owner-reviewed PRIDs cleared in SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Centre launches National Military Drone Technology Hub at IIT Kanpur with Rs 500 crore initial MoD funding",
+      "slug": "defence-ministry-launches-national-military-drone-hub-iit-kanpur",
+      "summary": "Defence Minister Rajnath Singh and UP Chief Minister Yogi Adityanath inaugurated the National Military Drone Technology Hub at IIT Kanpur on December 13, 2026, backed by Rs 500 crore in initial Ministry of Defence sanction.",
+      "what_happened": "Unveiled during Vimana Sutram 2026, the National Military Drone Technology Hub brings together the Indian armed forces, DRDO, defence startups, private industry, and academic researchers to build indigenous unmanned aerial platforms, jet/propulsion drones, counter-drone systems, electronic warfare subsystems, and secure autonomous communications.",
+      "why_it_matters": "Moving from platform assembly to domestic propulsion, electronic warfare, and counter-UAS subsystem R&D signals sustained multi-year defence capital allocation for listed defence electronics and domestic aerospace suppliers.",
+      "category": "government_policy",
+      "companies": [
+        "HAL",
+        "BEL",
+        "Apollo Micro Systems"
+      ],
+      "sectors": [
+        "Aerospace & Defence",
+        "Defence Electronics"
+      ],
+      "important_numbers": [
+        {
+          "label": "Initial MoD funding sanction",
+          "value": "Rs 500 crore"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349045",
+      "source_day": "2026-12-13",
+      "source_published_at": "2026-12-13T09:13:00Z",
+      "published_at": "2026-12-13T09:13:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:defence-ministry-launches-national-military-drone-hub-iit-kanpur",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "upstream_open_pending_owner_review",
+      "permission_notes": "Upstream English PIB Copyright Policy (pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=3) permits accurate reproduction without prior approval, but this PRID is outside the 7 owner-reviewed PRIDs cleared in SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Indian Railways maps nearly 3 lakh residential PNG connections with Rs 200 crore deposit backing",
+      "slug": "indian-railways-png-transition-3-lakh-connections",
+      "summary": "At the PNG Transition Conclave 2026 alongside MoPNG, BPCL, and PNGRB, Indian Railways outlined an institutional shift from LPG cylinders to Piped Natural Gas across colonies and production units.",
+      "what_happened": "Released alongside a national feasibility and activation guidebook on December 10–11, 2026, the Railway Board sanctioned approximately Rs 200 crore toward security deposits for nearly 3 lakh domestic PNG connections across residential quarters, while planning gradual commercial PNG adoption across station kitchens, workshops, and running rooms.",
+      "why_it_matters": "Bulk residential and commercial fuel switching across railway townships adds predictable baseload PNG demand for authorised City Gas Distribution utilities nationwide.",
+      "category": "government_policy",
+      "companies": [
+        "BPCL"
+      ],
+      "sectors": [
+        "City Gas Distribution",
+        "Railways",
+        "Oil & Gas"
+      ],
+      "important_numbers": [
+        {
+          "label": "Identified residential PNG connections",
+          "value": "Nearly 3 lakh"
+        },
+        {
+          "label": "Approved deposit allocation",
+          "value": "Rs 200 crore"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348388",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T11:04:00Z",
+      "published_at": "2026-12-11T11:04:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:indian-railways-png-transition-3-lakh-connections",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "upstream_open_pending_owner_review",
+      "permission_notes": "Upstream English PIB Copyright Policy (pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=3) permits accurate reproduction without prior approval, but this PRID is outside the 7 owner-reviewed PRIDs cleared in SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "CCEA clears Rs 5,451 crore Gumani-Malda Town 3rd and 4th rail line with new Ganga bridge",
+      "slug": "ccea-approves-5451-crore-gumani-malda-rail-multitracking",
+      "summary": "The Cabinet Committee on Economic Affairs approved a 59 km four-line expansion and River Ganga bridge across West Bengal and Jharkhand targeted for completion by 2029-30.",
+      "what_happened": "Cleared on December 9, 2026 under the PM-Gati Shakti National Master Plan, the Gumani–Malda Town capacity project expands freight corridors carrying coal, cement, dolomite, petroleum products, and flyash along the busy eastern rail artery.",
+      "why_it_matters": "Four-tracking along eastern mineral and northeast gateway corridors creates medium-term engineering and heavy civil bridge-construction EPC visibility through 2029-30.",
+      "category": "government_policy",
+      "companies": [
+        "RVNL",
+        "IRCON"
+      ],
+      "sectors": [
+        "Railways",
+        "Infrastructure",
+        "Cement & Logistics"
+      ],
+      "important_numbers": [
+        {
+          "label": "Estimated project cost",
+          "value": "Rs 5,451 crore"
+        },
+        {
+          "label": "Network length added",
+          "value": "Approx. 59 km"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347441",
+      "source_day": "2026-12-09",
+      "source_published_at": "2026-12-09T10:18:00Z",
+      "published_at": "2026-12-09T10:18:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:ccea-approves-5451-crore-gumani-malda-rail-multitracking",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "upstream_open_pending_owner_review",
+      "permission_notes": "Upstream English PIB Copyright Policy (pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=3) permits accurate reproduction without prior approval, but this PRID is outside the 7 owner-reviewed PRIDs cleared in SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Rajasthan merchandise exports reach five-year high of Rs 98,696 crore ahead of FTA market push",
+      "slug": "rajasthan-merchandise-exports-hit-98696-crore-fy26",
+      "summary": "Commerce Minister Piyush Goyal spotlighted Rajasthan's Rs 98,696 crore export milestone in 2025-26 during Pravasi Rajasthani Divas 2026 in Jaipur.",
+      "what_happened": "Speaking on December 11, 2026, Union Minister Piyush Goyal noted that bilateral Free Trade Agreements and state-centre industrial corridors are opening global access for gems, textiles, handicrafts, engineering goods, and startups as Rajasthan targets a USD 4 trillion state economy vision by 2047.",
+      "why_it_matters": "Rising state-level merchandise exports underscore broadening non-coastal manufacturing participation as India operationalises new preferential trade corridors.",
+      "category": "economy",
+      "companies": [],
+      "sectors": [
+        "Exports & Logistics",
+        "Gems & Jewellery",
+        "Textiles"
+      ],
+      "important_numbers": [
+        {
+          "label": "FY 2025-26 Rajasthan exports",
+          "value": "Rs 98,696 crore (5-year high)"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348153",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T06:06:00Z",
+      "published_at": "2026-12-11T06:06:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:rajasthan-merchandise-exports-hit-98696-crore-fy26",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "upstream_open_pending_owner_review",
+      "permission_notes": "Upstream English PIB Copyright Policy (pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=3) permits accurate reproduction without prior approval, but this PRID is outside the 7 owner-reviewed PRIDs cleared in SOURCE_PERMISSIONS.md."
     },
     {
       "headline": "MoSPI details 2022-23 GDP/IIP and 2024 CPI base-year upgrades using MCA, GST, and e-commerce data",
@@ -498,8 +500,8 @@
       "dedupe_key": "news:pib:mospi-new-base-year-series-gdp-cpi-iip-mumbai-conference",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "upstream_open_pending_owner_review",
+      "permission_notes": "Upstream English PIB Copyright Policy (pib.gov.in/content/3604_2_CopyrightPolicy.aspx?lang=1&reg=3) permits accurate reproduction without prior approval, but this PRID is outside the 7 owner-reviewed PRIDs cleared in SOURCE_PERMISSIONS.md."
     },
     {
       "headline": "RBI MPC raises policy repo rate by 50 bps to 6.00% and maintains calibrated tightening stance",
@@ -542,8 +544,8 @@
       "dedupe_key": "news:rbi:rbi-mpc-hikes-repo-rate-50-bps-december-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "PRID matches SOURCE_PERMISSIONS.md manual rbi_notices candidate list, but production DB currently blocks generic 'rbi' public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx links require prior permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
     },
     {
       "headline": "RBI schedules Rs 50,000 crore 14-day Variable Rate Repo auction for December 14 to manage liquidity",
@@ -577,8 +579,8 @@
       "dedupe_key": "news:rbi:rbi-sets-50000-crore-14-day-vrr-auction-dec-14",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "PRID matches SOURCE_PERMISSIONS.md manual rbi_notices candidate list, but production DB currently blocks generic 'rbi' public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx links require prior permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
     },
     {
       "headline": "India's foreign exchange reserves stand at USD 698.59 billion as of December 4: RBI WSS",
@@ -615,8 +617,8 @@
       "dedupe_key": "news:rbi:india-fx-reserves-stand-at-698-59-billion-dec-4",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_unreviewed",
+      "permission_notes": "Blocked: outside reviewed rbi_notices PRIDs, production DB blocks RBI public display, and internal rbi.org.in page links require prior written permission."
     },
     {
       "headline": "RBI Balance of Payments data shows October 2026 current account deficit at USD 18.9 billion",
@@ -654,8 +656,8 @@
       "dedupe_key": "news:rbi:india-bop-october-2026-current-account-deficit-18-9-billion",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "PRID matches SOURCE_PERMISSIONS.md manual rbi_notices candidate list, but production DB currently blocks generic 'rbi' public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx links require prior permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
     },
     {
       "headline": "RBI fixes Sovereign Gold Bond 2019-20 Series I premature redemption price at Rs 12,894 per unit",
@@ -684,8 +686,8 @@
       "dedupe_key": "news:rbi:rbi-sets-sgb-2019-20-series-i-redemption-12894",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_unreviewed",
+      "permission_notes": "Blocked: outside reviewed rbi_notices PRIDs, production DB blocks RBI public display, and internal rbi.org.in page links require prior written permission."
     },
     {
       "headline": "RBI releases Guidance on Responsible Adoption of Artificial Intelligence (RAAI) for banks and NBFCs",
@@ -715,8 +717,8 @@
       "dedupe_key": "news:rbi:rbi-issues-responsible-ai-guidance-financial-sector-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "PRID matches SOURCE_PERMISSIONS.md manual rbi_notices candidate list, but production DB currently blocks generic 'rbi' public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx links require prior permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
     },
     {
       "headline": "RBI seeks public feedback on draft NBFC shareholding and control acquisition rules",
@@ -746,8 +748,8 @@
       "dedupe_key": "news:rbi:rbi-draft-nbfc-shareholding-acquisition-amendment-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_unreviewed",
+      "permission_notes": "Blocked: outside reviewed rbi_notices PRIDs, production DB blocks RBI public display, and internal rbi.org.in page links require prior written permission."
     },
     {
       "headline": "RBI cancels Certificates of Registration of 36 NBFCs alongside 27 voluntary surrenders",
@@ -780,8 +782,8 @@
       "dedupe_key": "news:rbi:rbi-cancels-cor-36-nbfcs-27-voluntary-surrenders",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_unreviewed",
+      "permission_notes": "Blocked: outside reviewed rbi_notices PRIDs, production DB blocks RBI public display, and internal rbi.org.in page links require prior written permission."
     },
     {
       "headline": "RBI unveils draft rules to strengthen internal customer grievance redress at regulated entities",
@@ -811,8 +813,8 @@
       "dedupe_key": "news:rbi:rbi-draft-internal-grievance-redress-mechanism-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "PRID matches SOURCE_PERMISSIONS.md manual rbi_notices candidate list, but production DB currently blocks generic 'rbi' public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx links require prior permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
     },
     {
       "headline": "RBI issues final concentration risk management directions for Rural Co-operative Banks",
@@ -841,8 +843,8 @@
       "dedupe_key": "news:rbi:rbi-final-concentration-risk-norms-rural-co-op-banks",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_unreviewed",
+      "permission_notes": "Blocked: outside reviewed rbi_notices PRIDs, production DB blocks RBI public display, and internal rbi.org.in page links require prior written permission."
     },
     {
       "headline": "RBI notifies Rs 23,000 crore Treasury Bill auction and Rs 30,475 crore state bond sale",
@@ -875,8 +877,8 @@
       "dedupe_key": "news:rbi:rbi-announces-23000-crore-t-bill-and-30475-crore-sgs-auctions",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_db_display",
+      "permission_notes": "PRID matches SOURCE_PERMISSIONS.md manual rbi_notices candidate list, but production DB currently blocks generic 'rbi' public display (MASTER_PROGRESS.md) and BS_PressReleaseDisplay.aspx links require prior permission under RBI Hyper Linking Policy (helpdoc@rbi.org.in)."
     },
     {
       "headline": "India overnight money market volume hits Rs 7.69 lakh crore at 5.81% weighted rate on Dec 10",
@@ -909,8 +911,8 @@
       "dedupe_key": "news:rbi:rbi-overnight-money-market-volume-7-69-lakh-crore-dec-10",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_unreviewed",
+      "permission_notes": "Blocked: outside reviewed rbi_notices PRIDs, production DB blocks RBI public display, and internal rbi.org.in page links require prior written permission."
     },
     {
       "headline": "RBI levies monetary penalties on Consolidated Finvest, SRG Housing Finance, and Globe Fincap",
@@ -943,8 +945,8 @@
       "dedupe_key": "news:rbi:rbi-penalises-consolidated-finvest-srg-housing-globe-fincap",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "blocked_rbi_internal_link_and_unreviewed",
+      "permission_notes": "Blocked: outside reviewed rbi_notices PRIDs, production DB blocks RBI public display, and internal rbi.org.in page links require prior written permission."
     },
     {
       "headline": "US Federal Reserve votes 12-0 to raise fed funds target range by 25 bps to 4.00%–4.25%",
@@ -978,8 +980,8 @@
       "dedupe_key": "news:fed:us-fed-fomc-raises-fed-funds-rate-25-bps-dec-9-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "upstream_public_domain_pending_owner_review",
+      "permission_notes": "Single-agency U.S. Federal Reserve Board publication is public domain (federalreserve.gov/disclaimer.htm), but SOURCE_PERMISSIONS.md currently clears only FOMC calendar dates for public display."
     },
     {
       "headline": "Fed Summary of Economic Projections signals 2.9% US growth for 2026 and higher 2027 rate path",
@@ -1012,8 +1014,8 @@
       "dedupe_key": "news:fed:fed-fomc-december-2026-economic-projections-higher-2027-path",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "upstream_public_domain_pending_owner_review",
+      "permission_notes": "Single-agency U.S. Federal Reserve Board publication is public domain (federalreserve.gov/disclaimer.htm), but SOURCE_PERMISSIONS.md currently clears only FOMC calendar dates for public display."
     },
     {
       "headline": "Fed, FDIC, and OCC finalize modernized US Basel III bank regulatory capital rules effective 2028",
@@ -1046,8 +1048,8 @@
       "dedupe_key": "news:fed:us-bank-regulators-finalize-basel-iii-capital-rule-dec-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "multi_agency_screening_required",
+      "permission_notes": "Joint interagency Federal Reserve release (FDIC/OCC/CFPB); requires separate per-agency screening and explicit owner review per SOURCE_PERMISSIONS.md."
     },
     {
       "headline": "Federal Reserve amends Regulation J to allow intermediary banks in FedNow instant transfers",
@@ -1076,8 +1078,8 @@
       "dedupe_key": "news:fed:federal-reserve-approves-intermediary-fednow-transfers-dec-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "upstream_public_domain_pending_owner_review",
+      "permission_notes": "Single-agency U.S. Federal Reserve Board publication is public domain (federalreserve.gov/disclaimer.htm), but SOURCE_PERMISSIONS.md currently clears only FOMC calendar dates for public display."
     },
     {
       "headline": "Fed and CFPB lift 2027 Truth in Lending and Consumer Leasing thresholds to USD 76,300",
@@ -1110,8 +1112,8 @@
       "dedupe_key": "news:fed:fed-cfpb-set-2027-consumer-credit-exemption-thresholds",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+      "permission_status": "multi_agency_screening_required",
+      "permission_notes": "Joint interagency Federal Reserve release (FDIC/OCC/CFPB); requires separate per-agency screening and explicit owner review per SOURCE_PERMISSIONS.md."
     },
     {
       "headline": "Fed Senior Financial Officer Survey gauges bank reserve demand and money-market liquidity",
@@ -1140,11 +1142,9 @@
       "dedupe_key": "news:fed:fed-senior-financial-officer-survey-reserve-balances-nov-2026",
       "status": "draft",
       "is_breaking": false,
-      "permission_status": "publication_ready",
-      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
-    }
-  ],
-  "unresolved_permissions": [
+      "permission_status": "upstream_public_domain_pending_owner_review",
+      "permission_notes": "Single-agency U.S. Federal Reserve Board publication is public domain (federalreserve.gov/disclaimer.htm), but SOURCE_PERMISSIONS.md currently clears only FOMC calendar dates for public display."
+    },
     {
       "headline": "SEBI tightens REIT sponsor-change exit offer eligibility and 3-day payout rules",
       "slug": "sebi-overhauls-reit-sponsor-change-exit-offer-framework-dec-2026",

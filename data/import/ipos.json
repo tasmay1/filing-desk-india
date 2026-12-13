@@ -1,0 +1,1708 @@
+{
+  "metadata": {
+    "dataset": "ipos",
+    "target_table": "public.ipos",
+    "generated_at": "2026-12-13T10:15:00Z",
+    "total_verified": 23,
+    "publication_ready_count": 0,
+    "unresolved_permissions_count": 23,
+    "status_breakdown": {
+      "open": 5,
+      "upcoming": 6,
+      "allotment_awaited": 3,
+      "listing_upcoming": 2,
+      "listed": 7
+    },
+    "segment_breakdown": {
+      "mainboard": 21,
+      "sme": 2
+    },
+    "notes": "Zero fabricated values and no unofficial secondary-market premium figures included. Where final price bands are TBA (Carlsberg India, Hotel Polo Towers, NDR InvIT Trust), price/lot fields remain null. All 23 entries carry verified sebi.gov.in filing URLs and are placed under unresolved_permissions until SEBI / issuer reproduction approval is recorded in public.sources."
+  },
+  "publication_ready": [],
+  "unresolved_permissions": [
+    {
+      "company_name": "Oravel Stays Limited",
+      "slug": "oravel-stays-limited",
+      "industry": "Hospitality & Travel Technology (OYO)",
+      "description": "Global hospitality technology platform operating branded budget and mid-market accommodations and vacation homes across India, Europe, the United States, and Southeast Asia.",
+      "segment": "mainboard",
+      "status": "open",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-11",
+      "close_date": "2026-12-15",
+      "allotment_date": "2026-12-16",
+      "listing_date": "2026-12-18",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": 12,
+      "price_high": 13,
+      "lot_size": 1153,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14989,
+      "issue_size_rupees": 33500000000,
+      "fresh_issue_rupees": 33500000000,
+      "offer_for_sale_rupees": 0,
+      "promoters": [
+        "Ritesh Agarwal",
+        "RA Hospitality Holdings (Cayman)",
+        "SVF India Holdings (Cayman) Limited"
+      ],
+      "lead_managers": [
+        "Axis Capital Limited",
+        "Citigroup Global Markets India Private Limited",
+        "Goldman Sachs (India) Securities Private Limited",
+        "ICICI Securities Limited",
+        "InCred Capital Financial Services Limited",
+        "Intensive Fiscal Services Private Limited",
+        "JM Financial Limited",
+        "SBI Capital Markets Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Investment in subsidiary Oravel Stays Singapore Pte. Ltd. for repayment/prepayment of Term Loan B borrowings, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 9357.98,
+        "fy26_total_income_cr": 9697.93,
+        "fy26_pat_cr": 994.18,
+        "total_borrowings_cr": 7809.56,
+        "borrowings_as_of": "2026-03-31",
+        "interim_period": "Sep 2026 borrowings ~8476 Cr; FY26 PAT includes ~677.64 Cr deferred tax credit",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Over 83% of revenue derives from international operations (including US Motel 6 / G6 Hospitality), exposing earnings to global macro and FX cycles.",
+        "FY26 net profit included a significant ~Rs 677.64 crore deferred tax credit component rather than pure operating cash profit.",
+        "High financial leverage (~Rs 7,810 crore borrowings in FY26) with ~75% of fresh issue proceeds earmarked for debt repayment."
+      ],
+      "document_references": [
+        {
+          "title": "Oravel Stays Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Oravel Stays Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Oravel%20Stays%20Limited%20-%20Abridged%20Prospectus_p.pdf",
+          "document_type": "Abridged Prospectus"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:oravel-stays-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Atomberg Technologies Limited",
+      "slug": "atomberg-technologies-limited",
+      "industry": "Consumer Electricals & BLDC Appliances",
+      "description": "Consumer appliances company designing energy-efficient BLDC ceiling fans and smart kitchen and home appliances across India.",
+      "segment": "mainboard",
+      "status": "open",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-11",
+      "close_date": "2026-12-15",
+      "allotment_date": "2026-12-16",
+      "listing_date": "2026-12-18",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": 120,
+      "price_high": 127,
+      "lot_size": 118,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14986,
+      "issue_size_rupees": 13295700000,
+      "fresh_issue_rupees": 4250000000,
+      "offer_for_sale_rupees": 9045700000,
+      "promoters": [
+        "Manoj Kumar Meena",
+        "Sibabrata Das"
+      ],
+      "lead_managers": [
+        "ICICI Securities Limited",
+        "Avendus Capital Private Limited",
+        "IIFL Capital Services Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Brand awareness and performance marketing, investment in R&D, repayment/prepayment of borrowings, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 1293.77,
+        "fy26_pat_cr": -148.88,
+        "total_borrowings_cr": null,
+        "interim_period": "H1 FY27 revenue 963.61 Cr",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "History of net losses (FY26 PAT -Rs 148.88 crore) and negative operating cash flows despite rapid revenue expansion.",
+        "High product concentration in the residential ceiling fans category.",
+        "Intense pricing and distribution competition across Indian consumer electrical brands requiring heavy marketing spend."
+      ],
+      "document_references": [
+        {
+          "title": "Atomberg Technologies Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Atomberg Technologies Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Atomberg%20Technologies%20Limited-p_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "Atomberg Technologies Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796617177892.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/atomberg-technologies-limited-rhp_91873.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:atomberg-technologies-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Social Worth Technologies Limited",
+      "slug": "social-worth-technologies-limited",
+      "industry": "FinTech & Consumer Lending (Fibe)",
+      "description": "Parent of digital consumer lending platform Fibe (formerly EarlySalary), extending personal and impact loans primarily through NBFC subsidiary EarlySalary Services Private Limited.",
+      "segment": "mainboard",
+      "status": "open",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-10",
+      "close_date": "2026-12-14",
+      "allotment_date": "2026-12-15",
+      "listing_date": "2026-12-17",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": 170,
+      "price_high": 179,
+      "lot_size": 83,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14857,
+      "issue_size_rupees": 14183900000,
+      "fresh_issue_rupees": 7500000000,
+      "offer_for_sale_rupees": 6683900000,
+      "promoters": [],
+      "lead_managers": [
+        "Kotak Mahindra Capital Company Limited",
+        "Axis Capital Limited",
+        "DAM Capital Advisors Limited",
+        "JM Financial Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Capital infusion into NBFC subsidiary EarlySalary Services Private Limited to augment Tier-I capital and onward lending.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/social-worth-technologies-limited-rhp_106126.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": 838.27,
+        "fy25_revenue_cr": 1224.86,
+        "fy26_revenue_cr": 1584.5,
+        "fy26_total_income_cr": 1601.47,
+        "fy26_pat_cr": 257.47,
+        "total_borrowings_cr": 3553.37,
+        "interim_period": "H1 FY27 PAT 224.59 Cr",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Approximately 98.7% of loans under management are unsecured, increasing sensitivity to retail credit cycle downturns.",
+        "Heavy dependence on primary NBFC subsidiary EarlySalary Services Private Limited for consolidated income and profit.",
+        "High sensitivity to RBI digital lending, risk-weight, and customer data governance rules."
+      ],
+      "document_references": [
+        {
+          "title": "Social Worth Technologies Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/social-worth-technologies-limited-rhp_106126.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Social Worth Technologies Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/SOCIAL%20WORTH%20TECHNOLOGIES%20LIMITED-p_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "Social Worth Technologies Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796704805689.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/social-worth-technologies-limited-rhp_106126.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:social-worth-technologies-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Lalbaba Engineering Limited",
+      "slug": "lalbaba-engineering-limited",
+      "industry": "Industrial Engineering & Railway Components",
+      "description": "West Bengal-based precision engineering manufacturer producing cold-drawn seamless tubes and fabricated railway wagon components.",
+      "segment": "mainboard",
+      "status": "open",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-10",
+      "close_date": "2026-12-14",
+      "allotment_date": "2026-12-15",
+      "listing_date": "2026-12-17",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": 400,
+      "price_high": 422,
+      "lot_size": 35,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14770,
+      "issue_size_rupees": 9670000000,
+      "fresh_issue_rupees": 6800000000,
+      "offer_for_sale_rupees": 2870000000,
+      "promoters": [
+        "Dhanuka family"
+      ],
+      "lead_managers": [
+        "IIFL Capital Services Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Capital expenditure for expansion of Haldia manufacturing facility, repayment/prepayment of certain borrowings, and general corporate purposes.",
+      "rhp_url": null,
+      "drhp_url": "https://www.sebi.gov.in/filings/public-issues/sep-2026/lalbaba-engineering-limited-addendum-to-drhp_105062.html",
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 771.61,
+        "fy26_revenue_cr": 1093.73,
+        "fy26_total_income_cr": 1097.95,
+        "fy26_pat_cr": 71.36,
+        "total_borrowings_cr": null,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "High sectoral reliance on railway rolling stock demand (~62% of FY26 revenue linked directly or indirectly to railways).",
+        "Elongated cash conversion cycle expanding working capital requirements.",
+        "Geographic concentration of plants in West Bengal (Haldia, Uluberia, Ghusuri) and high top-customer concentration."
+      ],
+      "document_references": [
+        {
+          "title": "Lalbaba Engineering Limited — SEBI DRHP / UDRHP",
+          "url": "https://www.sebi.gov.in/filings/public-issues/sep-2026/lalbaba-engineering-limited-addendum-to-drhp_105062.html",
+          "document_type": "DRHP/UDRHP"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/sep-2026/lalbaba-engineering-limited-addendum-to-drhp_105062.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:lalbaba-engineering-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Govindah Nutrition Limited",
+      "slug": "govindah-nutrition-limited",
+      "industry": "Dairy & Food Products",
+      "description": "Indore-based dairy and nutrition company processing milk, ghee, paneer, and allied dairy products under the Govin brand.",
+      "segment": "sme",
+      "status": "open",
+      "exchange": "BSE SME",
+      "open_date": "2026-12-11",
+      "close_date": "2026-12-15",
+      "allotment_date": "2026-12-16",
+      "listing_date": "2026-12-18",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": 169,
+      "price_high": 178,
+      "lot_size": 800,
+      "minimum_lots": 2,
+      "minimum_application_rupees": 284800,
+      "issue_size_rupees": 720800000,
+      "fresh_issue_rupees": 720800000,
+      "offer_for_sale_rupees": 0,
+      "promoters": [],
+      "lead_managers": [
+        "Giriraj Stock Broking Private Limited",
+        "Corpwis Advisors Private Limited"
+      ],
+      "registrar": "Bigshare Services Private Limited",
+      "purpose": "Capital expenditure, working capital expansion, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/govindah-nutrition-limited_106135.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 177.2,
+        "fy26_revenue_cr": 225.37,
+        "fy26_pat_cr": 12.22,
+        "total_borrowings_cr": null,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Procurement, manufacturing, and sales are geographically concentrated within Madhya Pradesh.",
+        "Raw milk procurement cost volatility and perishable inventory/cold-chain handling risks."
+      ],
+      "document_references": [
+        {
+          "title": "Govindah Nutrition Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/govindah-nutrition-limited_106135.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Govindah Nutrition Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796715017672_1434.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/govindah-nutrition-limited_106135.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:govindah-nutrition-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Svatantra Microfin Limited",
+      "slug": "svatantra-microfin-limited",
+      "industry": "Microfinance & Inclusive NBFC-MFI",
+      "description": "Large NBFC-MFI focused on joint-liability-group microfinance and rural enterprise lending across India following integration of Chaitanya India Fin Credit.",
+      "segment": "mainboard",
+      "status": "upcoming",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-16",
+      "close_date": "2026-12-18",
+      "allotment_date": "2026-12-21",
+      "listing_date": "2026-12-23",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": 104,
+      "price_high": 110,
+      "lot_size": 136,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14960,
+      "issue_size_rupees": 21162100000,
+      "fresh_issue_rupees": 13662100000,
+      "offer_for_sale_rupees": 7500000000,
+      "promoters": [
+        "Ananyashree Birla",
+        "Promoter group entities"
+      ],
+      "lead_managers": [
+        "Axis Capital Limited",
+        "Avendus Capital Private Limited",
+        "IIFL Capital Services Limited",
+        "Kotak Mahindra Capital Company Limited",
+        "SBI Capital Markets Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Augmentation of Tier-I capital base to support future capital adequacy and onward microfinance/housing lending.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/svatantra-microfin-limited-rhp_106218.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 4120.91,
+        "fy26_total_income_cr": 4188.84,
+        "fy26_pat_cr": 649.4,
+        "total_borrowings_cr": null,
+        "debt_to_equity_note": "~3.9x net worth",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Unsecured microfinance portfolio leaves no collateral recovery buffer during rural income or weather shocks.",
+        "Exposure to state-level socio-political disruptions, monsoon dependency, and RBI micro-prudential regulation.",
+        "Ongoing operational integration risks after acquiring Chaitanya India Fin Credit."
+      ],
+      "document_references": [
+        {
+          "title": "Svatantra Microfin Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/svatantra-microfin-limited-rhp_106218.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Svatantra Microfin Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Svatantra%20Microfin%20Limited%20-%20Abridged%20Prospectus_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "Svatantra Microfin Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980663611.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/svatantra-microfin-limited-rhp_106218.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:svatantra-microfin-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Sillverton Industries Limited",
+      "slug": "sillverton-industries-limited",
+      "industry": "Packaging Paper & Recycled Paper Products",
+      "description": "Specialty and kraft paper manufacturer producing packaging grades and operating captive waste-to-energy and compressed biogas infrastructure in Uttar Pradesh.",
+      "segment": "mainboard",
+      "status": "upcoming",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-16",
+      "close_date": "2026-12-18",
+      "allotment_date": "2026-12-21",
+      "listing_date": "2026-12-23",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": 68,
+      "price_high": 72,
+      "lot_size": 208,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14976,
+      "issue_size_rupees": 4250000000,
+      "fresh_issue_rupees": 2558000000,
+      "offer_for_sale_rupees": 1692000000,
+      "promoters": [],
+      "lead_managers": [
+        "Pantomath Capital Advisors Private Limited"
+      ],
+      "registrar": "Bigshare Services Private Limited",
+      "purpose": "Repayment/prepayment of outstanding bridge loans and bank borrowings, sustainability capital expenditure, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sillverton-industries-limited-rhp_106247.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 1036.21,
+        "fy26_total_income_cr": 1048.4,
+        "fy26_pat_cr": 101.57,
+        "total_borrowings_cr": 614.0,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Elevated debt load (~Rs 440-614 crore across FY26 capex cycle) and interest rate sensitivity.",
+        "Revenue heavily concentrated in northern states (Uttar Pradesh and Delhi NCR).",
+        "Environmental compliance requirements (effluent/fly-ash controls) and raw waste-paper price/FX volatility."
+      ],
+      "document_references": [
+        {
+          "title": "Sillverton Industries Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sillverton-industries-limited-rhp_106247.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Sillverton Industries Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Sillverton%20Industries%20Limited-p_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "Sillverton Industries Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796988474377.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/sillverton-industries-limited-rhp_106247.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:sillverton-industries-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "APPL Containers Limited",
+      "slug": "appl-containers-limited",
+      "industry": "Shipping Containers & Industrial Packaging",
+      "description": "Indian manufacturer of specialized intermodal shipping containers, dry cargo boxes, and fabricated steel containers.",
+      "segment": "mainboard",
+      "status": "upcoming",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-17",
+      "close_date": "2026-12-21",
+      "allotment_date": "2026-12-22",
+      "listing_date": "2026-12-24",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": 774,
+      "price_high": 819,
+      "lot_size": 18,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14742,
+      "issue_size_rupees": 3067200000,
+      "fresh_issue_rupees": 1007400000,
+      "offer_for_sale_rupees": 2059800000,
+      "promoters": [],
+      "lead_managers": [
+        "Cumulative Capital Private Limited",
+        "Shannon Advisors Private Limited"
+      ],
+      "registrar": "Bigshare Services Private Limited",
+      "purpose": "Working capital requirements (~Rs 55 crore), debt prepayment (~Rs 16 crore), and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/appl-containers-limited-rhp_106220.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 117.56,
+        "fy26_total_income_cr": 121.23,
+        "fy26_pat_cr": 15.74,
+        "total_borrowings_cr": 34.35,
+        "borrowings_as_of": "2026-09-30",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "High customer and supplier concentration across core container orders and steel sourcing.",
+        "Disclosed historical RoC penalties tied to prior subsidiary manufacturing compliance issues.",
+        "Cyclical freight and logistics capex demand."
+      ],
+      "document_references": [
+        {
+          "title": "APPL Containers Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/appl-containers-limited-rhp_106220.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "APPL Containers Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/APPL%20Containers%20Limited-p_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "APPL Containers Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796980920845.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/appl-containers-limited-rhp_106220.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:appl-containers-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Carlsberg India Limited",
+      "slug": "carlsberg-india-limited",
+      "industry": "Beverages & Brewing",
+      "description": "Indian brewing subsidiary of Carlsberg Group manufacturing and distributing Carlsberg and Tuborg beer brands across Indian states.",
+      "segment": "mainboard",
+      "status": "upcoming",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-17",
+      "close_date": "2026-12-21",
+      "allotment_date": "2026-12-22",
+      "listing_date": "2026-12-24",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": null,
+      "price_high": null,
+      "lot_size": null,
+      "minimum_lots": 1,
+      "minimum_application_rupees": null,
+      "issue_size_rupees": null,
+      "fresh_issue_rupees": 0,
+      "offer_for_sale_rupees": null,
+      "promoters": [
+        "South Asian Breweries Private Limited"
+      ],
+      "lead_managers": [
+        "Kotak Mahindra Capital Company Limited",
+        "Citigroup Global Markets India Private Limited",
+        "J.P. Morgan India Private Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Complete Offer for Sale by promoter South Asian Breweries Private Limited; issuer receives no fresh proceeds.",
+      "rhp_url": null,
+      "drhp_url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/carlsberg-india-limited-udrhp-1_105485.html",
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 9018.15,
+        "fy26_revenue_cr": 3892.0,
+        "fy26_gross_revenue_incl_excise_cr": 8708.79,
+        "fy26_total_income_cr": 8814.96,
+        "fy26_pat_cr": 534.51,
+        "total_borrowings_cr": 0.0,
+        "interim_period": "H1 FY27 total income 5543.38 Cr; PAT 306.39 Cr",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Single-brand concentration (~72.6% of gross billings generated by Tuborg Strong).",
+        "Heavy exposure to state excise duty regimes, liquor distribution licensing shifts, and state-level pricing caps."
+      ],
+      "document_references": [
+        {
+          "title": "Carlsberg India Limited — SEBI DRHP / UDRHP",
+          "url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/carlsberg-india-limited-udrhp-1_105485.html",
+          "document_type": "DRHP/UDRHP"
+        },
+        {
+          "title": "Carlsberg India Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/oct-2026/Carlsberg%20India%20Limited_DA_p.pdf",
+          "document_type": "Abridged Prospectus"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/oct-2026/carlsberg-india-limited-udrhp-1_105485.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:carlsberg-india-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars.",
+      "offer_notes": "Pure OFS of up to 8.64 crore equity shares by South Asian Breweries Private Limited; price band TBA as of 13 Dec 2026"
+    },
+    {
+      "company_name": "Hotel Polo Towers Limited",
+      "slug": "hotel-polo-towers-limited",
+      "industry": "Hospitality & Resorts",
+      "description": "Regional hospitality group operating upscale and midscale hotels and resorts across Northeast, East, and North India under Polo and Max brands.",
+      "segment": "mainboard",
+      "status": "upcoming",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-17",
+      "close_date": "2026-12-21",
+      "allotment_date": "2026-12-22",
+      "listing_date": "2026-12-24",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": null,
+      "price_high": null,
+      "lot_size": null,
+      "minimum_lots": 1,
+      "minimum_application_rupees": null,
+      "issue_size_rupees": null,
+      "fresh_issue_rupees": 2500000000,
+      "offer_for_sale_rupees": null,
+      "promoters": [
+        "Tibrewalla family"
+      ],
+      "lead_managers": [
+        "Equirus Capital Private Limited",
+        "Motilal Oswal Investment Advisors Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Hotel expansion and property upgrades, repayment/prepayment of company and subsidiary borrowings, and general corporate purposes.",
+      "rhp_url": null,
+      "drhp_url": "https://www.sebi.gov.in/filings/public-issues/oct-2025/hotel-polo-towers-limited-drhp_97223.html",
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 123.62,
+        "fy26_revenue_cr": 131.26,
+        "fy26_total_income_cr": 137.14,
+        "fy26_pat_cr": 21.67,
+        "total_borrowings_cr": 71.15,
+        "interim_period": "Q1 FY27 total income 40.39 Cr; PAT 9.58 Cr",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Disclosed regulatory and investigative notices involving SFIO, ED (PMLA), CBI legacy transaction inquiries, and prior SEBI adjudication penalties.",
+        "Heavy geographic concentration across Northeast India exposing operations to regional connectivity and weather disruptions.",
+        "Significant revenue reliance on food & beverage (F&B) non-resident guest traffic."
+      ],
+      "document_references": [
+        {
+          "title": "Hotel Polo Towers Limited — SEBI DRHP / UDRHP",
+          "url": "https://www.sebi.gov.in/filings/public-issues/oct-2025/hotel-polo-towers-limited-drhp_97223.html",
+          "document_type": "DRHP/UDRHP"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/oct-2025/hotel-polo-towers-limited-drhp_97223.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:hotel-polo-towers-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars.",
+      "offer_notes": "Fresh issue (~Rs 250 Cr / DRHP Rs 300 Cr band) + OFS of up to 62.68 lakh shares by promoter Tibrewalla family; price band TBA as of 13 Dec 2026"
+    },
+    {
+      "company_name": "NDR InvIT Trust",
+      "slug": "ndr-invit-trust",
+      "industry": "Warehousing & Industrial Parks InvIT",
+      "description": "Perpetual Infrastructure Investment Trust owning and operating Grade-A warehousing and industrial parks across India, transitioning from private to public listing.",
+      "segment": "mainboard",
+      "status": "upcoming",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-18",
+      "close_date": "2026-12-22",
+      "allotment_date": "2026-12-23",
+      "listing_date": "2026-12-29",
+      "dates_confirmation": {
+        "open": "tentative",
+        "close": "tentative",
+        "allotment": "tentative",
+        "listing": "tentative"
+      },
+      "price_low": null,
+      "price_high": null,
+      "lot_size": null,
+      "minimum_lots": 1,
+      "minimum_application_rupees": null,
+      "issue_size_rupees": 7500000000,
+      "fresh_issue_rupees": 4500000000,
+      "offer_for_sale_rupees": 3000000000,
+      "promoters": [
+        "NDR Warehousing Private Limited (Sponsor)"
+      ],
+      "lead_managers": [
+        "ICICI Securities Limited",
+        "Ambit Private Limited",
+        "Axis Capital Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Public issue conversion (private-to-public InvIT listing), acquisition/repayment of asset-level SPV debt, and OFS by Investcorp India Warehousing IFSC Trust.",
+      "rhp_url": null,
+      "drhp_url": "https://www.sebi.gov.in/filings/invit-public-issues/aug-2026/ndr-invit-trust-private-to-public-_103486.html",
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 338.35,
+        "fy26_revenue_cr": 436.09,
+        "fy26_pat_cr": 113.44,
+        "total_borrowings_cr": null,
+        "debt_to_equity_note": "Net external debt ~23.5% of GAV per CARE Ratings review",
+        "interim_period": "H1 FY27 total income 138.92 Cr; PAT 33.99 Cr",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Land title and development-right uncertainties across select warehousing SPV properties.",
+        "Reliance on third-party/government land leases where breach could impair possession.",
+        "InvIT unitholder distributions are not guaranteed and fluctuate with occupancy, rent escalations, and interest rates."
+      ],
+      "document_references": [
+        {
+          "title": "NDR InvIT Trust — SEBI DRHP / UDRHP",
+          "url": "https://www.sebi.gov.in/filings/invit-public-issues/aug-2026/ndr-invit-trust-private-to-public-_103486.html",
+          "document_type": "DRHP/UDRHP"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/invit-public-issues/aug-2026/ndr-invit-trust-private-to-public-_103486.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:ndr-invit-trust",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Veritas Finance Limited",
+      "slug": "veritas-finance-limited",
+      "industry": "MSME & Housing NBFC",
+      "description": "NBFC offering small business, affordable housing, and secured MSME loans across southern and eastern Indian states.",
+      "segment": "mainboard",
+      "status": "allotment_awaited",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-09",
+      "close_date": "2026-12-11",
+      "allotment_date": "2026-12-14",
+      "listing_date": "2026-12-16",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "tentative"
+      },
+      "price_low": 333,
+      "price_high": 351,
+      "lot_size": 42,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14742,
+      "issue_size_rupees": 11835700000,
+      "fresh_issue_rupees": 9000000000,
+      "offer_for_sale_rupees": 2835700000,
+      "promoters": [
+        "Vidya Arulmany",
+        "Promoter group"
+      ],
+      "lead_managers": [
+        "ICICI Securities Limited",
+        "IIFL Capital Services Limited",
+        "JM Financial Limited",
+        "SBI Capital Markets Limited"
+      ],
+      "registrar": "KFin Technologies Limited",
+      "purpose": "Augmentation of Tier-I capital base for onward MSME and housing finance lending.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/veritas-finance-limited-rhp_106210.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipostatus.kfintech.com/",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 1844.21,
+        "fy26_total_income_cr": 1848.6,
+        "fy26_pat_cr": 330.39,
+        "total_borrowings_cr": 6134.97,
+        "borrowings_as_of": "2026-03-31",
+        "interim_period": "Sep 2026 borrowings ~8908 Cr",
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Regional portfolio concentration across Tamil Nadu, Andhra Pradesh, Karnataka, and West Bengal.",
+        "Lending primarily to self-employed and thin-file borrowers lacking formal credit histories.",
+        "Variable-rate wholesale funding exposure compressing spreads during interest rate rises."
+      ],
+      "document_references": [
+        {
+          "title": "Veritas Finance Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/veritas-finance-limited-rhp_106210.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Veritas Finance Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796963161800.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/veritas-finance-limited-rhp_106210.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:veritas-finance-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "InCred Holdings Limited",
+      "slug": "incred-holdings-limited",
+      "industry": "Diversified Lending & Financial Services",
+      "description": "Holding company for InCred Financial Services offering consumer, education, MSME, and wholesale structured credit products.",
+      "segment": "mainboard",
+      "status": "allotment_awaited",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-09",
+      "close_date": "2026-12-11",
+      "allotment_date": "2026-12-15",
+      "listing_date": "2026-12-16",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "tentative"
+      },
+      "price_low": 123,
+      "price_high": 130,
+      "lot_size": 115,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14950,
+      "issue_size_rupees": 14940500000,
+      "fresh_issue_rupees": 7500000000,
+      "offer_for_sale_rupees": 7440500000,
+      "promoters": [
+        "Bhupinder Singh",
+        "B Singh Holdings Limited"
+      ],
+      "lead_managers": [
+        "Kotak Mahindra Capital Company Limited",
+        "Morgan Stanley India Company Private Limited",
+        "JM Financial Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Capital infusion into wholly-owned NBFC subsidiary InCred Financial Services Limited to bolster Tier-I CRAR and onward lending.",
+      "rhp_url": null,
+      "drhp_url": "https://www.sebi.gov.in/filings/public-issues/may-2026/incred-holdings-limited-udrhp-1_101433.html",
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 2549.26,
+        "fy26_total_income_cr": 2572.72,
+        "fy26_pat_cr": 415.73,
+        "total_borrowings_cr": 10968.13,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Structural revenue dependence on single core subsidiary InCred Financial Services Limited.",
+        "Meaningful share of unsecured retail loans (personal loans) susceptible to cyclical credit delinquencies.",
+        "Wholesale debt-market and bank-line funding reliance to support high leverage (~Rs 10,968 crore borrowings)."
+      ],
+      "document_references": [
+        {
+          "title": "InCred Holdings Limited — SEBI DRHP / UDRHP",
+          "url": "https://www.sebi.gov.in/filings/public-issues/may-2026/incred-holdings-limited-udrhp-1_101433.html",
+          "document_type": "DRHP/UDRHP"
+        },
+        {
+          "title": "InCred Holdings Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/sep-2026/1789618323211.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/may-2026/incred-holdings-limited-udrhp-1_101433.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:incred-holdings-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Aditya Creative Ornaments Limited",
+      "slug": "aditya-creative-ornaments-limited",
+      "industry": "Gold Jewellery Manufacturing",
+      "description": "Rajkot-based B2B designer and manufacturer of lightweight handcrafted and machine-made gold jewellery.",
+      "segment": "sme",
+      "status": "allotment_awaited",
+      "exchange": "NSE Emerge",
+      "open_date": "2026-12-09",
+      "close_date": "2026-12-11",
+      "allotment_date": "2026-12-14",
+      "listing_date": "2026-12-16",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "tentative"
+      },
+      "price_low": 101,
+      "price_high": 106,
+      "lot_size": 1200,
+      "minimum_lots": 2,
+      "minimum_application_rupees": 254400,
+      "issue_size_rupees": 550800000,
+      "fresh_issue_rupees": 550800000,
+      "offer_for_sale_rupees": 0,
+      "promoters": [],
+      "lead_managers": [
+        "SVK Finvalue Advisors Private Limited"
+      ],
+      "registrar": "Integrated Registry Management Services Private Limited",
+      "purpose": "Working capital requirements, facility expansion, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/aditya-creative-ornaments-limited_106173.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://www.integratedregistry.in/",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 156.51,
+        "fy26_pat_cr": 12.66,
+        "total_borrowings_cr": null,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Spot gold price swings directly impact bullion inventory valuation and B2B wholesale demand.",
+        "Single-city manufacturing concentration in Rajkot, Gujarat and repeat wholesale client dependency."
+      ],
+      "document_references": [
+        {
+          "title": "Aditya Creative Ornaments Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/aditya-creative-ornaments-limited_106173.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Aditya Creative Ornaments Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796815835089_1436.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/aditya-creative-ornaments-limited_106173.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:aditya-creative-ornaments-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Gujarat Victory Forgings Limited",
+      "slug": "gujarat-victory-forgings-limited",
+      "industry": "Copper Cathodes, Precision Forgings & Metal Components",
+      "description": "Vadodara-based manufacturer of copper cathodes, non-ferrous components, and industrial forgings.",
+      "segment": "mainboard",
+      "status": "listing_upcoming",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-07",
+      "close_date": "2026-12-09",
+      "allotment_date": "2026-12-10",
+      "listing_date": "2026-12-14",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 142,
+      "price_high": 152,
+      "lot_size": 98,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14896,
+      "issue_size_rupees": 2812000000,
+      "fresh_issue_rupees": 988000000,
+      "offer_for_sale_rupees": 1824000000,
+      "promoters": [
+        "Vijendrakumar Bishamber Gupta",
+        "Manjuben Vijendrakumar Gupta",
+        "Rahul Vijendra Agrawal"
+      ],
+      "lead_managers": [
+        "Monarch Networth Capital Limited",
+        "Nirbhay Capital Services Private Limited"
+      ],
+      "registrar": "KFin Technologies Limited",
+      "purpose": "Expansion of copper cathode capacity at Unit III Vadodara, repayment/prepayment of certain borrowings, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/gujarat-victory-forgings-limited-prospectus_106154.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipostatus.kfintech.com/",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 816.99,
+        "fy26_pat_cr": 49.92,
+        "total_borrowings_cr": null,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Copper cathodes contribute over 51% of total revenue, creating single-commodity volatility exposure.",
+        "Negative operating cash flows (-Rs 32.8 crore in FY26) despite accounting net profits.",
+        "Lack of long-term binding customer supply contracts; dependence on purchase-order cycle."
+      ],
+      "document_references": [
+        {
+          "title": "Gujarat Victory Forgings Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/gujarat-victory-forgings-limited-prospectus_106154.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Gujarat Victory Forgings Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Gujarat%20Victory%20Forgings%20Limited%20AP_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "Gujarat Victory Forgings Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796878102364.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/gujarat-victory-forgings-limited-prospectus_106154.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:gujarat-victory-forgings-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Mehta Hitech Industries Limited",
+      "slug": "mehta-hitech-industries-limited",
+      "industry": "CNC Machinery & Industrial Fabrication Equipment",
+      "description": "Gujarat-based manufacturer and importer-assembler of CNC routers, fiber laser cutting systems, and digital printing machinery.",
+      "segment": "mainboard",
+      "status": "listing_upcoming",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-08",
+      "close_date": "2026-12-10",
+      "allotment_date": "2026-12-11",
+      "listing_date": "2026-12-15",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 225,
+      "price_high": 240,
+      "lot_size": 60,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14400,
+      "issue_size_rupees": 1535000000,
+      "fresh_issue_rupees": 1535000000,
+      "offer_for_sale_rupees": 0,
+      "promoters": [],
+      "lead_managers": [
+        "Beeline Capital Advisors Private Limited"
+      ],
+      "registrar": "KFin Technologies Limited",
+      "purpose": "Capital expenditure, incremental working capital, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/mehta-hitech-industries-limited-rhp_82713.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipostatus.kfintech.com/",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 329.15,
+        "fy26_pat_cr": 11.98,
+        "fy25_pat_cr": 18.53,
+        "total_borrowings_cr": null,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "FY26 PAT declined ~35.4% YoY (Rs 18.53 Cr to Rs 11.98 Cr) amid higher operating expenses.",
+        "High reliance on imported sub-assemblies and machinery components from China.",
+        "Manufacturing units situated on leased premises across Gujarat with periods of negative operating cash flow."
+      ],
+      "document_references": [
+        {
+          "title": "Mehta Hitech Industries Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/mehta-hitech-industries-limited-rhp_82713.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Mehta Hitech Industries Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Mehta%20Hitech%20Industries%20Limitd%20-%20Abridged%20Prospectus_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "Mehta Hitech Industries Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796211671274.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/mehta-hitech-industries-limited-rhp_82713.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:mehta-hitech-industries-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "TMC Transformers (India) Limited",
+      "slug": "tmc-transformers-india-limited",
+      "industry": "Electrical Equipment & Traction Transformers",
+      "description": "Manufacturer of specialty power, traction, and distribution transformers serving railway electrification and industrial utility sectors.",
+      "segment": "mainboard",
+      "status": "listed",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-04",
+      "close_date": "2026-12-08",
+      "allotment_date": "2026-12-09",
+      "listing_date": "2026-12-11",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 611,
+      "price_high": 642,
+      "lot_size": 23,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14766,
+      "issue_size_rupees": 5500000000,
+      "fresh_issue_rupees": 5500000000,
+      "offer_for_sale_rupees": 0,
+      "promoters": [],
+      "lead_managers": [
+        "Anand Rathi Advisors Limited",
+        "Intensive Fiscal Services Private Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Greenfield EHV transformer plant capital expenditure, working capital, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/tmc-transformers-india-limited-rhp_103902.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 417.24,
+        "fy26_pat_cr": 95.71,
+        "total_borrowings_cr": 117.42,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Roughly 88% of pending order book is concentrated in railway traction transformer programs.",
+        "Net working capital days stretched to 136 days in FY26 alongside negative operating cash flows.",
+        "Execution and capacity-utilization risks on greenfield EHV plant capex."
+      ],
+      "document_references": [
+        {
+          "title": "TMC Transformers (India) Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/tmc-transformers-india-limited-rhp_103902.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "TMC Transformers (India) Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/TMC%20TRANSFORMERS%20(INDIA)%20LIMITED-p_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "TMC Transformers (India) Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796015464544.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/tmc-transformers-india-limited-rhp_103902.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:tmc-transformers-india-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Travelstack Tech Limited",
+      "slug": "travelstack-tech-limited",
+      "industry": "Enterprise Travel-Tech & SaaS",
+      "description": "Formerly Casa2 Stays Private Limited; operates TravelPlus enterprise travel management platform alongside FabHotels and Via brands.",
+      "segment": "mainboard",
+      "status": "listed",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-04",
+      "close_date": "2026-12-08",
+      "allotment_date": "2026-12-09",
+      "listing_date": "2026-12-11",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 166,
+      "price_high": 175,
+      "lot_size": 85,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14875,
+      "issue_size_rupees": 6626500000,
+      "fresh_issue_rupees": 2000000000,
+      "offer_for_sale_rupees": 4626500000,
+      "promoters": [],
+      "lead_managers": [
+        "Motilal Oswal Investment Advisors Limited",
+        "IIFL Capital Services Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Platform technology investment, working capital, and OFS by early institutional investors.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/travelstack-tech-limited-rhp_103325.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": 559.08,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 975.07,
+        "fy26_pat_cr": 43.16,
+        "total_borrowings_cr": null,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Sensitivity to corporate travel budgets and macro/geopolitical aviation disruptions.",
+        "Intense competition from global travel-management and expense-SaaS platforms."
+      ],
+      "document_references": [
+        {
+          "title": "Travelstack Tech Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/travelstack-tech-limited-rhp_103325.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Travelstack Tech Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/Travelstack%20Tech%20Limited-p_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "Travelstack Tech Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/nov-2026/1796022174989.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/nov-2026/travelstack-tech-limited-rhp_103325.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:travelstack-tech-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Integris Medtech Limited",
+      "slug": "integris-medtech-limited",
+      "industry": "Medical Devices & Clinical Diagnostics",
+      "description": "Global medtech group manufacturing cardiovascular stents, balloons, and clinical laboratory diagnostics solutions across India and overseas markets.",
+      "segment": "mainboard",
+      "status": "listed",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-04",
+      "close_date": "2026-12-08",
+      "allotment_date": "2026-12-09",
+      "listing_date": "2026-12-11",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 450,
+      "price_high": 473,
+      "lot_size": 31,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14663,
+      "issue_size_rupees": 11126000000,
+      "fresh_issue_rupees": 6000000000,
+      "offer_for_sale_rupees": 5126000000,
+      "promoters": [],
+      "lead_managers": [
+        "ICICI Securities Limited"
+      ],
+      "registrar": "KFin Technologies Limited",
+      "purpose": "Prepayment/repayment of subsidiary borrowings (~Rs 509.9 crore) and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/integris-medtech-limited-prospectus_106166.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipostatus.kfintech.com/",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": null,
+        "fy26_revenue_cr": 2578.6,
+        "fy26_pat_cr": 291.65,
+        "fy26_adjusted_pat_cr": 122.15,
+        "total_borrowings_cr": 347.0,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Reported FY26 PAT of Rs 291.65 crore included a Rs 169.50 crore non-recurring exceptional gain (adjusted PAT Rs 122.15 crore).",
+        "Integration risks from 17 past international acquisitions and >70% revenue outside India.",
+        "Medical device clinical approval and cross-border regulatory risks."
+      ],
+      "document_references": [
+        {
+          "title": "Integris Medtech Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/integris-medtech-limited-prospectus_106166.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Integris Medtech Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796811919748.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/integris-medtech-limited-prospectus_106166.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:integris-medtech-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Encube Ethicals Limited",
+      "slug": "encube-ethicals-limited",
+      "industry": "Pharmaceuticals & Topical CDMO",
+      "description": "Specialty pharmaceutical manufacturer focused on complex topical and transdermal creams, ointments, and gels for US and global markets.",
+      "segment": "mainboard",
+      "status": "listed",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-03",
+      "close_date": "2026-12-07",
+      "allotment_date": "2026-12-08",
+      "listing_date": "2026-12-10",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 625,
+      "price_high": 657,
+      "lot_size": 22,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14454,
+      "issue_size_rupees": 28307900000,
+      "fresh_issue_rupees": 0,
+      "offer_for_sale_rupees": 28307900000,
+      "promoters": [],
+      "lead_managers": [
+        "JM Financial Limited",
+        "Axis Capital Limited",
+        "Kotak Mahindra Capital Company Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Pure Offer for Sale by existing shareholders and promoters; company receives no fresh proceeds.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/encube-ethicals-limited-prospectus_106128.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 1369.0,
+        "fy26_revenue_cr": 1911.8,
+        "fy26_pat_cr": 436.7,
+        "total_borrowings_cr": 221.7,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "High US market concentration (>64% of FY26 revenue), creating exposure to USFDA inspection and US generic price erosion.",
+        "Customer concentration across key global CDMO formulation partners."
+      ],
+      "document_references": [
+        {
+          "title": "Encube Ethicals Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/encube-ethicals-limited-prospectus_106128.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Encube Ethicals Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/Encube%20Ethicals%20Limited-Abridged%20Prospec_p.pdf",
+          "document_type": "Abridged Prospectus"
+        },
+        {
+          "title": "Encube Ethicals Limited — SEBI Prospectus Attachment PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796710017720.pdf",
+          "document_type": "SEBI PDF"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/encube-ethicals-limited-prospectus_106128.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:encube-ethicals-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Swara Baby Products Limited",
+      "slug": "swara-baby-products-limited",
+      "industry": "Personal Hygiene & FMCG Manufacturing",
+      "description": "Contract and branded manufacturer of baby diapers, sanitary napkins, and hygiene products backed by corporate promoter Brainbees Solutions (FirstCry).",
+      "segment": "mainboard",
+      "status": "listed",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-02",
+      "close_date": "2026-12-04",
+      "allotment_date": "2026-12-07",
+      "listing_date": "2026-12-09",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 105,
+      "price_high": 111,
+      "lot_size": 135,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14985,
+      "issue_size_rupees": 6316900000,
+      "fresh_issue_rupees": 4500000000,
+      "offer_for_sale_rupees": 1816900000,
+      "promoters": [
+        "Brainbees Solutions Limited (FirstCry)"
+      ],
+      "lead_managers": [
+        "JM Financial Limited"
+      ],
+      "registrar": "MUFG Intime India Private Limited",
+      "purpose": "Debt repayment (~Rs 127.50 crore), manufacturing capacity expansion, and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/swara-baby-products-limited-prospectus_91083.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://in.mpms.mufg.com/Initial_Offer/public-issues.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 943.0,
+        "fy26_revenue_cr": 1163.9,
+        "fy26_total_income_cr": 1212.44,
+        "fy26_pat_cr": 95.59,
+        "total_borrowings_cr": 443.06,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Top 10 customers contribute ~80.3% of revenue, with largest customer Brainbees Solutions also serving as promoter.",
+        "Manufacturing footprint concentrated in Indore/Pithampur, Madhya Pradesh."
+      ],
+      "document_references": [
+        {
+          "title": "Swara Baby Products Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/swara-baby-products-limited-prospectus_91083.html",
+          "document_type": "RHP/Prospectus"
+        },
+        {
+          "title": "Swara Baby Products Limited — SEBI Abridged Prospectus PDF",
+          "url": "https://www.sebi.gov.in/sebi_data/commondocs/nov-2026/Swara%20Baby%20Products%20Limited-p_p.pdf",
+          "document_type": "Abridged Prospectus"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/swara-baby-products-limited-prospectus_91083.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:swara-baby-products-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Monomark Engineering (India) Limited",
+      "slug": "monomark-engineering-india-limited",
+      "industry": "Industrial O&M & Heavy Engineering",
+      "description": "Engineering, operations & maintenance (O&M), and metal fabrication contractor serving steel, power, and core infrastructure plants.",
+      "segment": "mainboard",
+      "status": "listed",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-02",
+      "close_date": "2026-12-04",
+      "allotment_date": "2026-12-07",
+      "listing_date": "2026-12-09",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 60,
+      "price_high": 65,
+      "lot_size": 225,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14625,
+      "issue_size_rupees": 1755000000,
+      "fresh_issue_rupees": 1755000000,
+      "offer_for_sale_rupees": 0,
+      "promoters": [
+        "Narendra Chordia",
+        "Meena Chordia",
+        "Nitesh Chordia",
+        "Gaurav Chordia",
+        "Kirti"
+      ],
+      "lead_managers": [
+        "Holani Consultants Private Limited"
+      ],
+      "registrar": "Bigshare Services Private Limited",
+      "purpose": "Incremental working capital requirements and general corporate purposes.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/monomark-engineering-india-limited-prospectus_80149.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 475.0,
+        "fy26_revenue_cr": 561.89,
+        "fy26_pat_cr": 25.9,
+        "total_borrowings_cr": null,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "High working capital intensity across multi-year industrial O&M contracts.",
+        "Customer concentration among large steel and industrial plant operators."
+      ],
+      "document_references": [
+        {
+          "title": "Monomark Engineering (India) Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/monomark-engineering-india-limited-prospectus_80149.html",
+          "document_type": "RHP/Prospectus"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/monomark-engineering-india-limited-prospectus_80149.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:monomark-engineering-india-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    },
+    {
+      "company_name": "Matangi Rubber Limited",
+      "slug": "matangi-rubber-limited",
+      "industry": "Reclaimed Rubber & Solid Tyres",
+      "description": "Manufacturer of reclaimed rubber and recycled tyre polymers expanding into solid industrial tyres in Madhya Pradesh.",
+      "segment": "mainboard",
+      "status": "listed",
+      "exchange": "NSE, BSE",
+      "open_date": "2026-12-01",
+      "close_date": "2026-12-03",
+      "allotment_date": "2026-12-04",
+      "listing_date": "2026-12-08",
+      "dates_confirmation": {
+        "open": "confirmed",
+        "close": "confirmed",
+        "allotment": "confirmed",
+        "listing": "confirmed"
+      },
+      "price_low": 163,
+      "price_high": 172,
+      "lot_size": 87,
+      "minimum_lots": 1,
+      "minimum_application_rupees": 14964,
+      "issue_size_rupees": 1251600000,
+      "fresh_issue_rupees": 991000000,
+      "offer_for_sale_rupees": 260600000,
+      "promoters": [
+        "Mohit Gupta",
+        "Radhika Gupta",
+        "Manju Gupta",
+        "Vandana Rubber and Chemicals Private Limited"
+      ],
+      "lead_managers": [
+        "Sarthi Capital Advisors Private Limited"
+      ],
+      "registrar": "Bigshare Services Private Limited",
+      "purpose": "Borrowings repayment and greenfield rubber recycling and solid tyre capex at Bhind, Madhya Pradesh.",
+      "rhp_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/matangi-rubber-limited-prospectus_105976.html",
+      "drhp_url": null,
+      "official_allotment_url": "https://ipo.bigshareonline.com/IPO_Status.html",
+      "financials": {
+        "fy24_revenue_cr": null,
+        "fy25_revenue_cr": 101.32,
+        "fy26_revenue_cr": 129.76,
+        "fy26_pat_cr": 22.33,
+        "total_borrowings_cr": null,
+        "currency": "INR"
+      },
+      "strengths": [],
+      "risks": [
+        "Execution risks on greenfield manufacturing units at Bhind, Madhya Pradesh.",
+        "Input waste-tyre scrap supply and natural/synthetic rubber price volatility."
+      ],
+      "document_references": [
+        {
+          "title": "Matangi Rubber Limited — SEBI RHP / Prospectus",
+          "url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/matangi-rubber-limited-prospectus_105976.html",
+          "document_type": "RHP/Prospectus"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/matangi-rubber-limited-prospectus_105976.html",
+      "verified_at": "2026-12-13T10:15:00Z",
+      "dedupe_key": "ipo:dec-2026:matangi-rubber-limited",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI public-issue filing link verified directly on sebi.gov.in; under SOURCE_PERMISSIONS.md, SEBI copyright/hyperlink policy permits direct linking while full text/data reproduction requires written email permission (sources.authorization_status='pending'). Price bands and offer schedules cross-checked against RHP summaries and registrars."
+    }
+  ]
+}

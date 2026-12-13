@@ -1,4 +1,8 @@
 # Android handoff · 13 December 2026
+## v0.4.2 (6) · source confidence
+
+- Added the source verification time to every native article, filing and calendar reader, formatted in IST. Next run the Android alpha build and verify the displayed timestamp against the API.
+
 
 ## v0.4.1 (5) · verified schedules
 

@@ -578,6 +578,9 @@ public final class MainActivity extends ReaderUI {
     c.addView(kind == NEWS ? headline(title(kind, o), 24, ink) : heading(title(kind, o), 23, ink));
     if (kind != IPO) c.addView(text(when(kind, o), 13, muted, false));
     c.addView(text(source(o), 13, accent, true));
+    String verifiedAt = val(o, "verified_at");
+    if (!verifiedAt.isEmpty())
+      c.addView(text("Verified " + Desk.date(verifiedAt), 12, muted, false));
     String[][] labels = {
       {},
       {"Save", "Unsave"},

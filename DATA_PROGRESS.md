@@ -1,27 +1,27 @@
-# Filing Desk India — Financial Data Research Progress
+# Filing Desk India — Financial Data Research & Licensing Progress
 
-- **Branch:** `gemini/financial-data` (based on `origin/main` at `34cc27d`)
+- **Branch:** `gemini/financial-data` (PR #3 targeting `main`)
 - **Worktree:** `C:\Users\LENOVO\.gemini\antigravity\scratch\filing-desk-india-data`
-- **Reference Date:** `2026-12-13T10:10:00Z` (`2026-12-13 15:40 IST`)
+- **Last Updated:** `2026-12-13T16:30:00Z` (`2026-12-13 22:00 IST`)
 
 ## Task Status
 
-| Task | Deliverable | Status | Verified Records | Publication-Ready | Unresolved Permissions |
-| --- | --- | --- | --- | --- | --- |
-| Task 1: IPO Database | `data/import/ipos.json` | Completed | 23 | 0 | 23 |
-| Task 2: Corporate Filings | `data/import/filings.json` | Completed | 47 | 0 | 47 |
-| Task 3: Financial News | `data/import/news.json` | Completed | 46 | 32 | 14 |
-| Task 4: Economic Calendar | `data/import/economic-calendar.json` | Completed | 41 | 16 | 25 |
-| Task 5: Source Registry | `data/import/source-registry.json` | Completed | 19 | 5 | 14 (12 pending, 2 denied) |
-| Task 6: Data Handover | `DATA_HANDOFF.md` | Completed | 157 (+19 sources) | 48 (+5 sources) | 109 (+14 sources) |
+| Task / Phase | Deliverable | Status | Summary / Counts |
+| --- | --- | --- | --- |
+| Task 1: IPO Database | `data/import/ipos.json` | Frozen (pending licensing) | 23 verified / 0 ready / 23 unresolved (no restricted data added) |
+| Task 2: Corporate Filings | `data/import/filings.json` | Frozen (pending licensing) | 47 verified / 0 ready / 47 unresolved |
+| Task 3: Financial News | `data/import/news.json` | Completed | 46 verified / 32 ready / 14 unresolved (filter `rbi` strictly to `rbi_notices`) |
+| Task 4: Economic Calendar | `data/import/economic-calendar.json` | Completed | 41 verified / 16 ready / 25 unresolved |
+| Task 5: Source Licensing Registry | `data/import/source-registry.json` | Updated (`39` sources) | `5` baseline approved (unchanged) / `29` pending / `5` denied; 4-way rights separated |
+| Task 6: Licensing Alternatives & Outreach | `PERMISSION_REQUESTS.md` | Completed | Matrix, `₹0` open data, heatmap verdict, PSU vs private terms, 6 outreach emails |
+| Task 7: Updated Data Handover | `DATA_HANDOFF.md` | Updated | PR #3 (`566478c`) compatibility, RBI display/deep-link warnings, `₹0` roadmap |
 
-## Baseline Checks Completed
+## Baseline & Licensing Checks Completed
 
-- Schema & migration contract reviewed (`supabase/migrations/20261212064533_website.sql`, `20261212065704_source_review.sql`, `20261212112205_sprint_research.sql`, `20261212155003_india_editorial_intake.sql`, `apps/web/lib/editor.ts`).
-- Owner-reviewed permission boundaries reviewed (`SOURCE_PERMISSIONS.md`, `DATA_SOURCES.md`, `EDITORIAL_IMPORT.md`).
-- Live official feeds probed: RBI RSS (HTTP 200), SEBI RSS (HTTP 200), PIB RSS (HTTP 200), Federal Reserve Monetary & All Press RSS (HTTP 200), OGD India DMS RSS (HTTP 200), TheIPOList dataset (HTTP 200).
-- Official SEBI `filings/public-issues/` URLs verified HTTP 200 for all 17 baseline December 2026 IPOs.
+- Reviewed PR #3 (`gemini/financial-data`) and `origin/main` commit `566478c` (`scripts/check-handoff.mjs`, `MARKET_DATA_COMPLIANCE.md`, `MASTER_PROGRESS.md`, `SOURCE_PERMISSIONS.md`).
+- Audited live terms/policies (`HTTP 200` / status documented): SEBI `website-policy.html`, RBI `Disclaimer.aspx` (incl. Hyper Linking Policy & `helpdoc@rbi.org.in`), PIB `3604_2_CopyrightPolicy.aspx?lang=1&reg=3`, OGD `terms-of-use` / `/Godl` / `eight-core-industries`, MoSPI `esankhyiki.mospi.gov.in`, World Bank `terms-conditions/datasets` (`CC BY 4.0`) + API v2, U.S. Treasury Fiscal Data API (`Public Domain`), `The IPO List` `terms-of-service` Sec 4 & `editorial-policy`, PSU copyright policies (`BHEL`, `POWERGRID`, `GAIL`), RTA terms (`KFinTech`, `MUFG Intime`), and TradingView / Finnhub / Investing.com / FRED / IMF restrictions.
+- Preserved all existing approvals in `SOURCE_PERMISSIONS.md` and `source-registry.json` (`pib`, `rbi`, `fed`, `bls_schedule`, `ogd`) without altering production DB state or frontend/backend code.
 
 ## Next Action
 
-All 6 tasks completed and validated (`validate_datasets.py` + `node scripts/secrets.mjs`). Branch `gemini/financial-data` pushed to GitHub with pull request targeting `main` ready for Codex review.
+All deliverables validated (`validate_datasets.py`, `node scripts/secrets.mjs`, and `origin/main` `scripts/check-handoff.mjs` envelope dry run). Updates pushed to `gemini/financial-data` (PR #3) for Codex review and email outreach execution.

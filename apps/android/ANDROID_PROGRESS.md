@@ -1,13 +1,18 @@
-# Filing Desk India Android · 13 December 2026
+# Android handoff · 13 December 2026
 
-Branch `android-native-v1` · app `in.filingdesk.beta` · v0.3.0 (3) · API 24–36
+`android-native-v1` · app commit `17c42a4` · `in.filingdesk.beta` · v0.3.0 (3) · Android 7.0+ · target 36
 
-## Complete
+- [x] Repaired the alpha SDK path. Five native sections, article and IPO details, tracking, comparison, lot tool, search, local library, reminders, themes, adaptive launcher and secure browser account links. No changes to the hosted app, database, publication rules or service plans.
+- [x] [Android build](https://github.com/tasmay1/filing-desk-india/actions/runs/49071547424) produced the debug APK and unsigned release AAB. Unit tests, compilation, isolated AdMob demo compilation and lint passed. Zero errors and two lint warnings for AGP update availability and the older launcher resource. The Android 13+ layer has a monochrome icon. No ad SDK in delivered builds.
+- [x] Confirmed GitHub artifact SHA-256, APK v2 signature, package, SDK levels and bundletool validation. APK SHA-256 `05b55d5a6c8639e54bb3a10f2032ee43bcd18658a5b91fdd6b33ac74c12ec4a9`.
+- [x] All five JVM tests passed. Read-only integration checks retained 14 published articles, 9 IPOs, 3 filings and 72 events. Checked lot calculations against the response. No financial fixture or cached feed in Git.
+- [x] [Website regression](https://github.com/tasmay1/filing-desk-india/actions/runs/49071547423) passed. Checked signed-out email form, account redirect and watchlist and policy links at mobile width. Browser Supabase sessions remain separate from device saves.
+- [x] Installed and launched the final APK on Android 7 in software emulation. Verified offline retry UI, IPO tab and Library. Network unavailable there. [Earlier Android 16 run](https://github.com/tasmay1/filing-desk-india/actions/runs/49071083126) passed installation, all tabs, article saving, larger text, night and offline tests.
+- [x] [Exact APK verification](https://github.com/tasmay1/filing-desk-india/actions/runs/49072680881) matched the digest, installed on Android 16 and passed all five tabs, article and save, two-IPO tracking and comparison, library, larger fonts, night mode, cold offline startup and retry. Initial combined runs had system startup interference. The test harness now waits for the OS. Maven Central rate-limited a test-only rebuild, so the final emulator check used the existing signed binary. No app source changes after 17c42a4.
+- [x] [Install package on GitHub](https://github.com/tasmay1/filing-desk-india/actions/runs/49071547424/artifacts/16658446489) available until 12 January 2027. See [README](README.md) for installation.
 
-- Repaired alpha SDK discovery. [Alpha build](https://github.com/tasmay1/filing-desk-india/actions/runs/49068435222) passed.
-- Native home, searchable reader, verified offer details, comparison, calculator, filing filters, calendar, library and device reminders. Supabase account links use the secure website. No private keys, server changes or paid services.
-- Five JVM tests and an independent live contract check passed for 14 articles, nine IPOs, three filings and 72 events. Sources and timestamps verified for presence. Anonymous browser checks passed for sign-in fields, settings redirect, watchlist and policy URLs.
-- [Android build](https://github.com/tasmay1/filing-desk-india/actions/runs/49069668849) produced the signed debug APK and unsigned release AAB. Verified artifact digest, APK signature and bundletool validation. Lint passed with three warnings covering AGP version, legacy backup rules and the older adaptive icon. App backup is disabled and the API 33 resource supplies a monochrome layer.
-- [Website checks](https://github.com/tasmay1/filing-desk-india/actions/runs/49069668909) passed without a website deployment.
-- The APK installed successfully on Android 16. Initial job timed out during UI checks after the emulator download consumed most of the build time. Split emulator, optional test ads and build checks. The emulator now installs the exact uploaded APK.
-- [Android 16](https://github.com/tasmay1/filing-desk-india/actions/runs/49071083126) passed APK installation, navigation, article/save, larger text, dark mode and offline retry. The ad sandbox compiled independently. Android 7 installed and launched in software emulation, with the feed unavailable. Adjusted button spacing, tap targets and lot field state after that check. Added a comparison smoke test.
+## Next steps
+
+1. Confirm mobile rights per source and publish publisher and privacy disclosures. Keep controlled test builds private to testers and do not promote to Play.
+2. Test signed-in Supabase flows, MFA, deletion, TalkBack, Android 7 online behavior and notification delivery on authorized devices. Google login and FCM are unconfigured. Local jobs are approximate. Native account synchronization would need an approved mobile authentication flow.
+3. Confirm the permanent ID and domain, then use an owner-controlled upload key. Complete [Play release gates](PLAY_RELEASE.md). Never commit keys. No paid infrastructure, ads, subscriptions or public releases were activated.

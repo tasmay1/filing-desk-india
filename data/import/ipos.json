@@ -17,7 +17,7 @@
       "mainboard": 21,
       "sme": 2
     },
-    "notes": "Zero fabricated values and zero GMP figures included. Where final price bands are TBA (Carlsberg India, Hotel Polo Towers, NDR InvIT Trust), price/lot fields remain null. All 23 entries carry verified sebi.gov.in filing URLs and are placed under unresolved_permissions until SEBI / issuer reproduction approval is recorded in public.sources."
+    "notes": "Zero fabricated values and no unofficial secondary-market premium figures included. Where final price bands are TBA (Carlsberg India, Hotel Polo Towers, NDR InvIT Trust), price/lot fields remain null. All 23 entries carry verified sebi.gov.in filing URLs and are placed under unresolved_permissions until SEBI / issuer reproduction approval is recorded in public.sources."
   },
   "publication_ready": [],
   "unresolved_permissions": [

@@ -13,7 +13,7 @@
 | Task 3: Financial News | `data/import/news.json` | Completed | 46 | 32 | 14 |
 | Task 4: Economic Calendar | `data/import/economic-calendar.json` | Completed | 41 | 16 | 25 |
 | Task 5: Source Registry | `data/import/source-registry.json` | Completed | 19 | 5 | 14 (12 pending, 2 denied) |
-| Task 6: Data Handover | `DATA_HANDOFF.md` | In Progress | — | — | — |
+| Task 6: Data Handover | `DATA_HANDOFF.md` | Completed | 157 (+19 sources) | 48 (+5 sources) | 109 (+14 sources) |
 
 ## Baseline Checks Completed
 
@@ -24,4 +24,4 @@
 
 ## Next Action
 
-Run automated schema/integrity validation and secret checks across all `data/import/*.json` files, write `DATA_HANDOFF.md`, commit Batch 5, push `gemini/financial-data`, and create a PR targeting `main`.
+All 6 tasks completed and validated (`validate_datasets.py` + `node scripts/secrets.mjs`). Branch `gemini/financial-data` pushed to GitHub with pull request targeting `main` ready for Codex review.

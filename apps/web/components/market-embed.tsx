@@ -27,11 +27,20 @@ export function MarketEmbed({
   symbols,
   timing,
   placement,
-}: Panel & { placement: Placement }) {
+  autoLoad = false,
+}: Panel & { placement: Placement; autoLoad?: boolean }) {
   const [name, choose] = useState(names[0]),
     [symbol, select] = useState(symbols[0]),
     [nonce, load] = useState(""),
     [dark, setDark] = useState(false);
+  useEffect(() => {
+    if (!autoLoad) return;
+    const token = document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce;
+    if (token) {
+      setDark(document.documentElement.dataset.theme === "dark");
+      load(token);
+    }
+  }, [autoLoad]);
   const grouped = ["ticker-tape", "market-quotes", "market-overview"].includes(
     name,
   );
@@ -54,12 +63,13 @@ export function MarketEmbed({
       : Array.from(new Set(symbols.map((s) => timing[s]))).length === 1
         ? timing[symbol]
         : symbols.map((s) => instrumentNames.get(s) + " · " + timing[s]).join(" / ");
+  const heading = autoLoad && name === "stock-heatmap" ? "S&P 500 stock heatmap" : widgetNames[name];
   return (
     <section
       className={"panel pad market-embed tv-" + placement}
-      aria-label={widgetNames[name]}
+      aria-label={heading}
     >
-      <h2>{widgetNames[name]}</h2>
+      <h2>{heading}</h2>
       <p className="note">TradingView · {labels}</p>
       <div className="examples">
         {names.length > 1 && (
@@ -118,7 +128,7 @@ export function MarketEmbed({
       </div>
       {nonce && (
         <iframe
-          title={widgetNames[name]}
+          title={heading}
           loading="lazy"
           width="100%"
           height={heights[name] ?? 530}

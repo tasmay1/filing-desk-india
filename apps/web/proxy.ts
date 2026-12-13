@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { timingSafeEqual, randomBytes } from "node:crypto";
 import { supabaseConfig, canIndex, deploymentReady } from "./lib/config";
 import { sandbox } from "./lib/payments";
+import { freeBrandedEmbedsEnabled } from "./lib/widgets";
 import { isIP } from "node:net";
 const buckets = new Map<string, { count: number; end: number }>();
 function limited(request: NextRequest, path: string) {
@@ -74,7 +75,8 @@ export async function proxy(request: NextRequest) {
     });
   const nonce = randomBytes(18).toString("base64");
   const widgetFrames =
-    staging && process.env.TRADINGVIEW_APPROVED === "true"
+    ((staging && process.env.TRADINGVIEW_APPROVED === "true") ||
+      freeBrandedEmbedsEnabled(process.env.DEPLOYMENT_STAGE, process.env.TRADINGVIEW_FREE_EMBEDS))
       ? " https://www.tradingview-widget.com https://www.tradingview.com"
       : "";
   const checkout = path === "/admin/billing" && sandbox() ? " https://api.razorpay.com https://checkout.razorpay.com" : "";

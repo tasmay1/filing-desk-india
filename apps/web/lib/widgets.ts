@@ -84,6 +84,33 @@ export type Panel = {
   timing: Record<string, string>;
 };
 
+// Free, attributed provider-hosted embeds for the owner's non-monetized beta.
+// This is not an exchange data license or approval for commercial use.
+export function freeBrandedEmbedsEnabled(stage: string | undefined, enabled: string | undefined) {
+  return stage === "beta" && enabled === "true";
+}
+
+export function freeBrandedPanel(placement: Placement, company?: string): Panel | null {
+  const symbols = instruments.filter(([id, title, group]) => {
+    if (id.startsWith("NSE:") || id.startsWith("NSEIX:")) return false;
+    if (placement === "company")
+      return group === "Companies" && title.toLowerCase() === company?.trim().toLowerCase();
+    return group !== "Companies";
+  }).map(([id]) => id);
+  if (!symbols.length) return null;
+  const names: WidgetName[] = placement === "markets"
+    ? ["market-overview", "stock-heatmap", "advanced-chart"]
+    : placement === "company" ? ["advanced-chart", "symbol-overview"]
+    : placement === "ticker" ? ["ticker-tape"]
+    : placement === "compact" ? ["market-overview"] : ["market-quotes"];
+  const timing: Record<string, string> = {};
+  for (const id of symbols) timing[id] = id.startsWith("BSE:")
+    ? "End of day"
+    : "Provider timing · may be delayed";
+  timing["stock-heatmap"] = "S&P 500 · provider timing may be delayed";
+  return { names, symbols, timing };
+}
+
 export function widgetPermission(
   stage: string | undefined,
   approved: string | undefined,

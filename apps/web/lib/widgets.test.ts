@@ -6,6 +6,8 @@ import {
   widgetPermission,
   widgetNames,
   collections,
+  freeBrandedEmbedsEnabled,
+  freeBrandedPanel,
 } from "./widgets.ts";
 
 const all = Object.keys(widgetNames).join(",");
@@ -78,4 +80,20 @@ test("narrow placements, timing labels and attribution survive isolated renderin
     widgetPermission("staging", "true", all, "BSE:TCS", "", "company", "MTNL"),
     null,
   );
+});
+
+test("owner-enabled branded embeds are restricted to the free beta", () => {
+  assert.equal(freeBrandedEmbedsEnabled("beta", "true"), true);
+  for (const stage of ["staging", "production", undefined]) {
+    assert.equal(freeBrandedEmbedsEnabled(stage, "true"), false);
+  }
+  assert.equal(freeBrandedEmbedsEnabled("beta", undefined), false);
+  const panel = freeBrandedPanel("markets")!;
+  assert.deepEqual(panel.names, ["market-overview", "stock-heatmap", "advanced-chart"]);
+  assert.ok(panel.symbols.includes("BSE:SENSEX"));
+  assert.equal(panel.timing["BSE:SENSEX"], "End of day");
+  assert.ok(!panel.symbols.some(s => s.startsWith("NSE:") || s.startsWith("NSEIX:")));
+  assert.match(panel.timing["stock-heatmap"], /S&P 500/);
+  assert.equal(freeBrandedPanel("company", "Unknown"), null);
+  assert.match(embed("stock-heatmap", panel.symbols[0], false, nonce), /"dataSource":"SPX500"/);
 });

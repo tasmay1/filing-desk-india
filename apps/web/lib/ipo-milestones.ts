@@ -16,7 +16,7 @@ export function milestone(
   return {
     label,
     date: display || "Not confirmed",
-    state: !iso ? "unknown" : iso < asOf ? "past" : iso === asOf ? "today" : "future",
+    state: !iso || !confirmed ? "unknown" : iso < asOf ? "past" : iso === asOf ? "today" : "future",
     confirmed: Boolean(iso) && confirmed,
     iso,
   };

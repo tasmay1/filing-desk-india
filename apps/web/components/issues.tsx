@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUpRight, Calculator, Columns2, Search, X } from "lucide-react";
 import type { Ipo } from "@filing-desk/shared";
 import { band, ipoStatus, label, rupees, shortDate } from "@/lib/format";
+import { confirmedStep } from "@/lib/milestones";
 import { Issuer } from "./identity";
 import { Empty } from "./shell-client";
 
@@ -44,7 +45,7 @@ function Compare({ items, clear }: { items: Ipo[]; clear: () => void }) {
       ["open_date", "close_date", "allotment_date", "listing_date"] as const
     ).map(
       (k) =>
-        [label(k), (i: Ipo) => (i[k] ? shortDate(i[k], true) : "—")] as [
+        [label(k), (i: Ipo) => (i[k] ? shortDate(i[k], true) + (confirmedStep(i, k === "listing_date" ? "Listing" : k === "allotment_date" ? "Allotment" : "Window") ? "" : " · Tentative") : "—")] as [
           string,
           (i: Ipo) => string,
         ],
@@ -144,6 +145,7 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
             "upcoming",
             "closed",
             "allotment_awaited",
+            "allotted",
             "listing_upcoming",
             "listed",
           ].map((s) => (
@@ -225,7 +227,7 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
                   </div>
                 </div>
                 <span className="tag" data-kind={i.status}>
-                  {ipoStatus(i.status)}
+                  {ipoStatus(i.status)}{i.schedule_tentative ? " · Tentative" : ""}
                 </span>
                 <span>
                   <small>Price band</small>

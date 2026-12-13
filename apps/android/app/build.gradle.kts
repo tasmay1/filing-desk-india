@@ -1,4 +1,4 @@
-plugins { id("com.android.application") version "8.9.2" }
+plugins { id("com.android.application") version "8.9.3" }
 val testAds = providers.gradleProperty("testAds").orNull == "true"
 android {
     sourceSets.getByName("release").java.srcDir("src/noAds/java")

@@ -15,7 +15,7 @@ if [[ ! -s "$ANDROID_AVD_HOME/DeskTest.ini" ]]; then
   export ANDROID_AVD_HOME="$(dirname "$avd")"
 fi
 export PATH="$ANDROID_HOME/platform-tools:$PATH"
-emulator -list-avds | grep -x DeskTest
+"$ANDROID_HOME/emulator/emulator" -list-avds | grep -x DeskTest
 adb start-server
 "$ANDROID_HOME/emulator/emulator" -avd DeskTest -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none >"$RUNNER_TEMP/desk-emulator.log" 2>&1 &
 pid=$!
@@ -26,5 +26,9 @@ for i in $(seq 1 110);do
   sleep 2
 done
 adb shell input keyevent 82
+adb shell wm dismiss-keyguard
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 python3 checks/smoke.py

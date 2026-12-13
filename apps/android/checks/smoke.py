@@ -10,8 +10,13 @@ def adb(*args):
 
 
 def screen():
-    adb('uiautomator', 'dump', '/sdcard/view.xml')
-    return list(ET.fromstring(adb('cat', '/sdcard/view.xml')).iter('node'))
+    for _ in range(3):
+        try:
+            adb('uiautomator', 'dump', '/sdcard/view.xml')
+            return list(ET.fromstring(adb('cat', '/sdcard/view.xml')).iter('node'))
+        except (subprocess.CalledProcessError, ET.ParseError):
+            time.sleep(1)
+    raise RuntimeError('Could not inspect Android view hierarchy')
 
 
 def lookup(label, tries=3):
@@ -24,6 +29,7 @@ def lookup(label, tries=3):
     for line in crashes.splitlines():
         if 'Exception:' in line or 'at in.filingdesk.' in line:
             print(line[:170])
+    print('Foreground package:', {x.get('package') for x in screen()})
     raise RuntimeError('Missing UI: ' + label)
 
 
@@ -50,8 +56,9 @@ lookup('Saved news   ·   0')
 lookup('Tracked IPOs   ·   0')
 adb('input', 'keyevent', '4')
 tap(lookup('News'))
-heads = [x for x in screen() if x.get('class')=='android.widget.TextView' and len(x.get('text',''))>40]
-if heads:
+views = screen()
+heads = [x for x in views if x.get('class')=='android.widget.TextView' and len(x.get('text',''))>40]
+if heads and not any(x.get('text')=='Try again' for x in views):
     tap(heads[0])
     lookup('Article')
     tap(lookup('Save'))
@@ -65,6 +72,7 @@ adb('settings','put','system','font_scale','1.3')
 time.sleep(2)
 lookup('Library and account')
 print('PASS library, larger font and night mode',flush=True)
+adb('cmd','connectivity','airplane-mode','enable')
 adb('svc','wifi','disable')
 adb('svc','data','disable')
 adb('am','force-stop','in.filingdesk.beta')

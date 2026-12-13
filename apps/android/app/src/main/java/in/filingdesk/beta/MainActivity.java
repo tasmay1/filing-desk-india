@@ -1,145 +1,874 @@
 package in.filingdesk.beta;
 
-import android.app.Activity;
-import android.content.Intent;
-import android.content.ActivityNotFoundException;
-import android.content.res.Configuration;
-import android.graphics.Color;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
-import android.net.Uri;
-import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.view.View;
+import static in.filingdesk.beta.Desk.*;
+
+import android.content.*;
+import android.os.*;
+import android.text.InputType;
+import android.view.*;
+import android.view.inputmethod.*;
 import android.widget.*;
-import org.json.*;
-import java.net.*;
-import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.text.SimpleDateFormat;
 import java.util.*;
 import java.util.concurrent.*;
+import org.json.*;
 
-public final class MainActivity extends Activity {
-    private static final String SITE = "https://web-staging-0695b24d.up.railway.app";
-    private static final String[] LABELS = {"News","IPOs","Filings","Calendar"};
-    private static final String[] KEYS = {"news","ipos","filings","events"};
-    private static final String[] ROUTES = {"/news","/ipos","/filings","/calendar"};
-    private final ExecutorService network = Executors.newSingleThreadExecutor();
-    private LinearLayout content,tabs,filters;
-    private TextView status;
-    private EditText search;
-    private ScrollView scroll;
-    private JSONObject desk;
-    private boolean loading,failed;
-    private int selected;
-    private String ipoFilter="all";
-    private int bg,surface,ink,muted,accent;
+public final class MainActivity extends ReaderUI {
+  private final ExecutorService network = Executors.newSingleThreadExecutor();
+  private LinearLayout tabs, filters, header;
+  private HorizontalScrollView filterStrip;
+  private TextView status;
+  private EditText search;
+  private ScrollView scroll;
+  private Desk desk;
+  private boolean loading, failed, changing;
+  private int selected, limit = 20, previousY;
+  private String filter = "All", segment = "All", detail = "", panel = "";
+  private int kind;
+  private final ArrayList<String> compare = new ArrayList<>();
+  private final Handler handler = new Handler(Looper.getMainLooper());
+  private final Runnable refresh = () -> load(false);
 
-    @Override public void onCreate(Bundle state){
-        super.onCreate(state);
-        boolean dark=(getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)==Configuration.UI_MODE_NIGHT_YES;
-        bg=Color.parseColor(dark?"#0B1523":"#EDF2F7");surface=Color.parseColor(dark?"#142337":"#FFFFFF");
-        ink=Color.parseColor(dark?"#F1F5F9":"#102139");muted=Color.parseColor(dark?"#AABBCB":"#475569");
-        accent=Color.parseColor(dark?"#5CE4BA":"#006E56");
-        if(state!=null)selected=Math.max(0,Math.min(3,state.getInt("tab",0)));
-        LinearLayout root=column();root.setBackgroundColor(bg);
-        root.setOnApplyWindowInsetsListener((v,i)->{v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i;});
-        LinearLayout header=column();header.setPadding(dp(18),dp(13),dp(18),dp(8));header.setBackgroundColor(0xFF0C2037);
-        header.addView(text("FILING DESK INDIA",22,Color.WHITE,true));
-        header.addView(text("Financial Markets. Simplified.",12,0xFFB9CCDD,false));
-        LinearLayout controls=new LinearLayout(this);
-        Button refresh=button("Refresh");refresh.setOnClickListener(v->load());
-        Button website=button("Website");website.setOnClickListener(v->browse(SITE+ROUTES[selected]));
-        controls.addView(refresh,new LinearLayout.LayoutParams(0,dp(48),1));controls.addView(website,new LinearLayout.LayoutParams(0,dp(48),1));header.addView(controls);root.addView(header);
-        tabs=new LinearLayout(this);root.addView(tabs);
-        search=new EditText(this);search.setSingleLine(true);search.setTextColor(ink);search.setHintTextColor(muted);search.setHint("Search this section");
-        LinearLayout.LayoutParams sp=new LinearLayout.LayoutParams(-1,dp(52));sp.setMargins(dp(16),0,dp(16),0);root.addView(search,sp);
-        search.addTextChangedListener(new TextWatcher(){public void beforeTextChanged(CharSequence s,int st,int c,int a){}public void onTextChanged(CharSequence s,int st,int b,int c){render();}public void afterTextChanged(Editable e){}});
-        HorizontalScrollView fs=new HorizontalScrollView(this);fs.setHorizontalScrollBarEnabled(false);filters=new LinearLayout(this);fs.addView(filters);root.addView(fs);
-        status=text("",12,muted,false);status.setPadding(dp(16),dp(6),dp(16),dp(6));root.addView(status);
-        scroll=new ScrollView(this);content=column();content.setPadding(dp(14),dp(6),dp(14),dp(18));scroll.addView(content);root.addView(scroll,new LinearLayout.LayoutParams(-1,0,1));
-        setContentView(root);root.requestApplyInsets();drawTabs();load();
-    }
-    @Override protected void onSaveInstanceState(Bundle out){super.onSaveInstanceState(out);out.putInt("tab",selected);}
-    @Override protected void onDestroy(){network.shutdownNow();super.onDestroy();}
-    private int dp(float n){return Math.round(n*getResources().getDisplayMetrics().density);}
-    private LinearLayout column(){LinearLayout v=new LinearLayout(this);v.setOrientation(LinearLayout.VERTICAL);return v;}
-    private TextView text(String s,int size,int color,boolean bold){TextView v=new TextView(this);v.setText(s);v.setTextSize(size);v.setTextColor(color);if(bold)v.setTypeface(Typeface.DEFAULT,Typeface.BOLD);v.setLineSpacing(dp(2),1f);return v;}
-    private Button button(String s){Button b=new Button(this);b.setText(s);b.setAllCaps(false);return b;}
-    private void drawTabs(){
-        tabs.removeAllViews();filters.removeAllViews();
-        for(int i=0;i<LABELS.length;i++){final int index=i;Button b=button(LABELS[i]);b.setTextColor(i==selected?accent:ink);b.setContentDescription(LABELS[i]+(i==selected?", selected":""));b.setOnClickListener(v->{selected=index;ipoFilter="all";search.setText("");drawTabs();render();scroll.scrollTo(0,0);});tabs.addView(b,new LinearLayout.LayoutParams(0,dp(52),1));}
-        filters.setVisibility(selected==1?View.VISIBLE:View.GONE);
-        if(selected==1)for(String value:new String[]{"all","open","upcoming","closed","allotment_awaited","listing_upcoming","listed"}){Button b=button(pretty(value));b.setTextColor(value.equals(ipoFilter)?accent:ink);b.setOnClickListener(v->{ipoFilter=value;drawTabs();render();scroll.scrollTo(0,0);});filters.addView(b);}
-    }
-    private void load(){
-        if(loading)return;loading=true;failed=false;render();
-        network.submit(()->{
-            JSONObject result=null;HttpURLConnection conn=null;
-            try{
-                conn=(HttpURLConnection)new URL(SITE+"/api/v1/desk").openConnection();
-                conn.setConnectTimeout(10000);conn.setReadTimeout(15000);conn.setInstanceFollowRedirects(false);conn.setRequestProperty("Accept","application/json");conn.setUseCaches(false);
-                if(conn.getResponseCode()!=200)throw new IOException("HTTP response");
-                try(InputStream input=conn.getInputStream();ByteArrayOutputStream out=new ByteArrayOutputStream()){
-                    byte[] buf=new byte[8192];int n;while((n=input.read(buf))!=-1){if(out.size()+n>12000000)throw new IOException("Response limit");out.write(buf,0,n);}
-                    JSONObject data=new JSONObject(new String(out.toByteArray(),StandardCharsets.UTF_8));
-                    if(!"available".equals(data.optString("state")))throw new IOException("Unavailable");
-                    for(String key:KEYS)if(data.optJSONArray(key)==null)throw new IOException("Missing section");result=data;
-                }
-            }catch(Exception ignored){}finally{if(conn!=null)conn.disconnect();}
-            final JSONObject received=result;runOnUiThread(()->{if(isFinishing()||isDestroyed())return;loading=false;failed=received==null;if(received!=null)desk=received;render();});
+  @Override
+  public void onCreate(Bundle state) {
+    super.onCreate(state);
+    palette();
+    desk = last();
+    if (state != null) {
+      selected = state.getInt("tab");
+      panel = state.getString("panel", "");
+      detail = state.getString("detail", "");
+      kind = state.getInt("kind");
+      filter = state.getString("filter", "All");
+      segment = state.getString("segment", "All");
+      limit = state.getInt("limit", 20);
+      previousY = state.getInt("previousY");
+      ArrayList<String> items = state.getStringArrayList("compare");
+      if (items != null) compare.addAll(items);
+    } else if ("alerts".equals(getIntent().getAction())) selected = EVENT;
+    else if ("news".equals(getIntent().getAction())) selected = NEWS;
+    LinearLayout root = column();
+    root.setBackgroundColor(bg);
+    root.setOnApplyWindowInsetsListener(
+        (v, i) -> {
+          v.setPadding(
+              i.getSystemWindowInsetLeft(),
+              i.getSystemWindowInsetTop(),
+              i.getSystemWindowInsetRight(),
+              i.getSystemWindowInsetBottom());
+          return i;
         });
+    header = row();
+    header.setPadding(dp(8), dp(5), dp(6), dp(5));
+    header.setBackgroundColor(NAVY);
+    root.addView(header);
+    status = text("", 12, muted, false);
+    status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+    status.setPadding(dp(16), dp(7), dp(16), dp(5));
+    root.addView(status);
+    search = field("Search this section");
+    search.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
+    if (state != null) search.setText(state.getString("q", ""));
+    LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);
+    sp.setMargins(dp(14), dp(3), dp(14), dp(4));
+    root.addView(search, sp);
+    watch(
+        search,
+        () -> {
+          if (!changing) {
+            limit = 20;
+            render();
+            scroll.scrollTo(0, 0);
+          }
+        });
+    filterStrip = new HorizontalScrollView(this);
+    filterStrip.setHorizontalScrollBarEnabled(false);
+    filters = row();
+    filters.setPadding(dp(12), 0, dp(12), 0);
+    filterStrip.addView(filters);
+    root.addView(filterStrip);
+    scroll = new ScrollView(this);
+    content = column();
+    content.setPadding(dp(15), dp(4), dp(15), dp(24));
+    scroll.addView(content);
+    root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+    tabs = row();
+    tabs.setBackgroundColor(surface);
+    tabs.setPadding(dp(3), dp(3), dp(3), dp(3));
+    root.addView(tabs);
+    if (Build.VERSION.SDK_INT >= 33)
+      getOnBackInvokedDispatcher()
+          .registerOnBackInvokedCallback(
+              android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::goBack);
+    setContentView(root);
+    root.requestApplyInsets();
+    drawTabs();
+    render();
+    if (state != null) scroll.post(() -> scroll.scrollTo(0, state.getInt("y")));
+  }
+
+  @Override
+  protected void onStart() {
+    super.onStart();
+    load(false);
+  }
+
+  @Override
+  protected void onStop() {
+    handler.removeCallbacks(refresh);
+    super.onStop();
+  }
+
+  @Override
+  protected void onSaveInstanceState(Bundle out) {
+    super.onSaveInstanceState(out);
+    out.putInt("tab", selected);
+    out.putString("panel", panel);
+    out.putString("detail", detail);
+    out.putInt("kind", kind);
+    out.putString("q", search.getText().toString());
+    out.putString("filter", filter);
+    out.putString("segment", segment);
+    out.putInt("limit", limit);
+    out.putInt("previousY", previousY);
+    out.putInt("y", scroll.getScrollY());
+    out.putStringArrayList("compare", compare);
+  }
+
+  @Override
+  protected void onDestroy() {
+    network.shutdownNow();
+    handler.removeCallbacksAndMessages(null);
+    super.onDestroy();
+  }
+
+  @Override
+  public void onBackPressed() {
+    goBack();
+  }
+
+  private void goBack() {
+    if (!detail.isEmpty()) {
+      detail = "";
+      show(previousY);
+    } else if (!panel.isEmpty()) {
+      panel = "";
+      show(0);
+    } else if (selected != HOME) navigate(HOME);
+    else finish();
+  }
+
+  private void show(int top) {
+    ((InputMethodManager) getSystemService(INPUT_METHOD_SERVICE))
+        .hideSoftInputFromWindow(search.getWindowToken(), 0);
+    search.clearFocus();
+    drawTabs();
+    render();
+    scroll.post(() -> scroll.scrollTo(0, top));
+  }
+
+  private void navigate(int i) {
+    changing = true;
+    selected = i;
+    detail = panel = "";
+    search.setText("");
+    filter = segment = "All";
+    limit = 20;
+    changing = false;
+    filterStrip.scrollTo(0, 0);
+    show(0);
+  }
+
+  private void open(int k, JSONObject o) {
+    kind = k;
+    detail = val(o, "id");
+    previousY = scroll.getScrollY();
+    show(0);
+  }
+
+  private void personal() {
+    panel = "Library";
+    detail = "";
+    show(0);
+  }
+
+  private void drawTabs() {
+    boolean main = panel.isEmpty() && detail.isEmpty();
+    header.removeAllViews();
+    tabs.removeAllViews();
+    filters.removeAllViews();
+    if (main) {
+      ImageView logo = new ImageView(this);
+      logo.setImageResource(R.drawable.desk);
+      header.addView(logo, dp(36), dp(36));
+    } else header.addView(icon("Back", 7, WHITE, false, this::goBack), dp(48), dp(48));
+    TextView brand =
+        heading(
+            main
+                ? "Filing Desk India"
+                : !detail.isEmpty()
+                    ? new String[] {"", "Article", "IPO research", "Filing", "Event"}[kind]
+                    : panel,
+            18,
+            WHITE);
+    brand.setPadding(dp(5), 0, 0, 0);
+    flex(header, brand);
+    header.addView(icon("Refresh", 5, WHITE, false, () -> load(true)), dp(48), dp(48));
+    header.addView(icon("Library and account", 6, MINT, false, this::personal), dp(48), dp(48));
+    for (int i = 0; i < LABELS.length; i++) {
+      final int index = i;
+      boolean active = i == selected && panel.isEmpty();
+      TextView b = icon(LABELS[i], i, active ? accent : muted, true, () -> navigate(index));
+      b.setSelected(active);
+      if (active) b.setBackground(box(wash, 14, 0));
+      flex(tabs, b);
     }
-    private String val(JSONObject o,String k){if(o==null||o.isNull(k))return "";String s=o.optString(k,"");return "null".equals(s)?"":s;}
-    private String pretty(String s){if(s.isEmpty())return "Not available";String p=s.replace('_',' ');return p.substring(0,1).toUpperCase(Locale.ROOT)+p.substring(1);}
-    private String first(String... a){for(String s:a)if(s!=null&&!s.isEmpty())return s;return "";}
-    private String date(String raw){
-        if(raw.length()==10)return raw;
-        for(String pattern:new String[]{"yyyy-MM-dd'T'HH:mm:ss.SSSXXX","yyyy-MM-dd'T'HH:mm:ssXXX"})try{
-            SimpleDateFormat parser=new SimpleDateFormat(pattern,Locale.US);parser.setLenient(false);Date d=parser.parse(raw);
-            SimpleDateFormat display=new SimpleDateFormat("dd MMM yyyy, HH:mm 'IST'",Locale.ENGLISH);display.setTimeZone(TimeZone.getTimeZone("Asia/Kolkata"));return display.format(d);
-        }catch(Exception ignored){}
-        return raw;
+    search.setVisibility(main && selected != HOME ? View.VISIBLE : View.GONE);
+    search.setHint("Search " + LABELS[selected].toLowerCase(Locale.ROOT));
+    filterStrip.setVisibility(search.getVisibility());
+    if (!main || selected == HOME) return;
+    if (selected == IPO) {
+      filters.addView(
+          pill(
+              segment.equals("All") ? "All boards" : pretty(segment),
+              !segment.equals("All"),
+              () -> chooseBoard()));
+      filters.addView(
+          pill(
+              "Compare (" + compare.size() + ")",
+              !compare.isEmpty(),
+              () -> {
+                if (compare.size() < 2) toast("Select two or three IPOs first");
+                else {
+                  panel = "Compare IPOs";
+                  show(0);
+                }
+              }));
     }
-    private void render(){
-        if(content==null||status==null)return;content.removeAllViews();
-        if(desk==null){status.setText(loading?"Loading public data…":"Connection unavailable");content.addView(text(loading?"Fetching Filing Desk India…":"Could not load data. Check your connection and tap Refresh.",16,ink,false));return;}
-        status.setText(loading?"Refreshing…":failed?"Refresh failed · showing last loaded data":"Public source data · Tap Refresh to update");
-        JSONArray records=desk.optJSONArray(KEYS[selected]);int count=0;String q=search.getText().toString().trim().toLowerCase(Locale.ROOT);
-        for(int i=0;records!=null&&i<records.length();i++){
-            JSONObject item=records.optJSONObject(i);if(item==null)continue;
-            if(selected==1&&!ipoFilter.equals("all")&&!ipoFilter.equals(val(item,"status")))continue;
-            String title=selected==1?val(item,"company_name"):first(val(item,"title"),val(item,"headline"),val(item,"company_name"));
-            if(title.isEmpty())continue;
-            String hay=(title+" "+val(item,"company_name")+" "+val(item,"category")+" "+val(item,"summary")).toLowerCase(Locale.ROOT);
-            if(!q.isEmpty()&&!hay.contains(q))continue;
-            if(count>=100){content.addView(text("Showing first 100 matches. Refine search or visit the website.",13,muted,false));break;}addCard(item,title);count++;
+    LinkedHashSet<String> values = new LinkedHashSet<>();
+    values.add("All");
+    if (selected == IPO)
+      Collections.addAll(
+          values,
+          "open",
+          "upcoming",
+          "closed",
+          "allotment_awaited",
+          "listing_upcoming",
+          "listed",
+          "Tracked");
+    if (selected == EVENT)
+      Collections.addAll(values, "Upcoming", "India", "International", "Reminders", "Past");
+    if (selected == FILING)
+      Collections.addAll(
+          values, "Watching", "orders", "results", "dividends", "acquisitions", "fundraising");
+    if (selected == NEWS) Collections.addAll(values, "Saved", "Breaking");
+    if (desk != null && selected != IPO)
+      for (JSONObject item : desk.list(selected)) values.add(val(item, "category"));
+    for (String key : values)
+      if (!key.isEmpty())
+        filters.addView(
+            pill(
+                pretty(key),
+                key.equals(filter),
+                () -> {
+                  filter = key;
+                  limit = 20;
+                  drawTabs();
+                  render();
+                  scroll.scrollTo(0, 0);
+                }));
+  }
+
+  private void chooseBoard() {
+    String[] options = {"All", "mainboard", "sme"};
+    new android.app.AlertDialog.Builder(this)
+        .setTitle("IPO segment")
+        .setItems(
+            new String[] {"All boards", "Mainboard", "SME"},
+            (d, i) -> {
+              segment = options[i];
+              limit = 20;
+              show(0);
+            })
+        .show();
+  }
+
+  private void load(boolean force) {
+    handler.removeCallbacks(refresh);
+    handler.postDelayed(refresh, 180000);
+    if (loading) return;
+    if (!force && desk != null && desk.age() < 180000 && !failed) {
+      renderStatus();
+      return;
+    }
+    loading = true;
+    failed = false;
+    renderStatus();
+    if (desk == null) render();
+    network.submit(
+        () -> {
+          Desk result = null;
+          try {
+            result = fetch(force);
+          } catch (Exception ignored) {
+          }
+          Desk received = result;
+          runOnUiThread(
+              () -> {
+                if (isFinishing() || isDestroyed()) return;
+                loading = false;
+                failed = received == null;
+                desk = failed ? last() : received;
+                if (desk != null) compare.removeIf(id -> desk.find(IPO, id) == null);
+                drawTabs();
+                render();
+              });
+        });
+  }
+
+  private void renderStatus() {
+    String stamp = desk == null ? "" : "Updated " + format(desk.asOf, "dd MMM · HH:mm 'IST'");
+    status.setText(
+        loading
+            ? "Refreshing…"
+            : failed
+                ? (desk == null ? "Desk unavailable" : "Offline or refresh failed · " + stamp)
+                : stamp);
+  }
+
+  private boolean marked(int k, JSONObject o) {
+    return prefs.getBoolean(key(k, o), false);
+  }
+
+  static String key(int k, JSONObject o) {
+    return "mark:" + k + ":" + (k == FILING ? val(o, "company_name") : val(o, "id"));
+  }
+
+  private void toggle(int k, JSONObject o) {
+    boolean add = !marked(k, o);
+    prefs.edit().putBoolean(key(k, o), add).apply();
+    if (add && k == EVENT) alerts(true, "events");
+    render();
+  }
+
+  private boolean visible(JSONObject o) {
+    if (!matches(selected, o, search.getText().toString())) return false;
+    if (selected == IPO && !segment.equals("All") && !segment.equals(val(o, "segment")))
+      return false;
+    switch (filter) {
+      case "All":
+        return true;
+      case "Upcoming":
+        return future(o, System.currentTimeMillis());
+      case "Past":
+        return !future(o, System.currentTimeMillis());
+      case "India":
+      case "International":
+        return filter.equalsIgnoreCase(val(o, "region"));
+      case "Breaking":
+        return o.optBoolean("is_breaking");
+      case "Watching":
+      case "Reminders":
+      case "Tracked":
+      case "Saved":
+        return marked(selected, o);
+      default:
+        return filter.equals(val(o, selected == IPO ? "status" : "category"));
+    }
+  }
+
+  private void render() {
+    if (content == null) return;
+    content.removeAllViews();
+    renderStatus();
+    if (detail.isEmpty() && panel.equals("Library")) {
+      library();
+      return;
+    }
+    if (desk == null) {
+      if (loading) {
+        for (int i = 0; i < 3; i++) {
+          LinearLayout c = card();
+          for (int w : new int[] {105, 245, 180}) {
+            View bar = new View(this);
+            bar.setBackground(box(border, 6, 0));
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(dp(w), dp(12));
+            p.bottomMargin = dp(12);
+            c.addView(bar, p);
+          }
         }
-        if(count==0)content.addView(text("No verified records match this view.",16,ink,false));
+      } else {
+        section("Couldn’t load the desk");
+        note("Check your connection. Saved items on this device are kept.");
+        command("Try again", () -> load(true));
+      }
+      return;
     }
-    private void addCard(JSONObject item,String title){
-        LinearLayout card=column();card.setPadding(dp(16),dp(14),dp(16),dp(10));
-        GradientDrawable shape=new GradientDrawable();shape.setColor(surface);shape.setCornerRadius(dp(14));card.setBackground(shape);
-        LinearLayout.LayoutParams cp=new LinearLayout.LayoutParams(-1,-2);cp.setMargins(0,0,0,dp(10));content.addView(card,cp);
-        String tag=selected==1?pretty(val(item,"status")):pretty(first(val(item,"category"),val(item,"importance")));
-        card.addView(text(tag,12,accent,true));TextView heading=text(title,18,ink,true);heading.setPadding(0,dp(5),0,dp(5));card.addView(heading);
-        if(selected==1){
-            String lo=val(item,"price_low"),hi=val(item,"price_high");line(card,"Price band",lo.isEmpty()||hi.isEmpty()?"":"₹"+lo+" – ₹"+hi);
-            line(card,"Shares per lot",val(item,"lot_size"));line(card,"Minimum lots",val(item,"minimum_lots"));line(card,"Opens",date(val(item,"open_date")));line(card,"Closes",date(val(item,"close_date")));line(card,"Allotment",date(val(item,"allotment_date")));line(card,"Listing",date(val(item,"listing_date")));
-        }else{
-            String summary=first(val(item,"summary"),val(item,"description"));if(!summary.isEmpty()){TextView body=text(summary,14,ink,false);body.setMaxLines(6);card.addView(body);}
-            line(card,selected==3?"Scheduled":"Published / announced",date(selected==0?val(item,"published_at"):selected==2?val(item,"announced_at"):val(item,"starts_at")));
+    if (!detail.isEmpty()) {
+      JSONObject o = desk.find(kind, detail);
+      if (o == null) note("This record is no longer available.");
+      else read(o);
+      return;
+    }
+    if (!panel.isEmpty()) {
+      comparison();
+      return;
+    }
+    if (selected == HOME) {
+      home();
+      return;
+    }
+    List<JSONObject> items = desk.list(selected);
+    if (selected == EVENT && filter.equals("All")) {
+      long now = System.currentTimeMillis();
+      items.sort((a, b) -> Boolean.compare(future(b, now), future(a, now)));
+    }
+    int n = 0;
+    for (JSONObject o : items) {
+      if (!visible(o)) continue;
+      if (++n > limit) {
+        command(
+            "Show more",
+            () -> {
+              limit += 20;
+              render();
+            });
+        break;
+      }
+      addCard(selected, o, false);
+    }
+    if (n == 0) {
+      section("No matching " + LABELS[selected].toLowerCase(Locale.ROOT));
+      note("Only published, verified records appear here.");
+      command("Clear search and filters", () -> navigate(selected));
+    }
+  }
+
+  private void home() {
+    TextView t = heading("Today’s briefing", 25, ink);
+    t.setPadding(0, dp(5), 0, dp(12));
+    content.addView(t);
+    List<JSONObject> news = desk.list(NEWS);
+    if (!news.isEmpty()) {
+      JSONObject lead = news.get(0);
+      for (JSONObject o : news)
+        if (o.optBoolean("is_breaking")) {
+          lead = o;
+          break;
         }
-        JSONObject source=item.optJSONObject("source");String sourceName=first(val(source,"name"),"Source");String url=first(val(item,"source_url"),val(source,"homepage_url"));
-        if(safeHttps(url)){TextView credit=text("Source: "+sourceName+" ↗",13,accent,true);credit.setPadding(0,dp(10),0,dp(10));credit.setOnClickListener(v->browse(url));card.addView(credit);}else if(!val(source,"name").isEmpty())card.addView(text("Source: "+sourceName,12,muted,false));
-        String checked=date(val(item,"verified_at"));if(!checked.isEmpty())card.addView(text("Verified: "+checked,11,muted,false));
-        String slug=val(item,"slug"),id=val(item,"id"),route=ROUTES[selected];
-        if(selected==1&&!slug.isEmpty())route+="/"+Uri.encode(slug);else if(selected==2&&!id.isEmpty())route+="/"+Uri.encode(id);else if(selected==3&&!id.isEmpty())route+="?event="+Uri.encode(id);
-        final String destination=SITE+route;Button open=button("View on Filing Desk");open.setOnClickListener(v->browse(destination));card.addView(open);
+      addCard(NEWS, lead, true);
+      more("Latest news", NEWS);
+      int n = 0;
+      for (JSONObject o : news) if (o != lead && n++ < 3) addCard(NEWS, o, false);
+    } else note("No published articles yet.");
+    for (int k : new int[] {IPO, FILING, EVENT}) {
+      more(
+          k == IPO
+              ? "Open & upcoming IPOs"
+              : k == FILING ? "Corporate updates" : "Coming up in IST",
+          k);
+      int n = 0;
+      List<JSONObject> items = desk.list(k);
+      if (k == IPO) items.sort(Comparator.comparing(o -> val(o, "open_date")));
+      for (JSONObject o : items) {
+        if (k == IPO && !Arrays.asList("open", "upcoming").contains(val(o, "status"))) continue;
+        if (k == EVENT && !future(o, System.currentTimeMillis())) continue;
+        addCard(k, o, false);
+        if (++n == 3) break;
+      }
+      if (n == 0) note("No verified updates available.");
     }
-    private void line(LinearLayout card,String label,String value){if(!value.isEmpty())card.addView(text(label+": "+value,14,ink,false));}
-    private boolean safeHttps(String url){try{Uri u=Uri.parse(url);return "https".equalsIgnoreCase(u.getScheme())&&u.getHost()!=null&&u.getUserInfo()==null;}catch(Exception e){return false;}}
-    private void browse(String url){if(!safeHttps(url))return;try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(url)));}catch(ActivityNotFoundException e){Toast.makeText(this,"No browser installed",Toast.LENGTH_SHORT).show();}}
+    note("For information only. Check original documents before making investment decisions.");
+  }
+
+  private void more(String title, int k) {
+    LinearLayout r = row();
+    flex(r, heading(title, 18, ink));
+    r.addView(action("See all", () -> navigate(k)));
+    content.addView(r);
+  }
+
+  private void addCard(int k, JSONObject o, boolean lead) {
+    LinearLayout c = card();
+    String id = val(o, "id");
+    if (lead) c.setBackground(box(NAVY, 18, 0));
+    String tag =
+        k == IPO
+            ? pretty(val(o, "segment")) + "  ·  " + pretty(val(o, "status"))
+            : pretty(val(o, "category"));
+    if (k == NEWS && o.optBoolean("is_breaking")) tag = "Breaking  ·  " + tag;
+    TextView label =
+        text(
+            (lead ? "TOP STORY   /   " : "")
+                + tag.toUpperCase(Locale.ENGLISH)
+                + (marked(k, o) ? "   •   SAVED" : ""),
+            12,
+            lead ? MINT : accent,
+            true);
+    label.setLetterSpacing(.06f);
+    c.addView(label);
+    TextView h = heading(title(k, o), lead ? 22 : 17, lead ? WHITE : ink);
+    h.setPadding(0, dp(6), 0, dp(7));
+    c.addView(h);
+    if (lead) {
+      TextView summary = text(val(o, "summary"), 15, 0xffDFEBF2, false);
+      summary.setMaxLines(4);
+      summary.setPadding(0, 0, 0, dp(10));
+      c.addView(summary);
+    }
+    if (k == IPO) {
+      line(c, "Price band", band(o));
+      line(c, "Minimum at cap", minimum(o));
+    }
+    c.addView(text(when(k, o) + "   ·   " + source(o), 12, lead ? 0xffBDD2E0 : muted, false));
+    if (k == IPO) {
+      LinearLayout r = row();
+      flex(r, action(marked(k, o) ? "Untrack" : "Track", () -> toggle(k, o)));
+      flex(
+          r,
+          action(
+              compare.contains(id) ? "Remove" : "Compare",
+              () -> {
+                if (!compare.remove(id)) {
+                  if (compare.size() == 3) {
+                    toast("Compare up to three issues");
+                    return;
+                  }
+                  compare.add(id);
+                }
+                drawTabs();
+                render();
+                if (selected == HOME) toast("Open IPOs to compare selections");
+              }));
+      c.addView(r);
+    }
+    click(c, () -> open(k, o));
+  }
+
+  private void read(JSONObject o) {
+    LinearLayout c = card();
+    c.addView(
+        text(
+            kind == IPO
+                ? pretty(val(o, "segment")) + " · " + pretty(val(o, "status"))
+                : pretty(val(o, "category")),
+            13,
+            accent,
+            true));
+    c.addView(heading(title(kind, o), 23, ink));
+    if (kind != IPO) c.addView(text(when(kind, o), 13, muted, false));
+    c.addView(text(source(o), 13, accent, true));
+    String[][] labels = {
+      {},
+      {"Save", "Unsave"},
+      {"Track", "Untrack"},
+      {"Watch company", "Unwatch"},
+      {"Remind me", "Remove reminder"}
+    };
+    LinearLayout tools = row();
+    if (kind != EVENT || future(o, System.currentTimeMillis()) || marked(kind, o))
+      flex(tools, action(labels[kind][marked(kind, o) ? 1 : 0], () -> toggle(kind, o)));
+    flex(tools, action("Share", () -> share(title(kind, o), path(kind, o))));
+    c.addView(tools);
+    if (kind == IPO) {
+      ipoDetail(o);
+    } else {
+      if (kind == FILING) line(c, "Company", val(o, "company_name"));
+      body(c, first(val(o, "summary"), val(o, "description")));
+      if (kind == NEWS) {
+        block("What happened", o.opt("what_happened"));
+        block("Why it matters", o.opt("why_it_matters"));
+        block("Key figures", o.opt("important_numbers"));
+        block("Companies", o.opt("companies"));
+        block("Sectors", o.opt("sectors"));
+        block("Correction", o.opt("correction_note"));
+        if (o.optBoolean("ai_generated")) note("Prepared with AI assistance.");
+      }
+      if (kind == EVENT) {
+        line(c, "Region", pretty(val(o, "region")));
+        line(c, "Importance", pretty(val(o, "importance")));
+        line(c, "Previous", val(o, "previous_value"));
+        line(c, "Consensus", val(o, "consensus_value"));
+        line(c, "Actual", val(o, "actual_value"));
+        if (marked(kind, o))
+          note(
+              "Reminder requested. Alerts are approximate and require network access and"
+                  + " notification permission.");
+      }
+    }
+    section("Sources & verification");
+    LinearLayout refs = card();
+    link(
+        refs,
+        source(o),
+        first(
+            val(o, "source_url"),
+            val(o, "document_url"),
+            val(o.optJSONObject("source"), "homepage_url")));
+    if (kind == IPO) {
+      link(refs, "Red herring prospectus", val(o, "rhp_url"));
+      link(refs, "Draft prospectus", val(o, "drhp_url"));
+      link(refs, "Official allotment status", val(o, "official_allotment_url"));
+    }
+    JSONArray docs = o.optJSONArray("document_references");
+    for (int i = 0; docs != null && i < docs.length(); i++) {
+      JSONObject doc = docs.optJSONObject(i);
+      link(refs, first(val(doc, "title"), val(doc, "label"), "Source document"), val(doc, "url"));
+    }
+    line(refs, "Source published", date(val(o, "source_published_at")));
+    line(refs, "Verified", date(val(o, "verified_at")));
+    link(refs, "Open on Filing Desk India", path(kind, o));
+    note("For information only. No investment advice or assurance of returns.");
+  }
+
+  private void block(String name, Object value) {
+    if (value == null
+        || JSONObject.NULL.equals(value)
+        || value.toString().trim().isEmpty()
+        || "[]".equals(value.toString())
+        || "{}".equals(value.toString())) return;
+    section(name);
+    facts(card(), value, 0);
+  }
+
+  private void facts(LinearLayout c, Object v, int depth) {
+    if (depth > 5 || v == null || JSONObject.NULL.equals(v)) return;
+    if (v instanceof JSONArray) {
+      JSONArray a = (JSONArray) v;
+      for (int i = 0; i < a.length(); i++) facts(c, a.opt(i), depth + 1);
+    } else if (v instanceof JSONObject) {
+      JSONObject o = (JSONObject) v;
+      Iterator<String> keys = o.keys();
+      while (keys.hasNext()) {
+        String k = keys.next();
+        Object item = o.opt(k);
+        if (item instanceof JSONObject || item instanceof JSONArray) {
+          c.addView(heading(pretty(k), 15, accent));
+          facts(c, item, depth + 1);
+        } else if (!o.isNull(k)) line(c, pretty(k), val(o, k));
+      }
+    } else body(c, String.valueOf(v));
+  }
+
+  private String[] metrics(JSONObject o) {
+    return new String[] {
+      pretty(val(o, "segment")),
+      pretty(val(o, "status")),
+      band(o),
+      val(o, "lot_size"),
+      val(o, "minimum_lots"),
+      minimum(o),
+      amount(o, "issue_size_rupees"),
+      date(val(o, "open_date")),
+      date(val(o, "close_date")),
+      date(val(o, "allotment_date")),
+      date(val(o, "listing_date"))
+    };
+  }
+
+  private static final String[] FIELDS = {
+    "Board",
+    "Status",
+    "Price band",
+    "Shares per lot",
+    "Minimum lots",
+    "Minimum at cap",
+    "Issue size",
+    "Opens",
+    "Closes",
+    "Allotment",
+    "Listing"
+  };
+
+  private void ipoDetail(JSONObject o) {
+    LinearLayout table = card();
+    String[] m = metrics(o);
+    for (int i = 0; i < m.length; i++) line(table, FIELDS[i], first(m[i], "—"));
+    for (String f : new String[] {"exchange", "registrar"}) line(table, pretty(f), val(o, f));
+    line(table, "Fresh issue", amount(o, "fresh_issue_rupees"));
+    line(table, "Offer for sale", amount(o, "offer_for_sale_rupees"));
+    section("Lot calculator");
+    if (!m[5].isEmpty()) {
+      LinearLayout calc = card();
+      EditText input = field("Number of lots");
+      input.setInputType(InputType.TYPE_CLASS_NUMBER);
+      input.setContentDescription("Number of lots");
+      input.setText(m[4]);
+      calc.addView(input);
+      TextView total = heading("", 19, accent);
+      total.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+      total.setPadding(0, dp(10), 0, 0);
+      calc.addView(total);
+      Runnable compute =
+          () -> {
+            String result = cost(o, input.getText().toString());
+            total.setText(
+                result.isEmpty()
+                    ? "Enter whole lots, minimum " + m[4]
+                    : "At cap price   " + result);
+          };
+      watch(input, compute);
+      compute.run();
+      body(
+          calc,
+          "Lots × shares per lot × upper price. Check eligibility, bid limits and market hours in"
+              + " the offer document.");
+    } else note("A verified upper price, lot size and minimum lot count are needed.");
+    block("Overview", o.opt("description"));
+    block("Use of proceeds", o.opt("purpose"));
+    block("Financials", o.opt("financials"));
+    block("Risk factors", o.opt("risks"));
+    note(
+        "Missing terms are left blank. Review the latest official documents. IPO tracking does not"
+            + " place an order.");
+  }
+
+  private void comparison() {
+    if (compare.size() < 2) {
+      note("Select two or three available issues.");
+      return;
+    }
+    HorizontalScrollView horizontal = new HorizontalScrollView(this);
+    LinearLayout table = column();
+    horizontal.addView(table);
+    content.addView(horizontal);
+    for (int row = -1; row < FIELDS.length; row++) {
+      LinearLayout r = row();
+      r.setBaselineAligned(false);
+      r.setBackgroundColor(row < 0 ? NAVY : row % 2 == 0 ? surface : bg);
+      table.addView(r);
+      for (int col = -1; col < compare.size(); col++) {
+        JSONObject item = col < 0 ? null : desk.find(IPO, compare.get(col));
+        String s =
+            col < 0
+                ? (row < 0 ? "Issue" : FIELDS[row])
+                : (row < 0 ? title(IPO, item) : first(metrics(item)[row], "—"));
+        TextView t = text(s, 14, row < 0 ? WHITE : col < 0 ? muted : ink, row < 0 || col < 0);
+        t.setPadding(dp(10), dp(12), dp(8), dp(12));
+        r.addView(t, dp(col < 0 ? 116 : 148), -2);
+      }
+    }
+    note(
+        "Swipe across to compare. Minimum amounts use the upper price. Missing verified terms are"
+            + " shown as —.");
+    command(
+        "Clear comparison",
+        () -> {
+          compare.clear();
+          goBack();
+        });
+  }
+
+  private void library() {
+    section("On this device");
+    String[] names = {"", "Saved news", "Tracked IPOs", "Company watchlist", "Event reminders"};
+    for (int i = NEWS; i <= EVENT; i++) {
+      final int k = i;
+      int count = 0;
+      for (String key : prefs.getAll().keySet())
+        if (key.startsWith("mark:" + i + ":") && prefs.getBoolean(key, false)) count++;
+      command(
+          names[i] + "   ·   " + count,
+          () -> {
+            navigate(k);
+            filter = new String[] {"", "Saved", "Tracked", "Watching", "Reminders"}[k];
+            show(0);
+          });
+    }
+    note("Selections stay on this device. Coverage depends on the latest verified desk.");
+    section("Your account");
+    note(
+        "Continue in your browser for secure email login, Google where enabled, MFA and account"
+            + " management. Your web watchlist is separate.");
+    command("Sign in or manage profile  ↗", () -> browse(SITE + "/profile"));
+    command("Account watchlist  ↗", () -> browse(SITE + "/watchlist"));
+    command("Account settings and deletion  ↗", () -> browse(SITE + "/account"));
+    section("Notifications");
+    preference("Breaking news", "breaking");
+    preference("Tracked IPO deadlines", "deadlines");
+    preference("Calendar reminders", "events");
+    note(
+        "Optional background checks run about hourly when connected. Alerts can be delayed. Verify"
+            + " IPO deadlines independently.");
+    section("Appearance");
+    LinearLayout r = row();
+    content.addView(r);
+    for (String t : new String[] {"System", "Light", "Dark"})
+      flex(
+          r,
+          pill(
+              t,
+              prefs.getString("theme", "System").equals(t),
+              () -> {
+                prefs.edit().putString("theme", t).apply();
+                recreate();
+              }));
+    section("Privacy & information");
+    note(
+        "The app requests the public desk over HTTPS. It keeps a temporary copy in memory and"
+            + " stores local selections and notification preferences privately. No advertising or"
+            + " analytics SDK is active.");
+    command("Privacy policy  ↗", () -> browse(SITE + "/policies/privacy"));
+    command("Financial disclaimer  ↗", () -> browse(SITE + "/policies/disclaimer"));
+    command(
+        "Clear device selections and alerts",
+        () ->
+            new android.app.AlertDialog.Builder(this)
+                .setTitle("Clear device data?")
+                .setMessage(
+                    "Removes saved links, tracking and alert preferences on this phone. Your web"
+                        + " account stays unchanged.")
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton(
+                    "Clear",
+                    (d, w) -> {
+                      prefs.edit().clear().apply();
+                      compare.clear();
+                      Alerts.schedule(this);
+                      recreate();
+                    })
+                .show());
+  }
+
+  private void preference(String name, String key) {
+    CheckBox box = new CheckBox(this);
+    box.setText(name);
+    box.setTextColor(ink);
+    box.setTextSize(15);
+    box.setMinHeight(dp(48));
+    box.setChecked(prefs.getBoolean(key, false));
+    box.setOnCheckedChangeListener((v, b) -> alerts(b, key));
+    content.addView(box);
+  }
+
+  private void alerts(boolean enabled, String key) {
+    SharedPreferences.Editor ed = prefs.edit().putBoolean(key, enabled);
+    if (enabled && key.equals("breaking")) ed.putLong("since", System.currentTimeMillis());
+    ed.apply();
+    if (enabled
+        && Build.VERSION.SDK_INT >= 33
+        && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+            != android.content.pm.PackageManager.PERMISSION_GRANTED)
+      requestPermissions(new String[] {android.Manifest.permission.POST_NOTIFICATIONS}, 42);
+    else Alerts.schedule(this);
+  }
+
+  @Override
+  public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+    super.onRequestPermissionsResult(code, permissions, results);
+    if (code == 42) {
+      if (results.length == 0
+          || results[0] != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+        prefs
+            .edit()
+            .putBoolean("breaking", false)
+            .putBoolean("events", false)
+            .putBoolean("deadlines", false)
+            .apply();
+        toast("Notifications are off. Enable them in Android settings.");
+        render();
+      }
+      Alerts.schedule(this);
+    }
+  }
 }

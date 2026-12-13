@@ -180,11 +180,29 @@ final class Desk {
     return format(instant(raw), raw.length() == 10 ? "dd MMM yyyy" : "dd MMM yyyy · HH:mm 'IST'");
   }
 
+  static String issueDate(JSONObject o, String field) {
+    String d = date(val(o, field));
+    if (d.isEmpty()) return "";
+    String state = val(o, "status");
+    boolean tentative = o.optBoolean("schedule_tentative");
+    if (field.equals("listing_date")) tentative = !state.equals("listed");
+    if (field.equals("allotment_date"))
+      tentative =
+          !(state.equals("allotted") || state.equals("listing_upcoming") || state.equals("listed"));
+    return d + (tentative ? " · Unconfirmed" : "");
+  }
+
   static String when(int kind, JSONObject o) {
     String raw = val(o, DATES[kind]);
     if (kind == EVENT && o.optBoolean("all_day"))
       return format(instant(raw), "dd MMM yyyy") + " · All day";
-    return kind == IPO && !raw.isEmpty() ? "Closes " + date(raw) : date(raw);
+    if (kind != IPO) return date(raw);
+    String state = val(o, "status");
+    if (state.equals("upcoming"))
+      return "Opening date · " + first(issueDate(o, "open_date"), "Not set");
+    if (state.equals("listing_upcoming") || state.equals("listed"))
+      return "Listing date · " + first(issueDate(o, "listing_date"), "Not set");
+    return "Closing date · " + first(issueDate(o, "close_date"), "Not set");
   }
 
   static boolean future(JSONObject o, long now) {

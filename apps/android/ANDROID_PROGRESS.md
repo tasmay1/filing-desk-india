@@ -1,5 +1,9 @@
 # Android handoff · 13 December 2026
 
+## v0.4.1 (5) · verified schedules
+
+- Added Allotted filter and status-specific date labels. Unconfirmed allotment and listing dates remain marked in cards and comparisons. Six JVM tests passed. Next verify the Android alpha build and the user flows below. No payment SDK added.
+
 ## v0.4.0 (4) · Android 7+ · target 36
 
 - Matched the web palette and type hierarchy in both modes. Added tabular figures, a clearer lead story link and selected states for tracking and comparing IPOs.

@@ -9,6 +9,22 @@ import org.junit.Test;
 
 public final class DeskTest {
   @Test
+  public void issueConfirmationComesFromDesk() throws Exception {
+    JSONObject o =
+        new JSONObject()
+            .put("status", "closed")
+            .put("listing_date", "2020-01-01")
+            .put("allotment_date", "2019-12-28");
+    assertTrue(Desk.issueDate(o, "listing_date").contains("Unconfirmed"));
+    o.put("status", "allotted");
+    assertFalse(Desk.issueDate(o, "allotment_date").contains("Unconfirmed"));
+    assertTrue(Desk.issueDate(o, "listing_date").contains("Unconfirmed"));
+    o.put("status", "listed");
+    assertFalse(Desk.issueDate(o, "listing_date").contains("Unconfirmed"));
+    assertEquals("", Desk.issueDate(o, "open_date"));
+  }
+
+  @Test
   public void timestamps() {
     assertEquals("13 Dec 2026 · 09:47 IST", Desk.date("2026-12-13T04:17:46.752449+00:00"));
     assertEquals(Desk.instant("2026-12-13"), Desk.instant("2026-12-12T18:30:00Z"));

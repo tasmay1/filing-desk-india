@@ -262,6 +262,7 @@ public final class MainActivity extends ReaderUI {
           "upcoming",
           "closed",
           "allotment_awaited",
+          "allotted",
           "listing_upcoming",
           "listed",
           "Tracked");
@@ -682,10 +683,10 @@ public final class MainActivity extends ReaderUI {
       val(o, "minimum_lots"),
       minimum(o),
       amount(o, "issue_size_rupees"),
-      date(val(o, "open_date")),
-      date(val(o, "close_date")),
-      date(val(o, "allotment_date")),
-      date(val(o, "listing_date"))
+      issueDate(o, "open_date"),
+      issueDate(o, "close_date"),
+      issueDate(o, "allotment_date"),
+      issueDate(o, "listing_date")
     };
   }
 

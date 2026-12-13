@@ -2,7 +2,7 @@
 
 ## v0.4.1 (5) · verified schedules
 
-- Added Allotted filter and status-specific date labels. Unconfirmed allotment and listing dates remain marked in cards and comparisons. Six JVM tests passed. Next verify the Android alpha build and the user flows below. No payment SDK added.
+- Added Allotted filter and status-specific date labels. Unconfirmed allotment and listing dates remain marked in cards and comparisons. Six JVM tests passed. [Android CI](https://github.com/tasmay1/filing-desk-india/actions/runs/49097629770) passed on retry after a Maven rate limit. Verified signed APK and AAB, navigation, saving, IPO comparison, large text, night mode and offline startup on Android 16. Lint had zero errors and two warnings. No payment SDK added.
 
 ## v0.4.0 (4) · Android 7+ · target 36
 

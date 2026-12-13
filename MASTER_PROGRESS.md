@@ -1,23 +1,22 @@
-# Integration handoff · 13 Dec 2026
+# Integration handoff · 13 December 2026
 
-- Base web release 34cc27d. Research branch is independent. PR #1 is the earlier editorial review archive. No financial-data PR at intake. No new records imported.
-- IPO milestone 1 uses the anonymous RLS projection and existing RBI job. Verified date changes recalculate open and closed windows in IST. A tentative flag freezes them. Allotment and listing require affirmative editorial evidence. No ranking or price predictions.
-- Next implement test billing and audited import. Keep real payments off. Missing test key pair, webhook secret and monthly and annual test plan IDs. Recheck the PR queue before final handoff.
+## Deployed milestones
+- IPO lifecycle projection and tentative-date cues. Railway commit fb6336b.
+- Test-only Razorpay order/subscription routes, signed webhooks, replay protection, refund ledger and MFA monitor. Public beta returns 404 on payment routes. Provider test keys and plan IDs are missing. No external charge was made.
+- MFA-gated import dry run, permission checks, private drafts, audit history and rollback. Railway commit 8530963.
+- Latest main commits f7a68b7 add a read-only CI preflight for Gemini's data envelope. No app deployment required.
 
-## Test billing
-- IPO release fb6336b deployed and checked on Railway. Test payment ledger and RLS, admin console, provider checkout adapter, signature handling, deduplication, failure and refund handling, cancellation and test entitlement checks passed local gates using provider mocks. No paid access or external gateway test. See BILLING_REVIEW.md.
-- Next release the MFA import tool and verify live permissions. Do not enable checkout on the public service.
+## Financial PR #3 review
+- Branch `gemini/financial-data`, head `017f06afb3dfa032292c50a902bb2b2c9e2e32a8`. Includes handover/progress docs, four JSON envelopes and source registry.
+- Reconciled: 23 IPOs, 47 filings, 46 articles, 41 events. Ready: 0 IPOs, 0 filings, 32 articles, 16 events. Restricted: 23, 47, 14, 25.
+- Do not import restricted records. Ready subset contains 13 PIB and 6 Fed news; 13 RBI news; 3 RBI, 2 Fed, 2 PIB and 9 BLS events. Current database blocks RBI public display. Review exact source mapping, URL, rights, publication date and timezone for every candidate. Do not copy the research registry into production permissions.
+- PR CI initially failed because the checker expected flat JSON arrays. Main now has a documented envelope/count preflight. It cannot approve rights, import or publish. Recheck the PR against its new base.
+- Current public API: 14 published articles, 9 verified IPOs, 3 filings, 72 events. Fed collection succeeded. RBI, OGD and BLS show earlier failures.
 
-## Import release
-- Billing 95ae40c is deployed, with checkout gated to test keys and MFA on restricted staging. GitHub release checks passed. Public API had 14 stories, 9 IPOs, 3 filings and 72 calendar entries at verification.
-- New /admin/imports uses authenticated RLS with a 30-minute dry-run digest, current rights checks, private inserts, error and batch history and unchanged-draft rollback. CLI validates only. See EDITORIAL_IMPORT.md. Admin shows source age, due time and failures. Reuse existing Cloudflare scheduling, deduplication, reviewed correction notes and retry limits.
-- Android 52362d7 adds stage filters and unconfirmed date indicators. No in-app payments.
-- Next check for a financial-data PR. Inspect DATA_HANDOFF.md, DATA_PROGRESS.md, registry and JSON at its exact head, map the schema and verify original rights before dry run and review. PR #1 is unrelated. Do not change the research branch. No research records were imported. Recheck RBI after its next hourly retry and the two daily HTTP failures on the next schedule. No paid service changes.
-- Recovery uses the previous web SHA on the same Railway service, preserving stage and secrets. Keep additive columns and history. No data rollback is needed for application rollback. Use the import history action for private batch rollback only.
+## Next steps
+1. Review PR #3 checks and evidence. Use the existing MFA importer for only records matching active source rights. Dry-run, inspect then import as private drafts. Editorially approve publication.
+2. For provider sandbox checkout, configure test-only Razorpay key ID, key secret, separate webhook secret, monthly and annual test plan IDs matching ₹99/₹999 and isolated staging. Keep public beta checkout off.
+3. Keep TradingView off until license, supported instruments and delay are confirmed. See `MARKET_DATA_COMPLIANCE.md`.
+4. Android 0.4.1 passed build/emulator tests. Source redistribution rights and Play authorization remain outstanding.
 
-## Verified release record · 13 December 2026
-
-- Public milestone 8530963 is live at https://web-staging-0695b24d.up.railway.app (Railway 6b03ad4e-0c2e-40ad-9109-05f7d79b1427). GitHub run 49097976820 passed. Previous web milestones fb6336b and 95ae40c also passed GitHub checks.
-- All three migrations applied. Public counts unchanged. Supabase confirms RLS and no anonymous reads on orders, test transactions and import history. Signed-out admin and payment endpoints refused access. Last observed Fed refresh succeeded at 15:53 IST. Scheduled RBI retry and daily OGD and BLS recovery still need checking.
-- Research handoff validation runs in the existing website checks for PRs from gemini/financial-data to main. Only structural checks are automated. The base schema and script are read from Git, without credentials. Do not merge raw datasets into public assets. No recurring monitoring service has been added.
-- Next task: inspect the exact financial PR head when available. Check the data audit files, source approvals and holdbacks, run the authenticated dry run and review the accepted records. Current handoff has no such PR. No service keys or payment activity are required for import.
+No paid data feed or infrastructure was activated.

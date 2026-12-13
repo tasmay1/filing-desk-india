@@ -68,7 +68,7 @@ for (const name of changed) {
 }
 if (!registry)
   warnings.push("Check source registry and permission records manually");
-if (!batches) warnings.push("No directly compatible JSON batches");
+if (!batches) warnings.push("No importable JSON batches");
 console.log(
   "Head",
   head,

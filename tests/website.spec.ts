@@ -40,7 +40,7 @@ test("search, persistent theme and mobile navigation work together", async ({
     .getByRole("link", { name: /Aranya Renewables Demo IPO/ })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Aranya Renewables IPO" }),
+    page.getByRole("heading", { name: "Aranya Renewables IPO", level: 1, exact: true }),
   ).toBeVisible();
   if (isMobile) {
     await page.getByRole("button", { name: "Open navigation" }).click();
@@ -68,7 +68,10 @@ test("IPO filters, research page and browser saves work", async ({ page }) => {
     page.getByRole("heading", { name: "Business overview" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Subscription tracker" }),
+    page.getByRole("heading", { name: "Meridian Circuits IPO subscription", level: 2 }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Subscription history", level: 2 }),
   ).toBeVisible();
   await expect(page.locator("meta[name=robots]")).toHaveAttribute(
     "content",

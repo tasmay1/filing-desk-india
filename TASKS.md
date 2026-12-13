@@ -130,3 +130,7 @@ Added public company routes built from the anonymous desk, metadata, gated sitem
 ## 13 December · main reconciliation
 
 Retained the parallel IPO commits and the SEBI notice. Public listings, homepage and detail metadata now exclude unverified snapshots even when there are no approved issues. A production asset scan found a dormant snapshot chunk, so the standalone dashboard stays in source control without a route import. The production suite checks browser chunks for this regression. Added a regression check for a direct snapshot URL.
+
+## 13 December · release checks after merge
+
+The asset isolation test passed. Two browser assertions still expected the previous IPO page headings on main. Scoped navigation to the page heading and asserted the subscription summary and history individually. All four desktop and mobile cases passed. The hosted-data tests passed at 390 and 1440 pixels. A private sitemap rehearsal generated valid XML for 29 public paths including three companies and three filings. Live indexing stays locked.

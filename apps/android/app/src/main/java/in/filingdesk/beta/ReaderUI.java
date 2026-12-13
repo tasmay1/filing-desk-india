@@ -96,12 +96,13 @@ abstract class ReaderUI extends Activity {
     b.setTextSize(14);
     b.setTextColor(accent);
     b.setAllCaps(false);
-    b.setMinWidth(0);
-    b.setMinimumWidth(0);
+    b.setStateListAnimator(null);
+    b.setMinWidth(dp(48));
+    b.setMinimumWidth(dp(48));
     b.setMinHeight(dp(48));
     b.setMinimumHeight(dp(48));
-    b.setPadding(dp(12), dp(6), dp(12), dp(6));
     b.setBackground(box(0, 12, 0));
+    b.setPadding(dp(12), dp(6), dp(12), dp(6));
     click(b, task);
     return b;
   }
@@ -112,7 +113,8 @@ abstract class ReaderUI extends Activity {
     v.setTextColor(active ? accent : muted);
     v.setBackground(
         new InsetDrawable(
-            box(active ? wash : surface, 12, active ? 0 : border), dp(2), dp(5), dp(2), dp(5)));
+            box(active ? wash : surface, 12, active ? 0 : border), dp(3), dp(5), dp(3), dp(5)));
+    v.setPadding(dp(16), dp(6), dp(16), dp(6));
     return v;
   }
 
@@ -120,6 +122,7 @@ abstract class ReaderUI extends Activity {
     TextView b = action(s, task);
     b.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
     b.setBackground(new InsetDrawable(box(surface, 12, border), 0, dp(2), 0, dp(2)));
+    b.setPadding(dp(16), dp(10), dp(16), dp(10));
     content.addView(b);
   }
 

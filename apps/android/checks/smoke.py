@@ -67,6 +67,20 @@ if heads and not any(x.get('text')=='Try again' for x in views):
     print('PASS native article and local save', flush=True)
 else:
     print('No article rendered, reader test skipped', flush=True)
+tap(lookup('IPOs'))
+buttons = [x for x in screen() if x.get('text') == 'Compare']
+if len(buttons) >= 2:
+    tap(lookup('Track'))
+    lookup('Untrack')
+    tap(lookup('Compare'))
+    tap(lookup('Compare'))
+    tap(lookup('Compare (2)'))
+    lookup('Compare IPOs')
+    lookup('Price band')
+    tap(lookup('Back'))
+    print('PASS tracking and comparing two public IPOs', flush=True)
+else:
+    print('Fewer than two visible offers, comparison skipped', flush=True)
 adb('cmd','uimode','night','yes')
 adb('settings','put','system','font_scale','1.3')
 time.sleep(2)

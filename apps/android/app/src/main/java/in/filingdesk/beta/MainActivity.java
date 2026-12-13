@@ -24,6 +24,7 @@ public final class MainActivity extends ReaderUI {
   private int selected, limit = 20, previousY;
   private String filter = "All", segment = "All", detail = "", panel = "";
   private int kind;
+  private String lotEntry;
   private final ArrayList<String> compare = new ArrayList<>();
   private final Handler handler = new Handler(Looper.getMainLooper());
   private final Runnable refresh = () -> load(false);
@@ -38,6 +39,7 @@ public final class MainActivity extends ReaderUI {
       panel = state.getString("panel", "");
       detail = state.getString("detail", "");
       kind = state.getInt("kind");
+      lotEntry = state.getString("lots");
       filter = state.getString("filter", "All");
       segment = state.getString("segment", "All");
       limit = state.getInt("limit", 20);
@@ -121,6 +123,7 @@ public final class MainActivity extends ReaderUI {
   @Override
   protected void onSaveInstanceState(Bundle out) {
     super.onSaveInstanceState(out);
+    out.putString("lots", lotEntry);
     out.putInt("tab", selected);
     out.putString("panel", panel);
     out.putString("detail", detail);
@@ -180,6 +183,7 @@ public final class MainActivity extends ReaderUI {
 
   private void open(int k, JSONObject o) {
     kind = k;
+    lotEntry = null;
     detail = val(o, "id");
     previousY = scroll.getScrollY();
     show(0);
@@ -223,7 +227,10 @@ public final class MainActivity extends ReaderUI {
       flex(tabs, b);
     }
     search.setVisibility(main && selected != HOME ? View.VISIBLE : View.GONE);
-    search.setHint("Search " + LABELS[selected].toLowerCase(Locale.ROOT));
+    search.setHint(
+        selected == IPO
+            ? "Search IPOs or companies"
+            : "Search " + LABELS[selected].toLowerCase(Locale.ROOT));
     filterStrip.setVisibility(search.getVisibility());
     if (!main || selected == HOME) return;
     if (selected == IPO) {
@@ -699,7 +706,9 @@ public final class MainActivity extends ReaderUI {
       EditText input = field("Number of lots");
       input.setInputType(InputType.TYPE_CLASS_NUMBER);
       input.setContentDescription("Number of lots");
-      input.setText(m[4]);
+      input.setFilters(
+          new android.text.InputFilter[] {new android.text.InputFilter.LengthFilter(8)});
+      input.setText(lotEntry == null ? m[4] : lotEntry);
       calc.addView(input);
       TextView total = heading("", 19, accent);
       total.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
@@ -707,7 +716,8 @@ public final class MainActivity extends ReaderUI {
       calc.addView(total);
       Runnable compute =
           () -> {
-            String result = cost(o, input.getText().toString());
+            lotEntry = input.getText().toString();
+            String result = cost(o, lotEntry);
             total.setText(
                 result.isEmpty()
                     ? "Enter whole lots, minimum " + m[4]

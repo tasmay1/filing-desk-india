@@ -3,7 +3,9 @@
 ## v0.4.0 (4) · Android 7+ · target 36
 
 - Matched the web palette and type hierarchy in both modes. Added tabular figures, a clearer lead story link and selected states for tracking and comparing IPOs.
-- Local JVM tests, desk integration, APK signing check and bundletool validation passed. Run the Android alpha workflow for lint and Android 16 installation checks.
+- Local JVM tests, desk integration, APK signing check and bundletool validation passed. [GitHub build for dec1382](https://github.com/tasmay1/filing-desk-india/actions/runs/49094854674) passed, including test ad compilation. Lint reported zero errors and two warnings about plugin version and monochrome icon (v33 already has one).
+- Verified the downloaded artifact digest, APK v2 signature and AAB. Android 16 installed the exact debug APK and passed navigation, article save, IPO tracking and comparison, large text, dark mode and offline cold launch. This is a private test build. No Play publication.
+- APK SHA-256 `b2967601ab3c2a67615026258fcef70de7330ed98c1d4c232132ebcf4b099094`.
 
 ## Previous build
 

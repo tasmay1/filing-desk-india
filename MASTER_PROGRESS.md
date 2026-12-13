@@ -1,22 +1,26 @@
 # Integration handoff · 13 December 2026
 
-## Deployed milestones
-- IPO lifecycle projection and tentative-date cues. Railway commit fb6336b.
-- Test-only Razorpay order/subscription routes, signed webhooks, replay protection, refund ledger and MFA monitor. Public beta returns 404 on payment routes. Provider test keys and plan IDs are missing. No external charge was made.
-- MFA-gated import dry run, permission checks, private drafts, audit history and rollback. Railway commit 8530963.
-- Latest main commits f7a68b7 add a read-only CI preflight for Gemini's data envelope. No app deployment required.
+## Completed releases
+- IPO lifecycle projections and tentative-date cues deployed.
+- Test-only Razorpay checkout and subscription ledger deployed. Live payments are disabled. Credentials are missing.
+- MFA-protected importer, dry run, source rights checks, audit log and rollback deployed.
+- Gemini PR #3 merged at `ddd8528745ca2be193bbb3b839a737b07136954c`. It adds research documentation and private JSON datasets. No user-visible app code changed.
 
-## Financial PR #3 review
-- Branch `gemini/financial-data`, head `017f06afb3dfa032292c50a902bb2b2c9e2e32a8`. Includes handover/progress docs, four JSON envelopes and source registry.
-- Reconciled: 23 IPOs, 47 filings, 46 articles, 41 events. Ready: 0 IPOs, 0 filings, 32 articles, 16 events. Restricted: 23, 47, 14, 25.
-- Do not import restricted records. Ready subset contains 13 PIB and 6 Fed news; 13 RBI news; 3 RBI, 2 Fed, 2 PIB and 9 BLS events. Current database blocks RBI public display. Review exact source mapping, URL, rights, publication date and timezone for every candidate. Do not copy the research registry into production permissions.
-- PR CI initially failed because the checker expected flat JSON arrays. Main now has a documented envelope/count preflight. It cannot approve rights, import or publish. Recheck the PR against its new base.
-- Current public API: 14 published articles, 9 verified IPOs, 3 filings, 72 events. Fed collection succeeded. RBI, OGD and BLS show earlier failures.
+## Dataset counts and disposition
+- IPOs: 23 total, 0 publication ready, 23 restricted.
+- Filings: 47 total, 0 ready, 47 restricted.
+- News: 46 total, 32 marked ready, 14 restricted.
+- Calendar: 41 total, 16 marked ready, 25 restricted.
+- No records were imported. Current database reads 14 published articles, 9 verified IPOs, 3 filings and 72 events.
+- Review documentation supersedes earlier assumptions about approvals. Generic RBI items are not publishable because the source is not enabled and the RBI deep link requires written consent. Use only manually cleared RBI PRIDs. English PIB automatic collection and broad reproduction require additional confirmation. Public-domain source facts still require exact source and row mapping. Existing MFA import action remains required.
+- No IPO or filing is ready. Do not add TradingView widgets. Its commercial rights and exact India symbol coverage are unresolved or denied. Direct users to official NSE/BSE pages.
+- PR CI still reports a failure from a stale base commit, while the other check passed. The latest base checker validates all envelopes and reconciles their record counts without importing. The merged main run is still in progress at time of update.
 
 ## Next steps
-1. Review PR #3 checks and evidence. Use the existing MFA importer for only records matching active source rights. Dry-run, inspect then import as private drafts. Editorially approve publication.
-2. For provider sandbox checkout, configure test-only Razorpay key ID, key secret, separate webhook secret, monthly and annual test plan IDs matching ₹99/₹999 and isolated staging. Keep public beta checkout off.
-3. Keep TradingView off until license, supported instruments and delay are confirmed. See `MARKET_DATA_COMPLIANCE.md`.
-4. Android 0.4.1 passed build/emulator tests. Source redistribution rights and Play authorization remain outstanding.
+1. Inspect the merged main CI result and deploy only if its tree introduces app changes. Confirm Railway health and public counts afterwards.
+2. Have an MFA editor review source IDs, exact URLs, dates and rights for eligible Fed/BLS/PIB rows. Dry run then save private drafts. Publish individual records through editorial approval.
+3. Recheck the source review matrix before enabling collection. Current feed errors include RBI, OGD and BLS.
+4. Provide Razorpay test key, separate webhook secret and matching test plan IDs only through Railway secrets on restricted staging to exercise hosted checkout. Keep public beta off.
+5. Android 0.4.1 passed emulator testing. No data import or Play release is made.
 
-No paid data feed or infrastructure was activated.
+Additional recurring infrastructure cost target remains ₹0.

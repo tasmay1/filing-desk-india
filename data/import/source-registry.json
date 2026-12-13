@@ -2,12 +2,12 @@
   "metadata": {
     "dataset": "source-registry",
     "target_table": "public.sources",
-    "generated_at": "2026-12-13T16:30:00Z",
+    "generated_at": "2026-12-13T16:45:00Z",
     "total_sources": 39,
     "approved_count": 5,
     "pending_count": 29,
     "denied_count": 5,
-    "notes": "Zero paid subscriptions targeted (INR 0 extra recurring cost). Preserves original authorization_status on all 19 baseline sources while explicitly separating manual editorial use, automated collection, AI processing, and commercial web/Android redistribution, and adds verified INR 0 open-data / issuer research candidates plus denied widget/API traps."
+    "notes": "Zero paid subscriptions targeted (INR 0 extra recurring cost) and zero free third-party market widgets with confirmed commercial rights. Preserves original authorization_status on all 19 baseline sources while explicitly separating manual editorial use, automated collection, AI processing, and commercial web/Android redistribution. Post-PR #3 (8be2d79) reconciliation aligns publication_ready counts strictly with 7 cleared news PRIDs and 6 cleared calendar events."
   },
   "sources": [
     {

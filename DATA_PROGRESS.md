@@ -1,8 +1,8 @@
 # Filing Desk India — Financial Data Research & Licensing Progress
 
-- **Branch:** `gemini/financial-data` (synced with `origin/main` `566478c`, PR #3)
+- **Branch:** `gemini/financial-data` (merged `origin/main` `8be2d79` after [PR #3](https://github.com/tasmay1/filing-desk-india/pull/3) merged at `ddd8528`)
 - **Worktree:** `C:\Users\LENOVO\.gemini\antigravity\scratch\filing-desk-india-data`
-- **Last Updated:** `2026-12-13T16:40:00Z` (`2026-12-13 22:10 IST`)
+- **Last Updated:** `2026-12-13T16:45:00Z` (`2026-12-13 22:15 IST`)
 
 ## Task Status
 
@@ -14,7 +14,7 @@
 | Task 4: Economic Calendar | `data/import/economic-calendar.json` | Reconciled | 41 verified / **6 strictly cleared** (1 PIB PRID `2336762` + 2 Fed FOMC + 3 Jan 2027 BLS) / **35 separated in `unresolved_permissions`** |
 | Task 5: Source Licensing Registry | `data/import/source-registry.json` | Updated (`39` sources) | `5` baseline approved (unchanged) / `29` pending / `5` denied; 4-way rights separated |
 | Task 6: Licensing Alternatives & Outreach | `PERMISSION_REQUESTS.md` | Completed | Matrix, `₹0` open data, `0` free commercial widgets verdict, PSU vs private terms, 6 outreach emails |
-| Task 7: Final Handover & PR Sync | `DATA_HANDOFF.md` | Updated | Cleared vs restricted split, licensing evidence, widget compliance, embedded email appendix, `origin/main` (`566478c`) sync |
+| Task 7: Final Handover & PR Sync | `DATA_HANDOFF.md` | Updated | Cleared vs restricted split, licensing evidence, `0` free widgets verdict, embedded email appendix, `origin/main` (`8be2d79`) sync |
 
 ## Baseline & Licensing Checks Completed
 
@@ -23,4 +23,4 @@
 
 ## Next Action
 
-All datasets validated (`validate_datasets.py`), credential checks passed (`node scripts/secrets.mjs`), `origin/main` (`566478c`) merged cleanly onto `gemini/financial-data` and validated with `scripts/check-handoff.mjs`, and updates pushed to GitHub (`PR #3`).
+All datasets validated (`validate_datasets.py`), credential checks passed (`node scripts/secrets.mjs`), and `origin/main` (`8be2d79`) merged cleanly onto `gemini/financial-data` passing `scripts/check-handoff.mjs` with zero warnings. Branch pushed cleanly for a follow-up PR (`main...gemini/financial-data`) after PR #3's merge at `ddd8528`.

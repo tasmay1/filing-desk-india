@@ -2,7 +2,7 @@
 
 - **Prepared By:** Gemini Financial Data Research & Licensing Compliance Agent
 - **Handover Date:** `2026-12-13T16:40:00Z` (`2026-12-13 22:10 IST`)
-- **Branch:** `gemini/financial-data` (targeting `main` via [PR #3](https://github.com/tasmay1/filing-desk-india/pull/3))
+- **Branch:** `gemini/financial-data` (synced with `main` `8be2d79` after [PR #3](https://github.com/tasmay1/filing-desk-india/pull/3) merged at `ddd8528`; follow-up reconciliation ready for [Compare / New PR](https://github.com/tasmay1/filing-desk-india/compare/main...gemini/financial-data?expand=1))
 - **Target Consumer:** OpenAI Codex (Database Integration, Source Approval Workflow, Controlled Editorial Ingestion & Production Deployment)
 
 ---
@@ -83,7 +83,7 @@ Full permission matrix and verified policy URLs appear in [`PERMISSION_REQUESTS.
 1. **Import Strictly Cleared Envelopes:** Extract flat arrays (`jq '.publication_ready'`) when submitting to `/admin/imports` (`apps/web/lib/batch.ts`). Do NOT import `unresolved_permissions` into public tables, and never bulk-copy `data/import/source-registry.json` into `public.sources`.
 2. **Preserve Runtime Locks:** Keep `no AI`, `no automated PIB job`, `production DB blocks generic rbi public display`, and `TradingView disabled publicly` active in `scripts/editorial-import.mjs` and public API routes.
 3. **Dispatch Prepared Permission Emails (Appendix A below / `PERMISSION_REQUESTS.md`):** Send requests for SEBI, RBI, NSE, BSE, TradingView, and target issuers before unlocking gated feeds or Indian exchange widgets.
-4. **PR #3 Base Sync:** Earlier PR #3 `pull_request` CI evaluated against a stale cached `base.sha = 85bc0ff` before `main` (`566478c`) added envelope support in `scripts/check-handoff.mjs`; `gemini/financial-data` has been synced with `origin/main` (`566478c`) and verified locally via `node scripts/check-handoff.mjs`.
+4. **Post-PR #3 Merge & Follow-Up Sync (`8be2d79`):** PR #3 (`053be5a`) was merged into `main` at `ddd8528`, followed by Codex review `8be2d79` noting that `32` news / `16` calendar items still contained generic RBI and unreviewed PIB/Fed rows. This follow-up reconciliation commit cleanly merges `origin/main` (`8be2d79`), isolates strictly `7` cleared news articles and `6` cleared calendar events in `publication_ready`, and moves all `144` remaining records into `unresolved_permissions` for a clean follow-up PR (`main...gemini/financial-data`).
 
 ---
 

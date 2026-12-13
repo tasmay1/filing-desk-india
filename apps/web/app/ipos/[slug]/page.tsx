@@ -1,4 +1,5 @@
-import { IpoOverview, IpoDemand, IpoLot, milestone } from "@/components/ipo-detail-overview";
+import { IpoOverview, IpoDemand, IpoLot } from "@/components/ipo-detail-overview";
+import { milestone } from "@/lib/ipo-milestones";
 import { snapshotEntries, snapshotCost, snapshotExtra, snapshotSegment, snapshotStatus } from "@/lib/ipo-snapshot";
 import { companyPath } from "@/lib/companies";
 import { References } from "@/components/references";
@@ -22,6 +23,7 @@ import {
 import { Section, DemoNotice } from "@/components/shell";
 import { Save } from "@/components/personal";
 import { Share } from "@/components/share";
+import { SourceTrustBar } from "@/components/terminal/verification-drawer";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -89,6 +91,15 @@ export default async function Page({ params }: Props) {
       parent={{ href: "/ipos", title: "IPO Tracker" }}
     >
       {demo && <DemoNotice />}
+      <SourceTrustBar
+        meta={{
+          sourceName: i.source?.name,
+          sourceUrl: i.source_url || i.rhp_url || i.drhp_url,
+          verifiedAt: i.verified_at,
+          demo,
+          citationTitle: `${i.company_name} IPO`,
+        }}
+      />
       <IpoOverview
         company={i.company_name}
         segment={i.segment === "sme" ? "SME" : "Mainboard"}
@@ -102,7 +113,21 @@ export default async function Page({ params }: Props) {
           ["Price band", band(i.price_low,i.price_high)], ["Issue size", rupees(i.issue_size_rupees)], ["Lot size", i.lot_size],
           ["Listing", i.listing_date ? shortDate(i.listing_date,true) : null], ["Listing at", i.exchange],
         ]}
-        steps={([["Open date",i.open_date],["Close date",i.close_date],["Allotment date",i.allotment_date],["Listing date",i.listing_date]] as const).map(([name,date]) => milestone(name,date ? shortDate(date,true) : null,date,istDate(new Date().toISOString())))}
+        steps={([
+          ["Announcement", i.verified_at ? istDate(i.verified_at) : null],
+          ["Opening", i.open_date],
+          ["Closing", i.close_date],
+          ["Allotment", i.allotment_date],
+          ["Listing", i.listing_date],
+        ] as const).map(([name, date]) =>
+          milestone(
+            name,
+            date ? shortDate(date, true) : null,
+            date,
+            istDate(new Date().toISOString()),
+            Boolean(date),
+          ),
+        )}
         allotmentUrl={safeUrl(i.official_allotment_url)}
       />
       <IpoDemand company={i.company_name} rows={[

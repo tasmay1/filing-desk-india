@@ -1,6 +1,8 @@
 import { Section, DataState } from "@/components/shell";
 import { IpoDesk } from "@/components/issues";
+import { MyIpoApplications } from "@/components/terminal/ipo-applications";
 import { desk } from "@/lib/data";
+import { isDemo } from "@/lib/demo";
 export const dynamic = "force-dynamic";
 export const metadata = {
   alternates: { canonical: "/ipos" },
@@ -19,6 +21,12 @@ export default async function Page() {
     >
       <DataState state={data.state} />
       <IpoDesk ipos={data.ipos} />
+      <div style={{ marginTop: 22 }}>
+        <MyIpoApplications
+          ipoNames={data.ipos.map((i) => i.company_name)}
+          demo={isDemo()}
+        />
+      </div>
       {data.ipos.some((i) => i.source?.name === "The IPO List (theipolist.in)") && (
         <p className="muted">
           IPO data source:{" "}

@@ -33,7 +33,7 @@ export function DictionaryClient({
 
   return (
     <div className="stack">
-      <TerminalPanel ariaLabel="Search financial dictionary">
+      <TerminalPanel ariaLabel="Glossary filter controls">
         <PanelHead
           title="Search Terminology"
           icon={<BookOpenText size={15} />}

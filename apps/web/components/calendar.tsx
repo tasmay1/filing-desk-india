@@ -1,10 +1,15 @@
 "use client";
+
 import { useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Bell, BellRing, ChevronLeft, ChevronRight } from "lucide-react";
 import type { CalendarEvent } from "@filing-desk/shared";
-import { istDate, istTime, label, safeUrl } from "@/lib/format";
+import { istDate, istTime, label, safeUrl, shortDate } from "@/lib/format";
 import { calendarFile, eventTimes } from "@/lib/calendar";
-type View = "Month" | "Week" | "Day";
+import { StatusBadge } from "./terminal/status-badge";
+import { useLocalJson, writeLocalValue } from "./terminal/use-storage";
+
+type View = "Month" | "Week" | "Day" | "Timeline";
+
 const add = (d: Date, n: number) =>
   new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + n));
 const week = (d: Date) => add(d, -((d.getUTCDay() + 6) % 7));
@@ -16,6 +21,7 @@ const format = (d: Date, month = false) =>
     year: "numeric",
     timeZone: "UTC",
   }).format(d);
+
 export function Calendar({
   events,
   today,
@@ -30,14 +36,29 @@ export function Calendar({
   demo: boolean;
 }) {
   const [date, setDate] = useState(
-      initialDate ?? (demo && events[0] ? istDate(events[0].starts_at) : today),
-    ),
-    [view, setView] = useState<View>(initialDate ? "Day" : "Month"),
-    [category, setCategory] = useState(""),
-    [region, setRegion] = useState(""),
-    [importance, setImportance] = useState(""),
-    [selected, setSelected] = useState(initialEvent ?? ""),
-    [filter, setFilter] = useState("");
+    initialDate ?? (demo && events[0] ? istDate(events[0].starts_at) : today),
+  );
+  const [view, setView] = useState<View>(initialDate ? "Day" : "Month");
+  const [category, setCategory] = useState("");
+  const [region, setRegion] = useState("");
+  const [importance, setImportance] = useState("");
+  const [ipoOnly, setIpoOnly] = useState(false);
+  const [selected, setSelected] = useState(initialEvent ?? "");
+  const [filter, setFilter] = useState("");
+
+  const trackedIds = useLocalJson<string[]>(
+    "desk-calendar-reminders",
+    [],
+    (v): v is string[] => Array.isArray(v),
+  );
+
+  function toggleTrack(id: string) {
+    const next = trackedIds.includes(id)
+      ? trackedIds.filter((x) => x !== id)
+      : [...trackedIds, id];
+    writeLocalValue("desk-calendar-reminders", JSON.stringify(next.slice(0, 100)));
+  }
+
   const anchor = new Date(date + "T00:00:00Z");
   const first =
     view === "Month"
@@ -63,20 +84,24 @@ export function Calendar({
   const days: Date[] = [];
   for (let d = first; d <= last; d = add(d, 1)) days.push(d);
   const dates = new Set(days.map(key));
+
   const visible = events.filter(
     (e) =>
-      dates.has(istDate(e.starts_at)) &&
+      (view === "Timeline" || dates.has(istDate(e.starts_at))) &&
       (!filter ||
         e.title.toLowerCase().includes(filter.trim().toLowerCase())) &&
       (!category || e.category === category) &&
       (!region || e.region === region) &&
-      (!importance || e.importance === importance),
+      (!importance || e.importance === importance) &&
+      (!ipoOnly || e.category.startsWith("ipo")),
   );
+
   const selection = visible.find((e) => e.id === selected);
   const reminder =
     selection && demo
       ? { ...selection, title: "[DEMO] " + selection.title }
       : selection;
+
   function move(direction: number) {
     setDate(
       key(
@@ -93,6 +118,7 @@ export function Calendar({
     );
     setSelected("");
   }
+
   function download() {
     if (!reminder) return;
     const url = URL.createObjectURL(
@@ -106,6 +132,7 @@ export function Calendar({
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+
   const times = selection ? eventTimes(selection) : null;
   const google =
     reminder && times
@@ -117,6 +144,7 @@ export function Calendar({
           ctz: "Asia/Kolkata",
         })
       : "";
+
   return (
     <section className="panel calendar-shell">
       <div className="calendar-bar">
@@ -125,20 +153,24 @@ export function Calendar({
             className="pill"
             aria-label={"Previous " + view.toLowerCase()}
             onClick={() => move(-1)}
+            disabled={view === "Timeline"}
           >
             <ChevronLeft size={17} />
           </button>
           <h2 aria-live="polite">
-            {view === "Month"
-              ? format(anchor, true)
-              : view === "Day"
-                ? format(anchor)
-                : format(first) + " – " + format(last)}
+            {view === "Timeline"
+              ? "Upcoming Timeline"
+              : view === "Month"
+                ? format(anchor, true)
+                : view === "Day"
+                  ? format(anchor)
+                  : format(first) + " – " + format(last)}
           </h2>
           <button
             className="pill"
             aria-label={"Next " + view.toLowerCase()}
             onClick={() => move(1)}
+            disabled={view === "Timeline"}
           >
             <ChevronRight size={17} />
           </button>
@@ -153,7 +185,7 @@ export function Calendar({
           </button>
         </div>
         <div className="pills" role="group" aria-label="Calendar view">
-          {(["Month", "Week", "Day"] as const).map((v) => (
+          {(["Month", "Week", "Day", "Timeline"] as const).map((v) => (
             <button
               className="pill"
               aria-pressed={view === v}
@@ -165,12 +197,13 @@ export function Calendar({
           ))}
         </div>
       </div>
+
       <div className="controls">
         <input
           type="search"
           className="control"
           value={filter}
-          placeholder="Search events in view"
+          placeholder="Search events or companies"
           aria-label="Search events in view"
           onChange={(e) => setFilter(e.target.value)}
         />
@@ -223,61 +256,145 @@ export function Calendar({
             </option>
           ))}
         </select>
+        <button
+          type="button"
+          className="pill"
+          aria-pressed={ipoOnly}
+          onClick={() => setIpoOnly((v) => !v)}
+        >
+          IPO milestones
+        </button>
       </div>
-      {view !== "Day" && (
-        <div className="calendar-week" aria-hidden="true">
-          {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-            <span key={d}>{d}</span>
-          ))}
-        </div>
-      )}
-      <div className={view === "Day" ? "daily-agenda" : "calendar-grid"}>
-        {days.map((d) => (
-          <div
-            className="calendar-day"
-            key={key(d)}
-            data-today={key(d) === today}
-            data-outside={
-              view === "Month" && d.getUTCMonth() !== anchor.getUTCMonth()
-            }
-          >
-            <time dateTime={key(d)} aria-label={format(d)}>
-              <span>{d.getUTCDate()}</span>
-              <span className="day-full">{format(d)}</span>
-            </time>
-            {visible
-              .filter((e) => istDate(e.starts_at) === key(d))
-              .map((e) => (
-                <button
-                  className="calendar-event"
-                  key={e.id}
-                  data-importance={e.importance}
-                  aria-pressed={e.id === selected}
-                  onClick={() => {
-                    const next = e.id === selected ? "" : e.id;
-                    setSelected(next);
-                    if (next)
-                      requestAnimationFrame(() =>
-                        document
-                          .getElementById("event-details")
-                          ?.scrollIntoView({ block: "nearest" }),
-                      );
-                  }}
-                >
-                  <span aria-hidden="true">
-                    {e.all_day ? "Date only" : istTime(e.starts_at)}
-                  </span>{" "}
-                  {e.title}
-                </button>
-              ))}
+
+      {view === "Timeline" ? (
+        visible.length ? (
+          <div className="table-scroll">
+            <table className="table fd-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time (IST)</th>
+                  <th>Event</th>
+                  <th>Region</th>
+                  <th>Status</th>
+                  <th className="is-right">Previous</th>
+                  <th className="is-right">Forecast</th>
+                  <th className="is-right">Actual</th>
+                  <th>Track</th>
+                </tr>
+              </thead>
+              <tbody>
+                {visible.map((e) => {
+                  const tracked = trackedIds.includes(e.id);
+                  const confirmed = Boolean(e.verified_at && !demo);
+                  return (
+                    <tr key={e.id}>
+                      <td>
+                        {shortDate(e.starts_at, true)} ·{" "}
+                        {e.all_day ? "Date only" : istTime(e.starts_at) + " IST"}
+                      </td>
+                      <td>
+                        <button
+                          type="button"
+                          className="link"
+                          style={{ background: "none", border: 0, padding: 0, textAlign: "left" }}
+                          onClick={() => setSelected(e.id === selected ? "" : e.id)}
+                        >
+                          {e.title}
+                        </button>
+                      </td>
+                      <td>{label(e.region)}</td>
+                      <td>
+                        <StatusBadge
+                          tone={confirmed ? "confirmed" : "tentative"}
+                          label={e.all_day ? "Date only" : confirmed ? "Confirmed" : "Scheduled"}
+                        />
+                      </td>
+                      <td className="is-right">{e.previous_value ?? "—"}</td>
+                      <td className="is-right">{e.consensus_value ?? "—"}</td>
+                      <td className="is-right">{e.actual_value ?? "—"}</td>
+                      <td>
+                        <button
+                          type="button"
+                          className="fd-trust-btn"
+                          aria-pressed={tracked}
+                          onClick={() => toggleTrack(e.id)}
+                        >
+                          {tracked ? <BellRing size={12} /> : <Bell size={12} />}
+                          <span>{tracked ? "Tracked" : "Remind"}</span>
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-        ))}
-      </div>
+        ) : null
+      ) : (
+        <>
+          {view !== "Day" && (
+            <div className="calendar-week" aria-hidden="true">
+              {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
+                <span key={d}>{d}</span>
+              ))}
+            </div>
+          )}
+          <div className={view === "Day" ? "daily-agenda" : "calendar-grid"}>
+            {days.map((d) => (
+              <div
+                className="calendar-day"
+                key={key(d)}
+                data-today={key(d) === today}
+                data-outside={
+                  view === "Month" && d.getUTCMonth() !== anchor.getUTCMonth()
+                }
+              >
+                <time dateTime={key(d)} aria-label={format(d)}>
+                  <span>{d.getUTCDate()}</span>
+                  <span className="day-full">{format(d)}</span>
+                </time>
+                {visible
+                  .filter((e) => istDate(e.starts_at) === key(d))
+                  .map((e) => (
+                    <button
+                      className="calendar-event"
+                      key={e.id}
+                      data-importance={e.importance}
+                      aria-pressed={e.id === selected}
+                      onClick={() => {
+                        const next = e.id === selected ? "" : e.id;
+                        setSelected(next);
+                        if (next)
+                          requestAnimationFrame(() =>
+                            document
+                              .getElementById("event-details")
+                              ?.scrollIntoView({ block: "nearest" }),
+                          );
+                      }}
+                    >
+                      <span aria-hidden="true">
+                        {e.all_day ? "Date only" : istTime(e.starts_at)}
+                      </span>{" "}
+                      {e.title}
+                    </button>
+                  ))}
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+
       {selection && (
         <article className="pad" id="event-details" aria-live="polite">
-          <span className="tag" data-kind={selection.importance}>
-            {label(selection.importance)} importance
-          </span>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
+            <span className="tag" data-kind={selection.importance}>
+              {label(selection.importance)} importance
+            </span>
+            <StatusBadge
+              tone={selection.all_day ? "tentative" : "confirmed"}
+              label={selection.all_day ? "Tentative / Date only" : "Confirmed schedule"}
+            />
+          </div>
           <h3>{selection.title}</h3>
           <p>
             {istDate(selection.starts_at)} ·{" "}
@@ -305,6 +422,18 @@ export function Calendar({
             <a href={google} target="_blank" rel="noopener noreferrer">
               Add to Google Calendar
             </a>
+            <button
+              type="button"
+              onClick={() => toggleTrack(selection.id)}
+              aria-pressed={trackedIds.includes(selection.id)}
+            >
+              {trackedIds.includes(selection.id) ? (
+                <BellRing size={14} />
+              ) : (
+                <Bell size={14} />
+              )}{" "}
+              {trackedIds.includes(selection.id) ? "Tracked" : "Track event"}
+            </button>
             {safeUrl(selection.source_url) && (
               <a
                 href={safeUrl(selection.source_url)!}

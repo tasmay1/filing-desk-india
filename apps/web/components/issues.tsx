@@ -10,6 +10,14 @@ import { Empty } from "./shell-client";
 const investment = (i: Ipo) =>
   i.price_high && i.lot_size ? rupees(i.price_high * i.lot_size) : "—";
 const segmentName = (i: Ipo) => (i.segment === "sme" ? "SME" : "Mainboard");
+function latestFinancialMetric(ipo: Ipo, key: string): string {
+  const bucket = ipo.financials?.[key];
+  if (!bucket || typeof bucket !== "object") return "—";
+  const entries = Object.entries(bucket as Record<string, unknown>);
+  const last = entries.at(-1);
+  return last ? `${last[0]}: ₹${String(last[1])} Cr` : "—";
+}
+
 function Compare({ items, clear }: { items: Ipo[]; clear: () => void }) {
   const facts: [string, (i: Ipo) => string][] = [
     ["Segment", segmentName],
@@ -28,6 +36,10 @@ function Compare({ items, clear }: { items: Ipo[]; clear: () => void }) {
     ["Issue size", (i) => rupees(i.issue_size_rupees)],
     ["Fresh issue", (i) => rupees(i.fresh_issue_rupees)],
     ["Offer for sale", (i) => rupees(i.offer_for_sale_rupees)],
+    ["Latest revenue", (i) => latestFinancialMetric(i, "revenue_crore")],
+    ["Latest profit", (i) => latestFinancialMetric(i, "profit_crore")],
+    ["Latest debt", (i) => latestFinancialMetric(i, "debt_crore")],
+    ["Disclosed risks", (i) => (i.risks?.length ? `${i.risks.length} noted` : "—")],
     ...(
       ["open_date", "close_date", "allotment_date", "listing_date"] as const
     ).map(
@@ -237,7 +249,7 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
                   <input
                     type="checkbox"
                     aria-label={"Compare " + i.company_name}
-                    disabled={!chosen.includes(i.id) && chosen.length === 3}
+                    disabled={!chosen.includes(i.id) && chosen.length === 5}
                     checked={chosen.includes(i.id)}
                     onChange={(e) =>
                       setChosen(
@@ -254,7 +266,7 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
             <div className="issue-hint">
               <p>
                 {rows.length} {rows.length === 1 ? "issue" : "issues"} · Compare
-                up to three IPOs
+                up to five IPOs
               </p>
               <Link href="/calculators?tool=ipo">
                 <Calculator size={15} /> Lot calculator
@@ -276,10 +288,45 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
         )}
       </section>
       {chosen.length > 0 && (
-        <Compare
-          items={ipos.filter((i) => chosen.includes(i.id))}
-          clear={() => setChosen([])}
-        />
+        <>
+          <Compare
+            items={ipos.filter((i) => chosen.includes(i.id))}
+            clear={() => setChosen([])}
+          />
+          <div className="fd-sticky-compare" role="region" aria-label="Sticky comparison tray">
+            <div className="width fd-sticky-compare-inner">
+              <div className="fd-sticky-compare-list">
+                <strong>Comparing ({chosen.length}/5):</strong>
+                {ipos
+                  .filter((i) => chosen.includes(i.id))
+                  .map((i) => (
+                    <button
+                      key={i.id}
+                      type="button"
+                      className="pill"
+                      onClick={() =>
+                        setChosen((prev) => prev.filter((id) => id !== i.id))
+                      }
+                    >
+                      {i.company_name} ×
+                    </button>
+                  ))}
+              </div>
+              <div style={{ display: "flex", gap: 8 }}>
+                <a href="#comparison" className="button primary">
+                  View table
+                </a>
+                <button
+                  type="button"
+                  className="button"
+                  onClick={() => setChosen([])}
+                >
+                  Clear all
+                </button>
+              </div>
+            </div>
+          </div>
+        </>
       )}
       <p className="muted">
         One lot at cap uses the upper band price. Minimum application quantities

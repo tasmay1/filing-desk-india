@@ -382,6 +382,8 @@
   background: #101820;
   border-bottom: 1px solid #26343f;
   color: #f5f7fa;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 :root[data-theme="light"] .fd-ticker {
@@ -430,6 +432,7 @@
 .fd-home {
   padding-block: 16px 36px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-grid-gap);
 }
 
@@ -443,6 +446,7 @@
 .fd-col-left {
   grid-column: span 5;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-grid-gap);
   min-width: 0;
 }
@@ -450,6 +454,7 @@
 .fd-col-center {
   grid-column: span 4;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-grid-gap);
   min-width: 0;
 }
@@ -457,6 +462,7 @@
 .fd-col-right {
   grid-column: span 3;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-grid-gap);
   min-width: 0;
 }
@@ -1221,4 +1227,119 @@
 
 :root[data-article-font="lg"] .detail .prose {
   font-size: 18px;
+}
+
+/* Sticky IPO Comparison Tray & Swipeable Tabs */
+.fd-sticky-compare {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 35;
+  background: var(--bg-card);
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.22);
+  padding-block: 10px;
+}
+
+@media (max-width: 740px) {
+  .fd-sticky-compare {
+    bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+}
+
+.fd-sticky-compare-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.fd-sticky-compare-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+}
+
+@media (max-width: 740px) {
+  .fd-swipe-tabs {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .fd-swipe-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .fd-swipe-tabs > * {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+  }
+}
+
+.fd-widget-reorder {
+  display: inline-flex;
+  gap: 4px;
+}
+
+/* Unobtrusive Reserved Placement Slot (Ads strictly inactive) */
+.fd-ad-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-top: 18px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-secondary);
+}
+
+.fd-ad-copy {
+  display: grid;
+  gap: 4px;
+  max-width: 640px;
+}
+
+.fd-ad-copy p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* Zero-overflow guarantees on 360px / 390px narrow mobile screens */
+.fd-home,
+.fd-terminal-grid,
+.fd-terminal-grid > *,
+.fd-panel,
+.fd-panel-body {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 420px) {
+  .fd-header .header-inner {
+    gap: 8px;
+  }
+  .fd-header .brand strong {
+    font-size: 16.5px;
+  }
+  .fd-header .brand small:after {
+    width: 24px;
+  }
+  .fd-header .header-actions {
+    gap: 1px;
+  }
+  .fd-header .icon-button,
+  .fd-header .fd-search-trigger {
+    width: 31px;
+    height: 31px;
+  }
+  .fd-profile-wrap {
+    display: none;
+  }
 }

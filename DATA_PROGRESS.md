@@ -10,8 +10,8 @@
 | --- | --- | --- | --- | --- | --- |
 | Task 1: IPO Database | `data/import/ipos.json` | Completed | 23 | 0 | 23 |
 | Task 2: Corporate Filings | `data/import/filings.json` | Completed | 47 | 0 | 47 |
-| Task 3: Financial News | `data/import/news.json` | In Progress | 0 | 0 | 0 |
-| Task 4: Economic Calendar | `data/import/economic-calendar.json` | Pending | 0 | 0 | 0 |
+| Task 3: Financial News | `data/import/news.json` | Completed | 46 | 32 | 14 |
+| Task 4: Economic Calendar | `data/import/economic-calendar.json` | In Progress | 0 | 0 | 0 |
 | Task 5: Source Registry | `data/import/source-registry.json` | Pending | 0 | 0 | 0 |
 | Task 6: Data Handover | `DATA_HANDOFF.md` | Pending | — | — | — |
 
@@ -24,4 +24,4 @@
 
 ## Next Action
 
-Fetch verified English PIB, RBI, and Federal Reserve Board releases alongside December 2026 Indian market, banking, IPO, commodity, and policy developments; write `data/import/news.json` separating publication-ready from unresolved-permission records, and commit Batch 3.
+Research verified economic, central bank (RBI, Fed, ECB, BoE, BoJ), US BLS, India MoSPI, Union Budget, corporate results/action, and December 2026 IPO milestone events for the 90-day window (`2026-12-13` to `2027-03-13`), build `data/import/economic-calendar.json` and `data/import/source-registry.json`, and commit Batch 4.

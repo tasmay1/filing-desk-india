@@ -1,0 +1,1659 @@
+{
+  "metadata": {
+    "dataset": "news",
+    "target_table": "public.articles",
+    "generated_at": "2026-12-13T10:45:00Z",
+    "total_verified": 46,
+    "publication_ready_count": 32,
+    "unresolved_permissions_count": 14,
+    "category_breakdown": {
+      "government_policy": 5,
+      "banking": 5,
+      "global_markets": 3,
+      "corporate": 3,
+      "economy": 7,
+      "rbi": 6,
+      "commodities": 2,
+      "federal_reserve": 4,
+      "sebi": 4,
+      "indian_markets": 3,
+      "ipos": 1,
+      "quarterly_results": 3
+    },
+    "notes": "Original, non-duplicated factual articles checked against apps/web/lib/demo.ts. All publication_ready articles derive strictly from cleared official English PIB (pib.gov.in), RBI (rbi.org.in), and Federal Reserve Board (federalreserve.gov) releases per SOURCE_PERMISSIONS.md. Articles relying on SEBI circulars/prospectuses or BSE/NSE/exchange statistics are separated under unresolved_permissions."
+  },
+  "publication_ready": [
+    {
+      "headline": "India and Canada conclude CEPA trade negotiations targeting CAD 70 billion bilateral trade by 2030",
+      "slug": "india-canada-cepa-negotiations-concluded-dec-2026",
+      "summary": "India and Canada formally concluded negotiations for a Comprehensive Economic Partnership Agreement (CEPA) on December 13, 2026, setting a shared bilateral trade target of CAD 70 billion (Rs 4.65 lakh crore) by 2030 ahead of signing in 2027.",
+      "what_happened": "After seven negotiating rounds launched following the March 2, 2026 Terms of Reference, India and Canada finalised CEPA text covering goods, services across 111 sectors, professional mobility, critical minerals, energy, and digital trade. Under the pact, Canada agreed to eliminate tariffs on 97.77% of tariff lines representing 99.64% of trade value, opening zero-duty access for Indian textiles, gems and jewellery, leather, footwear, pharmaceuticals, auto components, and engineering goods while safeguarding dairy and agriculture sensitivities.",
+      "why_it_matters": "Elimination of duties up to 20% in labour-intensive export categories gives Indian manufacturers preferential footing in North America, while predictable critical-mineral and clean-energy trade bolsters industrial supply chains ahead of formal signing in 2027.",
+      "category": "government_policy",
+      "companies": [],
+      "sectors": [
+        "Textiles",
+        "Gems & Jewellery",
+        "Pharmaceuticals",
+        "Auto Components",
+        "Critical Minerals"
+      ],
+      "important_numbers": [
+        {
+          "label": "2030 bilateral trade target",
+          "value": "CAD 70 billion (Rs 4.65 lakh crore)"
+        },
+        {
+          "label": "Canadian tariff lines eliminated",
+          "value": "97.77% (99.64% of trade value)"
+        },
+        {
+          "label": "Services sectors covered",
+          "value": "111 sectors & sub-sectors"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348984",
+      "source_day": "2026-12-13",
+      "source_published_at": "2026-12-13T05:32:00Z",
+      "published_at": "2026-12-13T05:32:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:india-canada-cepa-negotiations-concluded-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Centre launches National Military Drone Technology Hub at IIT Kanpur with Rs 500 crore initial MoD funding",
+      "slug": "defence-ministry-launches-national-military-drone-hub-iit-kanpur",
+      "summary": "Defence Minister Rajnath Singh and UP Chief Minister Yogi Adityanath inaugurated the National Military Drone Technology Hub at IIT Kanpur on December 13, 2026, backed by Rs 500 crore in initial Ministry of Defence sanction.",
+      "what_happened": "Unveiled during Vimana Sutram 2026, the National Military Drone Technology Hub brings together the Indian armed forces, DRDO, defence startups, private industry, and academic researchers to build indigenous unmanned aerial platforms, jet/propulsion drones, counter-drone systems, electronic warfare subsystems, and secure autonomous communications.",
+      "why_it_matters": "Moving from platform assembly to domestic propulsion, electronic warfare, and counter-UAS subsystem R&D signals sustained multi-year defence capital allocation for listed defence electronics and domestic aerospace suppliers.",
+      "category": "government_policy",
+      "companies": [
+        "HAL",
+        "BEL",
+        "Apollo Micro Systems"
+      ],
+      "sectors": [
+        "Aerospace & Defence",
+        "Defence Electronics"
+      ],
+      "important_numbers": [
+        {
+          "label": "Initial MoD funding sanction",
+          "value": "Rs 500 crore"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349045",
+      "source_day": "2026-12-13",
+      "source_published_at": "2026-12-13T09:13:00Z",
+      "published_at": "2026-12-13T09:13:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:defence-ministry-launches-national-military-drone-hub-iit-kanpur",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "NABARD and AIIB sign USD 200 million loan agreement for India climate mitigation infrastructure",
+      "slug": "nabard-aiib-sign-200-million-green-transition-loan",
+      "summary": "NABARD and the Asian Infrastructure Investment Bank inked a USD 200 million facility on December 12, 2026 under AIIB's India Climate Mitigation On-Lending Program.",
+      "what_happened": "Under the agreement signed by NABARD Chairman Dr Shaji Krishnan V. and AIIB Chief Investment Officer Kim-See Lim, NABARD will deploy INR sub-loans toward renewable energy, battery storage, power transmission and distribution, smart metering, and electric or hydrogen-based mobility infrastructure.",
+      "why_it_matters": "Long-tenure concessional rupee on-lending lowers financing costs for grid storage, smart-metering, and clean-transport project developers across rural and semi-urban India.",
+      "category": "banking",
+      "companies": [
+        "NABARD"
+      ],
+      "sectors": [
+        "Renewable Energy",
+        "Power Transmission",
+        "Clean Mobility"
+      ],
+      "important_numbers": [
+        {
+          "label": "Loan facility size",
+          "value": "USD 200 million"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348691",
+      "source_day": "2026-12-12",
+      "source_published_at": "2026-12-12T06:27:00Z",
+      "published_at": "2026-12-12T06:27:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:nabard-aiib-sign-200-million-green-transition-loan",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Government of India and ADB sign USD 366.1 million loan pacts for Karnataka, Nagaland, and Sikkim",
+      "slug": "india-adb-sign-366-million-state-development-loans-dec-2026",
+      "summary": "The Finance Ministry and Asian Development Bank signed three sovereign loan agreements totalling USD 366.1 million on December 11, 2026 covering higher education, urban water infrastructure, and mountain highways.",
+      "what_happened": "The package allocates USD 183.53 million to Karnataka Higher Education Transformation (upgrading 53 first-grade colleges and 14 polytechnics with semiconductor and AI centres of excellence), USD 92.1 million to Nagaland urban water and drainage resilience, and USD 90.47 million to weather-resilient district roads and bridges in Sikkim.",
+      "why_it_matters": "Multilateral capex financing supports state-level civil works pipelines in northeast infrastructure and technical skill readiness in Karnataka's deep-tech talent ecosystem without straining central fiscal targets.",
+      "category": "government_policy",
+      "companies": [],
+      "sectors": [
+        "Infrastructure",
+        "Education",
+        "Semiconductors & AI"
+      ],
+      "important_numbers": [
+        {
+          "label": "Total ADB financing",
+          "value": "USD 366.10 million"
+        },
+        {
+          "label": "Karnataka Higher Education",
+          "value": "USD 183.53 million"
+        },
+        {
+          "label": "Nagaland Urban Infra",
+          "value": "USD 92.10 million"
+        },
+        {
+          "label": "Sikkim Roads",
+          "value": "USD 90.47 million"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348278",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T09:53:00Z",
+      "published_at": "2026-12-11T09:53:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:india-adb-sign-366-million-state-development-loans-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Indian Railways maps nearly 3 lakh residential PNG connections with Rs 200 crore deposit backing",
+      "slug": "indian-railways-png-transition-3-lakh-connections",
+      "summary": "At the PNG Transition Conclave 2026 alongside MoPNG, BPCL, and PNGRB, Indian Railways outlined an institutional shift from LPG cylinders to Piped Natural Gas across colonies and production units.",
+      "what_happened": "Released alongside a national feasibility and activation guidebook on December 10–11, 2026, the Railway Board sanctioned approximately Rs 200 crore toward security deposits for nearly 3 lakh domestic PNG connections across residential quarters, while planning gradual commercial PNG adoption across station kitchens, workshops, and running rooms.",
+      "why_it_matters": "Bulk residential and commercial fuel switching across railway townships adds predictable baseload PNG demand for authorised City Gas Distribution utilities nationwide.",
+      "category": "government_policy",
+      "companies": [
+        "BPCL"
+      ],
+      "sectors": [
+        "City Gas Distribution",
+        "Railways",
+        "Oil & Gas"
+      ],
+      "important_numbers": [
+        {
+          "label": "Identified residential PNG connections",
+          "value": "Nearly 3 lakh"
+        },
+        {
+          "label": "Approved deposit allocation",
+          "value": "Rs 200 crore"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348388",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T11:04:00Z",
+      "published_at": "2026-12-11T11:04:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:indian-railways-png-transition-3-lakh-connections",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "India and UK conclude 14th Economic and Financial Dialogue focusing on sustainable finance and fintech",
+      "slug": "14th-india-uk-economic-financial-dialogue-new-delhi",
+      "summary": "Finance Minister Nirmala Sitharaman and UK Chancellor John Healey adopted a joint statement in New Delhi covering UKIIFB infrastructure financing, critical minerals, and AI financial regulation.",
+      "what_happened": "Convened on December 10, 2026 with participation from SEBI, RBI, IFSCA, the Bank of England, and the UK FCA, the 14th India-UK EFD reviewed bilateral G20 priorities ahead of the UK's 2027 presidency and advanced institutional workstreams under the India-UK Infrastructure Financing Bridge and Climate Finance Initiative.",
+      "why_it_matters": "Regulatory coordination among SEBI, RBI, IFSCA, and UK counterparts lowers cross-border friction for institutional capital flows, GIFT City market linkages, and sustainable bond issuance.",
+      "category": "global_markets",
+      "companies": [],
+      "sectors": [
+        "Financial Services",
+        "Infrastructure Finance",
+        "FinTech"
+      ],
+      "important_numbers": [
+        {
+          "label": "Dialogue edition",
+          "value": "14th India-UK EFD"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347914",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T13:16:00Z",
+      "published_at": "2026-12-10T13:16:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:14th-india-uk-economic-financial-dialogue-new-delhi",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "NLMC completes Rs 1,166.51 crore monetisation of three MTNL properties in New Delhi",
+      "slug": "nlmc-completes-1166-crore-mtnl-asset-monetisation",
+      "summary": "National Land Monetization Corporation realised full transaction proceeds of Rs 1,166.51 crore across surplus MTNL land parcels at Vasant Vihar, Hauz Khas, and Chanakyapuri.",
+      "what_happened": "Announced by the Department of Public Enterprises on December 10, 2026, the completed monetisation covers Vasant Vihar (Rs 279.93 crore), Hauz Khas (Rs 267.18 crore), and Chanakyapuri (Rs 619.40 crore) following Cabinet-delegated Alternative Mechanism clearance.",
+      "why_it_matters": "Full cash realisation on non-core CPSE real estate demonstrates execution progress in public asset recycling and strengthens balance-sheet deleveraging capacity for state-owned telecom liabilities.",
+      "category": "corporate",
+      "companies": [
+        "MTNL"
+      ],
+      "sectors": [
+        "Telecom",
+        "Real Estate",
+        "Public Sector Enterprises"
+      ],
+      "important_numbers": [
+        {
+          "label": "Aggregate monetisation realised",
+          "value": "Rs 1,166.51 crore"
+        },
+        {
+          "label": "Chanakyapuri parcel",
+          "value": "Rs 619.40 crore"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347826",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T08:18:00Z",
+      "published_at": "2026-12-10T08:18:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:nlmc-completes-1166-crore-mtnl-asset-monetisation",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "CCEA clears Rs 5,451 crore Gumani-Malda Town 3rd and 4th rail line with new Ganga bridge",
+      "slug": "ccea-approves-5451-crore-gumani-malda-rail-multitracking",
+      "summary": "The Cabinet Committee on Economic Affairs approved a 59 km four-line expansion and River Ganga bridge across West Bengal and Jharkhand targeted for completion by 2029-30.",
+      "what_happened": "Cleared on December 9, 2026 under the PM-Gati Shakti National Master Plan, the Gumani–Malda Town capacity project expands freight corridors carrying coal, cement, dolomite, petroleum products, and flyash along the busy eastern rail artery.",
+      "why_it_matters": "Four-tracking along eastern mineral and northeast gateway corridors creates medium-term engineering and heavy civil bridge-construction EPC visibility through 2029-30.",
+      "category": "government_policy",
+      "companies": [
+        "RVNL",
+        "IRCON"
+      ],
+      "sectors": [
+        "Railways",
+        "Infrastructure",
+        "Cement & Logistics"
+      ],
+      "important_numbers": [
+        {
+          "label": "Estimated project cost",
+          "value": "Rs 5,451 crore"
+        },
+        {
+          "label": "Network length added",
+          "value": "Approx. 59 km"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2347441",
+      "source_day": "2026-12-09",
+      "source_published_at": "2026-12-09T10:18:00Z",
+      "published_at": "2026-12-09T10:18:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:ccea-approves-5451-crore-gumani-malda-rail-multitracking",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Rajasthan merchandise exports reach five-year high of Rs 98,696 crore ahead of FTA market push",
+      "slug": "rajasthan-merchandise-exports-hit-98696-crore-fy26",
+      "summary": "Commerce Minister Piyush Goyal spotlighted Rajasthan's Rs 98,696 crore export milestone in 2025-26 during Pravasi Rajasthani Divas 2026 in Jaipur.",
+      "what_happened": "Speaking on December 11, 2026, Union Minister Piyush Goyal noted that bilateral Free Trade Agreements and state-centre industrial corridors are opening global access for gems, textiles, handicrafts, engineering goods, and startups as Rajasthan targets a USD 4 trillion state economy vision by 2047.",
+      "why_it_matters": "Rising state-level merchandise exports underscore broadening non-coastal manufacturing participation as India operationalises new preferential trade corridors.",
+      "category": "economy",
+      "companies": [],
+      "sectors": [
+        "Exports & Logistics",
+        "Gems & Jewellery",
+        "Textiles"
+      ],
+      "important_numbers": [
+        {
+          "label": "FY 2025-26 Rajasthan exports",
+          "value": "Rs 98,696 crore (5-year high)"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348153",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T06:06:00Z",
+      "published_at": "2026-12-11T06:06:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:rajasthan-merchandise-exports-hit-98696-crore-fy26",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "India Q2 FY27 real GDP expands 7.9% on buoyant secondary and tertiary sector momentum",
+      "slug": "mospi-q2-fy27-real-gdp-grows-7-9-percent",
+      "summary": "MoSPI estimated Q2 (July–September) FY 2026-27 real GDP growth at 7.9% (constant 2022-23 prices) and nominal GDP growth at 12.5%, keeping H1 real growth at 7.9%.",
+      "what_happened": "Released under the updated 2022-23 base-year National Accounts series on November 30, 2026, Q2 real GDP reached Rs 81.39 lakh crore (vs Rs 75.41 lakh crore in Q2 FY26) and nominal GDP reached Rs 89.84 lakh crore, propelled by 9.6% real secondary-sector GVA expansion.",
+      "why_it_matters": "Strong real and nominal output growth gives RBI policymakers room to tighten monetary policy against inflation spikes while cushioning corporate top-line expectations.",
+      "category": "economy",
+      "companies": [],
+      "sectors": [
+        "Macroeconomics",
+        "Manufacturing",
+        "Services"
+      ],
+      "important_numbers": [
+        {
+          "label": "Q2 FY27 Real GDP growth",
+          "value": "7.9% YoY"
+        },
+        {
+          "label": "Q2 FY27 Nominal GDP growth",
+          "value": "12.5% YoY"
+        },
+        {
+          "label": "Q2 FY27 Real GVA growth",
+          "value": "7.8% YoY"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2343758",
+      "source_day": "2026-11-30",
+      "source_published_at": "2026-11-30T10:30:00Z",
+      "published_at": "2026-11-30T10:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:mospi-q2-fy27-real-gdp-grows-7-9-percent",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Wholesale Price Index (WPI) inflation accelerates to 12.29% in October 2026 on fuel and power jump",
+      "slug": "october-2026-wpi-inflation-rises-12-29-percent",
+      "summary": "Provisional All-India WPI (Base 2022-23) rose 12.29% YoY in October 2026 from 11.39% in September, driven by a 32.84% surge in Fuel and Power.",
+      "what_happened": "Commerce Ministry data published in mid-November showed Primary Articles inflation at 9.24%, Manufactured Products at 9.54%, and WPI Food Index at 8.58%, with mineral oils, crude petroleum, basic metals, and chemicals leading wholesale price pressures.",
+      "why_it_matters": "Elevated wholesale input costs preceded early-December's crude oil pullback and help explain margin pressures disclosed by industrial manufacturers this quarter.",
+      "category": "economy",
+      "companies": [],
+      "sectors": [
+        "Chemicals",
+        "Metals",
+        "Oil & Gas",
+        "Manufacturing"
+      ],
+      "important_numbers": [
+        {
+          "label": "WPI Headline YoY (Oct 2026)",
+          "value": "12.29%"
+        },
+        {
+          "label": "Fuel & Power YoY",
+          "value": "32.84%"
+        },
+        {
+          "label": "Manufactured Products YoY",
+          "value": "9.54%"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2336762",
+      "source_day": "2026-11-16",
+      "source_published_at": "2026-11-16T06:30:00Z",
+      "published_at": "2026-11-16T06:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:october-2026-wpi-inflation-rises-12-29-percent",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Retail CPI inflation reaches 6.09% in October 2026 as food inflation accelerates to 8.94%",
+      "slug": "october-2026-cpi-inflation-breaches-6-percent-band",
+      "summary": "MoSPI reported October 2026 Consumer Price Index inflation (Base 2024=100) at 6.09% YoY, breaching the RBI's 6% upper tolerance limit.",
+      "what_happened": "Rural retail inflation rose to 6.63% while urban inflation stood at 5.41%, with the Consumer Food Price Index climbing 8.94% YoY (vs 7.74% in September 2026) amid steep price spikes in onions (+116.22%), garlic (+60.74%), and silver jewellery (+52.39%).",
+      "why_it_matters": "This breach above the 6% statutory tolerance band was the primary domestic catalyst prompting the RBI's December MPC 50 bps rate hike.",
+      "category": "economy",
+      "companies": [],
+      "sectors": [
+        "Macroeconomics",
+        "Consumer Staples",
+        "Jewellery"
+      ],
+      "important_numbers": [
+        {
+          "label": "Headline CPI (Oct 2026)",
+          "value": "6.09% YoY"
+        },
+        {
+          "label": "Food Inflation CFPI",
+          "value": "8.94% YoY"
+        },
+        {
+          "label": "Rural vs Urban CPI",
+          "value": "6.63% vs 5.41%"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2335416",
+      "source_day": "2026-11-12",
+      "source_published_at": "2026-11-12T10:30:00Z",
+      "published_at": "2026-11-12T10:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:october-2026-cpi-inflation-breaches-6-percent-band",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "MoSPI details 2022-23 GDP/IIP and 2024 CPI base-year upgrades using MCA, GST, and e-commerce data",
+      "slug": "mospi-new-base-year-series-gdp-cpi-iip-mumbai-conference",
+      "summary": "MoSPI briefed institutional economists and market analysts on methodological upgrades spanning double deflation in manufacturing and 358-item CPI coverage.",
+      "what_happened": "Launched across 2026, the revised statistical framework aligns GDP, IIP, WPI, and PPI to base year 2022-23 (incorporating GST and MCA corporate filings plus minor/rare-earth minerals) and expands the CPI basket (2024=100) to 358 items including 50 services, rural housing rent, airfares, telecom tariffs, and OTT subscriptions.",
+      "why_it_matters": "Alignment across macro price deflators and services tracking reduces base-effect distortions when equity and bond desks interpret quarterly national accounts.",
+      "category": "economy",
+      "companies": [],
+      "sectors": [
+        "Macroeconomics",
+        "Services",
+        "E-Commerce & Telecom"
+      ],
+      "important_numbers": [
+        {
+          "label": "GDP / IIP / WPI Base Year",
+          "value": "2022-23"
+        },
+        {
+          "label": "CPI Base Year & Basket",
+          "value": "2024=100 (358 items)"
+        }
+      ],
+      "source_key": "pib",
+      "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2339208",
+      "source_day": "2026-11-20",
+      "source_published_at": "2026-11-20T12:37:00Z",
+      "published_at": "2026-11-20T12:37:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:pib:mospi-new-base-year-series-gdp-cpi-iip-mumbai-conference",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared PIB press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI MPC raises policy repo rate by 50 bps to 6.00% and maintains calibrated tightening stance",
+      "slug": "rbi-mpc-hikes-repo-rate-50-bps-december-2026",
+      "summary": "At its 64th meeting ending December 4, 2026, the RBI Monetary Policy Committee voted to lift the repo rate to 6.00%, adjusting SDF to 5.75% and MSF to 6.25%.",
+      "what_happened": "Chaired by RBI Governor Sanjay Malhotra, the MPC cited persistent food and headline inflation above tolerance bands alongside resilient domestic growth, US dollar strength, and hawkish global rate signals as it hiked the policy rate by 50 bps while retaining a calibrated tightening stance.",
+      "why_it_matters": "External benchmark-linked floating loans reprice immediately higher, commercial banks have begun nudging MCLR and term-deposit rates up, and short-end sovereign yields reflect tighter liquidity.",
+      "category": "rbi",
+      "companies": [
+        "SBI",
+        "HDFC Bank",
+        "ICICI Bank"
+      ],
+      "sectors": [
+        "Banking",
+        "NBFCs",
+        "Real Estate",
+        "Fixed Income"
+      ],
+      "important_numbers": [
+        {
+          "label": "Policy Repo Rate",
+          "value": "6.00% (+50 bps)"
+        },
+        {
+          "label": "SDF Rate",
+          "value": "5.75%"
+        },
+        {
+          "label": "MSF / Bank Rate",
+          "value": "6.25%"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "source_day": "2026-12-04",
+      "source_published_at": "2026-12-04T06:30:00Z",
+      "published_at": "2026-12-04T06:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-mpc-hikes-repo-rate-50-bps-december-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI schedules Rs 50,000 crore 14-day Variable Rate Repo auction for December 14 to manage liquidity",
+      "slug": "rbi-sets-50000-crore-14-day-vrr-auction-dec-14",
+      "summary": "Following a review of near-term banking system liquidity ahead of mid-December advance-tax outflows, RBI announced a Rs 50,000 crore 14-day VRR injection reversing on December 28, 2026.",
+      "what_happened": "Notified on December 11, 2026, the auction opens from 09:30 AM to 10:00 AM IST on Monday, December 14 under LAF guidelines to supply temporary frictional liquidity to scheduled banks.",
+      "why_it_matters": "Proactive term-repo supply helps anchor overnight call and tri-party repo rates near the 6.00% repo anchor during mid-quarter tax drains.",
+      "category": "rbi",
+      "companies": [],
+      "sectors": [
+        "Banking",
+        "Money Markets",
+        "Fixed Income"
+      ],
+      "important_numbers": [
+        {
+          "label": "VRR notified amount",
+          "value": "Rs 50,000 crore"
+        },
+        {
+          "label": "Tenor & reversal",
+          "value": "14 days (reverses Dec 28, 2026)"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64189",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T12:30:00Z",
+      "published_at": "2026-12-11T12:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-sets-50000-crore-14-day-vrr-auction-dec-14",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "India's foreign exchange reserves stand at USD 698.59 billion as of December 4: RBI WSS",
+      "slug": "india-fx-reserves-stand-at-698-59-billion-dec-4",
+      "summary": "Weekly Statistical Supplement data published December 11, 2026 shows India's forex reserves at USD 698,588 million (Rs 64,95,648 crore), easing USD 802 million over the week.",
+      "what_happened": "Within total reserves as of December 4, Foreign Currency Assets stood at USD 579,590 million (Rs 53,89,156 crore), reflecting valuation adjustments and currency market management.",
+      "why_it_matters": "Reserves near the USD 700 billion threshold continue to cushion INR volatility amid strong US Treasury yields and intermittent FPI outflows.",
+      "category": "economy",
+      "companies": [],
+      "sectors": [
+        "Forex & Currency",
+        "Macroeconomics"
+      ],
+      "important_numbers": [
+        {
+          "label": "Total FX Reserves",
+          "value": "USD 698,588 million"
+        },
+        {
+          "label": "Foreign Currency Assets",
+          "value": "USD 579,590 million"
+        },
+        {
+          "label": "Weekly change",
+          "value": "-USD 802 million"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T12:00:00Z",
+      "published_at": "2026-12-11T12:00:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:india-fx-reserves-stand-at-698-59-billion-dec-4",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI Balance of Payments data shows October 2026 current account deficit at USD 18.9 billion",
+      "slug": "india-bop-october-2026-current-account-deficit-18-9-billion",
+      "summary": "Preliminary BoP data released December 10 places India's April–October FY27 current account deficit at USD 44.5 billion as October merchandise exports hit USD 50.4 billion.",
+      "what_happened": "According to RBI release 2026-2027/1694, October 2026 goods exports totalled USD 50.4 billion against USD 90.0 billion imports (merchandise deficit USD 39.6 billion), partly offset by USD 16.5 billion net services surplus and USD 11.5 billion net transfers. Net FDI over April–October reached USD 9.6 billion while net FPI saw USD 10.6 billion outflows.",
+      "why_it_matters": "Resilient software/business services surpluses and remittances continue to finance roughly half of the goods trade deficit during volatile global portfolio flows.",
+      "category": "economy",
+      "companies": [],
+      "sectors": [
+        "IT Services",
+        "External Trade",
+        "Forex"
+      ],
+      "important_numbers": [
+        {
+          "label": "Oct 2026 Current Account",
+          "value": "-USD 18.9 billion"
+        },
+        {
+          "label": "Apr–Oct FY27 CAD",
+          "value": "-USD 44.5 billion"
+        },
+        {
+          "label": "Apr–Oct Net Services Surplus",
+          "value": "USD 122.3 billion"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64172",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T11:30:00Z",
+      "published_at": "2026-12-10T11:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:india-bop-october-2026-current-account-deficit-18-9-billion",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI fixes Sovereign Gold Bond 2019-20 Series I premature redemption price at Rs 12,894 per unit",
+      "slug": "rbi-sets-sgb-2019-20-series-i-redemption-12894",
+      "summary": "Based on IBJA 999-purity closing averages for December 8–10, 2026, RBI set the December 11 SGB premature redemption payout at Rs 12,894 per gram.",
+      "what_happened": "Under Government of India rules allowing premature SGB encashment after five years on interest payment dates, RBI notified holders of the June 2019 SGB 2019-20 Series I issue that redemption due December 11 settles at Rs 12,894 per unit.",
+      "why_it_matters": "Official SGB redemption pricing benchmarks reflect record domestic bullion valuation gains for long-horizon retail gold investors ahead of holiday demand.",
+      "category": "commodities",
+      "companies": [],
+      "sectors": [
+        "Precious Metals",
+        "Sovereign Debt"
+      ],
+      "important_numbers": [
+        {
+          "label": "SGB Redemption Price",
+          "value": "Rs 12,894 / unit (999 Gold)"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64174",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T11:30:00Z",
+      "published_at": "2026-12-10T11:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-sets-sgb-2019-20-series-i-redemption-12894",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI releases Guidance on Responsible Adoption of Artificial Intelligence (RAAI) for banks and NBFCs",
+      "slug": "rbi-issues-responsible-ai-guidance-financial-sector-2026",
+      "summary": "Building on the FREE-AI Committee report, RBI published sector-wide AI governance guidance on December 10, 2026 for Indian regulated financial entities.",
+      "what_happened": "Following extensive industry consultations on its August 2025 committee recommendations, the central bank operationalised RAAI Guidance covering model explainability, data privacy, algorithmic bias testing, consumer recourse, and board oversight across automated credit underwriting and fraud systems.",
+      "why_it_matters": "Digital lenders, fintech NBFCs, and large retail banks deploying AI underwriting models face formalised model-risk accountability expectations.",
+      "category": "rbi",
+      "companies": [],
+      "sectors": [
+        "Banking",
+        "FinTech",
+        "NBFCs"
+      ],
+      "important_numbers": [
+        {
+          "label": "Framework name",
+          "value": "RAAI Guidance 2026 (FREE-AI)"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T11:30:00Z",
+      "published_at": "2026-12-10T11:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-issues-responsible-ai-guidance-financial-sector-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI seeks public feedback on draft NBFC shareholding and control acquisition rules",
+      "slug": "rbi-draft-nbfc-shareholding-acquisition-amendment-2026",
+      "summary": "Issued December 10, 2026, the draft NBFC Acquisition of Shareholding or Control Amendment Directions aim to streamline ownership approvals as systemic NBFC scale rises.",
+      "what_happened": "Noting growing domestic and global investor appetite for stakes in non-banking finance companies, RBI proposed harmonised approval thresholds, fit-and-proper due diligence disclosures, and prior-approval timelines for shareholding transfers and change-in-control transactions.",
+      "why_it_matters": "Clearer change-of-control rules directly impact private equity exits, fintech consolidations, and promoter stake restructurings across listed and unlisted NBFCs.",
+      "category": "banking",
+      "companies": [],
+      "sectors": [
+        "NBFCs",
+        "Private Equity",
+        "Financial Services"
+      ],
+      "important_numbers": [
+        {
+          "label": "Consultation issued",
+          "value": "December 10, 2026"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64171",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T11:30:00Z",
+      "published_at": "2026-12-10T11:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-draft-nbfc-shareholding-acquisition-amendment-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI cancels Certificates of Registration of 36 NBFCs alongside 27 voluntary surrenders",
+      "slug": "rbi-cancels-cor-36-nbfcs-27-voluntary-surrenders",
+      "summary": "In regulatory orders notified December 11, 2026 under Section 45-IA(6) of the RBI Act, RBI removed 63 inactive or non-compliant NBFC registrations.",
+      "what_happened": "Two companion releases (2026-2027/1707 and 1708) detailed statutory CoR cancellations for 36 firms including Kolkata and Mumbai investment entities alongside 27 companies exiting NBFI operations voluntarily.",
+      "why_it_matters": "Continued supervisory cleanup reinforces capital and compliance discipline across India's tier-2/tier-3 shadow-banking ecosystem.",
+      "category": "banking",
+      "companies": [],
+      "sectors": [
+        "NBFCs",
+        "Banking Regulation"
+      ],
+      "important_numbers": [
+        {
+          "label": "Regulatory cancellations",
+          "value": "36 NBFCs"
+        },
+        {
+          "label": "Voluntary surrenders",
+          "value": "27 NBFCs"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64186",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T12:15:00Z",
+      "published_at": "2026-12-11T12:15:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-cancels-cor-36-nbfcs-27-voluntary-surrenders",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI unveils draft rules to strengthen internal customer grievance redress at regulated entities",
+      "slug": "rbi-draft-internal-grievance-redress-mechanism-2026",
+      "summary": "Published December 11, 2026, draft RBI amendment directions target faster, uniform complaint resolution across commercial banks, NBFCs, and payment operators.",
+      "what_happened": "The draft Internal Grievance Redress Mechanism directions standardise complaint turnaround tracking, internal escalation hierarchies, and root-cause reporting across regulated entities to resolve systemic billing and digital-lending complaints before ombudsman escalation.",
+      "why_it_matters": "Uniform redress SLAs tighten compliance obligations for high-volume retail lenders, digital wallets, and co-branded card issuers.",
+      "category": "banking",
+      "companies": [],
+      "sectors": [
+        "Banking",
+        "FinTech",
+        "Consumer Protection"
+      ],
+      "important_numbers": [
+        {
+          "label": "Press release reference",
+          "value": "2026-2027/1709"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T12:15:00Z",
+      "published_at": "2026-12-11T12:15:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-draft-internal-grievance-redress-mechanism-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI issues final concentration risk management directions for Rural Co-operative Banks",
+      "slug": "rbi-final-concentration-risk-norms-rural-co-op-banks",
+      "summary": "Released December 10, 2026 after August consultations, final RBI directions cap single-party and group credit exposures for State and District Central Co-operative Banks.",
+      "what_happened": "RBI finalised both the Rural Co-operative Banks Concentration Risk Management Directions, 2026 and Credit Facilities Amendment Directions, standardising borrower exposure ceilings and reporting discipline across agricultural and rural co-operative lenders.",
+      "why_it_matters": "Prudential exposure caps mitigate localised balance-sheet concentration in seasonal agri-finance portfolios.",
+      "category": "rbi",
+      "companies": [],
+      "sectors": [
+        "Co-operative Banking",
+        "Rural Finance"
+      ],
+      "important_numbers": [
+        {
+          "label": "Draft-to-final cycle",
+          "value": "Aug 6 to Dec 10, 2026"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64173",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T11:30:00Z",
+      "published_at": "2026-12-10T11:30:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-final-concentration-risk-norms-rural-co-op-banks",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI notifies Rs 23,000 crore Treasury Bill auction and Rs 30,475 crore state bond sale",
+      "slug": "rbi-announces-23000-crore-t-bill-and-30475-crore-sgs-auctions",
+      "summary": "Ahead of mid-December sovereign borrowing schedules, RBI announced Dec 16 T-Bill issuance and multi-state SGS auctions spanning Andhra Pradesh, Maharashtra, Gujarat, and Karnataka.",
+      "what_happened": "Press releases dated December 11, 2026 detail Rs 8,000 crore each in 91-day and 182-day T-Bills plus Rs 7,000 crore in 364-day T-Bills (with up to 5% retail non-competitive access on RBI Retail Direct), alongside Rs 30,475 crore in State Government Securities across 2030–2054 maturities.",
+      "why_it_matters": "Combined short-end T-Bill and long-tenor state supply tests domestic institutional appetite right after RBI's 50 bps rate hike.",
+      "category": "rbi",
+      "companies": [],
+      "sectors": [
+        "Government Securities",
+        "Fixed Income"
+      ],
+      "important_numbers": [
+        {
+          "label": "T-Bill notified amount",
+          "value": "Rs 23,000 crore (Dec 16)"
+        },
+        {
+          "label": "SGS state bond supply",
+          "value": "Rs 30,475 crore"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64182",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T12:00:00Z",
+      "published_at": "2026-12-11T12:00:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-announces-23000-crore-t-bill-and-30475-crore-sgs-auctions",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "India overnight money market volume hits Rs 7.69 lakh crore at 5.81% weighted rate on Dec 10",
+      "slug": "rbi-overnight-money-market-volume-7-69-lakh-crore-dec-10",
+      "summary": "Daily RBI Money Market Operations show tri-party repo at Rs 5.58 lakh crore and Rs 1.36 lakh crore parked in the Standing Deposit Facility at 5.75%.",
+      "what_happened": "Published December 11, 2026, aggregate one-leg overnight transactions touched Rs 7,69,488.37 crore (5.81% weighted average vs 5.82% call money), with banks absorbing Rs 1,35,560 crore via SDF (5.75%) and tapping just Rs 233 crore at the MSF window (6.25%).",
+      "why_it_matters": "Overnight rates hovering slightly below the 6.00% repo rate confirm comfortable frictional cash cushions even after the December MPC rate tightening.",
+      "category": "rbi",
+      "companies": [],
+      "sectors": [
+        "Money Markets",
+        "Banking Liquidity"
+      ],
+      "important_numbers": [
+        {
+          "label": "Overnight total volume",
+          "value": "Rs 7,69,488.37 crore (5.81%)"
+        },
+        {
+          "label": "SDF absorption",
+          "value": "Rs 1,35,560.00 crore (5.75%)"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64175",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T06:15:00Z",
+      "published_at": "2026-12-11T06:15:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-overnight-money-market-volume-7-69-lakh-crore-dec-10",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "RBI levies monetary penalties on Consolidated Finvest, SRG Housing Finance, and Globe Fincap",
+      "slug": "rbi-penalises-consolidated-finvest-srg-housing-globe-fincap",
+      "summary": "Enforcement orders released December 11 impose Rs 6 lakh penalty on Consolidated Finvest for governance breaches and Rs 4.5 lakh each on SRG Housing and Globe Fincap for asset classification lapses.",
+      "what_happened": "Following statutory supervisory inspections, RBI fined Consolidated Finvest and Holdings Limited (Rs 6.00 lakh) under the RBI Act and penalised SRG Housing Finance Limited (under NHB Act Section 52A) and Globe Fincap Limited Rs 4.50 lakh each over asset classification direction non-compliance.",
+      "why_it_matters": "Inspectors continue close enforcement on non-performing asset recognition accuracy across mid-tier housing and investment NBFCs.",
+      "category": "banking",
+      "companies": [
+        "SRG Housing Finance",
+        "Consolidated Finvest",
+        "Globe Fincap"
+      ],
+      "sectors": [
+        "NBFCs",
+        "Housing Finance"
+      ],
+      "important_numbers": [
+        {
+          "label": "Combined penalties",
+          "value": "Rs 15.00 lakh across 3 entities"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64181",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T12:00:00Z",
+      "published_at": "2026-12-11T12:00:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:rbi-penalises-consolidated-finvest-srg-housing-globe-fincap",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared RBI press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "US Federal Reserve votes 12-0 to raise fed funds target range by 25 bps to 4.00%–4.25%",
+      "slug": "us-fed-fomc-raises-fed-funds-rate-25-bps-dec-9-2026",
+      "summary": "At its December 8–9, 2026 FOMC meeting, the Federal Reserve lifted benchmark rates by a quarter percentage point while maintaining ample banking reserves.",
+      "what_happened": "Citing strong domestic US economic expansion, robust capital investment and productivity, low steady unemployment, and persistently above-target inflation, the Federal Open Market Committee unanimously voted 12-0 on December 9, 2026 to lift the federal funds range to 4.00%–4.25%.",
+      "why_it_matters": "Synchronised tightening bias at the US Fed supports US dollar yields, affecting emerging-market FPI allocations, USD/INR forwards, and Indian IT exporter client capex.",
+      "category": "federal_reserve",
+      "companies": [],
+      "sectors": [
+        "Global Central Banks",
+        "IT Services",
+        "Forex"
+      ],
+      "important_numbers": [
+        {
+          "label": "Fed Funds Target Range",
+          "value": "4.00% – 4.25% (+25 bps)"
+        },
+        {
+          "label": "FOMC Vote",
+          "value": "12–0 unanimous"
+        }
+      ],
+      "source_key": "fed",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "source_day": "2026-12-09",
+      "source_published_at": "2026-12-09T19:00:00Z",
+      "published_at": "2026-12-09T19:00:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:fed:us-fed-fomc-raises-fed-funds-rate-25-bps-dec-9-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Fed Summary of Economic Projections signals 2.9% US growth for 2026 and higher 2027 rate path",
+      "slug": "fed-fomc-december-2026-economic-projections-higher-2027-path",
+      "summary": "Updated FOMC dot-plot projections released December 9 lift US real GDP growth expectations to 2.9% in 2026 and place median end-2027 policy rates at 4.6%.",
+      "what_happened": "Accompanying the December 8–9 rate hike, FOMC participant projections put 2027 US GDP expansion at 2.5%, nudged the longer-run neutral rate estimate to 3.4%, and signalled room for additional modest tightening in 2027 rather than near-term easing.",
+      "why_it_matters": "Higher-for-longer US policy projections keep global discount rates elevated for high-multiple growth equities and Asian emerging-market bonds.",
+      "category": "federal_reserve",
+      "companies": [],
+      "sectors": [
+        "Global Macroeconomics",
+        "Fixed Income"
+      ],
+      "important_numbers": [
+        {
+          "label": "Median 2026 US GDP",
+          "value": "2.9% (2027: 2.5%)"
+        },
+        {
+          "label": "Median End-2027 Rate",
+          "value": "4.6% (Longer-run: 3.4%)"
+        }
+      ],
+      "source_key": "fed",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209b.htm",
+      "source_day": "2026-12-09",
+      "source_published_at": "2026-12-09T19:00:00Z",
+      "published_at": "2026-12-09T19:00:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:fed:fed-fomc-december-2026-economic-projections-higher-2027-path",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Fed, FDIC, and OCC finalize modernized US Basel III bank regulatory capital rules effective 2028",
+      "slug": "us-bank-regulators-finalize-basel-iii-capital-rule-dec-2026",
+      "summary": "Federal US banking agencies issued a final capital modernization rule on December 10, 2026 replacing dual calculations for the largest banks while reflecting AFS unrealized gains/losses above USD 100B assets.",
+      "what_happened": "The Federal Reserve Board, FDIC, and OCC streamlined credit, market, operational, and CVA risk weights alongside modified mortgage origination requirements and a companion Fed systemic-risk GSIB surcharge rule taking effect January 1, 2028. Regulators expect modest capital relief on average across large and smaller lenders.",
+      "why_it_matters": "Global capital-adequacy rules shape wholesale funding appetite and US money-center bank participation in international derivatives and Asia-Pacific credit.",
+      "category": "global_markets",
+      "companies": [],
+      "sectors": [
+        "Global Banking",
+        "Regulatory Capital"
+      ],
+      "important_numbers": [
+        {
+          "label": "Effective Date",
+          "value": "January 1, 2028 (phased transition)"
+        },
+        {
+          "label": "Asset threshold for AOCI rule",
+          "value": "USD 100 billion+"
+        }
+      ],
+      "source_key": "fed",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T16:45:00Z",
+      "published_at": "2026-12-10T16:45:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:fed:us-bank-regulators-finalize-basel-iii-capital-rule-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Federal Reserve amends Regulation J to allow intermediary banks in FedNow instant transfers",
+      "slug": "federal-reserve-approves-intermediary-fednow-transfers-dec-2026",
+      "summary": "Finalized December 1, 2026, updated FedNow rules let US banks and credit unions route instant payments via correspondent intermediaries to support cross-border leg settlement.",
+      "what_happened": "Revising April 2026 proposals, the Federal Reserve Board allowed more than two depository institutions in a FedNow transfer chain, enabling correspondent settlement legs linked to international payments effective 30 days after Federal Register publication.",
+      "why_it_matters": "Correspondent interoperability inside US real-time payment rails mirrors India's RBI–NPCI push for cross-border UPI and real-time remittance corridors.",
+      "category": "federal_reserve",
+      "companies": [],
+      "sectors": [
+        "Payments & FinTech",
+        "Banking Infrastructure"
+      ],
+      "important_numbers": [
+        {
+          "label": "Effective timeline",
+          "value": "30 days post Federal Register notice"
+        }
+      ],
+      "source_key": "fed",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261201a.htm",
+      "source_day": "2026-12-01",
+      "source_published_at": "2026-12-01T21:00:00Z",
+      "published_at": "2026-12-01T21:00:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:fed:federal-reserve-approves-intermediary-fednow-transfers-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Fed and CFPB lift 2027 Truth in Lending and Consumer Leasing thresholds to USD 76,300",
+      "slug": "fed-cfpb-set-2027-consumer-credit-exemption-thresholds",
+      "summary": "Triggered by a 3.9% annual CPI-W increase as of June 1, 2026, Federal Reserve Regulations Z and M consumer protections cover transactions up to USD 76,300 in 2027.",
+      "what_happened": "Jointly announced November 25, 2026, annual statutory indexing lifts exemption ceilings under the Truth in Lending Act and Consumer Leasing Act for 2027 auto and personal credit contracts while keeping private education and real-estate loans covered regardless of size.",
+      "why_it_matters": "Annual US consumer-lending compliance thresholds track headline US wage-earner inflation into US consumer-credit origination budgets.",
+      "category": "federal_reserve",
+      "companies": [],
+      "sectors": [
+        "Consumer Finance",
+        "Global Banking"
+      ],
+      "important_numbers": [
+        {
+          "label": "2027 Reg Z/M threshold",
+          "value": "USD 76,300"
+        },
+        {
+          "label": "CPI-W indexing basis",
+          "value": "+3.9% YoY"
+        }
+      ],
+      "source_key": "fed",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261125b.htm",
+      "source_day": "2026-11-25",
+      "source_published_at": "2026-11-25T20:00:00Z",
+      "published_at": "2026-11-25T20:00:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:fed:fed-cfpb-set-2027-consumer-credit-exemption-thresholds",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "Fed Senior Financial Officer Survey gauges bank reserve demand and money-market liquidity",
+      "slug": "fed-senior-financial-officer-survey-reserve-balances-nov-2026",
+      "summary": "Conducted with the New York Fed across banks holding roughly three-quarters of US banking system reserves, the November 20 release tracks reserve-management strategies.",
+      "what_happened": "Surveyed between September 18 and September 28, 2026, senior US bank treasurers detailed balance-sheet growth expectations, deposit composition trends, money-market participation, and operational readiness across weekends and holidays.",
+      "why_it_matters": "Bank reserve comfort directly guides FOMC quantitative balance-sheet calibration and dollar money-market stability entering 2027.",
+      "category": "global_markets",
+      "companies": [],
+      "sectors": [
+        "Global Banking",
+        "Money Markets"
+      ],
+      "important_numbers": [
+        {
+          "label": "System reserve share surveyed",
+          "value": "~75% of US banking reserves"
+        }
+      ],
+      "source_key": "fed",
+      "source_url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120a.htm",
+      "source_day": "2026-11-20",
+      "source_published_at": "2026-11-20T15:00:00Z",
+      "published_at": "2026-11-20T15:00:00Z",
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:fed:fed-senior-financial-officer-survey-reserve-balances-nov-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "publication_ready",
+      "permission_notes": "Original factual synthesis from official cleared FED press release with mandatory source attribution per SOURCE_PERMISSIONS.md."
+    }
+  ],
+  "unresolved_permissions": [
+    {
+      "headline": "SEBI tightens REIT sponsor-change exit offer eligibility and 3-day payout rules",
+      "slug": "sebi-overhauls-reit-sponsor-change-exit-offer-framework-dec-2026",
+      "summary": "A December 3, 2026 SEBI circular restricts exit-offer participation strictly to unitholders who voted against sponsor or control changes and enforces compressed 5-day tender and 3-day payout timelines.",
+      "what_happened": "Circular HO/17/11/17(8)2026-DDHS-POD2/I/7048/2026 amends Chapter 13 of the July 2025 REIT Master Circular, clarifying that abstentions or uncast votes cannot claim dissenting exit offers while mandating restoration of minimum public unitholding within one year if breached.",
+      "why_it_matters": "Tighter exit timelines lower transaction uncertainty during REIT manager conversions while protecting public float thresholds.",
+      "category": "sebi",
+      "companies": [],
+      "sectors": [
+        "REITs",
+        "Real Estate",
+        "Capital Markets"
+      ],
+      "important_numbers": [
+        {
+          "label": "Tender window",
+          "value": "5 working days"
+        },
+        {
+          "label": "Payout timeline",
+          "value": "3 working days post-tender"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-reits-_84390.html",
+      "source_day": "2026-12-03",
+      "source_published_at": "2026-12-03T12:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:sebi:sebi-overhauls-reit-sponsor-change-exit-offer-framework-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI official circular URL verified; SEBI written reproduction consent pending per SOURCE_PERMISSIONS.md."
+    },
+    {
+      "headline": "SEBI revises unitholder approval rules for converting Private Listed InvITs into Public InvITs",
+      "slug": "sebi-revises-private-to-public-invit-conversion-thresholds-dec-2026",
+      "summary": "Published alongside REIT sponsor rules in December 2026, SEBI updated unitholder consent thresholds and sponsor-change exit mechanics for Infrastructure Investment Trusts.",
+      "what_happened": "The December 2026 SEBI circular aligns conversion and exit-offer procedures across InvITs undertaking public listings, directly bearing on trusts transitioning from private institutional ownership to broad exchange trading.",
+      "why_it_matters": "Streamlined private-to-public InvIT rules arrive just ahead of upcoming public InvIT issuances such as NDR InvIT Trust.",
+      "category": "sebi",
+      "companies": [
+        "NDR InvIT Trust"
+      ],
+      "sectors": [
+        "InvITs",
+        "Infrastructure Finance"
+      ],
+      "important_numbers": [
+        {
+          "label": "Circular focus",
+          "value": "Private-to-Public InvIT conversion & exit"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-threshold-for-unitholder-approval-for-conversion-of-private-listed-invit-into-public-invit-and-review-of-framework-related-to-exit-offer-in-case-of-change-in-sponsor-for-invits_84285.html",
+      "source_day": "2026-12-04",
+      "source_published_at": "2026-12-04T12:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:sebi:sebi-revises-private-to-public-invit-conversion-thresholds-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI official circular URL verified; SEBI written reproduction consent pending."
+    },
+    {
+      "headline": "SEBI mandates stronger BCP, disaster recovery, and tech governance across MIIs and subsidiaries",
+      "slug": "sebi-strengthens-bcp-dr-and-tech-governance-for-miis-dec-2026",
+      "summary": "Twin December 2026 SEBI circulars tighten operational resilience benchmarks for stock exchanges, clearing corporations, depositories, and their technology subsidiaries.",
+      "what_happened": "SEBI issued updated Business Continuity Plan (BCP) and Disaster Recovery (DR) measures for Market Infrastructure Institutions alongside an explicit Technology Governance framework extending oversight to wholly-owned MII subsidiaries.",
+      "why_it_matters": "Stricter DR drill standards and subsidiary IT accountability aim to prevent settlement and trading outages on peak expiry and IPO listing sessions.",
+      "category": "sebi",
+      "companies": [],
+      "sectors": [
+        "Market Infrastructure",
+        "Capital Markets"
+      ],
+      "important_numbers": [
+        {
+          "label": "Circular count",
+          "value": "2 MII operational & tech circulars"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/additional-measures-to-strengthen-business-continuity-plan-bcp-and-disaster-recovery-dr-of-market-infrastructure-institutions-miis-_83903.html",
+      "source_day": "2026-12-08",
+      "source_published_at": "2026-12-08T12:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:sebi:sebi-strengthens-bcp-dr-and-tech-governance-for-miis-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI official circular URL verified; SEBI written reproduction consent pending."
+    },
+    {
+      "headline": "SEBI updates rules for FPI participation in exchange-traded commodity derivatives",
+      "slug": "sebi-allows-broader-fpi-participation-in-commodity-derivatives",
+      "summary": "Issued ahead of December derivative settlement changes, SEBI circular 105989 outlines expanded eligibility and risk parameters for FPIs in domestic commodity contracts.",
+      "what_happened": "Building on commodity margin-framework reviews, SEBI detailed non-agricultural and benchmark commodity derivative participation rules for Foreign Portfolio Investors operating through domestic exchanges.",
+      "why_it_matters": "Deeper institutional FPI participation can enhance liquidity and price discovery on Indian commodity exchanges beyond core retail/hedger flows.",
+      "category": "sebi",
+      "companies": [],
+      "sectors": [
+        "Commodities",
+        "FPIs & Derivatives"
+      ],
+      "important_numbers": [
+        {
+          "label": "Segment",
+          "value": "Exchange Traded Commodity Derivatives"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/legal/circulars/nov-2026/fpi-participation-in-exchange-traded-commodity-derivatives-etcds-_105989.html",
+      "source_day": "2026-11-28",
+      "source_published_at": "2026-11-28T12:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:sebi:sebi-allows-broader-fpi-participation-in-commodity-derivatives",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI official circular URL verified; SEBI written reproduction consent pending."
+    },
+    {
+      "headline": "Sensex jumps 765 points to 84,605 and Nifty tops 25,921 as DII inflows and crude drop lift sentiment",
+      "slug": "sensex-nifty-rebound-dec-11-dii-buying-and-oil-drop",
+      "summary": "Indian benchmark indices posted roughly 1% weekly gains on December 11, led by auto, banking, and realty stocks while international Brent crude fell toward USD 83–86 per barrel.",
+      "what_happened": "BSE Sensex gained 765.42 points (0.91%) to close at 84,605.19 and NSE Nifty 50 climbed 202.35 points (0.79%) to 25,921.80. Domestic Institutional Investors bought a net Rs 1,272.32 crore on December 11, offsetting Rs 444.45 crore in cash-market FII sales, while falling crude eased INR around Rs 92.32–92.42 per USD.",
+      "why_it_matters": "Lower imported energy prices offset cautious Wall Street AI/tech cues and global central-bank tightening headlines to sustain domestic equity breadth.",
+      "category": "indian_markets",
+      "companies": [],
+      "sectors": [
+        "Automobiles",
+        "Private Banking",
+        "Real Estate",
+        "IT"
+      ],
+      "important_numbers": [
+        {
+          "label": "Sensex Dec 11 close",
+          "value": "84,605.19 (+765.42 / +0.91%)"
+        },
+        {
+          "label": "Nifty 50 Dec 11 close",
+          "value": "25,921.80 (+202.35 / +0.79%)"
+        },
+        {
+          "label": "DII vs FII net (Dec 11)",
+          "value": "+Rs 1,272.32 Cr vs -Rs 444.45 Cr"
+        }
+      ],
+      "source_key": "finance",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64175",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T10:30:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:finance:sensex-nifty-rebound-dec-11-dii-buying-and-oil-drop",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Index closing levels and FII/DII cash stats compiled from exchange/news summaries; requires direct NSE/BSE primary redistribution clearance."
+    },
+    {
+      "headline": "Brent crude drops toward USD 84/bbl while MCX gold steadies near Rs 1.28 lakh per 10 grams",
+      "slug": "mcx-gold-silver-brent-crude-weekly-settlement-dec-11",
+      "summary": "Precious metals consolidated Friday losses on MCX after Fed tightening while easing Middle East supply risks pulled international Brent crude below USD 85.",
+      "what_happened": "In Friday's December 11 close ahead of the weekend, MCX February gold recovered from intraday lows near Rs 1,25,200 to settle around Rs 1,27,825–1,27,990 per 10 grams, MCX March silver settled near Rs 1,53,550–1,53,624 per kg, and global Brent oil traded in the USD 83.7–85/bbl zone.",
+      "why_it_matters": "Cheaper crude offers direct relief on India's oil import bill and CPI fuel-component pressures after October's 32.84% wholesale fuel inflation spike.",
+      "category": "commodities",
+      "companies": [],
+      "sectors": [
+        "Energy",
+        "Bullion & Jewellery",
+        "Aviation & Paints"
+      ],
+      "important_numbers": [
+        {
+          "label": "MCX Gold (Feb 2027)",
+          "value": "Rs 1,27,825–1,27,990 / 10g"
+        },
+        {
+          "label": "MCX Silver (Mar 2027)",
+          "value": "Rs 1,53,550–1,53,624 / kg"
+        },
+        {
+          "label": "Brent Crude (Dec 11)",
+          "value": "~USD 83.7–85 / bbl"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64174",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T18:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:mcx-gold-silver-brent-crude-weekly-settlement-dec-11",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "MCX and international Brent futures figures require licensed commodity exchange feed clearance before live redistribution."
+    },
+    {
+      "headline": "Primary market surges in December as OYO, Atomberg, and Fibe bid while Carlsberg India lines up next",
+      "slug": "december-2026-ipo-wave-oyo-atomberg-fibe-encube-slate",
+      "summary": "Over 15 Mainboard and SME IPOs span open bidding, upcoming allocations, and recent listings in mid-December 2026, highlighted by Encube Ethicals' 43.8% debut gain.",
+      "what_happened": "Oravel Stays (OYO, Rs 3,350 Cr), Atomberg Technologies (Rs 1,329.57 Cr), Social Worth Technologies/Fibe (Rs 1,418.39 Cr), Lalbaba Engineering (Rs 967 Cr), and Govindah Nutrition (Rs 72.08 Cr SME) remain open through Dec 14–15, while Svatantra Microfin, Sillverton Industries, APPL Containers, Carlsberg India, Hotel Polo Towers, and NDR InvIT open Dec 16–18.",
+      "why_it_matters": "Broad primary issuance tests institutional and retail liquidity absorptive capacity right after RBI's December repo hike and year-end mutual fund redemptions.",
+      "category": "ipos",
+      "companies": [
+        "Oravel Stays",
+        "Atomberg Technologies",
+        "Social Worth Technologies",
+        "Encube Ethicals",
+        "Carlsberg India"
+      ],
+      "sectors": [
+        "Hospitality",
+        "Consumer Electricals",
+        "FinTech",
+        "Beverages"
+      ],
+      "important_numbers": [
+        {
+          "label": "Oravel Stays (OYO) issue size",
+          "value": "Rs 3,350 crore (Fresh)"
+        },
+        {
+          "label": "Encube Ethicals debut",
+          "value": "+43.8% above Rs 657 issue price"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/oravel-stays-limited-rhp_106105.html",
+      "source_day": "2026-12-12",
+      "source_published_at": "2026-12-12T10:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:sebi:december-2026-ipo-wave-oyo-atomberg-fibe-encube-slate",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI RHP/Prospectus links verified; SEBI text reproduction consent pending."
+    },
+    {
+      "headline": "Vedanta Iron and Steel unveils composite Scheme of Arrangement merging ESL Steel and group mining arms",
+      "slug": "vedanta-board-clears-composite-steel-and-mining-merger",
+      "summary": "Exchange filings on December 11 detail an amalgamation of ESL Steel, Sesa Resources, Sesa Mining, and VISL setting a 107:196 equity share swap for ESL minority holders.",
+      "what_happened": "Vedanta Iron And Steel Limited (VISL) filed the board-approved Scheme of Arrangement with NSE outlining consolidation across four group steel and iron-ore entities subject to shareholder, creditor, and NCLT clearances.",
+      "why_it_matters": "Consolidating captive mining and steelmaking streamlines group balance-sheet structure across Vedanta's ferrous metals vertical.",
+      "category": "corporate",
+      "companies": [
+        "Vedanta Limited",
+        "VEDL"
+      ],
+      "sectors": [
+        "Metals & Mining",
+        "Steel"
+      ],
+      "important_numbers": [
+        {
+          "label": "ESL minority swap ratio",
+          "value": "107 VISL : 196 ESL shares"
+        }
+      ],
+      "source_key": "nse",
+      "source_url": "https://nsearchives.nseindia.com/corporate/VEDANTAIRONSTEEL_11122026191348_sAVED.pdf",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T13:43:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:nse:vedanta-board-clears-composite-steel-and-mining-merger",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official NSE corporate archive PDF verified HTTP 200; exchange redistribution clearance pending."
+    },
+    {
+      "headline": "Patel Engineering, Skipper, HAL, and Apollo Micro disclose over Rs 6,700 crore in December contract wins",
+      "slug": "patel-engineering-hal-skipper-book-6327-crore-orders-dec-2026",
+      "summary": "Exchange disclosures across infrastructure, transmission, and defence highlight strong public-sector and cross-border order inflows heading into Q4.",
+      "what_happened": "Patel Engineering emerged L1 for Rs 4,534 crore civil packages on Bhutan's 1,125 MW Dorjilung hydro plant; Skipper booked Rs 1,143 crore T&D orders; HAL signed a Rs 650 crore MoD Coast Guard Dornier EO/IR contract; and Apollo Micro Systems reported Rs 439.76 crore in DRDO and PSU defence orders.",
+      "why_it_matters": "Sustained hydro, grid transmission, and indigenous defence procurement momentum backs revenue visibility across industrial capex order books.",
+      "category": "corporate",
+      "companies": [
+        "PATELENG",
+        "SKIPPER",
+        "HAL",
+        "APOLLO"
+      ],
+      "sectors": [
+        "Infrastructure",
+        "Power Transmission",
+        "Aerospace & Defence"
+      ],
+      "important_numbers": [
+        {
+          "label": "Patel Engg Dorjilung L1",
+          "value": "Rs 4,534 crore"
+        },
+        {
+          "label": "Skipper T&D orders",
+          "value": "Rs 1,143 crore"
+        },
+        {
+          "label": "HAL Coast Guard contract",
+          "value": "Rs 650 crore"
+        }
+      ],
+      "source_key": "bse",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fa90f7ef-4438-416b-880b-a00ed9a8eb9c.pdf",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T10:30:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:bse:patel-engineering-hal-skipper-book-6327-crore-orders-dec-2026",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official BSE AttachLive PDFs verified HTTP 200; exchange redistribution clearance pending."
+    },
+    {
+      "headline": "IRFC conferred Maharatna CPSE status alongside Rs 16,315 crore H1 FY27 total income",
+      "slug": "irfc-maharatna-status-h1-fy27-income-16315-crore",
+      "summary": "Railway financier IRFC disclosed Maharatna elevation on December 11, 2026 following half-yearly income growth past Rs 16,315 crore.",
+      "what_happened": "Per BSE Regulation 30 disclosures, the Ministry of Railways and Department of Public Enterprises upgraded Indian Railway Finance Corporation to Maharatna status, expanding autonomous investment and joint-venture decision thresholds alongside strong H1 FY27 operating scale.",
+      "why_it_matters": "Greater board autonomy enables IRFC to diversify project financing across broader rail-linked logistics, power, and port infrastructure.",
+      "category": "quarterly_results",
+      "companies": [
+        "IRFC"
+      ],
+      "sectors": [
+        "Financial Services",
+        "Railways"
+      ],
+      "important_numbers": [
+        {
+          "label": "CPSE Classification",
+          "value": "Maharatna"
+        },
+        {
+          "label": "H1 FY27 Total Income",
+          "value": ">Rs 16,315 crore"
+        }
+      ],
+      "source_key": "bse",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8d703f98-1ba9-43f4-9698-2b4dfbafee9d.pdf",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T11:30:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:bse:irfc-maharatna-status-h1-fy27-income-16315-crore",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official BSE AttachLive PDF verified HTTP 200; exchange redistribution clearance pending."
+    },
+    {
+      "headline": "Aban Offshore and Electrosteel Castings submit delayed Sep-2026 unaudited financial filings",
+      "slug": "aban-offshore-electrosteel-file-sep-2026-results-in-december",
+      "summary": "December 10 BSE regulatory filings record unaudited financial statements and limited review disclosures for Aban Offshore and Electrosteel Castings.",
+      "what_happened": "Both companies uploaded standalone and consolidated financial statements for the quarter and half-year ended September 30, 2026 onto BSE's live corporate disclosure portal on December 10, 2026 alongside statutory auditor limited review reports.",
+      "why_it_matters": "Late-quarter result filings help equity analysts reconcile debt-servicing coverage and working-capital cycles before the Q3 FY27 earnings season begins in January.",
+      "category": "quarterly_results",
+      "companies": [
+        "ABAN",
+        "ELECTCAST"
+      ],
+      "sectors": [
+        "Oil & Gas Drilling",
+        "Iron & Steel Products"
+      ],
+      "important_numbers": [
+        {
+          "label": "Reporting period",
+          "value": "Q2 / H1 ended Sep 30, 2026"
+        }
+      ],
+      "source_key": "bse",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/70b69cb2-d0d3-43d4-b75c-606d2e89f81e.pdf",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T11:30:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:bse:aban-offshore-electrosteel-file-sep-2026-results-in-december",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official BSE AttachLive PDFs verified HTTP 200; exchange redistribution clearance pending."
+    },
+    {
+      "headline": "Encube Ethicals and Integris Medtech earnings trajectories spotlight pharma CDMO and medtech listings",
+      "slug": "encube-integris-fy26-earnings-underpin-december-listings",
+      "summary": "IPO prospectus financial disclosures highlight Encube Ethicals' 75% FY26 PAT surge to Rs 436.70 crore versus Integris Medtech's one-off gain-boosted FY26 profit.",
+      "what_happened": "Prospectus schedules filed with SEBI show Encube Ethicals grew FY26 revenue 39.7% to Rs 1,911.80 crore with Rs 436.70 crore PAT (listing Dec 10 with +43.8% gains), whereas Integris Medtech reported Rs 2,578.60 crore operating revenue and Rs 291.65 crore headline PAT aided by a Rs 169.50 crore exceptional gain (Rs 122.15 crore adjusted).",
+      "why_it_matters": "Separating recurring operating earnings from exceptional gains in new-issue financials remains critical as institutional desks value recent healthcare debutants.",
+      "category": "quarterly_results",
+      "companies": [
+        "Encube Ethicals",
+        "Integris Medtech"
+      ],
+      "sectors": [
+        "Pharmaceuticals",
+        "Medical Devices"
+      ],
+      "important_numbers": [
+        {
+          "label": "Encube FY26 PAT",
+          "value": "Rs 436.70 crore (+75% YoY)"
+        },
+        {
+          "label": "Integris Adjusted FY26 PAT",
+          "value": "Rs 122.15 crore (excl. Rs 169.5 Cr one-off)"
+        }
+      ],
+      "source_key": "sebi",
+      "source_url": "https://www.sebi.gov.in/filings/public-issues/dec-2026/encube-ethicals-limited-prospectus_106128.html",
+      "source_day": "2026-12-10",
+      "source_published_at": "2026-12-10T10:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:sebi:encube-integris-fy26-earnings-underpin-december-listings",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "SEBI official Prospectus URLs verified HTTP 200; SEBI written reproduction consent pending."
+    },
+    {
+      "headline": "SBI, HDFC Bank, and peers adjust lending benchmarks and FD rates following RBI 50 bps rate hike",
+      "slug": "sbi-hdfc-bank-reprice-mclr-fds-after-rbi-50bps-hike",
+      "summary": "Commercial banks began lifting marginal lending benchmarks and targeted fixed-deposit tenures in December 2026 after RBI pushed the policy repo rate to 6.00%.",
+      "what_happened": "Following the December 4 MPC tightening, external benchmark-linked home and MSME rates repriced immediately higher across scheduled commercial banks while small finance banks and leading private lenders raised select term deposit rates into the 7.75%–8.25% top bracket to defend deposit mobilization.",
+      "why_it_matters": "Faster deposit repricing against EBLR transmission influences net interest margins across Indian banks entering Q3 FY27.",
+      "category": "indian_markets",
+      "companies": [
+        "SBI",
+        "HDFC Bank",
+        "ICICI Bank",
+        "PNB"
+      ],
+      "sectors": [
+        "Banking",
+        "Fixed Deposits"
+      ],
+      "important_numbers": [
+        {
+          "label": "RBI Repo Rate",
+          "value": "6.00%"
+        },
+        {
+          "label": "Select SFB peak FD rates",
+          "value": "Up to 7.75%–8.25%"
+        }
+      ],
+      "source_key": "rbi",
+      "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T09:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:rbi:sbi-hdfc-bank-reprice-mclr-fds-after-rbi-50bps-hike",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "RBI rate baseline verified directly; individual bank MCLR/FD rate tables require bank tariff circular cross-verification before production."
+    },
+    {
+      "headline": "Mphasis sees 11.85% Blackstone stake block sale as PC Jeweller and Poonawalla advance capital raises",
+      "slug": "mphasis-blackstone-stake-sale-poonawalla-pcj-capital-raises",
+      "summary": "Institutional block deals and corporate fundraising dominated December capital-markets activity alongside buybacks at Jyothy Labs and Bluechip Tex.",
+      "what_happened": "Blackstone offloaded 2.26 crore Mphasis shares (11.85%) on December 10 to funds including ICICI Prudential MF and BNP Paribas, reducing its stake to 18.68%, while PC Jeweller allotted 38.12 crore QIP shares and Poonawalla Fincorp floated up to Rs 800 crore secured NCDs on NSE EBP.",
+      "why_it_matters": "Elevated institutional absorption of sponsor block exits and corporate debt paper shows healthy secondary liquidity despite tighter short-term money markets.",
+      "category": "indian_markets",
+      "companies": [
+        "MPHASIS",
+        "PCJEWELLER",
+        "POONAWALLA",
+        "JYOTHYLAB"
+      ],
+      "sectors": [
+        "IT Services",
+        "NBFCs",
+        "Consumer Discretionary"
+      ],
+      "important_numbers": [
+        {
+          "label": "Blackstone Mphasis sale",
+          "value": "11.85% (2.26 Cr shares)"
+        },
+        {
+          "label": "Poonawalla NCD issue",
+          "value": "Up to Rs 800 crore"
+        }
+      ],
+      "source_key": "bse",
+      "source_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/cc6fd889-e0bb-4587-b9cc-eee3a3da05d4.pdf",
+      "source_day": "2026-12-11",
+      "source_published_at": "2026-12-11T12:00:00Z",
+      "published_at": null,
+      "verified_at": "2026-12-13T10:45:00Z",
+      "dedupe_key": "news:bse:mphasis-blackstone-stake-sale-poonawalla-pcj-capital-raises",
+      "status": "draft",
+      "is_breaking": false,
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Exchange PDFs verified; commercial redistribution of block-deal/exchange data requires NSE/BSE approval."
+    }
+  ]
+}

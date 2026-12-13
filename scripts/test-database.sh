@@ -28,6 +28,7 @@ for migration in "$project_root"/supabase/migrations/*.sql; do
 done
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/access.sql"
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/controls.sql"
+docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/billing.sql"
 if [[ "${CHECK_RESTORE:-}" = "1" ]]; then
   docker_local exec "$container_name" pg_dump -U postgres -Fc postgres | bash scripts/archive-database.sh --test-stream
   archive=("$BACKUP_DIRECTORY"/filing-desk-*)

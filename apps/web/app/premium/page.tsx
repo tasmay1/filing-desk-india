@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   alternates: { canonical: "/premium" },
   title: "Filing Desk Pro",
-  description: "Compare free access and planned Filing Desk Pro features.",
+  description: "Free access and membership availability.",
 };
 export default async function Page() {
   const { plans } = await settings();
@@ -20,7 +20,7 @@ export default async function Page() {
     <Section
       active="/premium"
       title="Filing Desk Pro"
-      description="Compare free access with the planned Pro features."
+      description="All current public tools remain free."
     >
       {preview.pro && (
         <p className="notice">
@@ -52,23 +52,13 @@ export default async function Page() {
         </section>
         <section className="panel pad pro-plan">
           <span className="tag">Filing Desk Pro</span>
-          <h2 style={{ marginTop: 14 }}>Go deeper into the details</h2>
+          <h2 style={{ marginTop: 14 }}>Pro is unavailable</h2>
           <p className="price">
             {rupees(plans.monthly)}{" "}
             <small style={{ fontSize: 14 }}>per month</small>
           </p>
           <p>{rupees(plans.annual)} billed annually</p>
-          <ul className="bullets">
-            <li>Advertisement-free experience</li>
-            <li>Advanced historical IPO analytics</li>
-            <li>Custom company filing alerts</li>
-            <li>Personalized feeds and advanced filters</li>
-            <li>Data exports where licensing permits</li>
-          </ul>
-          <p className="notice">
-            Pro is in development. Prices are proposed and subscriptions are not
-            available yet.
-          </p>
+          <p className="notice">Proposed prices for testing only. No purchases or renewals are available.</p>
         </section>
       </div>
     </Section>

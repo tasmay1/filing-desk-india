@@ -1,3 +1,4 @@
+import { reconcile } from "@/lib/settle";
 import { signatureValid, sandbox } from "@/lib/payments";
 import { service } from "@/lib/service";
 export async function POST(req: Request) {
@@ -32,7 +33,30 @@ export async function POST(req: Request) {
   } catch {
     return new Response(null, { status: 400 });
   }
+  const db = service();
+  if (!db) return new Response(null, { status: 503 });
   const sub = data?.payload?.subscription?.entity;
+  const payment = data?.payload?.payment?.entity;
+  if (
+    [
+      "payment.captured",
+      "payment.failed",
+      "refund.processed",
+      "payment.refunded",
+    ].includes(data?.event)
+  ) {
+    const id = data?.payload?.refund?.entity?.payment_id ?? payment?.id;
+    if (!id) return new Response(null, { status: 400 });
+    // Recurring charges are linked by subscription.charged, never by untrusted notes.
+    if (payment?.invoice_id && data.event === "payment.captured")
+      return new Response(null, { status: 204 });
+    try {
+      await reconcile(db, "txn:" + event, id);
+      return new Response(null, { status: 204 });
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
   if (
     !sub ||
     ![
@@ -64,10 +88,30 @@ export async function POST(req: Request) {
         sub.current_end < 0))
   )
     return new Response(null, { status: 400 });
-  const db = service();
-  if (!db) return new Response(null, { status: 503 });
+  const { data: plan, error: lookup } = await db
+    .from("test_subscriptions")
+    .select("provider_plan")
+    .eq("provider_id", sub.id)
+    .maybeSingle();
+  if (lookup || !plan) return new Response(null, { status: 503 });
+  if (!plan.provider_plan || plan.provider_plan !== sub.plan_id)
+    return new Response(null, { status: 400 });
+  if (data.event === "subscription.charged") {
+    if (
+      !payment?.id ||
+      payment.status !== "captured" ||
+      sub.status !== "active"
+    )
+      return new Response(null, { status: 400 });
+    try {
+      if (!(await reconcile(db, "txn:" + event, payment.id, sub.id)))
+        return new Response(null, { status: 503 });
+    } catch {
+      return new Response(null, { status: 503 });
+    }
+  }
   const { error } = await db.rpc("process_test_event", {
-    p_event: event,
+    p_event: "plan:" + event,
     p_subscription: sub.id,
     p_state: sub.status,
     p_time: data.created_at,

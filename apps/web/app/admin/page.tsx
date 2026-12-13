@@ -132,6 +132,7 @@ export default async function Page() {
             {r.name}
           </Link>
         ))}
+        <Link href="/admin/billing">Test payments and refunds</Link>
         <Link href="/admin/settings">Plans and costs</Link>
       </div>
       <div className="metrics">
@@ -355,7 +356,8 @@ export default async function Page() {
           </p>
           <p>Planning target ₹500. No provider billing connection.</p>
           <div className="actions">
-            <Link href="/admin/settings">Pause collection or AI</Link>
+            <Link href="/admin/billing">Test payments and refunds</Link>
+        <Link href="/admin/settings">Pause collection or AI</Link>
           </div>
         </section>
         <section className="panel pad">
@@ -393,7 +395,8 @@ export default async function Page() {
             revenue figures are estimated.
           </p>
           <div className="actions">
-            <Link href="/admin/settings">Manage recorded costs</Link>
+            <Link href="/admin/billing">Test payments and refunds</Link>
+        <Link href="/admin/settings">Manage recorded costs</Link>
           </div>
         </section>
       </div>

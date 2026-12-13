@@ -39,9 +39,36 @@ def tap(node):
     time.sleep(.45)
 
 
+def settle_system():
+    # A fresh AOSP image may still be starting System UI after sys.boot_completed.
+    # Only interact with the system process's own startup dialogs. Never accept
+    # permission requests or dismiss an app failure to make assertions pass.
+    for _ in range(6):
+        nodes = screen()
+        packages = {n.get("package") for n in nodes}
+        if packages != {"android"}:
+            return
+        labels = {n.get("text", "") for n in nodes}
+        if any("Filing Desk" in s or "filingdesk.beta" in s for s in labels):
+            raise RuntimeError("Android reported an app failure")
+        waiting = next((n for n in nodes if n.get("resource-id") == "android:id/aerr_wait"), None)
+        if waiting is not None and any("system" in s.lower() for s in labels):
+            tap(waiting)
+        else:
+            adb("input", "keyevent", "KEYCODE_BACK")
+        time.sleep(3)
+    raise RuntimeError("Android system still covering the launcher")
+
+
 def start():
+    adb("wm", "dismiss-keyguard")
+    adb("input", "keyevent", "KEYCODE_HOME")
+    time.sleep(2)
+    settle_system()
     adb('am', 'start', '-W', '-n', 'in.filingdesk.beta/.MainActivity')
     time.sleep(2)
+    settle_system()
+    assert "in.filingdesk.beta" in adb("dumpsys", "activity", "top"), "Reader did not launch"
 
 
 start()

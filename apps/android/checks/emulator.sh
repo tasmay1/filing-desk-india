@@ -26,6 +26,8 @@ for i in $(seq 1 110);do
   sleep 2
 done
 test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+# Let background package optimization finish before launching the reader.
+sleep 25
 adb shell input keyevent 82
 adb shell wm dismiss-keyguard
 adb shell settings put global window_animation_scale 0

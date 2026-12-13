@@ -11,9 +11,9 @@
 | Task 1: IPO Database | `data/import/ipos.json` | Completed | 23 | 0 | 23 |
 | Task 2: Corporate Filings | `data/import/filings.json` | Completed | 47 | 0 | 47 |
 | Task 3: Financial News | `data/import/news.json` | Completed | 46 | 32 | 14 |
-| Task 4: Economic Calendar | `data/import/economic-calendar.json` | In Progress | 0 | 0 | 0 |
-| Task 5: Source Registry | `data/import/source-registry.json` | Pending | 0 | 0 | 0 |
-| Task 6: Data Handover | `DATA_HANDOFF.md` | Pending | — | — | — |
+| Task 4: Economic Calendar | `data/import/economic-calendar.json` | Completed | 41 | 16 | 25 |
+| Task 5: Source Registry | `data/import/source-registry.json` | Completed | 19 | 5 | 14 (12 pending, 2 denied) |
+| Task 6: Data Handover | `DATA_HANDOFF.md` | In Progress | — | — | — |
 
 ## Baseline Checks Completed
 
@@ -24,4 +24,4 @@
 
 ## Next Action
 
-Research verified economic, central bank (RBI, Fed, ECB, BoE, BoJ), US BLS, India MoSPI, Union Budget, corporate results/action, and December 2026 IPO milestone events for the 90-day window (`2026-12-13` to `2027-03-13`), build `data/import/economic-calendar.json` and `data/import/source-registry.json`, and commit Batch 4.
+Run automated schema/integrity validation and secret checks across all `data/import/*.json` files, write `DATA_HANDOFF.md`, commit Batch 5, push `gemini/financial-data`, and create a PR targeting `main`.

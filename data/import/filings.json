@@ -1,0 +1,1110 @@
+{
+  "metadata": {
+    "dataset": "filings",
+    "target_table": "public.filings",
+    "generated_at": "2026-12-13T10:35:00Z",
+    "total_verified": 47,
+    "publication_ready_count": 0,
+    "unresolved_permissions_count": 47,
+    "category_breakdown": {
+      "results": 2,
+      "order_win": 8,
+      "corporate_milestone": 1,
+      "dividend": 2,
+      "merger_acquisition": 4,
+      "fundraising": 5,
+      "buyback": 3,
+      "split_bonus": 1,
+      "board_meeting": 3,
+      "management_change": 4,
+      "promoter_transaction": 2,
+      "credit_rating": 6,
+      "regulatory_order": 6
+    },
+    "notes": "All 47 corporate disclosures and SEBI regulatory orders carry verified official https:// URLs on bseindia.com, nsearchives.nseindia.com, nse-ebp.com, or sebi.gov.in. Zero fabricated URLs or symbols. Classified under unresolved_permissions until BSE/NSE/SEBI source approvals are marked approved in public.sources."
+  },
+  "publication_ready": [],
+  "unresolved_permissions": [
+    {
+      "company_name": "Aban Offshore Limited",
+      "symbol": "ABAN",
+      "sector": "Oil & Gas Drilling",
+      "category": "results",
+      "title": "Unaudited financial results disclosure for quarter and half-year ended September 30, 2026",
+      "summary": "Aban Offshore Limited submitted its unaudited standalone and consolidated financial results along with limited review reports for the quarter and half-year ended September 30, 2026 to BSE.",
+      "announced_at": "2026-12-10T11:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/70b69cb2-d0d3-43d4-b75c-606d2e89f81e.pdf",
+      "document_references": [
+        {
+          "title": "Unaudited financial results disclosure for quarter and half-year ended September 30, 2026",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/70b69cb2-d0d3-43d4-b75c-606d2e89f81e.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T11:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:aban:results:70b69cb2",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Electrosteel Castings Limited",
+      "symbol": "ELECTCAST",
+      "sector": "Iron & Steel Products",
+      "category": "results",
+      "title": "Financial results filing for quarter and half-year ended September 30, 2026",
+      "summary": "Electrosteel Castings Limited filed its financial results documentation for the period ended September 30, 2026 under SEBI (LODR) Regulations on BSE.",
+      "announced_at": "2026-12-10T12:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0106b2c4-1563-431a-b4b9-b48459bc7f2a.pdf",
+      "document_references": [
+        {
+          "title": "Financial results filing for quarter and half-year ended September 30, 2026",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0106b2c4-1563-431a-b4b9-b48459bc7f2a.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T12:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:electcast:results:0106b2c4",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Patel Engineering Limited",
+      "symbol": "PATELENG",
+      "sector": "Infrastructure & Construction",
+      "category": "order_win",
+      "title": "Declared L1 bidder for Nu/INR 4,534 crore 1,125 MW Dorjilung Hydroelectric Project packages in Bhutan",
+      "summary": "Patel Engineering disclosed that it emerged as lowest bidder (L1) from Dorjilung Hydro Power Limited (a Druk Green Power–Tata Power JV) for three civil and hydro-mechanical packages (DCP-I, DCP-II, DCP-III) aggregating Rs 4,534 crore excluding taxes.",
+      "announced_at": "2026-12-11T10:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fa90f7ef-4438-416b-880b-a00ed9a8eb9c.pdf",
+      "document_references": [
+        {
+          "title": "Declared L1 bidder for Nu/INR 4,534 crore 1,125 MW Dorjilung Hydroelectric Project packages in Bhutan",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fa90f7ef-4438-416b-880b-a00ed9a8eb9c.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T10:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:pateleng:order:fa90f7ef",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Skipper Limited",
+      "symbol": "SKIPPER",
+      "sector": "Power Transmission & Infrastructure",
+      "category": "order_win",
+      "title": "Receipt of Rs 1,143 crore domestic and international T&D order wins",
+      "summary": "Skipper Limited disclosed under Regulation 30 receipt of new orders totalling Rs 1,143 crore across domestic and international power transmission and distribution infrastructure segments.",
+      "announced_at": "2026-12-03T11:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/cb83ac54-f5d2-45fa-93dd-7cd42d5736c3.pdf",
+      "document_references": [
+        {
+          "title": "Receipt of Rs 1,143 crore domestic and international T&D order wins",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/cb83ac54-f5d2-45fa-93dd-7cd42d5736c3.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-03T11:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:skipper:order:cb83ac54",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Hindustan Aeronautics Limited",
+      "symbol": "HAL",
+      "sector": "Aerospace & Defence",
+      "category": "order_win",
+      "title": "Ministry of Defence contract worth Rs 650 crore for 32 Coast Guard Dornier EO/IR systems",
+      "summary": "HAL signed a Rs 650 crore contract with the Ministry of Defence for procurement, installation, and integration of upgraded Electro-Optical Infra-Red systems on 32 Indian Coast Guard Dornier aircraft.",
+      "announced_at": "2026-12-09T11:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/3643dd5a-443f-411f-b70b-f6b52f2cc72d.pdf",
+      "document_references": [
+        {
+          "title": "Ministry of Defence contract worth Rs 650 crore for 32 Coast Guard Dornier EO/IR systems",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/3643dd5a-443f-411f-b70b-f6b52f2cc72d.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-09T11:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:hal:order:3643dd5a",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Apollo Micro Systems Limited",
+      "symbol": "APOLLO",
+      "sector": "Aerospace & Defence",
+      "category": "order_win",
+      "title": "Receipt of defence orders aggregating Rs 439.76 crore from DRDO, Defence PSUs, and private clients",
+      "summary": "Apollo Micro Systems disclosed new orders worth Rs 439.76 crore (Rs 4,397.69 million) received from DRDO, defence public sector undertakings, and private defence partners.",
+      "announced_at": "2026-12-07T11:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0d274a69-80e9-46e3-b8a5-671fb249785a.pdf",
+      "document_references": [
+        {
+          "title": "Receipt of defence orders aggregating Rs 439.76 crore from DRDO, Defence PSUs, and private clients",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0d274a69-80e9-46e3-b8a5-671fb249785a.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-07T11:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:apollo:order:0d274a69",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Power Grid Corporation of India Limited",
+      "symbol": "POWERGRID",
+      "sector": "Electric Utilities & Transmission",
+      "category": "order_win",
+      "title": "CTUIL / Ministry of Power approval for 7.5 GW Leh renewable energy ISTS RTM scheme",
+      "summary": "POWERGRID received implementation approval under the Regulated Tariff Mechanism (RTM) for an Inter-State Transmission System scheme integrating 7.5 GW of renewable power from Leh.",
+      "announced_at": "2026-12-08T12:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7b92489-634b-40cf-b3e3-6f25a3b8751d.pdf",
+      "document_references": [
+        {
+          "title": "CTUIL / Ministry of Power approval for 7.5 GW Leh renewable energy ISTS RTM scheme",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7b92489-634b-40cf-b3e3-6f25a3b8751d.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-08T12:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:powergrid:order:f7b92489",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Om Power Transmission Limited",
+      "symbol": "OMPOWER",
+      "sector": "Power Transmission",
+      "category": "order_win",
+      "title": "LOA worth Rs 73.18 crore for 220kV transmission line serving 600 MW NTPC Bhuj solar project",
+      "summary": "Om Power Transmission received a Letter of Award valued at Rs 73.18 crore from Hild Projects Private Limited for construction of a 220kV line connected to NTPC's Bhuj solar plant.",
+      "announced_at": "2026-12-09T12:15:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/bd03aaae-fb51-4112-91a4-dca8c1b610c8.pdf",
+      "document_references": [
+        {
+          "title": "LOA worth Rs 73.18 crore for 220kV transmission line serving 600 MW NTPC Bhuj solar project",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/bd03aaae-fb51-4112-91a4-dca8c1b610c8.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-09T12:15:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:ompower:order:bd03aaae",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Hiliks Technologies Limited",
+      "symbol": "BSE:539697",
+      "sector": "IT & Railway Signalling",
+      "category": "order_win",
+      "title": "Sub-contract worth Rs 67 crore for South Coast Railway signalling and telecommunication works",
+      "summary": "Hiliks Technologies entered into a Rs 67 crore sub-contract with KMC Constructions Limited covering S&T works between Nadikude and Bellamkonda stations for South Coast Railway.",
+      "announced_at": "2026-12-07T12:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0061cc79-5a0d-4439-87ab-86a87d9d4c88.pdf",
+      "document_references": [
+        {
+          "title": "Sub-contract worth Rs 67 crore for South Coast Railway signalling and telecommunication works",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0061cc79-5a0d-4439-87ab-86a87d9d4c88.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-07T12:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:539697:order:0061cc79",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Sattrix Information Security Limited",
+      "symbol": "BSE:544189",
+      "sector": "Cybersecurity & IT Services",
+      "category": "order_win",
+      "title": "Domestic cybersecurity subscription and support order from pharmaceutical client",
+      "summary": "Sattrix Information Security disclosed under Regulation 30 receipt of a domestic enterprise cybersecurity software license, subscription, and support order from a pharmaceutical company.",
+      "announced_at": "2026-12-10T10:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/89ce8d09-f769-49bb-94b8-991cb4b012d3.pdf",
+      "document_references": [
+        {
+          "title": "Domestic cybersecurity subscription and support order from pharmaceutical client",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/89ce8d09-f769-49bb-94b8-991cb4b012d3.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T10:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:544189:order:89ce8d09",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Indian Railway Finance Corporation Limited",
+      "symbol": "IRFC",
+      "sector": "Financial Services & PSU Lending",
+      "category": "corporate_milestone",
+      "title": "Conferment of Maharatna CPSE status disclosed under Regulation 30",
+      "summary": "IRFC disclosed receipt of official communication from the Department of Public Enterprises and Ministry of Railways conferring Maharatna Central Public Sector Enterprise status.",
+      "announced_at": "2026-12-11T11:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8d703f98-1ba9-43f4-9698-2b4dfbafee9d.pdf",
+      "document_references": [
+        {
+          "title": "Conferment of Maharatna CPSE status disclosed under Regulation 30",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8d703f98-1ba9-43f4-9698-2b4dfbafee9d.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T11:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:irfc:milestone:8d703f98",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "GAIL (India) Limited",
+      "symbol": "GAIL",
+      "sector": "Oil, Gas & Pipelines",
+      "category": "dividend",
+      "title": "Board meeting intimation for FY27 interim dividend consideration on December 16 and record date December 22",
+      "summary": "GAIL notified BSE and NSE that its Board of Directors will meet on December 16, 2026 to consider declaring an interim dividend for FY 2026-27, with December 22, 2026 designated as record date subject to declaration.",
+      "announced_at": "2026-12-10T10:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/corporates/anndet_new?newsid=7ec16154-8029-412a-a04d-c68c14a1d39a",
+      "document_references": [
+        {
+          "title": "Board meeting intimation for FY27 interim dividend consideration on December 16 and record date December 22",
+          "url": "https://www.bseindia.com/corporates/anndet_new?newsid=7ec16154-8029-412a-a04d-c68c14a1d39a",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T10:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:gail:dividend:7ec16154",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Milkfood Limited",
+      "symbol": "MLKFOOD",
+      "sector": "FMCG & Dairy",
+      "category": "dividend",
+      "title": "Interim dividend of Rs 1.25 per equity share (ex-date December 11, 2026)",
+      "summary": "Milkfood Limited filed record-date and corporate-action details for its interim dividend of Rs 1.25 per equity share (25% on face value) trading ex-dividend on December 11, 2026.",
+      "announced_at": "2026-12-10T09:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/978cfb90-77d7-4448-b8ab-095393760663.pdf",
+      "document_references": [
+        {
+          "title": "Interim dividend of Rs 1.25 per equity share (ex-date December 11, 2026)",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/978cfb90-77d7-4448-b8ab-095393760663.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T09:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:mlkfood:dividend:978cfb90",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Vedanta Limited",
+      "symbol": "VEDL",
+      "sector": "Metals & Mining",
+      "category": "merger_acquisition",
+      "title": "Scheme of Arrangement merging ESL Steel, Sesa Resources, Sesa Mining and Vedanta Iron & Steel",
+      "summary": "Vedanta Iron And Steel Limited (VISL) disclosed board approval of a composite Scheme of Arrangement amalgamating ESL Steel Limited, Sesa Resources Limited, Sesa Mining Corporation Limited, and VISL, specifying 107 VISL shares per 196 ESL shares for minority holders.",
+      "announced_at": "2026-12-11T13:43:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://nsearchives.nseindia.com/corporate/VEDANTAIRONSTEEL_11122026191348_sAVED.pdf",
+      "document_references": [
+        {
+          "title": "Scheme of Arrangement merging ESL Steel, Sesa Resources, Sesa Mining and Vedanta Iron & Steel",
+          "url": "https://nsearchives.nseindia.com/corporate/VEDANTAIRONSTEEL_11122026191348_sAVED.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T13:43:00Z"
+        }
+      ],
+      "source_key": "nse",
+      "dedupe_key": "filing:nse:vedl:merger:vedantaironsteel_11122026",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on NSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "The Sandesh Limited",
+      "symbol": "SANDESH",
+      "sector": "Media & Publishing",
+      "category": "merger_acquisition",
+      "title": "NCLT-convened equity shareholders meeting notice for amalgamation of Sandesh Digital Private Limited",
+      "summary": "The Sandesh Limited filed notice of a Tribunal-convened equity shareholders meeting scheduled for January 2, 2027 to vote on the Scheme of Amalgamation involving Sandesh Digital Private Limited.",
+      "announced_at": "2026-12-01T11:16:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://nsearchives.nseindia.com/corporate/SANDESH_01122026164618_Intimation_Notice_to_Members_01-12-2026.pdf",
+      "document_references": [
+        {
+          "title": "NCLT-convened equity shareholders meeting notice for amalgamation of Sandesh Digital Private Limited",
+          "url": "https://nsearchives.nseindia.com/corporate/SANDESH_01122026164618_Intimation_Notice_to_Members_01-12-2026.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-01T11:16:00Z"
+        }
+      ],
+      "source_key": "nse",
+      "dedupe_key": "filing:nse:sandesh:merger:01122026",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on NSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Tribhovandas Bhimji Zaveri Limited",
+      "symbol": "TBZ",
+      "sector": "Consumer Discretionary & Jewellery",
+      "category": "merger_acquisition",
+      "title": "Committee of Independent Directors recommendation on GRT Jewellers open offer",
+      "summary": "TBZ submitted the written reasoned recommendations of its Committee of Independent Directors under SEBI (SAST) Regulations regarding the open offer made by GRT Jewellers (India) Private Limited.",
+      "announced_at": "2026-12-10T10:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a618a24d-68ea-4ba7-9da4-01e680c78d2a.pdf",
+      "document_references": [
+        {
+          "title": "Committee of Independent Directors recommendation on GRT Jewellers open offer",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a618a24d-68ea-4ba7-9da4-01e680c78d2a.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T10:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:tbz:openoffer:a618a24d",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "APL Apollo Tubes Limited",
+      "symbol": "APLAPOLLO",
+      "sector": "Structural Steel Tubes",
+      "category": "merger_acquisition",
+      "title": "Corrigendum to SAST public announcement and open offer filing",
+      "summary": "BSE filing recording a corrigendum to the public announcement and open offer documentation submitted under SEBI (Substantial Acquisition of Shares and Takeovers) Regulations.",
+      "announced_at": "2026-12-10T12:45:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/F9BA82F9-BE74-4B11-B07C-10627EF9FF2D-181543.pdf",
+      "document_references": [
+        {
+          "title": "Corrigendum to SAST public announcement and open offer filing",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/F9BA82F9-BE74-4B11-B07C-10627EF9FF2D-181543.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T12:45:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:aplapollo:sast:f9ba82f9",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Poonawalla Fincorp Limited",
+      "symbol": "POONAWALLA",
+      "sector": "NBFC & Financial Services",
+      "category": "fundraising",
+      "title": "Key Information Document for secured listed NCD issuance up to Rs 800 crore via NSE EBP",
+      "summary": "Poonawalla Fincorp published the EBP key information document for private placement of secured, redeemable, rated, listed Non-Convertible Debentures (including zero-coupon series) aggregating up to Rs 800 crore.",
+      "announced_at": "2026-12-09T09:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.nse-ebp.com/ebp/rest/upload/ISSUEDOCUMENTS/1480700475349816828.PFL%20NCD%20SERIES%20ZCB%20H2%20SERIES%20FY%202026-27%20EBP1.pdf",
+      "document_references": [
+        {
+          "title": "Key Information Document for secured listed NCD issuance up to Rs 800 crore via NSE EBP",
+          "url": "https://www.nse-ebp.com/ebp/rest/upload/ISSUEDOCUMENTS/1480700475349816828.PFL%20NCD%20SERIES%20ZCB%20H2%20SERIES%20FY%202026-27%20EBP1.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-09T09:00:00Z"
+        }
+      ],
+      "source_key": "nse",
+      "dedupe_key": "filing:nse-ebp:poonawalla:ncd:1480700475349816828",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on NSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Capital India Finance Limited",
+      "symbol": "CIFL",
+      "sector": "NBFC & Financial Services",
+      "category": "fundraising",
+      "title": "Board approval for up to Rs 100 crore senior secured NCD private placement",
+      "summary": "Capital India Finance approved issuance of listed, rated, senior, secured, redeemable NCDs in Series I and Series II of Rs 50 crore each (total Rs 100 crore) via private placement.",
+      "announced_at": "2026-12-10T11:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/823ae60b-bc74-493f-9784-18bf5a6d4ec2.pdf",
+      "document_references": [
+        {
+          "title": "Board approval for up to Rs 100 crore senior secured NCD private placement",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/823ae60b-bc74-493f-9784-18bf5a6d4ec2.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T11:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:cifl:ncd:823ae60b",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "PC Jeweller Limited",
+      "symbol": "PCJEWELLER",
+      "sector": "Consumer Discretionary & Jewellery",
+      "category": "fundraising",
+      "title": "QIP allotment of 38,11,72,152 equity shares to eligible institutional buyers",
+      "summary": "PC Jeweller disclosed allotment of 38.12 crore equity shares (Re 1 face value) to Qualified Institutional Buyers under its Qualified Institutions Placement.",
+      "announced_at": "2026-12-10T12:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/cc6fd889-e0bb-4587-b9cc-eee3a3da05d4.pdf",
+      "document_references": [
+        {
+          "title": "QIP allotment of 38,11,72,152 equity shares to eligible institutional buyers",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/cc6fd889-e0bb-4587-b9cc-eee3a3da05d4.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T12:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:pcjeweller:qip:cc6fd889",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Yatharth Hospital & Trauma Care Services Limited",
+      "symbol": "YATHARTH",
+      "sector": "Healthcare & Hospitals",
+      "category": "fundraising",
+      "title": "Preferential allotment of 1.30 crore equity shares and 1.89 crore convertible warrants",
+      "summary": "Yatharth Hospital disclosed outcome of preferential allotment approving 1,30,26,516 equity shares and 1,89,47,664 warrants on a private placement basis.",
+      "announced_at": "2026-12-11T14:58:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://nsearchives.nseindia.com/corporate/YATHARTH_11122026202855_Outcome.pdf",
+      "document_references": [
+        {
+          "title": "Preferential allotment of 1.30 crore equity shares and 1.89 crore convertible warrants",
+          "url": "https://nsearchives.nseindia.com/corporate/YATHARTH_11122026202855_Outcome.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T14:58:00Z"
+        }
+      ],
+      "source_key": "nse",
+      "dedupe_key": "filing:nse:yatharth:preferential:11122026",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on NSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "HEG Limited",
+      "symbol": "HEGRAPHITE",
+      "sector": "Graphite Electrodes & Power",
+      "category": "fundraising",
+      "title": "Board approval of shortfall undertakings for subsidiary/group credit facilities",
+      "summary": "HEG Limited reported board meeting outcome approving financial shortfall undertakings supporting credit facility arrangements.",
+      "announced_at": "2026-12-11T12:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/cd25a8ee-9b2a-489c-98ce-cd226fae785c.pdf",
+      "document_references": [
+        {
+          "title": "Board approval of shortfall undertakings for subsidiary/group credit facilities",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/cd25a8ee-9b2a-489c-98ce-cd226fae785c.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T12:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:heg:financing:cd25a8ee",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Bluechip Tex Industries Limited",
+      "symbol": "BLUECHIPT",
+      "sector": "Textiles",
+      "category": "buyback",
+      "title": "BSE Offer to Buy acquisition window live activities schedule for equity share buyback",
+      "summary": "BSE issued notice detailing the live Acquisition Window settlement and bidding schedule for Bluechip Tex Industries Limited's equity share buyback offer.",
+      "announced_at": "2026-12-12T12:49:16Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261212-1/20261212-1.pdf",
+      "document_references": [
+        {
+          "title": "BSE Offer to Buy acquisition window live activities schedule for equity share buyback",
+          "url": "https://www.bseindia.com/downloads/UploadDocs/Notices/20261212-1/20261212-1.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-12T12:49:16Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:bluechipt:buyback:20261212-1",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "DCW Limited",
+      "symbol": "DCW",
+      "sector": "Specialty Chemicals",
+      "category": "buyback",
+      "title": "Daily open-market buyback reporting under SEBI Buy-Back Regulations",
+      "summary": "DCW Limited filed daily buyback execution disclosures specifying equity shares extinguished and purchased via stock exchange open-market buyback mechanism.",
+      "announced_at": "2026-12-11T13:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/faeaec05-fcca-4190-b4c8-dbfc3ad35c92.pdf",
+      "document_references": [
+        {
+          "title": "Daily open-market buyback reporting under SEBI Buy-Back Regulations",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/faeaec05-fcca-4190-b4c8-dbfc3ad35c92.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T13:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:dcw:buyback:faeaec05",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Jyothy Labs Limited",
+      "symbol": "JYOTHYLAB",
+      "sector": "FMCG & Household Products",
+      "category": "buyback",
+      "title": "Post-buyback public announcement for tender-offer buyback at Rs 240 per share",
+      "summary": "Jyothy Labs submitted post-buyback completion filing for its tender-offer share repurchase (aggregating up to Rs 147 crore at Rs 240 per share).",
+      "announced_at": "2026-12-10T11:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d8776b43-d991-483c-9e23-3f3a3396319e.pdf",
+      "document_references": [
+        {
+          "title": "Post-buyback public announcement for tender-offer buyback at Rs 240 per share",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d8776b43-d991-483c-9e23-3f3a3396319e.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T11:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:jyothylab:buyback:d8776b43",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "SC Agrotech Limited",
+      "symbol": "BSE:526081",
+      "sector": "Agro Commodities & Trading",
+      "category": "split_bonus",
+      "title": "EGM approval for 10:1 equity stock split (Rs 10 to Re 1), bonus issue, and authorised capital hike",
+      "summary": "SC Agrotech disclosed Extra-Ordinary General Meeting voting outcome approving sub-division of face value from Rs 10 to Re 1 per share, bonus share issuance, and authorised share capital increase.",
+      "announced_at": "2026-12-11T12:15:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9217c31d-59b9-4df4-8b3c-4b2777e34f3c.pdf",
+      "document_references": [
+        {
+          "title": "EGM approval for 10:1 equity stock split (Rs 10 to Re 1), bonus issue, and authorised capital hike",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9217c31d-59b9-4df4-8b3c-4b2777e34f3c.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T12:15:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:526081:splitbonus:9217c31d",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Osia Hyper Retail Limited",
+      "symbol": "OSIAHYPER",
+      "sector": "Retail & Hypermarkets",
+      "category": "board_meeting",
+      "title": "Prior intimation of Board Meeting submitted to NSE",
+      "summary": "Osia Hyper Retail submitted a statutory prior board-meeting intimation XBRL filing on NSE on December 13, 2026.",
+      "announced_at": "2026-12-13T08:54:58Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_17239_WebXMLFile_20261213_142455276.xml",
+      "document_references": [
+        {
+          "title": "Prior intimation of Board Meeting submitted to NSE",
+          "url": "https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_17239_WebXMLFile_20261213_142455276.xml",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-13T08:54:58Z"
+        }
+      ],
+      "source_key": "nse",
+      "dedupe_key": "filing:nse:osiahyper:board:17239_20261213",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on NSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Sical Logistics Limited",
+      "symbol": "SICALLOG",
+      "sector": "Logistics & Transportation",
+      "category": "board_meeting",
+      "title": "Postal ballot outcome and corporate governance resolution filing",
+      "summary": "Sical Logistics filed postal ballot voting results and scrutiniser disclosures with BSE under Regulation 44 of SEBI (LODR).",
+      "announced_at": "2026-12-11T12:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/63ac74fd-e12c-4da8-91c4-014dcb8550e2.pdf",
+      "document_references": [
+        {
+          "title": "Postal ballot outcome and corporate governance resolution filing",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/63ac74fd-e12c-4da8-91c4-014dcb8550e2.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T12:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:sicallog:postalballot:63ac74fd",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Pradhin Limited",
+      "symbol": "BSE:530095",
+      "sector": "Trading & Agro",
+      "category": "board_meeting",
+      "title": "Disclosure of Committee of Creditors (CoC) meeting under IBC proceedings",
+      "summary": "Pradhin Limited filed regulatory intimation regarding Committee of Creditors proceedings conducted under the Insolvency and Bankruptcy Code.",
+      "announced_at": "2026-12-11T13:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f5ce5d90-b194-4784-931f-1eeea85c9c62.pdf",
+      "document_references": [
+        {
+          "title": "Disclosure of Committee of Creditors (CoC) meeting under IBC proceedings",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f5ce5d90-b194-4784-931f-1eeea85c9c62.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T13:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:530095:ibc:f5ce5d90",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Travel Food Services Limited",
+      "symbol": "TRAVELFOOD",
+      "sector": "Travel Hospitality & F&B",
+      "category": "management_change",
+      "title": "Resignation of Vikas Kapoor as WTD & CFO and redesignation as Non-Executive Nominee Director",
+      "summary": "Travel Food Services notified exchanges that Vikas Kapoor stepped down as Whole-time Director and Chief Financial Officer effective close of business December 11, 2026, transitioning to Non-Executive Nominee Director effective December 12, 2026.",
+      "announced_at": "2026-12-12T08:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab00bc43-26e9-47c4-91b0-b23b6cc4297e.pdf",
+      "document_references": [
+        {
+          "title": "Resignation of Vikas Kapoor as WTD & CFO and redesignation as Non-Executive Nominee Director",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ab00bc43-26e9-47c4-91b0-b23b6cc4297e.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-12T08:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:travelfood:kmp:ab00bc43",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Alkosign Limited",
+      "symbol": "BSE:543453",
+      "sector": "Commercial Supplies & Stationery",
+      "category": "management_change",
+      "title": "Resignation of CFO Ajay Prahlad Vishwakarma effective December 8, 2026",
+      "summary": "Alkosign Limited disclosed under Regulation 30 the resignation of Chief Financial Officer Ajay Prahlad Vishwakarma citing personal commitments and external career opportunities.",
+      "announced_at": "2026-12-09T10:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/eb76fd0b-5b68-451e-b45f-a2eb08a25132.pdf",
+      "document_references": [
+        {
+          "title": "Resignation of CFO Ajay Prahlad Vishwakarma effective December 8, 2026",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/eb76fd0b-5b68-451e-b45f-a2eb08a25132.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-09T10:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:543453:cfo:eb76fd0b",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Jubilant FoodWorks Limited",
+      "symbol": "JUBLFOOD",
+      "sector": "Quick Service Restaurants",
+      "category": "management_change",
+      "title": "Appointment of Suman Hegde as Chief Financial Officer and KMP effective January 11, 2027",
+      "summary": "Jubilant FoodWorks filed Regulation 30 confirmation of Suman Hegde's appointment as Chief Financial Officer and Key Managerial Personnel taking effect January 11, 2027.",
+      "announced_at": "2026-12-10T11:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/74428e58-8a3f-4a01-b42e-ee9776aae605.pdf",
+      "document_references": [
+        {
+          "title": "Appointment of Suman Hegde as Chief Financial Officer and KMP effective January 11, 2027",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/74428e58-8a3f-4a01-b42e-ee9776aae605.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T11:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:jublfood:cfo:74428e58",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Medico Intercontinental Limited",
+      "symbol": "BSE:539938",
+      "sector": "Pharmaceuticals & Healthcare",
+      "category": "management_change",
+      "title": "Resignation of Cost Auditors M/s V.J. Talati & Co. for FY 2026-27",
+      "summary": "Medico Intercontinental filed regulatory disclosure noting resignation of Cost Auditors M/s V.J. Talati & Co. for FY27 due to statutory audit ceiling limits.",
+      "announced_at": "2026-12-12T10:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/5a267948-0c3f-4b3c-a52d-c8a90be007c9.pdf",
+      "document_references": [
+        {
+          "title": "Resignation of Cost Auditors M/s V.J. Talati & Co. for FY 2026-27",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/5a267948-0c3f-4b3c-a52d-c8a90be007c9.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-12T10:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:539938:auditor:5a267948",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Asahi Songwon Colors Limited",
+      "symbol": "ASAHISONG",
+      "sector": "Specialty Chemicals & Pigments",
+      "category": "promoter_transaction",
+      "title": "SEBI SAST Regulation 29(2) disclosure of promoter equity share acquisition",
+      "summary": "Promoter group member Gokul Mrugesh Jaykrishna filed Regulation 29(2) SEBI SAST disclosure detailing open-market acquisition of equity shares in Asahi Songwon Colors Limited.",
+      "announced_at": "2026-12-10T08:01:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6213DB51_95B2_46DB_8939_0DDA33E8A4C6_133106.pdf",
+      "document_references": [
+        {
+          "title": "SEBI SAST Regulation 29(2) disclosure of promoter equity share acquisition",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6213DB51_95B2_46DB_8939_0DDA33E8A4C6_133106.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T08:01:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:asahisong:sast:6213db51",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Tata Power Company Limited",
+      "symbol": "TATAPOWER",
+      "sector": "Electric Utilities",
+      "category": "promoter_transaction",
+      "title": "SEBI SAST Regulation 29(2) disclosure of institutional shareholding change by LIC",
+      "summary": "Life Insurance Corporation of India submitted a Regulation 29(2) substantial shareholding change disclosure to BSE in respect of equity holdings in Tata Power Company Limited.",
+      "announced_at": "2026-12-10T07:58:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/F5D8682C_463A_4B1D_9A1B_7BD3BC327E19_132853.pdf",
+      "document_references": [
+        {
+          "title": "SEBI SAST Regulation 29(2) disclosure of institutional shareholding change by LIC",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/F5D8682C_463A_4B1D_9A1B_7BD3BC327E19_132853.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-10T07:58:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:tatapower:sast:f5d8682c",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Anuh Pharma Limited",
+      "symbol": "ANUHPHR",
+      "sector": "Pharmaceuticals & APIs",
+      "category": "credit_rating",
+      "title": "ICRA upgrades long-term rating to [ICRA]A (Stable) and short-term rating to [ICRA]A1",
+      "summary": "Anuh Pharma disclosed that ICRA upgraded its long-term bank facility rating to [ICRA]A (Stable) from [ICRA]A- and short-term rating to [ICRA]A1 from [ICRA]A2+.",
+      "announced_at": "2026-12-09T11:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2625cd8d-929f-4ec0-ab2b-ae1da4bd59a8.pdf",
+      "document_references": [
+        {
+          "title": "ICRA upgrades long-term rating to [ICRA]A (Stable) and short-term rating to [ICRA]A1",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2625cd8d-929f-4ec0-ab2b-ae1da4bd59a8.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-09T11:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:anuhphr:rating:2625cd8d",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Poddar Pigments Limited",
+      "symbol": "PODDARMENT",
+      "sector": "Chemicals & Masterbatches",
+      "category": "credit_rating",
+      "title": "CRISIL reaffirms CRISIL A/CRISIL A1 ratings with outlook revised to Negative",
+      "summary": "Poddar Pigments filed Regulation 30 update that CRISIL reaffirmed long-term bank ratings at CRISIL A while revising outlook from Stable to Negative and maintaining short-term CRISIL A1.",
+      "announced_at": "2026-12-09T12:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/7dcf4dd9-41e4-4c38-9224-a892834168de.pdf",
+      "document_references": [
+        {
+          "title": "CRISIL reaffirms CRISIL A/CRISIL A1 ratings with outlook revised to Negative",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/7dcf4dd9-41e4-4c38-9224-a892834168de.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-09T12:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:poddarment:rating:7dcf4dd9",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Skipper Limited",
+      "symbol": "SKIPPER",
+      "sector": "Power Transmission & Infrastructure",
+      "category": "credit_rating",
+      "title": "CRISIL reaffirms Crisil A+/Stable and Crisil A1 ratings for Rs 5,106 crore bank facilities",
+      "summary": "Skipper Limited disclosed CRISIL's reaffirmation of Crisil A+/Stable on long-term limits and Crisil A1 on short-term limits covering Rs 5,106 crore in bank credit facilities.",
+      "announced_at": "2026-12-11T10:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/389419df-b5e0-4c36-9137-58d8e7cfc3da.pdf",
+      "document_references": [
+        {
+          "title": "CRISIL reaffirms Crisil A+/Stable and Crisil A1 ratings for Rs 5,106 crore bank facilities",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/389419df-b5e0-4c36-9137-58d8e7cfc3da.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-11T10:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:skipper:rating:389419df",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Sterling Tools Limited",
+      "symbol": "STERTOOLS",
+      "sector": "Auto Components",
+      "category": "credit_rating",
+      "title": "ICRA reaffirms [ICRA]AA- (Stable) and [ICRA]A1+ ratings for bank credit facilities",
+      "summary": "Sterling Tools notified BSE of ICRA reaffirming its long-term rating at [ICRA]AA- (Stable) and short-term limit rating at [ICRA]A1+.",
+      "announced_at": "2026-12-07T11:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/eab69180-fd1d-4f9e-9589-f5d9286c940d.pdf",
+      "document_references": [
+        {
+          "title": "ICRA reaffirms [ICRA]AA- (Stable) and [ICRA]A1+ ratings for bank credit facilities",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/eab69180-fd1d-4f9e-9589-f5d9286c940d.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-07T11:30:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:stertools:rating:eab69180",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Mahindra & Mahindra Financial Services Limited",
+      "symbol": "M&MFIN",
+      "sector": "NBFC & Vehicle Finance",
+      "category": "credit_rating",
+      "title": "CRISIL, CARE, and India Ratings reaffirm AAA/Stable debt and commercial paper ratings",
+      "summary": "Mahindra & Mahindra Financial Services disclosed rating confirmations from CRISIL, CARE, and India Ratings maintaining CRISIL AAA/Stable and IND AAA/Stable ratings on NCDs, subordinated debt, and CPs.",
+      "announced_at": "2026-12-07T12:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ec15d24e-2a5e-4d4d-bfe5-8e7f193bd4cb.pdf",
+      "document_references": [
+        {
+          "title": "CRISIL, CARE, and India Ratings reaffirm AAA/Stable debt and commercial paper ratings",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ec15d24e-2a5e-4d4d-bfe5-8e7f193bd4cb.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-07T12:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:mmfin:rating:ec15d24e",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Alufluoride Limited",
+      "symbol": "BSE:524634",
+      "sector": "Specialty Chemicals",
+      "category": "credit_rating",
+      "title": "CRISIL assigns initial Crisil BBB+/Stable rating for Rs 60 crore bank loan facilities",
+      "summary": "Alufluoride Limited disclosed receipt of a first-time long-term bank facility credit rating of Crisil BBB+/Stable aggregating Rs 60.00 crore.",
+      "announced_at": "2026-12-08T11:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/76187759-af38-42ca-966c-9a5934acfb3c.pdf",
+      "document_references": [
+        {
+          "title": "CRISIL assigns initial Crisil BBB+/Stable rating for Rs 60 crore bank loan facilities",
+          "url": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/76187759-af38-42ca-966c-9a5934acfb3c.pdf",
+          "document_type": "Exchange Disclosure",
+          "issued_at": "2026-12-08T11:00:00Z"
+        }
+      ],
+      "source_key": "bse",
+      "dedupe_key": "filing:bse:524634:rating:76187759",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on BSE. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Oro Financial Consultants Private Limited",
+      "symbol": "SEBI-INTERMEDIARY-90389",
+      "sector": "Stock Broking & Debt Platform",
+      "category": "regulatory_order",
+      "title": "SEBI Final Order in respect of Oro Financial Consultants Private Limited",
+      "summary": "SEBI published a Final Order dated December 11, 2026 in enforcement proceedings concerning registered stock broker and debt-platform intermediary Oro Financial Consultants Private Limited.",
+      "announced_at": "2026-12-11T12:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-oro-financial-consultants-private-limited_106253.html",
+      "document_references": [
+        {
+          "title": "SEBI Final Order in respect of Oro Financial Consultants Private Limited",
+          "url": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-oro-financial-consultants-private-limited_106253.html",
+          "document_type": "SEBI Order",
+          "issued_at": "2026-12-11T12:00:00Z"
+        }
+      ],
+      "source_key": "sebi",
+      "dedupe_key": "filing:sebi:order:106253",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on SEBI. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Secunderabad Healthcare Limited",
+      "symbol": "BSE:524540",
+      "sector": "Hospital & Healthcare Services",
+      "category": "regulatory_order",
+      "title": "SEBI General Remittance Order under Recovery Certificate No. 7734 of 2024",
+      "summary": "SEBI issued a General Remittance Order dated December 10, 2026 under Recovery Certificate No. 7734 of 2024 in the matter of Secunderabad Healthcare Limited.",
+      "announced_at": "2026-12-10T11:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-secunderabad-healthcare-limited-defaulter-pan-aaccs8246b-in-the-matter-of-secunderabad-healthcare-limited-under-recovery-certificate-no-7734-of-2024_106242.html",
+      "document_references": [
+        {
+          "title": "SEBI General Remittance Order under Recovery Certificate No. 7734 of 2024",
+          "url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-secunderabad-healthcare-limited-defaulter-pan-aaccs8246b-in-the-matter-of-secunderabad-healthcare-limited-under-recovery-certificate-no-7734-of-2024_106242.html",
+          "document_type": "SEBI Order",
+          "issued_at": "2026-12-10T11:00:00Z"
+        }
+      ],
+      "source_key": "sebi",
+      "dedupe_key": "filing:sebi:recovery:106242",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on SEBI. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "First Futures and Stocks Private Limited",
+      "symbol": "NSE-MEM-12921",
+      "sector": "Stock Broking",
+      "category": "regulatory_order",
+      "title": "SEBI General Remittance Order under Recovery Certificate No. 7469 of 2023",
+      "summary": "SEBI issued a General Remittance Order dated December 10, 2026 in recovery proceedings against former broking entity First Futures and Stocks Private Limited.",
+      "announced_at": "2026-12-10T11:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-first-futures-and-stocks-private-limited-defaulter-pan-aabcf1127b-in-the-matter-of-first-futures-and-stocks-private-limited-under-recovery-certificate-no-7469-of-2-_106238.html",
+      "document_references": [
+        {
+          "title": "SEBI General Remittance Order under Recovery Certificate No. 7469 of 2023",
+          "url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-first-futures-and-stocks-private-limited-defaulter-pan-aabcf1127b-in-the-matter-of-first-futures-and-stocks-private-limited-under-recovery-certificate-no-7469-of-2-_106238.html",
+          "document_type": "SEBI Order",
+          "issued_at": "2026-12-10T11:00:00Z"
+        }
+      ],
+      "source_key": "sebi",
+      "dedupe_key": "filing:sebi:recovery:106238",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on SEBI. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Teledata Technology Solutions Limited",
+      "symbol": "TELEDATAIT",
+      "sector": "IT Services",
+      "category": "regulatory_order",
+      "title": "SEBI General Remittance Order under Recovery Certificate No. 6735 of 2023",
+      "summary": "SEBI published a General Remittance Order dated December 10, 2026 under Recovery Certificate No. 6735 of 2023 in the matter of Teledata Technology Solutions Limited.",
+      "announced_at": "2026-12-10T11:00:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-r-ravichandran-defaulter-pan-ahjpr6079c-in-the-matter-of-teledata-technology-solutions-limited-under-recovery-certificate-no-6735-of-2023_106236.html",
+      "document_references": [
+        {
+          "title": "SEBI General Remittance Order under Recovery Certificate No. 6735 of 2023",
+          "url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-r-ravichandran-defaulter-pan-ahjpr6079c-in-the-matter-of-teledata-technology-solutions-limited-under-recovery-certificate-no-6735-of-2023_106236.html",
+          "document_type": "SEBI Order",
+          "issued_at": "2026-12-10T11:00:00Z"
+        }
+      ],
+      "source_key": "sebi",
+      "dedupe_key": "filing:sebi:recovery:106236",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on SEBI. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Vedic Ayurveda Limited",
+      "symbol": "BSE:540385",
+      "sector": "Wellness & Investments",
+      "category": "regulatory_order",
+      "title": "SEBI Completion of Recovery Certificate No. 9318 of 2026 in the matter of Vedic Ayurveda Ltd (formerly KD Leisures Ltd)",
+      "summary": "SEBI recorded completion of Recovery Certificate No. 9318 of 2026 and issued an associated Release Order dated December 10, 2026 in the matter of Vedic Ayurveda Limited.",
+      "announced_at": "2026-12-10T10:30:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-9318-of-2026-dated-november-05-2026-issued-to-priyanka-jain-defaulter-pan-bazpj9596e-in-the-matter-of-vedic-ayurveda-ltd-formerly-known-as-kd-leisures-ltd-_106205.html",
+      "document_references": [
+        {
+          "title": "SEBI Completion of Recovery Certificate No. 9318 of 2026 in the matter of Vedic Ayurveda Ltd (formerly KD Leisures Ltd)",
+          "url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-9318-of-2026-dated-november-05-2026-issued-to-priyanka-jain-defaulter-pan-bazpj9596e-in-the-matter-of-vedic-ayurveda-ltd-formerly-known-as-kd-leisures-ltd-_106205.html",
+          "document_type": "SEBI Order",
+          "issued_at": "2026-12-10T10:30:00Z"
+        }
+      ],
+      "source_key": "sebi",
+      "dedupe_key": "filing:sebi:recovery:106205",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on SEBI. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    },
+    {
+      "company_name": "Oriental Trimex Limited",
+      "symbol": "ORIENTALTL",
+      "sector": "Construction Materials & Marble",
+      "category": "regulatory_order",
+      "title": "SEBI Completion of Recovery Certificate No. 9219 of 2026 in the matter of Oriental Trimex Limited",
+      "summary": "SEBI recorded completion of Recovery Certificate No. 9219 of 2026 and associated Release Order dated December 10, 2026 in the matter of Oriental Trimex Limited.",
+      "announced_at": "2026-12-10T10:15:00Z",
+      "verified_at": "2026-12-13T10:35:00Z",
+      "document_url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-9219-of-2026-issued-against-jitendra-surendra-gupta-pan-aejpg1171r-in-the-matter-of-oriental-trimex-limited_106185.html",
+      "document_references": [
+        {
+          "title": "SEBI Completion of Recovery Certificate No. 9219 of 2026 in the matter of Oriental Trimex Limited",
+          "url": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/completion-of-recovery-certificate-no-9219-of-2026-issued-against-jitendra-surendra-gupta-pan-aejpg1171r-in-the-matter-of-oriental-trimex-limited_106185.html",
+          "document_type": "SEBI Order",
+          "issued_at": "2026-12-10T10:15:00Z"
+        }
+      ],
+      "source_key": "sebi",
+      "dedupe_key": "filing:sebi:recovery:106185",
+      "permission_status": "unresolved_permissions",
+      "permission_notes": "Official primary document verified on SEBI. Direct linking is permitted, while commercial database redistribution of exchange/SEBI text requires written source authorization (sources.authorization_status='pending')."
+    }
+  ]
+}

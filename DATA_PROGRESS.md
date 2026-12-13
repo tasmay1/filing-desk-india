@@ -9,8 +9,8 @@
 | Task | Deliverable | Status | Verified Records | Publication-Ready | Unresolved Permissions |
 | --- | --- | --- | --- | --- | --- |
 | Task 1: IPO Database | `data/import/ipos.json` | Completed | 23 | 0 | 23 |
-| Task 2: Corporate Filings | `data/import/filings.json` | In Progress | 0 | 0 | 0 |
-| Task 3: Financial News | `data/import/news.json` | Pending | 0 | 0 | 0 |
+| Task 2: Corporate Filings | `data/import/filings.json` | Completed | 47 | 0 | 47 |
+| Task 3: Financial News | `data/import/news.json` | In Progress | 0 | 0 | 0 |
 | Task 4: Economic Calendar | `data/import/economic-calendar.json` | Pending | 0 | 0 | 0 |
 | Task 5: Source Registry | `data/import/source-registry.json` | Pending | 0 | 0 | 0 |
 | Task 6: Data Handover | `DATA_HANDOFF.md` | Pending | — | — | — |
@@ -24,4 +24,4 @@
 
 ## Next Action
 
-Research recent December 2026 Indian corporate filings across results, order wins, dividends, M&A, fundraising, buybacks, splits/bonuses, board meetings, management changes, promoter trades, and credit ratings; verify official `bseindia.com` / `nseindia.com` / issuer / SEBI links and build `data/import/filings.json`.
+Fetch verified English PIB, RBI, and Federal Reserve Board releases alongside December 2026 Indian market, banking, IPO, commodity, and policy developments; write `data/import/news.json` separating publication-ready from unresolved-permission records, and commit Batch 3.

@@ -22,7 +22,10 @@ jobs:
         with:
           gradle-version: '8.11.1'
       - name: Install Android platform
-        run: sdkmanager "platforms;android-36"
+        run: |
+          if [ ! -f "$ANDROID_HOME/platforms/android-36/android.jar" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36"
+          fi
       - name: Compile and lint
         working-directory: apps/android
         run: gradle :app:assembleDebug :app:lintDebug --no-daemon

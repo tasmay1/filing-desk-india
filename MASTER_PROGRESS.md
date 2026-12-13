@@ -7,3 +7,10 @@
 ## Test billing
 - IPO release fb6336b deployed and checked on Railway. Test payment ledger and RLS, admin console, provider checkout adapter, signature handling, deduplication, failure and refund handling, cancellation and test entitlement checks passed local gates using provider mocks. No paid access or external gateway test. See BILLING_REVIEW.md.
 - Next release the MFA import tool and verify live permissions. Do not enable checkout on the public service.
+
+## Import release
+- Billing 95ae40c is deployed, with checkout gated to test keys and MFA on restricted staging. GitHub release checks passed. Public API had 14 stories, 9 IPOs, 3 filings and 72 calendar entries at verification.
+- New /admin/imports uses authenticated RLS with a 30-minute dry-run digest, current rights checks, private inserts, error and batch history and unchanged-draft rollback. CLI validates only. See EDITORIAL_IMPORT.md. Admin shows source age, due time and failures. Reuse existing Cloudflare scheduling, deduplication, reviewed correction notes and retry limits.
+- Android 52362d7 adds stage filters and unconfirmed date indicators. No in-app payments.
+- Next check for a financial-data PR. Inspect DATA_HANDOFF.md, DATA_PROGRESS.md, registry and JSON at its exact head, map the schema and verify original rights before dry run and review. PR #1 is unrelated. Do not change the research branch. No research records were imported. Recheck RBI after its next hourly retry and the two daily HTTP failures on the next schedule. No paid service changes.
+- Recovery uses the previous web SHA on the same Railway service, preserving stage and secrets. Keep additive columns and history. No data rollback is needed for application rollback. Use the import history action for private batch rollback only.

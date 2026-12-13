@@ -103,3 +103,4 @@ Filing Desk India branding is independent of the internal release environment. C
 
 - 13 Dec 2026 · Verified IPO schedule projection and tentative holds. See MASTER_PROGRESS.md for rollout and pending integration.
 - Restricted test billing and payment monitoring. Real activation and tax documentation are blocked as described in BILLING_REVIEW.md.
+- MFA-only dry run and private batch import, rollback and feed health readout added. No incoming financial research PR at release time.

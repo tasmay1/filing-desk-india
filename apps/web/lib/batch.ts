@@ -67,46 +67,85 @@ export function validateBatch(raw: string) {
     throw Error("Use a JSON array of 1–500 records");
   const seen = new Map<string, string>();
   for (const [pos, r] of rows.entries()) {
+    let field = "record";
     try {
-      if (!r || !Object.hasOwn(fields, r.type) || r.verified !== true)
-        throw Error("Evidence");
+      if (!r) throw Error("Record must be an object");
+      field = "type";
+      if (!Object.hasOwn(fields, r.type)) throw Error("Unknown record type");
+      field = "verified";
+      if (r.verified !== true) throw Error("Evidence flag must be true");
       const allowed = new Set([
         ...shared,
         ...fields[r.type as keyof typeof fields],
       ]);
-      if (Object.keys(r).some((key) => !allowed.has(key))) throw Error("Field");
+      const unexpected = Object.keys(r).find((key) => !allowed.has(key));
+      if (unexpected) {
+        field = unexpected;
+        throw Error("Unexpected field");
+      }
+      field = "title";
       text(r.title);
+      field = "checkedAt";
       time(r.checkedAt);
+      field = "source";
       if (!/^[a-z0-9_-]+$/.test(text(r.source, 80))) throw Error("Source");
+      field = "url";
       const url = link(r.url);
       if (
         r.source === "pib" &&
         !/^\d+$/.test(url.searchParams.get("PRID") ?? "")
       )
         throw Error("Release");
-      if (r.type === "event" || r.type === "news") day(r.date);
+      if (r.type === "event" || r.type === "news") {
+        field = "date";
+        day(r.date);
+      }
       if (r.type === "filing" || r.type === "news") {
+        field = "category";
         text(r.category, 80);
+        if (
+          r.type === "news" &&
+          !/^[a-z][a-z0-9_-]{1,79}$/.test(r.category)
+        )
+          throw Error("Category must use 2–80 lowercase letters, digits, hyphens or underscores and start with a letter");
+        field = "summary";
         text(r.summary, 2000);
       }
       if (r.type === "news") {
+        field = "impact";
         text(r.impact, 3000);
-        if (r.detail != null) text(r.detail, 3000);
+        if (r.detail != null) {
+          field = "detail";
+          text(r.detail, 3000);
+        }
       }
       if (r.type === "filing") {
+        field = "company";
         text(r.company);
+        field = "announcedAt";
         time(r.announcedAt);
         if (Date.parse(r.announcedAt) > Date.parse(r.checkedAt))
           throw Error("Evidence");
       }
       for (const key of ["company", "sector", "symbol"])
-        if (r[key] != null) text(r[key]);
+        if (r[key] != null) {
+          field = key;
+          text(r[key]);
+        }
       if (r.type === "event") {
+        field = "key";
+        if (!/^[a-z0-9_-]+$/.test(text(r.key, 160)))
+          throw Error("Schedule");
+        field = "region";
+        if (!["india", "international"].includes(r.region))
+          throw Error("Schedule");
+        field = "importance";
+        if (!["high", "medium", "low"].includes(r.importance ?? "medium"))
+          throw Error("Schedule");
+        field = "time";
         if (
-          !/^[a-z0-9_-]+$/.test(text(r.key, 160)) ||
-          !["india", "international"].includes(r.region) ||
-          !["high", "medium", "low"].includes(r.importance ?? "medium") ||
-          (r.time != null && !/^([01]\d|2[0-3]):[0-5]\d$/.test(text(r.time, 5)))
+          r.time != null &&
+          !/^([01]\d|2[0-3]):[0-5]\d$/.test(text(r.time, 5))
         )
           throw Error("Schedule");
       }
@@ -158,11 +197,9 @@ export function validateBatch(raw: string) {
         .digest("hex");
       if (seen.has(id) && seen.get(id) !== digest) throw Error("Conflict");
       seen.set(id, digest);
-    } catch {
+    } catch (e) {
       throw Error(
-        "Record " +
-          (pos + 1) +
-          " failed schema, verification or duplicate checks",
+        `Record ${pos + 1}, field ${field}: ${e instanceof Error ? e.message : "Invalid value"}`,
       );
     }
   }

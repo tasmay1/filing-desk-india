@@ -25,10 +25,16 @@ async function submit(form: FormData) {
         p_check: !apply,
       });
       if (!error && data && !data.error) result = apply ? "drafts" : "checked";
+      else if (!error && data?.record && data?.field)
+        result = `invalid-${data.record}-${data.field}`;
     }
   } catch (e) {
-    if (e instanceof Error && /^Record \d+ failed/.test(e.message))
-      result = "invalid-" + e.message.split(" ")[1];
+    if (e instanceof Error) {
+      const match = /^Record (\d+), field ([A-Za-z][A-Za-z0-9_]*):/.exec(
+        e.message,
+      );
+      if (match) result = `invalid-${match[1]}-${match[2]}`;
+    }
   }
   redirect("/admin/imports?result=" + result);
 }
@@ -40,6 +46,7 @@ export default async function Imports({
   const a = await account();
   if (a.state !== "authenticated" || !a.admin) notFound();
   const { result } = await searchParams;
+  const invalid = /^invalid-(\d+)-([A-Za-z][A-Za-z0-9_]*)$/.exec(result ?? "");
   const { data, error } = await a.client
     .from("editorial_batches")
     .select("id,created_at,action,skipped,items,digest,error_code")
@@ -66,10 +73,8 @@ export default async function Imports({
                 ? "Imported as private drafts."
                 : result === "undo"
                   ? "Rollback complete. Changed or reviewed items were preserved."
-                  : /^invalid-\d+$/.test(result)
-                    ? "Review record " +
-                      result.slice(8) +
-                      " for invalid fields or conflicting evidence."
+                  : invalid
+                    ? `Record ${invalid[1]}, field ${invalid[2]}: rejected by validation or source permissions. See Import history for the detailed reason.`
                     : "Batch refused. Check the format, source rights and dry run history."}
           </p>
         )}

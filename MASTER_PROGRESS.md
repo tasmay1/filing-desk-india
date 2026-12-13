@@ -31,3 +31,9 @@ Additional recurring infrastructure cost target remains ₹0.
 - No import occurred. The admin import RPC requires a signed-in MFA administrator session, which was unavailable. The MFA gate remains enforced.
 - Excluded 13 RBI news and 3 RBI events due public display and deep-link restrictions; 13 PIB news and 2 PIB events pending source authority; all 23 IPOs and 47 filings marked restricted. No TradingView widget enabled.
 - Next: MFA administrator dry-run, import as private drafts, editorially approve publication, and verify public counts.
+
+## Editorial import validator repair · 13 December 2026
+- Aligned news category syntax across the frontend and database. Categories such as `federal_reserve` now pass both validators; invalid values report the record number and field.
+- Deployed two backward-compatible Supabase function updates: field-specific import errors and explicit enforcement of the existing Fed news scope and each source's `ai_allowed` permission. Fed schedule events remain eligible under the approved scope. MFA and authenticated-only RPC grants remain in place.
+- Added frontend and PostgreSQL regression coverage. `node --test scripts/editorial-import.test.mjs`, `npm run typecheck`, targeted ESLint and `npm run test:db` pass.
+- No content was imported or published. Fed news summaries remain blocked by the current source permission note; use only the current authorized review process or obtain a documented scope update.

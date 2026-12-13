@@ -13,6 +13,18 @@ const event = {
   checkedAt: "2020-01-01T00:00:00Z",
 };
 const check = (rows) => validateBatch(JSON.stringify(rows));
+const news = {
+  type: "news",
+  source: "test",
+  url: "https://example.invalid/release",
+  title: "Fixture",
+  date: "2020-01-01",
+  category: "federal_reserve",
+  summary: "Fixture summary",
+  impact: "Fixture impact",
+  verified: true,
+  checkedAt: "2020-01-01T00:00:00Z",
+};
 test("strict evidence, duplicates and conflicting revisions", () => {
   assert.equal(check([event, event]).duplicates, 1);
   for (const patch of [
@@ -30,4 +42,11 @@ test("strict evidence, duplicates and conflicting revisions", () => {
   ])
     assert.throws(() => check([{ ...event, ...patch }]));
   assert.throws(() => check([event, { ...event, title: "Changed" }]));
+});
+test("news categories accept underscore separators and report the rejected field", () => {
+  assert.equal(check([news]).rows[0].category, "federal_reserve");
+  assert.throws(
+    () => check([{ ...news, category: "Federal Reserve" }]),
+    /Record 1, field category:/,
+  );
 });

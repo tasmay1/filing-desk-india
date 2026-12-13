@@ -24,3 +24,10 @@
 5. Android 0.4.1 passed emulator testing. No data import or Play release is made.
 
 Additional recurring infrastructure cost target remains ₹0.
+
+## Owner-approved candidate batch · 13 December 2026
+- Filtered Gemini data to current public source permissions. Batch: 6 Fed news items and 11 Fed/BLS calendar events (2 Fed, 9 BLS). Preserves original URLs and verification timestamps, converting event display times to IST.
+- Offline schema check passed: 17 records, 0 conflicts. Live API duplicate check found 0 title/date matches.
+- No import occurred. The admin import RPC requires a signed-in MFA administrator session, which was unavailable. The MFA gate remains enforced.
+- Excluded 13 RBI news and 3 RBI events due public display and deep-link restrictions; 13 PIB news and 2 PIB events pending source authority; all 23 IPOs and 47 filings marked restricted. No TradingView widget enabled.
+- Next: MFA administrator dry-run, import as private drafts, editorially approve publication, and verify public counts.

@@ -2,5 +2,5 @@
     android:width="48dp" android:height="48dp" android:viewportWidth="84" android:viewportHeight="84">
     <group android:translateX="18" android:translateY="18">
     <path android:fillColor="#ffffff" android:pathData="M6,41V25l9,-6v22z M19,41V17l9,-6v30z M32,41V11l9,-6v36z"/>
-    <path android:fillColor="#1eba95" android:pathData="M32,41l9,-6v6z"/>
+    <path android:fillColor="#00E676" android:pathData="M32,41l9,-6v6z"/>
 </group></vector>

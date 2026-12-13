@@ -15,7 +15,7 @@ import android.widget.*;
 
 abstract class ReaderUI extends Activity {
   int bg, surface, ink, muted, accent, wash, border;
-  static final int NAVY = 0xFF0C2037, MINT = 0xFF65E4BC, WHITE = Color.WHITE;
+  static final int NAVY = 0xFF101820, MINT = 0xFF00E676, WHITE = Color.WHITE;
   SharedPreferences prefs;
   boolean dark;
   LinearLayout content;
@@ -28,13 +28,13 @@ abstract class ReaderUI extends Activity {
             || (mode.equals("System")
                 && (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                     == Configuration.UI_MODE_NIGHT_YES);
-    bg = dark ? 0xff081625 : 0xffF2F5F8;
-    surface = dark ? 0xff13263A : WHITE;
-    ink = dark ? 0xffF1F5F9 : 0xff102139;
-    muted = dark ? 0xffB2C4D4 : 0xff485D70;
-    accent = dark ? MINT : 0xff00674F;
-    wash = dark ? 0xff103C3A : 0xffDDF5EB;
-    border = dark ? 0xff2C4256 : 0xffDFE7EE;
+    bg = dark ? 0xff080D12 : 0xffF3F6F8;
+    surface = dark ? 0xff141E27 : WHITE;
+    ink = dark ? 0xffF5F7FA : 0xff101820;
+    muted = dark ? 0xffAABAC9 : 0xff46586A;
+    accent = dark ? MINT : 0xff007247;
+    wash = dark ? 0xff12362E : 0xffE6F4EE;
+    border = dark ? 0xff26343F : 0xffDCE4EA;
   }
 
   int dp(float n) {
@@ -71,6 +71,13 @@ abstract class ReaderUI extends Activity {
     TextView t = text(s, size, color, true);
     t.setLetterSpacing(-0.018f);
     if (Build.VERSION.SDK_INT >= 28) t.setAccessibilityHeading(true);
+    return t;
+  }
+
+  TextView headline(String title, int size, int color) {
+    TextView t = heading(title, size, color);
+    t.setTypeface(Typeface.SERIF, Typeface.BOLD);
+    t.setLineSpacing(dp(3), 1f);
     return t;
   }
 
@@ -128,8 +135,8 @@ abstract class ReaderUI extends Activity {
 
   LinearLayout card() {
     LinearLayout c = column();
-    c.setPadding(dp(16), dp(15), dp(16), dp(14));
-    c.setBackground(box(surface, 16, border));
+    c.setPadding(dp(16), dp(13), dp(16), dp(12));
+    c.setBackground(box(surface, 11, border));
     LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
     p.setMargins(0, 0, 0, dp(11));
     content.addView(c, p);
@@ -162,6 +169,7 @@ abstract class ReaderUI extends Activity {
     r.setPadding(0, dp(6), 0, dp(6));
     flex(r, text(name, 14, muted, false));
     TextView t = text(value, 15, ink, true);
+    t.setFontFeatureSettings("tnum");
     t.setGravity(Gravity.END);
     flex(r, t);
     c.addView(r);

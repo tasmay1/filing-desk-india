@@ -5,6 +5,7 @@ import static in.filingdesk.beta.Desk.*;
 import android.content.*;
 import android.os.*;
 import android.text.InputType;
+import android.text.TextUtils;
 import android.view.*;
 import android.view.inputmethod.*;
 import android.widget.*;
@@ -65,7 +66,8 @@ public final class MainActivity extends ReaderUI {
     root.addView(header);
     status = text("", 12, muted, false);
     status.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-    status.setPadding(dp(16), dp(7), dp(16), dp(5));
+    status.setPadding(dp(16), dp(7), dp(16), dp(7));
+    status.setFontFeatureSettings("tnum");
     root.addView(status);
     search = field("Search this section");
     search.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
@@ -223,7 +225,7 @@ public final class MainActivity extends ReaderUI {
       boolean active = i == selected && panel.isEmpty();
       TextView b = icon(LABELS[i], i, active ? accent : muted, true, () -> navigate(index));
       b.setSelected(active);
-      if (active) b.setBackground(box(wash, 14, 0));
+      if (active) b.setBackground(box(wash, 9, 0));
       flex(tabs, b);
     }
     search.setVisibility(main && selected != HOME ? View.VISIBLE : View.GONE);
@@ -454,7 +456,7 @@ public final class MainActivity extends ReaderUI {
   }
 
   private void home() {
-    TextView t = heading("Today’s briefing", 25, ink);
+    TextView t = headline("Today’s briefing", 25, ink);
     t.setPadding(0, dp(5), 0, dp(12));
     content.addView(t);
     List<JSONObject> news = desk.list(NEWS);
@@ -500,7 +502,7 @@ public final class MainActivity extends ReaderUI {
   private void addCard(int k, JSONObject o, boolean lead) {
     LinearLayout c = card();
     String id = val(o, "id");
-    if (lead) c.setBackground(box(NAVY, 18, 0));
+    if (lead) c.setBackground(box(NAVY, 11, border));
     String tag =
         k == IPO
             ? pretty(val(o, "segment")) + "  ·  " + pretty(val(o, "status"))
@@ -516,12 +518,13 @@ public final class MainActivity extends ReaderUI {
             true);
     label.setLetterSpacing(.06f);
     c.addView(label);
-    TextView h = heading(title(k, o), lead ? 22 : 17, lead ? WHITE : ink);
+    TextView h = lead ? headline(title(k, o), 22, WHITE) : heading(title(k, o), 17, ink);
     h.setPadding(0, dp(6), 0, dp(7));
     c.addView(h);
     if (lead) {
       TextView summary = text(val(o, "summary"), 15, 0xffDFEBF2, false);
       summary.setMaxLines(4);
+      summary.setEllipsize(TextUtils.TruncateAt.END);
       summary.setPadding(0, 0, 0, dp(10));
       c.addView(summary);
     }
@@ -530,13 +533,20 @@ public final class MainActivity extends ReaderUI {
       line(c, "Minimum at cap", minimum(o));
     }
     c.addView(text(when(k, o) + "   ·   " + source(o), 12, lead ? 0xffBDD2E0 : muted, false));
+    if (lead) {
+      TextView read = text("Read full story  →", 14, WHITE, true);
+      read.setPadding(0, dp(14), 0, dp(2));
+      c.addView(read);
+    }
     if (k == IPO) {
       LinearLayout r = row();
-      flex(r, action(marked(k, o) ? "Untrack" : "Track", () -> toggle(k, o)));
+      r.setPadding(0, dp(4), 0, 0);
+      flex(r, pill(marked(k, o) ? "Untrack" : "Track", marked(k, o), () -> toggle(k, o)));
       flex(
           r,
-          action(
+          pill(
               compare.contains(id) ? "Remove" : "Compare",
+              compare.contains(id),
               () -> {
                 if (!compare.remove(id)) {
                   if (compare.size() == 3) {
@@ -564,7 +574,7 @@ public final class MainActivity extends ReaderUI {
             13,
             accent,
             true));
-    c.addView(heading(title(kind, o), 23, ink));
+    c.addView(kind == NEWS ? headline(title(kind, o), 24, ink) : heading(title(kind, o), 23, ink));
     if (kind != IPO) c.addView(text(when(kind, o), 13, muted, false));
     c.addView(text(source(o), 13, accent, true));
     String[][] labels = {

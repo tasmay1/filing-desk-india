@@ -1,5 +1,13 @@
 # Android handoff · 13 December 2026
 
+## v0.4.0 (4) · Android 7+ · target 36
+
+- Matched the web palette and type hierarchy in both modes. Added tabular figures, a clearer lead story link and selected states for tracking and comparing IPOs.
+- Local JVM tests, desk integration, APK signing check and bundletool validation passed. Run the Android alpha workflow for lint and Android 16 installation checks.
+
+## Previous build
+
+
 `android-native-v1` · app commit `17c42a4` · `in.filingdesk.beta` · v0.3.0 (3) · Android 7.0+ · target 36
 
 - [x] Repaired the alpha SDK path. Five native sections, article and IPO details, tracking, comparison, lot tool, search, local library, reminders, themes, adaptive launcher and secure browser account links. No changes to the hosted app, database, publication rules or service plans.

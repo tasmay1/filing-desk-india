@@ -27,6 +27,23 @@ test("Indian feeds match exact endpoints and only retain metadata", () => {
     source_stamp: stamp,
   });
 });
+test("Legacy RBI item links yield the same HTTPS URL without permitting HTTP feeds", () => {
+  const legacy = url.replace("https:", "http:");
+  assert.equal(
+    indiaProvider(indiaFeeds.rbi.replace("https:", "http:")),
+    undefined,
+  );
+  assert.deepEqual(
+    indiaMetadata(xml(legacy), "rbi"),
+    indiaMetadata(xml(), "rbi"),
+  );
+  for (const bad of [
+    legacy.replace(".in/", ".in.example.invalid/"),
+    legacy.replace("64116", "64116&amp;x=1"),
+    legacy.replace("/scripts/", "/redirect/"),
+  ])
+    assert.throws(() => indiaMetadata(xml(bad), "rbi"), /INVALID_RBI_LINK/);
+});
 test("Only selected catalogue entries are retained, with canonical HTTPS links", () => {
   const link =
     "http://www.data.gov.in/catalog/udyam-registration-msme-registration";

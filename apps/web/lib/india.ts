@@ -48,8 +48,9 @@ function sourceDay(provider: Provider, stamp: string) {
 
 function sourceUrl(provider: Provider, value: string) {
   if (provider === "rbi") {
+    // Official RSS may contain legacy HTTP text. Only extract the numeric ID.
     const id =
-      /^https:\/\/www\.rbi\.org\.in\/[Ss]cripts\/BS_PressReleaseDisplay\.aspx\?prid=(\d+)$/.exec(
+      /^https?:\/\/www\.rbi\.org\.in\/[Ss]cripts\/BS_PressReleaseDisplay\.aspx\?prid=(\d+)$/.exec(
         value,
       )?.[1];
     if (!id) throw Error("INVALID_RBI_LINK");

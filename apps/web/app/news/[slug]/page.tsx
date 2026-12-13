@@ -9,6 +9,8 @@ import { istTime, shortDate, label, safeUrl, storyPhoto } from "@/lib/format";
 import { Section, DemoNotice } from "@/components/shell";
 import { Save } from "@/components/personal";
 import { Share } from "@/components/share";
+import { SourceTrustBar } from "@/components/terminal/verification-drawer";
+import { ArticleReaderBar } from "@/components/terminal/article-reader-bar";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -71,6 +73,14 @@ export default async function Page({ params }: Props) {
       )}
       <div className="reading-layout">
         <article className="panel pad detail">
+          <ArticleReaderBar
+            wordCount={
+              [a.headline, a.summary, a.what_happened, a.why_it_matters]
+                .filter(Boolean)
+                .join(" ")
+                .split(/\s+/).length
+            }
+          />
           <figure
             className="story-cover"
             style={{ backgroundImage: 'url("' + storyPhoto(a.category) + '")' }}
@@ -78,6 +88,18 @@ export default async function Page({ params }: Props) {
             <figcaption>Editorial illustration</figcaption>
           </figure>
           <span className="tag">{label(a.category)}</span>
+          <SourceTrustBar
+            meta={{
+              sourceName: a.source?.name,
+              sourceUrl: a.source_url,
+              publishedAt: a.published_at,
+              verifiedAt: a.verified_at,
+              updatedAt: a.updated_at,
+              correctionNote: a.correction_note,
+              demo,
+              citationTitle: a.headline,
+            }}
+          />
           <p className="note">
             {shortDate(a.published_at, true)} · {istTime(a.published_at)} IST ·{" "}
             {a.source?.name}

@@ -9,6 +9,7 @@ import "./globals.css";
 import "./desk.css";
 import "./research.css";
 import "./sprint.css";
+import "./terminal.css";
 const GeistSans = localFont({
   src: "../../../node_modules/geist/dist/fonts/geist-sans/Geist-Variable.woff2",
   variable: "--font-geist-sans",
@@ -24,7 +25,12 @@ const GeistMono = localFont({
   display: "swap",
 });
 const origin = siteOrigin();
-export const viewport = { themeColor: "#0c2037" };
+export const viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F3F6F8" },
+    { media: "(prefers-color-scheme: dark)", color: "#080D12" },
+  ],
+};
 export const metadata: Metadata = {
   applicationName: "Filing Desk India",
   icons: { apple: "/desk-192.png" },
@@ -82,7 +88,7 @@ export default async function Layout({
           id="desk-theme"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `try{const t=localStorage.getItem('desk-theme');document.documentElement.dataset.theme=t==='dark'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'}catch{}`,
+            __html: `try{const t=localStorage.getItem('desk-theme'),d=localStorage.getItem('desk-density'),r=document.documentElement;r.dataset.theme=t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';r.dataset.themeMode=t==='dark'||t==='light'?t:'system';r.dataset.density=d==='compact'?'compact':'comfortable'}catch{}`,
           }}
         />
         {children}

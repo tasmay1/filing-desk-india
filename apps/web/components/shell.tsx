@@ -10,6 +10,7 @@ import { isBeta, siteOrigin, canIndex } from "@/lib/config";
 import { isDemo } from "@/lib/demo";
 import { desk } from "@/lib/data";
 import { Header, Brand } from "./header";
+import { BackToTop } from "./terminal/back-to-top";
 export async function Shell({
   active = "/",
   children,
@@ -70,6 +71,7 @@ export async function Shell({
       </a>
       <Header active={active} entries={entries} />
       <main id="main-content">{children}</main>
+      <BackToTop />
       <footer className="footer">
         <div className="width">
           <div className="footer-top">
@@ -80,13 +82,18 @@ export async function Shell({
             </div>
             <nav aria-label="Footer navigation">
               {[
-                ["Live News", "/news"],
+                ["Markets", "/markets"],
+                ["News", "/news"],
                 ["IPOs", "/ipos"],
                 ["Corporate Filings", "/filings"],
                 ["Economic Calendar", "/calendar"],
-                ["Markets", "/markets"],
+                ["My Desk", "/my-desk"],
+                ["Morning Desk", "/morning-desk"],
                 ["Calculators", "/calculators"],
+                ["Valuation Lab", "/valuation-lab"],
+                ["Dictionary", "/dictionary"],
                 ["Research", "/research"],
+                ["Portfolio", "/portfolio"],
                 ["Watchlist", "/watchlist"],
                 ["Pro", "/premium"],
               ].map(([n, p]) => (
@@ -157,6 +164,9 @@ export async function Section({
       "/filings",
       "/markets",
       "/calculators",
+      "/valuation-lab",
+      "/dictionary",
+      "/research",
       "/calendar",
       "/premium",
     ].includes(active)

@@ -49,6 +49,7 @@ export default async function Page({
       title={spec.name}
       description="Review original sources and permissions before publishing. All editor date-time inputs use UTC."
     >
+      {type === "subscriptions" && <p className="notice">Manual snapshot workflow: enter figures only from an original source you are authorized to use, save a separate record for each observation, and include its source link and verification time. “Final” is for confirmed post-close figures. Public display and automatic collection remain disabled until separate redistribution and provider permissions are approved. Never enable a subscription feed job without that approval.</p>}
       <div className="actions">
         <Link href="/admin">Overview</Link>
         {Object.entries(resources).map(([k, r]) => (

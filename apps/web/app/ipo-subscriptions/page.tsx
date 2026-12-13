@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { Section } from "@/components/shell";
+import { IpoSubscriptionDashboard } from "@/components/ipo-subscription-dashboard";
+import { desk, subscriptionDashboard } from "@/lib/data";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "IPO Subscription Tracker",
+  description: "Verified IPO subscription snapshots and official exchange references.",
+  alternates: { canonical: "/ipo-subscriptions" },
+};
+export default async function Page({ searchParams }: { searchParams: Promise<{ segment?: string; status?: string }> }) {
+  const query = await searchParams;
+  const segment = ["mainboard", "sme"].includes(query.segment ?? "") ? query.segment! : "all";
+  const status = ["open", "upcoming", "closed"].includes(query.status ?? "") ? query.status! : "all";
+  const [data, subscriptions] = await Promise.all([desk(), subscriptionDashboard()]);
+  return <Section active="/ipos" title="IPO Subscription Tracker" parent={{ href: "/ipos", title: "IPO Tracker" }} description="Category-level bidding snapshots with source attribution and IST update times.">
+    <IpoSubscriptionDashboard ipos={data.ipos} rows={subscriptions.rows} enabled={subscriptions.enabled} segment={segment} status={status} />
+  </Section>;
+}

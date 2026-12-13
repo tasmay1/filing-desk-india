@@ -14,7 +14,7 @@ import type {
 } from "@filing-desk/shared";
 import { blankDesk } from "@filing-desk/shared";
 import { supabaseConfig } from "./config";
-import { isDemo, demoDesk, demoSubscriptions } from "./demo";
+import { isDemo, demoDesk } from "./demo";
 export function publicClient() {
   const c = supabaseConfig();
   return c
@@ -117,7 +117,8 @@ export const ipo = cache(async (slug: string): Promise<Ipo | null> => {
   return data ? offerAt(data as unknown as Ipo, istDate(new Date().toISOString())) : null;
 });
 export async function subscriptions(id: string): Promise<Subscription[]> {
-  if (isDemo()) return demoSubscriptions(id);
+  // Subscription multiples are never shown from demo/reference records.
+  if (isDemo()) return [];
   if (process.env.IPO_SUBSCRIPTIONS_ENABLED !== "true") return [];
   const c = publicClient();
   if (!c) return [];
@@ -129,6 +130,23 @@ export async function subscriptions(id: string): Promise<Subscription[]> {
     .limit(100);
   if (error) throw new Error("Subscriptions unavailable");
   return (data ?? []).reverse();
+}
+export type SubscriptionDashboardRow = Subscription & { ipo?: Pick<Ipo, "slug" | "company_name" | "segment" | "status" | "open_date">; is_delayed?: boolean };
+export async function subscriptionDashboard(): Promise<{ enabled: boolean; rows: SubscriptionDashboardRow[] }> {
+  if (process.env.IPO_SUBSCRIPTIONS_ENABLED !== "true") return { enabled: false, rows: [] };
+  const c = publicClient();
+  if (!c) return { enabled: true, rows: [] };
+  const { data, error } = await c
+    .from("ipo_subscriptions")
+    .select("*,ipo:ipos!inner(slug,company_name,segment,status,open_date)")
+    .order("observed_at", { ascending: false })
+    .limit(1000);
+  if (error) return { enabled: true, rows: [] };
+  const now = Date.now();
+  return { enabled: true, rows: ((data ?? []) as unknown as SubscriptionDashboardRow[]).map((row) => ({
+    ...row,
+    is_delayed: now - Date.parse(row.observed_at) > 5 * 60_000,
+  })) };
 }
 export async function settings() {
   const c = publicClient();

@@ -135,9 +135,12 @@ export default async function Page({ params }: Props) {
         ["Qualified institutional buyers (QIB)", latest?.qib_multiple == null ? null : Number(latest.qib_multiple)],
         ["Non-institutional investors (NII)", latest?.nii_multiple == null ? null : Number(latest.nii_multiple)],
         [i.segment === "sme" ? "Individual investors" : "Retail investors", latest?.retail_multiple == null ? null : Number(latest.retail_multiple)],
+        ["Small HNI (sHNI)", latest?.small_hni_multiple == null ? null : Number(latest.small_hni_multiple)],
+        ["Big HNI (bHNI)", latest?.big_hni_multiple == null ? null : Number(latest.big_hni_multiple)],
         ["Employee", latest?.employee_multiple == null ? null : Number(latest.employee_multiple)],
+        ["Shareholder", latest?.shareholder_multiple == null ? null : Number(latest.shareholder_multiple)],
         ["Total", latest?.total_multiple == null ? null : Number(latest.total_multiple)],
-      ]} updated={latest ? (demo ? "Example observation" : "Last verified " + istDate(latest.verified_at) + " · " + istTime(latest.verified_at) + " IST") : "Verified subscription observations unavailable."}/>
+      ]} updated={latest ? (demo ? "Example observation" : "Observed " + istDate(latest.observed_at) + " · " + istTime(latest.observed_at) + " IST" + (latest.is_final ? " · Final figures" : " · Manual snapshot; may be delayed")) : "Verified subscription observations unavailable. No estimated figures are shown."}/>
       <div className="actions">
         <Save
           demo={demo}
@@ -227,11 +230,12 @@ export default async function Page({ params }: Props) {
         {latest ? (
           <>
             <p>
-              {demo ? "Example updated" : "Last verified"}{" "}
-              {istDate(latest.verified_at)} · {istTime(latest.verified_at)} IST
+              {demo ? "Example updated" : "Observed"}{" "}
+              {istDate(latest.observed_at)} · {istTime(latest.observed_at)} IST
+              {latest.verified_at ? ` · Verified ${istDate(latest.verified_at)} ${istTime(latest.verified_at)} IST` : " · Verification time unavailable"}
             </p>
             <div className="bars">
-              {(["retail", "qib", "nii", "employee", "total"] as const).map(
+              {(["retail", "qib", "nii", "small_hni", "big_hni", "employee", "shareholder", "total"] as const).map(
                 (k) => {
                   const v = latest[(k + "_multiple") as keyof typeof latest];
                   return (
@@ -245,6 +249,9 @@ export default async function Page({ params }: Props) {
                             latest.nii_multiple,
                             latest.qib_multiple,
                             latest.employee_multiple,
+                            latest.small_hni_multiple,
+                            latest.big_hni_multiple,
+                            latest.shareholder_multiple,
                             latest.total_multiple,
                           ].map((v) => Number(v ?? 0)),
                           1,
@@ -262,12 +269,18 @@ export default async function Page({ params }: Props) {
                 <thead>
                   <tr>
                     {[
-                      "Observed (IST)",
+                      "Bidding day · observed (IST)",
                       "Retail",
                       "QIB",
                       "NII",
+                      "sHNI",
+                      "bHNI",
                       "Employee",
+                      "Shareholder",
                       "Total",
+                      "Applications",
+                      "Shares bid / offered",
+                      "Source",
                     ].map((h) => (
                       <th key={h}>{h}</th>
                     ))}
@@ -276,18 +289,22 @@ export default async function Page({ params }: Props) {
                 <tbody>
                   {rows.map((r) => (
                     <tr key={r.id}>
-                      <td>
-                        {istDate(r.observed_at)} {istTime(r.observed_at)}
-                      </td>
+                      <td>{i.open_date ? (() => { const n = Math.floor((Date.parse(istDate(r.observed_at)) - Date.parse(i.open_date)) / 86400000) + 1; return n > 0 ? `D${n} · ` : ""; })() : ""}{istDate(r.observed_at)} {istTime(r.observed_at)}</td>
                       {[
                         r.retail_multiple,
                         r.qib_multiple,
                         r.nii_multiple,
+                        r.small_hni_multiple,
+                        r.big_hni_multiple,
                         r.employee_multiple,
+                        r.shareholder_multiple,
                         r.total_multiple,
                       ].map((v, n) => (
                         <td key={n}>{v == null ? "—" : v + "×"}</td>
                       ))}
+                      <td>{r.applications == null ? "—" : Number(r.applications).toLocaleString("en-IN")}</td>
+                      <td>{r.shares_bid == null ? "—" : Number(r.shares_bid).toLocaleString("en-IN")} / {r.shares_offered == null ? "—" : Number(r.shares_offered).toLocaleString("en-IN")}</td>
+                      <td>{r.source_url ? <a href={r.source_url} target="_blank" rel="noopener noreferrer">Original ↗</a> : "—"}{r.verified_at && <><br/><small>Verified {istDate(r.verified_at)} {istTime(r.verified_at)} IST</small></>}{r.is_final && <><br/><strong>Final</strong></>}</td>
                     </tr>
                   ))}
                 </tbody>

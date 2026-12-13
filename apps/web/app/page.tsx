@@ -498,6 +498,11 @@ async function HomeContent() {
                 </p>
               )}
             </TerminalPanel>
+            <TerminalPanel ariaLabel="IPO subscription tracker">
+              <PanelHead title="IPO subscription" href="/ipo-subscriptions" linkLabel="Open tracker" />
+              <p className="note">Verified subscription snapshots are currently unavailable. Public display requires separate source redistribution permission.</p>
+              <Link className="link" href="/ipo-subscriptions">View Mainboard and SME subscription status <ArrowUpRight size={13} /></Link>
+            </TerminalPanel>
 
             <TerminalPanel ariaLabel="Economic Calendar">
               <PanelHead

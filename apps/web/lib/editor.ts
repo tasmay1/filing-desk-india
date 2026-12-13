@@ -206,9 +206,13 @@ export const resources: Record<
       field("source_url", "Original source URL", "url", true),
       field("observed_at", "Observed (UTC)", "datetime-local", true),
       field("verified_at", "Verified (UTC)", "datetime-local"),
-      ...["retail", "qib", "nii", "employee", "total"].map((k) =>
+      ...["retail", "qib", "nii", "small_hni", "big_hni", "employee", "shareholder", "total"].map((k) =>
         field(k + "_multiple", k + " multiple", "number"),
       ),
+      field("shares_offered", "Shares offered", "number"),
+      field("shares_bid", "Shares bid", "number"),
+      field("applications", "Applications", "number"),
+      field("is_final", "Final figures after bidding closes", "checkbox"),
     ],
   },
   quotes: {

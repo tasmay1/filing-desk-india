@@ -20,6 +20,7 @@ export default async function Page() {
       description="Follow mainboard and SME offers from opening through allotment and listing."
     >
       <DataState state={data.state} />
+      <div className="actions" style={{ marginBottom: 16 }}><a className="button" href="/ipo-subscriptions">IPO subscription tracker ↗</a></div>
       <IpoDesk ipos={data.ipos} />
       <div style={{ marginTop: 22 }}>
         <MyIpoApplications

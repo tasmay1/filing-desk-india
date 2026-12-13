@@ -126,13 +126,22 @@ export type Quote = {
 export type Subscription = {
   id: string;
   ipo_id: string;
+  source_id?: string;
+  source_url?: string;
   observed_at: string;
-  verified_at: string;
+  verified_at: string | null;
   retail_multiple: number | null;
   qib_multiple: number | null;
   nii_multiple: number | null;
   employee_multiple: number | null;
   total_multiple: number | null;
+  small_hni_multiple?: number | null;
+  big_hni_multiple?: number | null;
+  shareholder_multiple?: number | null;
+  shares_offered?: number | null;
+  shares_bid?: number | null;
+  applications?: number | null;
+  is_final?: boolean;
 };
 export type Desk = {
   state: "available" | "unconfigured" | "unavailable" | "demo";

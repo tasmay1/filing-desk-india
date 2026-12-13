@@ -37,3 +37,12 @@ Additional recurring infrastructure cost target remains ₹0.
 - Deployed two backward-compatible Supabase function updates: field-specific import errors and explicit enforcement of the existing Fed news scope and each source's `ai_allowed` permission. Fed schedule events remain eligible under the approved scope. MFA and authenticated-only RPC grants remain in place.
 - Added frontend and PostgreSQL regression coverage. `node --test scripts/editorial-import.test.mjs`, `npm run typecheck`, targeted ESLint and `npm run test:db` pass.
 - No content was imported or published. Fed news summaries remain blocked by the current source permission note; use only the current authorized review process or obtain a documented scope update.
+
+## IPO subscription tracker · 13 December 2026
+- Added an additive snapshot schema for sHNI, bHNI, shareholder reservations, offered/bid shares, application counts and confirmed final figures. Existing MFA admin-write policies remain intact; public subscription RLS and release flag remain disabled.
+- Added the manual snapshot editor workflow, public dashboard with board/status filters, category and historical snapshot tables, IST timestamps, original-source links, delayed status after five minutes, and IPO-detail subscription bars/history. Added homepage and IPO-centre entry points and `/api/v1/ipo-subscriptions` for the existing app/backend integration.
+- Demo/reference subscription values are no longer returned by the subscription reader. Missing or unauthorized data stays unavailable; no provider scraping or auto-refresh was enabled.
+- `ipos.markets` exposes API documentation, but its commercial redistribution license remains unconfirmed. NSE/BSE automated/public data rights are not cleared. Public figures and 5-minute collection stay blocked pending written provider rights.
+- Applied migration `ipo_subscription_tracker` to the existing Supabase project. Test database confirms schema fields while the public release gate and RLS stay closed.
+- Checks: typecheck, ESLint, PostgreSQL policy/schema tests, and production Next build passed. No recurring cost added.
+- Next: push and deploy the stable UI to the existing Railway staging service; check health, `/ipo-subscriptions`, and its JSON endpoint. For future native Android UI, consume this endpoint once public permissions are approved.

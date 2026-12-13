@@ -19,6 +19,23 @@ export default async function Page() {
     >
       <DataState state={data.state} />
       <IpoDesk ipos={data.ipos} />
+      {data.ipos.some((i) => i.source?.name === "The IPO List (theipolist.in)") && (
+        <p className="muted">
+          IPO data source:{" "}
+          <a href="https://theipolist.in/ipo-data" target="_blank" rel="noopener noreferrer">
+            The IPO List (theipolist.in)
+          </a>.
+        </p>
+      )}
+      {data.ipos.length === 0 && (
+        <section className="panel pad">
+          <h2>External IPO reference</h2>
+          <p>While our verified IPO coverage is unavailable, consult the independent public dataset below. Its figures are not verified by Filing Desk India; confirm offer terms with the official issuer documents before applying.</p>
+          <a href="https://theipolist.in/ipo-data" target="_blank" rel="noopener noreferrer">
+            The IPO List (theipolist.in) ↗
+          </a>
+        </section>
+      )}
       <section className="panel">
         <div className="panel-head"><h2>Grey market premium (GMP)</h2></div>
         <p className="notice">

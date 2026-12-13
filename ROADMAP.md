@@ -107,3 +107,8 @@ Filing Desk India branding is independent of the internal release environment. C
 - 13 Dec 2026 · Verified IPO schedule projection and tentative holds. See MASTER_PROGRESS.md for rollout and pending integration.
 - Restricted test billing and payment monitoring. Real activation and tax documentation are blocked as described in BILLING_REVIEW.md.
 - MFA-only dry run and private batch import, rollback and feed health readout added. No incoming financial research PR at release time.
+
+## Preferred IPO data provider
+
+- Added the ipos.markets catalog and subscription adapter, separate scheduler route, and permission-gated Supabase storage. The dashboard keeps exact totals and lower bounds distinct. IPO pages chart authorized snapshots and the native Android branch consumes the same desk API.
+- Live collection, storage and publication require documented scope for the upstream financial data. See [market data compliance](MARKET_DATA_COMPLIANCE.md).

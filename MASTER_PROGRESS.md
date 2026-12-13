@@ -47,3 +47,9 @@ Additional recurring infrastructure cost target remains ₹0.
 - Checks: typecheck, ESLint, PostgreSQL policy/schema tests, and production Next build passed. No recurring cost added.
 - Deployed to the existing Railway `staging/web` service at commit `f08d185`; deployment `0f2f6d50-c2c0-4345-8dc2-160a4a2f090e` reached `SUCCESS`. Health, homepage, `/ipo-subscriptions`, and `/api/v1/ipo-subscriptions` returned HTTP 200. Live HTML contains the tracker and mobile-scroll table; API correctly reports `permission_pending` with zero public records.
 - Admin entry is available at `/admin/content/subscriptions` using the existing MFA-protected admin workflow. Create/choose a source record first and keep it pending unless its specific reuse permission is documented. The native Android client currently opens the site; it sees this dashboard, while the JSON route is ready for a future native view after the rights gate opens.
+
+## ipos.markets integration · 13 December 2026
+
+- Implemented the preferred catalog and subscriptions adapter, including verified stage/date mapping, fixed endpoints, bounded batches, timeouts, Retry-After, durable retry fencing, idempotent snapshots and no overwrite of editorial IPOs.
+- Added scoped source permissions, listed filter, exact subscription trend charts, delayed and lower-bound labels, homepage leaders and additive mobile fields. Android branch `4690a67` adds the snapshot reader and original-source links.
+- The provider documents MIT-licensed curation and attribution. Its upstream redistribution, automation, retention and app scope remains unconfirmed. Source stays pending; no new provider records or schedules are activated. See MARKET_DATA_COMPLIANCE.md.

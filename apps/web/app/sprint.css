@@ -183,3 +183,8 @@
   gap: 16px;
   min-width: 0;
 }
+
+.ipo-subscription-trend { margin: 20px 0; }
+.ipo-subscription-trend figcaption { font-weight: 650; }
+.ipo-subscription-trend svg { display: block; width: 100%; height: auto; max-height: 220px; }
+.ipo-subscription-trend .note { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }

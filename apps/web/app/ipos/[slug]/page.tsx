@@ -9,6 +9,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Calculator } from "lucide-react";
 import { notFound } from "next/navigation";
+import { SubscriptionTrend } from "@/components/ipo-subscription-trend";
 import { ipo, subscriptions } from "@/lib/data";
 import { isDemo } from "@/lib/demo";
 import {
@@ -140,7 +141,7 @@ export default async function Page({ params }: Props) {
         ["Employee", latest?.employee_multiple == null ? null : Number(latest.employee_multiple)],
         ["Shareholder", latest?.shareholder_multiple == null ? null : Number(latest.shareholder_multiple)],
         ["Total", latest?.total_multiple == null ? null : Number(latest.total_multiple)],
-      ]} updated={latest ? (demo ? "Example observation" : "Observed " + istDate(latest.observed_at) + " · " + istTime(latest.observed_at) + " IST" + (latest.is_final ? " · Final figures" : " · Manual snapshot; may be delayed")) : "Verified subscription observations unavailable. No estimated figures are shown."}/>
+      ]} updated={latest ? (demo ? "Example observation" : "Observed " + istDate(latest.observed_at) + " · " + istTime(latest.observed_at) + " IST" + (latest.is_final ? " · Final figures" : " · Provider snapshot; may be delayed")) : "Verified subscription observations unavailable. No estimated figures are shown."}/>
       <div className="actions">
         <Save
           demo={demo}
@@ -234,36 +235,10 @@ export default async function Page({ params }: Props) {
               {istDate(latest.observed_at)} · {istTime(latest.observed_at)} IST
               {latest.verified_at ? ` · Verified ${istDate(latest.verified_at)} ${istTime(latest.verified_at)} IST` : " · Verification time unavailable"}
             </p>
-            <div className="bars">
-              {(["retail", "qib", "nii", "small_hni", "big_hni", "employee", "shareholder", "total"] as const).map(
-                (k) => {
-                  const v = latest[(k + "_multiple") as keyof typeof latest];
-                  return (
-                    <div key={k}>
-                      <span>{k.toUpperCase()}</span>
-                      <meter
-                        min={0}
-                        max={Math.max(
-                          ...[
-                            latest.retail_multiple,
-                            latest.nii_multiple,
-                            latest.qib_multiple,
-                            latest.employee_multiple,
-                            latest.small_hni_multiple,
-                            latest.big_hni_multiple,
-                            latest.shareholder_multiple,
-                            latest.total_multiple,
-                          ].map((v) => Number(v ?? 0)),
-                          1,
-                        )}
-                        value={Number(v ?? 0)}
-                      />
-                      <span>{v == null ? "Unavailable" : v + "×"}</span>
-                    </div>
-                  );
-                },
-              )}
-            </div>
+            {latest.lower_bound_multiple != null && (
+              <p className="note">Overall lower bound: ≥ {latest.lower_bound_multiple}×. The net offer needed for an exact multiple is unavailable.</p>
+            )}
+            <SubscriptionTrend rows={rows} />
             <div className="table-scroll">
               <table className="table">
                 <thead>
@@ -300,11 +275,11 @@ export default async function Page({ params }: Props) {
                         r.shareholder_multiple,
                         r.total_multiple,
                       ].map((v, n) => (
-                        <td key={n}>{v == null ? "—" : v + "×"}</td>
+                        <td key={n}>{n === 7 && r.lower_bound_multiple != null ? "≥ " + r.lower_bound_multiple + "×" : v == null ? "—" : v + "×"}</td>
                       ))}
                       <td>{r.applications == null ? "—" : Number(r.applications).toLocaleString("en-IN")}</td>
                       <td>{r.shares_bid == null ? "—" : Number(r.shares_bid).toLocaleString("en-IN")} / {r.shares_offered == null ? "—" : Number(r.shares_offered).toLocaleString("en-IN")}</td>
-                      <td>{r.source_url ? <a href={r.source_url} target="_blank" rel="noopener noreferrer">Original ↗</a> : "—"}{r.verified_at && <><br/><small>Verified {istDate(r.verified_at)} {istTime(r.verified_at)} IST</small></>}{r.is_final && <><br/><strong>Final</strong></>}</td>
+                      <td>{r.source_url ? <a href={r.source_url} target="_blank" rel="noopener noreferrer">ipos.markets ↗</a> : "—"}{r.verified_at && <><br/><small>Verified {istDate(r.verified_at)} {istTime(r.verified_at)} IST</small></>}{r.is_final && <><br/><strong>Final</strong></>}</td>
                     </tr>
                   ))}
                 </tbody>

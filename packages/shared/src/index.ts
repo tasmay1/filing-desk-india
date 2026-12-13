@@ -142,6 +142,8 @@ export type Subscription = {
   shares_bid?: number | null;
   applications?: number | null;
   is_final?: boolean;
+  subscription_basis?: "exact" | "lower_bound" | "bids_only" | null;
+  lower_bound_multiple?: number | null;
 };
 export type Desk = {
   state: "available" | "unconfigured" | "unavailable" | "demo";

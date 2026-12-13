@@ -268,6 +268,10 @@ export const resources: Record<
       ),
       field("ai_allowed", "AI processing permitted", "checkbox"),
       field("rights_review_url", "Source terms URL", "url"),
+      field("ipo_catalog_rights", "ipos.markets catalog reuse authorization", "textarea"),
+      field("ipo_subscription_rights", "ipos.markets subscription display and automation authorization", "textarea"),
+      field("ipo_history_rights", "ipos.markets snapshot retention authorization", "textarea"),
+      field("ipo_mobile_rights", "ipos.markets mobile and public API redistribution authorization", "textarea"),
       field("ai_reference", "AI permission reference", "textarea"),
       field(
         "min_interval_minutes",

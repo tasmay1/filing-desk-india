@@ -51,8 +51,17 @@ test("the Cloudflare runtime supports rejecting redirects and defaults to a priv
   assert.match(config, /^workers_dev\s*=\s*false$/m);
   assert.match(config, /^preview_urls\s*=\s*false$/m);
   assert.match(config, /^PAUSED\s*=\s*"true"$/m);
-  const minutes = config.match(/^crons = \["([\d,]+) \* \* \* \*"\]$/m)[1].split(",").map(Number);
+  const minutes = config.match(/^crons = \["([\d,]+) \* \* \* \*", "\*\/5 \* \* \* \*"\]$/m)[1].split(",").map(Number);
   assert.equal(minutes.length, 4);
   minutes.forEach((n,i) => assert.equal((minutes[(i+1)%4]-n+60)%60,15));
   await assert.rejects(trigger(env, () => new Response(null, { status: 302 })), /302/);
+});
+
+test("IPO collection has a separate paused switch and signed route", async () => {
+  assert.equal(await trigger(env, () => assert.fail(), true), "paused");
+  assert.equal(await trigger({ ...env, IPO_MARKETS_ENABLED: "true" }, (url, init) => {
+    assert.equal(url.pathname, "/api/jobs/ipo-markets");
+    assert.equal(init.headers.Authorization, "Bearer " + env.CRON_SECRET);
+    return Response.json({ state: "idle" });
+  }, true), "idle");
 });

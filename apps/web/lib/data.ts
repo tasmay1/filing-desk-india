@@ -119,7 +119,7 @@ export const ipo = cache(async (slug: string): Promise<Ipo | null> => {
 export async function subscriptions(id: string): Promise<Subscription[]> {
   // Subscription multiples are never shown from demo/reference records.
   if (isDemo()) return [];
-  if (process.env.IPO_SUBSCRIPTIONS_ENABLED !== "true") return [];
+  if (!(await publicSubscriptionsAllowed())) return [];
   const c = publicClient();
   if (!c) return [];
   const { data, error } = await c
@@ -127,26 +127,43 @@ export async function subscriptions(id: string): Promise<Subscription[]> {
     .select("*")
     .eq("ipo_id", id)
     .order("observed_at", { ascending: false })
-    .limit(100);
-  if (error) throw new Error("Subscriptions unavailable");
+    .limit(350);
+  if (error) return [];
   return (data ?? []).reverse();
 }
+const publicSubscriptionsAllowed = cache(async () => {
+  const client = publicClient();
+  if (!client) return false;
+  const { data, error } = await client.rpc("ipos_markets_public_subscription_status");
+  return !error && data === true;
+});
+export const providerApiAllowed = cache(async () => {
+  const client = publicClient();
+  if (!client) return false;
+  const { data, error } = await client.rpc("ipos_markets_mobile_status");
+  return !error && data === true;
+});
 export type SubscriptionDashboardRow = Subscription & { ipo?: Pick<Ipo, "slug" | "company_name" | "segment" | "status" | "open_date">; is_delayed?: boolean };
-export async function subscriptionDashboard(): Promise<{ enabled: boolean; rows: SubscriptionDashboardRow[] }> {
-  if (process.env.IPO_SUBSCRIPTIONS_ENABLED !== "true") return { enabled: false, rows: [] };
-  const c = publicClient();
-  if (!c) return { enabled: true, rows: [] };
-  const { data, error } = await c
-    .from("ipo_subscriptions")
-    .select("*,ipo:ipos!inner(slug,company_name,segment,status,open_date)")
-    .order("observed_at", { ascending: false })
-    .limit(1000);
-  if (error) return { enabled: true, rows: [] };
+export async function subscriptionDashboard(includeHistory = true) {
+  if (isDemo() || !(await publicSubscriptionsAllowed()))
+    return { enabled: false, rows: [] as SubscriptionDashboardRow[], history: [] as SubscriptionDashboardRow[] };
+  const c = publicClient()!;
+  const [latest, history] = await Promise.all([
+    c.from("ipo_subscription_latest").select("*").order("observed_at", { ascending: false }).limit(250),
+    includeHistory
+      ? c.from("ipo_subscriptions").select("*,ipo:ipos!inner(slug,company_name,segment,status,open_date)")
+        .order("observed_at", { ascending: false }).limit(200)
+      : { data: [] },
+  ]);
   const now = Date.now();
-  return { enabled: true, rows: ((data ?? []) as unknown as SubscriptionDashboardRow[]).map((row) => ({
-    ...row,
-    is_delayed: now - Date.parse(row.observed_at) > 5 * 60_000,
-  })) };
+  return {
+    enabled: true,
+    rows: ((latest.data ?? []) as unknown as SubscriptionDashboardRow[]).map((row) => ({
+      ...row,
+      is_delayed: !row.is_final && now - Date.parse(row.observed_at) > 5 * 60_000,
+    })),
+    history: (history.data ?? []) as unknown as SubscriptionDashboardRow[],
+  };
 }
 export async function settings() {
   const c = publicClient();

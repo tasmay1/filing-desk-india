@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 export default async function Page({ searchParams }: { searchParams: Promise<{ segment?: string; status?: string }> }) {
   const query = await searchParams;
   const segment = ["mainboard", "sme"].includes(query.segment ?? "") ? query.segment! : "all";
-  const status = ["open", "upcoming", "closed"].includes(query.status ?? "") ? query.status! : "all";
+  const status = ["open", "upcoming", "closed", "listed"].includes(query.status ?? "") ? query.status! : "all";
   const [data, subscriptions] = await Promise.all([desk(), subscriptionDashboard()]);
   return <Section active="/ipos" title="IPO Subscription Tracker" parent={{ href: "/ipos", title: "IPO Tracker" }} description="Category-level bidding snapshots with source attribution and IST update times.">
-    <IpoSubscriptionDashboard ipos={data.ipos} rows={subscriptions.rows} enabled={subscriptions.enabled} segment={segment} status={status} />
+    <IpoSubscriptionDashboard ipos={data.ipos} rows={subscriptions.rows} history={subscriptions.history} enabled={subscriptions.enabled} segment={segment} status={status} />
   </Section>;
 }

@@ -22,7 +22,7 @@ import { Breaking } from "@/components/breaking";
 import { Featured } from "@/components/featured";
 import { Issuer, DateTile } from "@/components/identity";
 import { Sparkline } from "@/components/sparkline";
-import { desk } from "@/lib/data";
+import { desk, subscriptionDashboard } from "@/lib/data";
 import { seriesFor, change, quoteNumber } from "@/lib/markets";
 import {
   istTime,
@@ -105,7 +105,9 @@ export default function Home() {
 }
 
 async function HomeContent() {
-  const data = await desk();
+  const [data, subscription] = await Promise.all([desk(), subscriptionDashboard(false)]);
+  const subscriptionLeaders = subscription.rows.filter(row => row.ipo?.status === "open" && row.total_multiple != null)
+    .sort((a,b) => Number(b.total_multiple) - Number(a.total_multiple)).slice(0, 3);
   const demo = data.state === "demo";
   const now = new Date();
   const today = istDate(now.toISOString());
@@ -497,7 +499,21 @@ async function HomeContent() {
             </TerminalPanel>
             <TerminalPanel ariaLabel="IPO subscription tracker">
               <PanelHead title="IPO subscription" href="/ipo-subscriptions" linkLabel="Open tracker" />
-              <p className="note">Verified subscription snapshots are currently unavailable. Public display requires separate source redistribution permission.</p>
+              {subscriptionLeaders.length ? (
+                <ul className="panel-rows">
+                  {subscriptionLeaders.map(row => (
+                    <li key={row.id}>
+                      <Link href={`/ipos/${row.ipo!.slug}#subscription`}>
+                        <span className="row-body">
+                          <strong>{row.ipo!.company_name}</strong>
+                          <small>{istTime(row.observed_at)} IST · ipos.markets{row.is_delayed ? " · Delayed" : ""}</small>
+                        </span>
+                        <strong>{row.total_multiple}×</strong>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : <p className="note">Verified subscription snapshots are currently unavailable.</p>}
               <Link className="link" href="/ipo-subscriptions">View Mainboard and SME subscription status <ArrowUpRight size={13} /></Link>
             </TerminalPanel>
 

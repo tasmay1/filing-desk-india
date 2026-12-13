@@ -58,7 +58,7 @@ export async function proxy(request: NextRequest) {
   if (
     staging &&
     !health &&
-    !["/api/jobs/collect", "/api/payments/webhook", "/robots.txt"].includes(
+    !["/api/jobs/collect", "/api/jobs/ipo-markets", "/api/payments/webhook", "/robots.txt"].includes(
       path,
     ) &&
     !stageAccess(request)

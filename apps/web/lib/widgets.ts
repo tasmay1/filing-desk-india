@@ -43,6 +43,8 @@ const candidates = new Map<string, (typeof instruments)[number]>(
 const placements = {
   ticker: ["ticker-tape"],
   compact: ["market-overview"],
+  "home-chart": ["advanced-chart"],
+  "home-heatmap": ["stock-heatmap"],
   global: ["market-quotes"],
   markets: [
     "advanced-chart",
@@ -101,6 +103,8 @@ export function freeBrandedPanel(placement: Placement, company?: string): Panel 
   const names: WidgetName[] = placement === "markets"
     ? ["market-overview", "stock-heatmap", "advanced-chart"]
     : placement === "company" ? ["advanced-chart", "symbol-overview"]
+    : placement === "home-chart" ? ["advanced-chart"]
+    : placement === "home-heatmap" ? ["stock-heatmap"]
     : placement === "ticker" ? ["ticker-tape"]
     : placement === "compact" ? ["market-overview"] : ["market-quotes"];
   const timing: Record<string, string> = {};

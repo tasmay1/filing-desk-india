@@ -97,3 +97,12 @@ test("owner-enabled branded embeds are restricted to the free beta", () => {
   assert.equal(freeBrandedPanel("company", "Unknown"), null);
   assert.match(embed("stock-heatmap", panel.symbols[0], false, nonce), /"dataSource":"SPX500"/);
 });
+
+test("homepage includes dedicated chart and stock heatmap", () => {
+  const chart = freeBrandedPanel("home-chart")!;
+  const heatmap = freeBrandedPanel("home-heatmap")!;
+  assert.deepEqual(chart.names, ["advanced-chart"]);
+  assert.deepEqual(heatmap.names, ["stock-heatmap"]);
+  assert.match(heatmap.timing["stock-heatmap"], /S&P 500/);
+  assert.ok(chart.symbols.includes("BSE:SENSEX"));
+});

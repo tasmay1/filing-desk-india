@@ -306,9 +306,9 @@ async function HomeContent() {
               <TradingPanel placement="compact" fallback={<MarketReferences />} />
             </div>
 
-            <BenchmarkChartWidget series={niftySeries} demo={demo} />
+            <TradingPanel placement="home-chart" fallback={<BenchmarkChartWidget series={niftySeries} demo={demo} />} />
 
-            <MarketBreadthHeatmapWidget series={allSeries} demo={demo} />
+            <TradingPanel placement="home-heatmap" fallback={<MarketBreadthHeatmapWidget series={allSeries} demo={demo} />} />
 
             <TerminalPanel ariaLabel="Morning Desk briefing">
               <PanelHead

@@ -392,7 +392,7 @@ export function Header({
             </div>
 
             <Link href="/premium" className="pro-button">
-              <Crown size={15} /> Go Pro
+              <Crown size={15} /> Membership
             </Link>
 
             <button

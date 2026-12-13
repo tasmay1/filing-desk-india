@@ -45,6 +45,7 @@ export type DocumentReference = {
   excerpt: string;
 };
 export type Ipo = {
+  schedule_tentative?: boolean;
   document_references?: DocumentReference[];
   id: string;
   slug: string;

@@ -1,13 +1,20 @@
-# Private editorial batches
+# Editorial intake
 
-Use a local JSON array in a protected directory outside the repository. Run `umask 077` then `node scripts/editorial-import.mjs /private/review.json > /private/review.sql`. Review the transaction before running it through the Supabase SQL editor on the intended project. Use at most 500 rows per file. This does not send data to a model, modify rights or publish. A trusted operator must check the primary documents and authorization. Never paste raw third-party SQL or credentials.
+Keep research files private. Do not execute SQL supplied with a research bundle. Review DATA_HANDOFF.md, DATA_PROGRESS.md, the source registry, licence scope and evidence before submitting records. A source flag is necessary but does not establish that a particular document may be reused. Leave restricted content out.
 
-All records need `type`, `title`, an HTTPS `url` and a registered `source` matching the official host. Dates use YYYY-MM-DD. Use the JSON property names below.
+1. Run `node scripts/editorial-import.mjs /private/review.json` for a schema-only check. This no longer emits privileged SQL or accepts a service credential.
+2. An MFA administrator opens /admin/imports and pastes the verified JSON array, no more than 500 items or 750 KB. Use Dry run. A database subtransaction exercises the inserts and rolls them back, retaining an audit summary. Review the count and error code.
+3. Within 30 minutes submit the same array for import. The RPC rechecks MFA, source permission, expiry, host and evidence. All inserts remain private. A blocked record aborts the entire batch. A different date for an existing event key requires a reviewed revision. Existing records are never overwritten.
+4. Inspect each draft against its evidence in the editor. Supply publication and verification timestamps and source time as appropriate. Use the existing approval process. Confirm anonymous access after approval and inspect the source links. Never auto-approve a draft.
+5. Roll back a batch using its history entry. Only untouched private inserts are removable. For edited or published items use editorial correction or retraction with a reason. Keep the audit history.
 
-| Type | Additional fields |
-| --- | --- |
-| news | date, category (slug), summary, impact. Optional detail and company. PIB needs an individual PRID. This workflow labels assisted drafts. |
-| event | date, region (india or international), key (stable slug for series and reference period). Optional time in IST HH:MM and importance high. Leave time out for date-only items. |
-| ipo | source issues, slug, segment (mainboard or sme), open, close, asOf, registrar, exchange, description, rhp (SEBI PDF), references (array of objects with positive PDF page number, topic and excerpt in your own words). |
+Use exact source registry keys and canonical HTTPS URLs. All rows require type, title, source, url, verified (boolean true) and checkedAt (actual evidence review time in UTC, YYYY-MM-DDTHH:mm:ssZ). No publication status, database UUID or rights fields are accepted. Document dates use YYYY-MM-DD.
 
-Duplicate evidence is skipped. An untouched RSS shell can receive its original write-up. Existing edits are preserved. Review conflicts, amended notices and rescheduled events manually. Before and after import count drafts, unresolved IPOs and dates, compare source identities and query with anonymous access. Stop on unexpected visibility. Keep incomplete, disallowed or superseded sources on hold. Final publication requires documented rights and an MFA editor. Use future publication time only after approval. PR [#1](https://github.com/tasmay1/filing-desk-india/pull/1) and both original review documents remain the audit trail for batch 1ff9c00.
+| Type | Required fields | Optional fields |
+| --- | --- | --- |
+| news | date, category, summary, impact | detail, company |
+| event | date, region (india or international), stable key | time (HH:MM IST, omit if unknown), importance (high, medium or low) |
+| filing | company, category, summary, announcedAt (UTC) | symbol, sector |
+| ipo | SEBI issues source, slug, segment (sme or mainboard), open, close, tentative (boolean), description, exchange, registrar, rhp (SEBI PDF), references (page, topic and original excerpt per item) | document set to RHP in each reference |
+
+The IPO path remains blocked when the issues registry entry lacks active permission. Additional datasets require mapping after receipt. This workflow does not modify the research branch or collect data.

@@ -110,7 +110,7 @@ export default async function Page() {
       a.client
         .from("feed_jobs")
         .select(
-          "id,kind,enabled,failures,last_error,next_run_at,lease_until,interval_minutes",
+          "id,source_id,kind,enabled,failures,last_error,last_success_at,next_run_at,lease_until,interval_minutes",
         )
         .order("next_run_at")
         .limit(10),
@@ -132,6 +132,8 @@ export default async function Page() {
             {r.name}
           </Link>
         ))}
+        <Link href="/admin/imports">Import history and checks</Link>
+        <Link href="/admin/billing">Test payments and refunds</Link>
         <Link href="/admin/settings">Plans and costs</Link>
       </div>
       <div className="metrics">
@@ -228,13 +230,22 @@ export default async function Page() {
               <article key={job.id}>
                 <h3>
                   <Link href={"/admin/content/jobs?id=" + job.id}>
-                    {job.kind} ·{" "}
+                    {sources.data?.find(s=>s.id===job.source_id)?.name ?? job.kind} · {job.kind} ·{" "}
                     {job.enabled
                       ? "Every " + job.interval_minutes + " min"
                       : "Disabled"}
                   </Link>
                 </h3>
                 <p>
+                  {job.last_success_at
+                    ? "Last success " + istDate(job.last_success_at) + " " + istTime(job.last_success_at) + " IST"
+                    : "No successful run"}
+                  {" · "}
+                  {job.failures > 0
+                    ? job.failures + " consecutive failure(s) · "
+                    : job.enabled && Date.parse(job.next_run_at) < new Date().getTime() - 900000
+                      ? "Overdue · "
+                      : ""}
                   {job.enabled
                     ? "Next due " +
                       istDate(job.next_run_at) +
@@ -355,7 +366,9 @@ export default async function Page() {
           </p>
           <p>Planning target ₹500. No provider billing connection.</p>
           <div className="actions">
-            <Link href="/admin/settings">Pause collection or AI</Link>
+        <Link href="/admin/imports">Import history and checks</Link>
+            <Link href="/admin/billing">Test payments and refunds</Link>
+        <Link href="/admin/settings">Pause collection or AI</Link>
           </div>
         </section>
         <section className="panel pad">
@@ -393,7 +406,9 @@ export default async function Page() {
             revenue figures are estimated.
           </p>
           <div className="actions">
-            <Link href="/admin/settings">Manage recorded costs</Link>
+        <Link href="/admin/imports">Import history and checks</Link>
+            <Link href="/admin/billing">Test payments and refunds</Link>
+        <Link href="/admin/settings">Manage recorded costs</Link>
           </div>
         </section>
       </div>

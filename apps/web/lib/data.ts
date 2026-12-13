@@ -1,5 +1,6 @@
 import "server-only";
-import { issueDates } from "./milestones";
+import { istDate } from "./format";
+import { issueDates, offerAt } from "./milestones";
 import { createClient } from "@supabase/supabase-js";
 import { cache } from "react";
 import type {
@@ -72,14 +73,16 @@ export async function publicDesk(): Promise<Desk> {
     ]);
     if ([news, ipos, filings, events, quotes].some((r) => r.error))
       return blankDesk("unavailable");
+    const today = istDate(new Date().toISOString());
+    const offers = (ipos.data as unknown as Ipo[]).map(i=>offerAt(i,today));
     return {
       state: "available",
       news: news.data as unknown as Article[],
-      ipos: ipos.data as unknown as Ipo[],
+      ipos: offers,
       filings: filings.data as unknown as Filing[],
       events: [
         ...(events.data as unknown as CalendarEvent[]),
-        ...issueDates(ipos.data as unknown as Ipo[]),
+        ...issueDates(offers),
       ].sort((a, b) => Date.parse(a.starts_at) - Date.parse(b.starts_at)),
       quotes: quotes.data as unknown as Quote[],
     };
@@ -111,7 +114,7 @@ export const ipo = cache(async (slug: string): Promise<Ipo | null> => {
     .eq("slug", slug)
     .maybeSingle();
   if (error) throw new Error("IPO service unavailable");
-  return data as unknown as Ipo | null;
+  return data ? offerAt(data as unknown as Ipo, istDate(new Date().toISOString())) : null;
 });
 export async function subscriptions(id: string): Promise<Subscription[]> {
   if (isDemo()) return demoSubscriptions(id);

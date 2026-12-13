@@ -13,7 +13,21 @@ export function issueDates(ipos: Ipo[]): CalendarEvent[] {
       return [
         {
           id: i.id + "-" + field,
-          title: i.company_name + " IPO " + action,
+          title:
+            i.company_name +
+            " IPO " +
+            action +
+            (i.schedule_tentative ||
+            !confirmedStep(
+              i,
+              action === "listing"
+                ? "Listing"
+                : action === "allotment"
+                  ? "Allotment"
+                  : "Window",
+            )
+              ? " (scheduled, unconfirmed)"
+              : ""),
           category: "ipo",
           region: "india",
           importance: "medium",
@@ -35,4 +49,34 @@ export function issueDates(ipos: Ipo[]): CalendarEvent[] {
 export function listingReturn(issue: number, listing: number) {
   if (![issue, listing].every((n) => Number.isFinite(n) && n > 0)) return null;
   return (listing / issue - 1) * 100;
+}
+
+// Project the latest verified schedule on every API read, without rewriting editorial evidence.
+export function offerAt(i: Ipo, today: string): Ipo {
+  if (
+    !i.verified_at ||
+    i.schedule_tentative ||
+    !i.open_date ||
+    !i.close_date ||
+    i.close_date < i.open_date ||
+    !["upcoming", "open", "closed", "allotment_awaited"].includes(i.status)
+  )
+    return i;
+  const status =
+    today < i.open_date
+      ? "upcoming"
+      : today <= i.close_date
+        ? "open"
+        : i.status === "allotment_awaited" ||
+            (i.allotment_date && today >= i.allotment_date)
+          ? "allotment_awaited"
+          : "closed";
+  return { ...i, status };
+}
+export function confirmedStep(i: Ipo, name: string) {
+  if (name === "Verified") return !!i.verified_at;
+  if (name === "Listing") return i.status === "listed";
+  if (name === "Allotment")
+    return ["allotted", "listing_upcoming", "listed"].includes(i.status);
+  return !i.schedule_tentative;
 }

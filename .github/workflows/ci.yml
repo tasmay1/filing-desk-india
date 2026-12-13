@@ -17,6 +17,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
+      - name: Check the financial handoff against the base branch schema
+        if: github.event_name == 'pull_request' && github.head_ref == 'gemini/financial-data' && github.base_ref == 'main'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          check_dir="$(mktemp -d)"
+          git archive "$BASE_SHA" scripts/check-handoff.mjs apps/web/lib/batch.ts | tar -x -C "$check_dir"
+          node "$check_dir/scripts/check-handoff.mjs" "$BASE_SHA" "$HEAD_SHA"
       - run: npm ci
       - run: npm run check:secrets
       - run: npm audit --audit-level=high

@@ -39,7 +39,8 @@ export const ipoStatus = (s: string) =>
     upcoming: "Upcoming",
     closed: "Closed",
     allotment_awaited: "Allotment awaited",
-    listing_upcoming: "Upcoming listings",
+    allotted: "Allotted",
+    listing_upcoming: "Listing upcoming",
     listed: "Recently listed",
   })[s] ?? label(s);
 export function validDate(value: string | undefined) {

@@ -1,4 +1,5 @@
 import { IpoOverview, IpoDemand, IpoLot } from "@/components/ipo-detail-overview";
+import { confirmedStep } from "@/lib/milestones";
 import { milestone } from "@/lib/ipo-milestones";
 import { snapshotEntries, snapshotCost, snapshotExtra, snapshotSegment, snapshotStatus } from "@/lib/ipo-snapshot";
 import { companyPath } from "@/lib/companies";
@@ -114,7 +115,7 @@ export default async function Page({ params }: Props) {
           ["Listing", i.listing_date ? shortDate(i.listing_date,true) : null], ["Listing at", i.exchange],
         ]}
         steps={([
-          ["Announcement", i.verified_at ? istDate(i.verified_at) : null],
+          ["Verified", i.verified_at ? istDate(i.verified_at) : null],
           ["Opening", i.open_date],
           ["Closing", i.close_date],
           ["Allotment", i.allotment_date],
@@ -125,7 +126,7 @@ export default async function Page({ params }: Props) {
             date ? shortDate(date, true) : null,
             date,
             istDate(new Date().toISOString()),
-            Boolean(date),
+            confirmedStep(i,name),
           ),
         )}
         allotmentUrl={safeUrl(i.official_allotment_url)}

@@ -6,3 +6,6 @@ local.properties
 *.keystore
 *.apk
 *.aab
+google-services.json
+*.p12
+*.properties.local

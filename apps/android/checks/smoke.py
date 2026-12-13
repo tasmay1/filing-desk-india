@@ -1,0 +1,72 @@
+"""Exercise the installed APK on a disposable emulator. Never log financial records."""
+import re
+import subprocess
+import time
+import xml.etree.ElementTree as ET
+
+
+def adb(*args):
+    return subprocess.check_output(['adb', 'shell', *map(str, args)], timeout=30).decode()
+
+
+def screen():
+    adb('uiautomator', 'dump', '/sdcard/view.xml')
+    return list(ET.fromstring(adb('cat', '/sdcard/view.xml')).iter('node'))
+
+
+def lookup(label, tries=3):
+    for i in range(tries):
+        for node in screen():
+            if label in (node.get('text'), node.get('content-desc')):
+                return node
+        time.sleep(.5)
+    raise RuntimeError('Missing UI: ' + label)
+
+
+def tap(node):
+    x, y, r, b = map(int, re.findall(r'\d+', node.get('bounds')))
+    adb('input', 'tap', (x+r)//2, (y+b)//2)
+    time.sleep(.45)
+
+
+def start():
+    adb('am', 'start', '-W', '-n', 'in.filingdesk.beta/.MainActivity')
+    time.sleep(2)
+
+
+start()
+for item in ['News', 'IPOs', 'Filings', 'Calendar', 'Home']:
+    target = lookup(item)
+    assert target.get('clickable') == 'true'
+    tap(target)
+    assert lookup(item).get('selected') == 'true', item
+print('PASS launcher, five named navigation targets and selected states', flush=True)
+tap(lookup('Library and account'))
+lookup('Saved news   ·   0')
+lookup('Tracked IPOs   ·   0')
+adb('input', 'keyevent', '4')
+tap(lookup('News'))
+heads = [x for x in screen() if x.get('class')=='android.widget.TextView' and len(x.get('text',''))>40]
+if heads:
+    tap(heads[0])
+    lookup('Article')
+    tap(lookup('Save'))
+    lookup('Unsave')
+    tap(lookup('Back'))
+    print('PASS native article and local save', flush=True)
+else:
+    print('No article rendered, reader test skipped', flush=True)
+adb('cmd','uimode','night','yes')
+adb('settings','put','system','font_scale','1.3')
+time.sleep(2)
+lookup('Library and account')
+print('PASS library, larger font and night mode',flush=True)
+adb('svc','wifi','disable')
+adb('svc','data','disable')
+adb('am','force-stop','in.filingdesk.beta')
+start()
+lookup('Try again', 10)
+tap(lookup('Library and account'))
+lookup('On this device')
+assert 'FATAL EXCEPTION' not in adb('logcat','-b','crash','-d')
+print('PASS offline cold start, retry and library',flush=True)

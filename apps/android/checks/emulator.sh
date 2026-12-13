@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Run only on the disposable Actions VM, never on a personal device.
+set -euo pipefail
+[[ "${GITHUB_ACTIONS:-}" == true && -e /dev/kvm ]]
+if [[ ! -w /dev/kvm ]]; then sudo setfacl -m "u:$(id -un):rw" /dev/kvm; fi
+sdk="${ANDROID_HOME}/cmdline-tools/latest/bin"
+image='system-images;android-36;google_apis;x86_64'
+"$sdk/sdkmanager" "emulator" "$image" >/dev/null
+echo no | "$sdk/avdmanager" create avd -n DeskTest -k "$image" -d pixel_5 --force
+export PATH="$ANDROID_HOME/platform-tools:$PATH"
+adb start-server
+"$ANDROID_HOME/emulator/emulator" -avd DeskTest -no-window -no-audio -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back none -camera-front none >"$RUNNER_TEMP/desk-emulator.log" 2>&1 &
+pid=$!
+trap 'kill "$pid" 2>/dev/null || true' EXIT
+for i in $(seq 1 110);do
+  if ! kill -0 "$pid"; then tail -20 "$RUNNER_TEMP/desk-emulator.log";exit 1; fi
+  if [[ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" == 1 ]];then break;fi
+  sleep 2
+done
+adb shell input keyevent 82
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+python3 checks/smoke.py

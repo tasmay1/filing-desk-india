@@ -1,0 +1,25 @@
+name: Verify packaged Android candidate
+on:
+  push:
+    branches: [android-native-v1]
+    paths: ['.github/workflows/android-installed-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 49071547424
+          name: filing-desk-android-alpha-debug
+          path: apps/android/app/build
+      - name: Check exact signed APK and exercise on Android 16
+        working-directory: apps/android
+        run: |
+          echo '05b55d5a6c8639e54bb3a10f2032ee43bcd18658a5b91fdd6b33ac74c12ec4a9  app/build/outputs/apk/debug/app-debug.apk' | sha256sum -c -
+          bash checks/emulator.sh

@@ -48,10 +48,15 @@ if (stage === "beta") {
     "REGISTRATION_ENABLED",
     "AUTH_GOOGLE_ENABLED",
     "COLLECTION_ENABLED",
-    "AI_ENABLED",
     "RAZORPAY_TEST_ENABLED",
   ])
     assert.ok(env[key] !== "true", key + " must remain disabled in beta");
+  // Beta AI serves only the MFA admin extraction assistant and must use a
+  // confirmed free project; this matches deploymentReady() in lib/config.ts.
+  assert.ok(
+    env.AI_ENABLED !== "true" || env.GEMINI_FREE_PROJECT_CONFIRMED === "true",
+    "AI_ENABLED in beta requires GEMINI_FREE_PROJECT_CONFIRMED=true",
+  );
 }
 if (env.INDIA_RSS_ENABLED === "true" || env.BLS_CALENDAR_ENABLED === "true") {
   assert.equal(stage, "beta");

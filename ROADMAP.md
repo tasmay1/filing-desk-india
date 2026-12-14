@@ -7,6 +7,12 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 15 December 2026 · Beta AI preflight fix (Claude)
+
+- [x] The Railway start command runs `scripts/preflight.mjs`, which still rejected `AI_ENABLED=true` in beta. Enabling it after PR #6 stopped the app from starting, and the site returned 502 for about two minutes. AI_ENABLED was set back to false, and the site then returned 200.
+- [x] Preflight now matches `deploymentReady()`: beta AI needs `GEMINI_FREE_PROJECT_CONFIRMED=true` and a `GEMINI_API_KEY`. New `scripts/preflight.test.mjs`.
+- Verified locally: lint, both type checks, unit tests, 10 scheduler/script tests and the secrets scan. Owner: merge, then set AI_ENABLED=true again.
+
 ## 15 December 2026 · Gemini extraction assistant (Claude)
 
 - [x] Shared Gemini client (`apps/web/lib/gemini.ts`); the news summary path in `newsroom.ts` now uses it with unchanged gates (AI_ENABLED, GEMINI_FREE_PROJECT_CONFIRMED, server-only GEMINI_API_KEY, model allowlist).

@@ -23,7 +23,7 @@
     "test:production": "node scripts/test-production.mjs",
     "demo": "node scripts/demo.mjs",
     "check:secrets": "node scripts/secrets.mjs",
-    "test:scheduler": "node --test apps/scheduler/*.test.mjs scripts/invite-owner.test.mjs scripts/editorial-import.test.mjs scripts/ai-dry-run.test.mjs",
+    "test:scheduler": "node --test apps/scheduler/*.test.mjs scripts/invite-owner.test.mjs scripts/editorial-import.test.mjs scripts/ai-dry-run.test.mjs scripts/preflight.test.mjs",
     "ai:dry-run": "node scripts/ai-dry-run.mjs",
     "test:beta": "node scripts/test-beta.mjs",
     "test:hosted": "node scripts/test-hosted.mjs",

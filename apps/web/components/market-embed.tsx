@@ -135,7 +135,9 @@ export function MarketEmbed({
           style={{ border: 0, display: "block" }}
           sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
           referrerPolicy="strict-origin-when-cross-origin"
-          src={widgetUrl(name, symbol, dark, { hostname, uri }, grouped ? symbols : [symbol])}
+          // src is set by revealFramesScript (lib/widgets.ts) once the frame is
+          // in the visible document, so a streamed frame loads only once.
+          data-tv-src={widgetUrl(name, symbol, dark, { hostname, uri }, grouped ? symbols : [symbol])}
         />
       )}
       {loaded && (

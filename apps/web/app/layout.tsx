@@ -5,7 +5,7 @@ import localFont from "next/font/local";
 import { siteOrigin } from "@/lib/config";
 import { headers } from "next/headers";
 import { canIndex } from "@/lib/config";
-import { freeBrandedEmbedsEnabled, widgetHost } from "@/lib/widgets";
+import { freeBrandedEmbedsEnabled, revealFramesScript, widgetHost } from "@/lib/widgets";
 import "./globals.css";
 import "./desk.css";
 import "./research.css";
@@ -97,6 +97,9 @@ export default async function Layout({
             __html: `try{const t=localStorage.getItem('desk-theme'),d=localStorage.getItem('desk-density'),r=document.documentElement;r.dataset.theme=t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';r.dataset.themeMode=t==='dark'||t==='light'?t:'system';r.dataset.density=d==='compact'?'compact':'comfortable';document.cookie='desk-dark='+(r.dataset.theme==='dark'?1:0)+';path=/;max-age=31536000;samesite=lax'}catch{}`,
           }}
         />
+        {/* Plain inline script, not next/script: it must run during HTML parsing,
+            before the first widget frame arrives. */}
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: revealFramesScript }} />
         {children}
       </body>
     </html>

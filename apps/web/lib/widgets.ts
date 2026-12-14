@@ -163,6 +163,18 @@ export function widgetPermission(
 
 export const widgetHost = "https://www.tradingview-widget.com";
 
+// Frames carry their URL in data-tv-src and get src only once they sit in the
+// visible document. Streamed Suspense content is parsed into a hidden
+// container and then moved into place; a frame that started loading there
+// would load again after the move. Runs from the layout's early inline script.
+export const revealFramesScript =
+  "try{const H=" + JSON.stringify(widgetHost + "/embed-widget/") + "," +
+  "s=f=>{const u=f.getAttribute('data-tv-src');" +
+  "if(u&&u.startsWith(H)&&!f.closest('[hidden]')&&f.getAttribute('src')!==u)f.setAttribute('src',u)}," +
+  "w=n=>{if(n.nodeType!==1)return;if(n.matches('iframe[data-tv-src]'))s(n);n.querySelectorAll('iframe[data-tv-src]').forEach(s)};" +
+  "new MutationObserver(m=>m.forEach(r=>r.type==='attributes'?(r.attributeName==='hidden'?w(r.target):s(r.target)):r.addedNodes.forEach(w)))" +
+  ".observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-tv-src','hidden']})}catch{}";
+
 // Loads TradingView's own widget page directly. Their embed script builds the
 // same URL; wrapping it in a sandboxed srcdoc frame gave the inner frame an
 // opaque origin and no page address, so the widgets rendered blank.

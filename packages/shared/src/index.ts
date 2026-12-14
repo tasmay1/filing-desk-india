@@ -9,6 +9,8 @@ export type Source = {
 };
 export type Article = {
   verified_at?: string | null;
+  ai_generated?: boolean;
+  published_by_agent?: boolean;
   source_published_at?: string | null;
   id: string;
   slug: string;

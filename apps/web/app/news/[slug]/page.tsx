@@ -101,6 +101,13 @@ export default async function Page({ params }: Props) {
               citationTitle: a.headline,
             }}
           />
+          {a.published_by_agent && (
+            <p className="note" data-agent-label>
+              AI-drafted summary of the linked official source, published
+              automatically without editor review. Check the source before
+              relying on it. Not investment advice.
+            </p>
+          )}
           <p className="note">
             {shortDate(a.published_at, true)} · {istTime(a.published_at)} IST ·{" "}
             {a.source?.name}

@@ -161,11 +161,16 @@ export function widgetPermission(
   return { names, symbols: allowed, timing };
 }
 
-export function embed(
+export const widgetHost = "https://www.tradingview-widget.com";
+
+// Loads TradingView's own widget page directly. Their embed script builds the
+// same URL; wrapping it in a sandboxed srcdoc frame gave the inner frame an
+// opaque origin and no page address, so the widgets rendered blank.
+export function widgetUrl(
   name: WidgetName,
   symbol: string,
   dark: boolean,
-  nonce: string,
+  page: { hostname: string; uri: string },
   group: string[] = [symbol],
 ) {
   if (
@@ -173,7 +178,7 @@ export function embed(
     !candidates.has(symbol) ||
     !group.includes(symbol) ||
     !group.every((id) => candidates.has(id)) ||
-    !/^[-a-zA-Z0-9+/=_]{12,120}$/.test(nonce)
+    !/^[a-z0-9.-]{1,253}$/i.test(page.hostname)
   )
     throw Error("Unapproved widget parameters");
   const chosen = group.map((id) => candidates.get(id)!);
@@ -239,19 +244,19 @@ export function embed(
     },
     timeline: { feedMode: "market", market: "stock", displayMode: "regular" },
   }[name];
-  const config = JSON.stringify({ ...common, ...options }).replaceAll(
-    "<",
-    "\\u003c",
-  );
+  const settings = {
+    ...common,
+    ...options,
+    utm_source: page.hostname,
+    utm_medium: "widget_new",
+    utm_campaign: name,
+    "page-uri": page.uri.replace(/^https?:\/\//, ""),
+  };
   return (
-    '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;height:100vh}.tradingview-widget-container{height:100%}.tradingview-widget-container__widget{height:calc(100% - 32px)}.tradingview-widget-copyright{padding:6px 8px;text-align:center}a{color:' +
-    (dark ? '#8cbaff' : '#245da8') +
-    ';font:13px sans-serif}</style><body><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener noreferrer nofollow" target="_blank"><span class="blue-text">Track markets on TradingView</span></a></div><script async nonce="' +
-    nonce +
-    '" src="https://s3.tradingview.com/external-embedding/embed-widget-' +
+    widgetHost +
+    "/embed-widget/" +
     name +
-    '.js">' +
-    config +
-    "</script></div></body></html>"
+    "/?locale=en#" +
+    encodeURIComponent(JSON.stringify(settings))
   );
 }

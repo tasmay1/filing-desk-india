@@ -271,7 +271,7 @@ try {
       await page.goto(origin + path, { waitUntil: "domcontentloaded" });
       await page.waitForSelector("html[data-ready]");
       assert.equal(
-        await page.locator(".market-embed,iframe[srcdoc]").count(),
+        await page.locator(".market-embed,iframe[srcdoc],iframe[src*='tradingview']").count(),
         0,
       );
       assert.doesNotMatch(await page.locator("body").innerText(), launchLabels);

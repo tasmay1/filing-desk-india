@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  embed,
+  widgetUrl,
   instruments,
   widgetPermission,
   widgetNames,
@@ -11,7 +11,7 @@ import {
 } from "./widgets.ts";
 
 const all = Object.keys(widgetNames).join(",");
-const nonce = "1234567890abcdef";
+const page = { hostname: "filingdeskindia.net", uri: "https://filingdeskindia.net/" };
 for (const [symbol, title] of instruments) {
   test(title + " · no public embed or inferred freshness", () => {
     for (const stage of ["beta", "production", undefined])
@@ -54,24 +54,23 @@ test("narrow placements, timing labels and attribution survive isolated renderin
     if (placement === "global") assert.deepEqual(panel.symbols, ["SP:SPX"]);
     for (const name of panel.names) {
       seen.add(name);
-      const html = embed(name, panel.symbols[0], true, nonce, panel.symbols);
+      const url = widgetUrl(name, panel.symbols[0], true, page, panel.symbols);
       assert.ok(
-        html.includes(
-          "https://s3.tradingview.com/external-embedding/embed-widget-" +
-            name +
-            ".js",
-        ),
+        url.startsWith("https://www.tradingview-widget.com/embed-widget/" + name + "/?locale=en#"),
       );
-      assert.match(html, /tradingview-widget-copyright/);
-      assert.match(html, /"colorTheme":"dark"/);
-      assert.ok(!html.includes("NSE:NIFTY"));
+      const settings = JSON.parse(decodeURIComponent(new URL(url).hash.slice(1)));
+      assert.equal(settings.colorTheme, "dark");
+      assert.equal(settings.utm_source, "filingdeskindia.net");
+      assert.equal(settings["page-uri"], "filingdeskindia.net/");
+      assert.ok(!url.includes("NIFTY"));
     }
   }
   assert.equal(seen.size, Object.keys(widgetNames).length - 1);
   assert.ok(!seen.has("technical-analysis"));
-  assert.match(embed("technical-analysis", "BSE:MTNL", false, nonce), /embed-widget-technical-analysis/);
-  assert.match(embed("symbol-overview", "BSE:MTNL", false, nonce), /"symbols":\[\["MTNL","BSE:MTNL\|1D"\]\]/);
-  assert.throws(() => embed("financials", "<script>", true, nonce));
+  assert.match(widgetUrl("technical-analysis", "BSE:MTNL", false, page), /embed-widget\/technical-analysis\//);
+  assert.match(decodeURIComponent(widgetUrl("symbol-overview", "BSE:MTNL", false, page)), /"symbols":\[\["MTNL","BSE:MTNL\|1D"\]\]/);
+  assert.throws(() => widgetUrl("financials", "<script>", true, page));
+  assert.throws(() => widgetUrl("financials", "BSE:MTNL", true, { hostname: "a b", uri: "x" }));
   assert.equal(
     widgetPermission("staging", "true", "screener", "BSE:TCS"),
     null,
@@ -95,7 +94,7 @@ test("owner-enabled branded embeds are restricted to the free beta", () => {
   assert.ok(!panel.symbols.some(s => s.startsWith("NSE:") || s.startsWith("NSEIX:")));
   assert.match(panel.timing["stock-heatmap"], /S&P 500/);
   assert.equal(freeBrandedPanel("company", "Unknown"), null);
-  assert.match(embed("stock-heatmap", panel.symbols[0], false, nonce), /"dataSource":"SPX500"/);
+  assert.match(decodeURIComponent(widgetUrl("stock-heatmap", panel.symbols[0], false, page)), /"dataSource":"SPX500"/);
 });
 
 test("homepage includes dedicated chart and stock heatmap", () => {

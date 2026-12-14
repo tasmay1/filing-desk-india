@@ -2,7 +2,7 @@
 import { useState, useSyncExternalStore } from "react";
 import {
   collections,
-  embed,
+  widgetUrl,
   instruments,
   tradingViewSymbolUrl,
   widgetNames,
@@ -15,8 +15,7 @@ const instrumentNames = new Map<string, string>(
   instruments.map(([symbol, title]) => [symbol, title]),
 );
 const noSubscription = () => () => {};
-const readNonce = () =>
-  document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce ?? "";
+const readPage = () => location.hostname + "\n" + location.href;
 const readDark = () => document.documentElement.dataset.theme === "dark";
 function subscribeTheme(update: () => void) {
   const observer = new MutationObserver(update);
@@ -45,9 +44,10 @@ export function MarketEmbed({
   const [name, choose] = useState(names[0]),
     [symbol, select] = useState(symbols[0]),
     [opened, setOpened] = useState<boolean | null>(null);
-  const pageNonce = useSyncExternalStore(noSubscription, readNonce, () => "");
+  const pageKey = useSyncExternalStore(noSubscription, readPage, () => "");
   const dark = useSyncExternalStore(subscribeTheme, readDark, () => false);
-  const nonce = (opened ?? autoLoad) ? pageNonce : "";
+  const [hostname, uri] = pageKey.split("\n");
+  const loaded = !!pageKey && (opened ?? autoLoad);
   const grouped = ["ticker-tape", "market-quotes", "market-overview"].includes(
     name,
   );
@@ -99,10 +99,10 @@ export function MarketEmbed({
         <button
           type="button"
           onClick={() => {
-            setOpened(!nonce);
+            setOpened(!loaded);
           }}
         >
-          {nonce ? "Close widget" : "Load from TradingView"}
+          {loaded ? "Close widget" : "Load from TradingView"}
         </button>
         <a
           className="link"
@@ -113,22 +113,24 @@ export function MarketEmbed({
           Open TradingView ↗
         </a>
       </div>
-      {nonce && (
+      {loaded && (
         <iframe
           title={heading}
           loading="lazy"
           width="100%"
           height={heights[name] ?? 530}
-          sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
-          referrerPolicy="no-referrer"
-          srcDoc={embed(
-            name,
-            symbol,
-            dark,
-            nonce,
-            grouped ? symbols : [symbol],
-          )}
+          style={{ border: 0, display: "block" }}
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+          referrerPolicy="strict-origin-when-cross-origin"
+          src={widgetUrl(name, symbol, dark, { hostname, uri }, grouped ? symbols : [symbol])}
         />
+      )}
+      {loaded && (
+        <p className="note">
+          <a href="https://www.tradingview.com/" rel="noopener noreferrer nofollow" target="_blank">
+            Track markets on TradingView
+          </a>
+        </p>
       )}
     </section>
   );

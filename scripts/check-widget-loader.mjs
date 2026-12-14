@@ -34,41 +34,30 @@ export async function checkWidgetLoader(page, origin, hasCompany) {
       await page.context().setOffline(true);
       await group.getByRole("button", { name: "Load from TradingView" }).click();
       const frame = group.locator("iframe");
-      const doc = await frame.getAttribute("srcdoc");
-      const script = slot === "ticker" ? "ticker-tape" : "advanced-chart";
+      const src = await frame.getAttribute("src");
+      const widget = slot === "ticker" ? "ticker-tape" : "advanced-chart";
       assert.ok(
-        doc.includes(
-          "https://s3.tradingview.com/external-embedding/embed-widget-" +
-            script +
-            ".js",
-        ),
+        src.startsWith("https://www.tradingview-widget.com/embed-widget/" + widget + "/?locale=en#"),
       );
+      assert.equal(await frame.getAttribute("srcdoc"), null);
       assert.equal(await frame.getAttribute("loading"), "lazy");
-      assert.ok(
-        await frame.evaluate((node) =>
-          node.srcdoc.includes(
-            'nonce="' + document.querySelector("script[nonce]").nonce + '"',
-          ),
-        ),
-      );
-      assert.match(
-        await frame.getAttribute("srcdoc"),
-        /tradingview-widget-copyright/,
-      );
-      assert.doesNotMatch(
-        await frame.getAttribute("sandbox"),
-        /allow-same-origin/,
-      );
+      const settings = JSON.parse(decodeURIComponent(new URL(src).hash.slice(1)));
+      assert.equal(settings.utm_source, "127.0.0.1");
+      assert.equal(settings["page-uri"], origin.replace(/^https?:\/\//, "") + path);
+      assert.match(await group.innerText(), /Track markets on TradingView/);
+      // allow-same-origin is safe only because the frame is cross-origin to the site.
+      assert.match(await frame.getAttribute("sandbox"), /allow-same-origin/);
+      assert.notEqual(new URL(src).origin, origin);
       assert.match(await group.innerText(), /End of day/);
       if (slot === "markets" || slot === "company") {
         const next = slot === "markets" ? "screener" : "symbol-overview";
         await group.getByRole("combobox", { name: "Widget" }).selectOption(next);
-        assert.ok((await frame.getAttribute("srcdoc")).includes("embed-widget-" + next));
+        assert.ok((await frame.getAttribute("src")).includes("/embed-widget/" + next + "/"));
         if (slot === "markets") assert.match(await group.innerText(), /Delayed/);
       }
       await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
       await page.waitForFunction(
-        (selector) => document.querySelector(selector)?.srcdoc.includes('"colorTheme":"dark"'),
+        (selector) => decodeURIComponent(document.querySelector(selector)?.src ?? "").includes('"colorTheme":"dark"'),
         ".tv-" + slot + " iframe",
       );
       assert.equal(

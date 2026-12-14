@@ -1,5 +1,6 @@
 "use client";
 import { useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import {
   collections,
   widgetUrl,
@@ -40,11 +41,22 @@ export function MarketEmbed({
   timing,
   placement,
   autoLoad = false,
-}: Panel & { placement: Placement; autoLoad?: boolean }) {
+  host,
+}: Panel & { placement: Placement; autoLoad?: boolean; host?: string }) {
   const [name, choose] = useState(names[0]),
     [symbol, select] = useState(symbols[0]),
     [opened, setOpened] = useState<boolean | null>(null);
-  const pageKey = useSyncExternalStore(noSubscription, readPage, () => "");
+  // With the request host from the server, the page key is identical during
+  // server rendering and hydration, so the iframe ships in the initial HTML and
+  // starts loading before the app's JavaScript runs. Without it, the frame
+  // waits for hydration to read location.
+  const pathname = usePathname();
+  const serverPage = host ? host.replace(/:\d+$/, "") + "\n" + host + pathname : "";
+  const pageKey = useSyncExternalStore(
+    noSubscription,
+    host ? () => serverPage : readPage,
+    () => serverPage,
+  );
   const dark = useSyncExternalStore(subscribeTheme, readDark, () => false);
   const [hostname, uri] = pageKey.split("\n");
   const loaded = !!pageKey && (opened ?? autoLoad);

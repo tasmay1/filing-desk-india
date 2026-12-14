@@ -1,8 +1,13 @@
+import { headers } from "next/headers";
 import { widgetPermission, freeBrandedEmbedsEnabled, freeBrandedPanel, type Placement } from "@/lib/widgets";
 import { MarketEmbed } from "./market-embed";
 import type { ReactNode } from "react";
 
-export function TradingPanel({
+// Hostname with an optional port. Anything else (IPv6 literals, odd proxies)
+// leaves the embed on its client-side fallback rather than failing the page.
+const safeHost = /^[a-z0-9.-]{1,253}(:\d{1,5})?$/i;
+
+export async function TradingPanel({
   placement,
   company,
   fallback = null,
@@ -13,9 +18,13 @@ export function TradingPanel({
 }) {
   if (freeBrandedEmbedsEnabled(process.env.DEPLOYMENT_STAGE, process.env.TRADINGVIEW_FREE_EMBEDS)) {
     const free = freeBrandedPanel(placement, company);
-    if (free) return <>{free.names.map(name => (
-      <MarketEmbed key={name} {...free} names={[name]} placement={placement} autoLoad />
-    ))}</>;
+    if (free) {
+      const requestHost = (await headers()).get("host") ?? "";
+      const host = safeHost.test(requestHost) ? requestHost : undefined;
+      return <>{free.names.map(name => (
+        <MarketEmbed key={name} {...free} names={[name]} placement={placement} autoLoad host={host} />
+      ))}</>;
+    }
   }
   const panel = widgetPermission(
     process.env.DEPLOYMENT_STAGE,

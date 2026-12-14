@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import { siteOrigin } from "@/lib/config";
 import { headers } from "next/headers";
 import { canIndex } from "@/lib/config";
+import { freeBrandedEmbedsEnabled, widgetHost } from "@/lib/widgets";
 import "./globals.css";
 import "./desk.css";
 import "./research.css";
@@ -68,6 +69,11 @@ export default async function Layout({
       suppressHydrationWarning
     >
       <body>
+        {/* Rendered in the shell so React hoists it into <head>: the browser opens
+            the TradingView connection before the widget frames are parsed. */}
+        {freeBrandedEmbedsEnabled(process.env.DEPLOYMENT_STAGE, process.env.TRADINGVIEW_FREE_EMBEDS) && (
+          <link rel="preconnect" href={widgetHost} />
+        )}
         {origin && (
           <script
             nonce={nonce}

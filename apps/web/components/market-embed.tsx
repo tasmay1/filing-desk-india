@@ -42,7 +42,8 @@ export function MarketEmbed({
   placement,
   autoLoad = false,
   host,
-}: Panel & { placement: Placement; autoLoad?: boolean; host?: string }) {
+  serverDark = false,
+}: Panel & { placement: Placement; autoLoad?: boolean; host?: string; serverDark?: boolean }) {
   const [name, choose] = useState(names[0]),
     [symbol, select] = useState(symbols[0]),
     [opened, setOpened] = useState<boolean | null>(null);
@@ -57,7 +58,7 @@ export function MarketEmbed({
     host ? () => serverPage : readPage,
     () => serverPage,
   );
-  const dark = useSyncExternalStore(subscribeTheme, readDark, () => false);
+  const dark = useSyncExternalStore(subscribeTheme, readDark, () => serverDark);
   const [hostname, uri] = pageKey.split("\n");
   const loaded = !!pageKey && (opened ?? autoLoad);
   const grouped = ["ticker-tape", "market-quotes", "market-overview"].includes(

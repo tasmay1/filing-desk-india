@@ -1,4 +1,4 @@
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { widgetPermission, freeBrandedEmbedsEnabled, freeBrandedPanel, type Placement } from "@/lib/widgets";
 import { MarketEmbed } from "./market-embed";
 import type { ReactNode } from "react";
@@ -21,8 +21,12 @@ export async function TradingPanel({
     if (free) {
       const requestHost = (await headers()).get("host") ?? "";
       const host = safeHost.test(requestHost) ? requestHost : undefined;
+      // Resolved theme saved by the layout's inline theme script on earlier
+      // visits. Rendering the matching theme avoids reloading every frame
+      // after hydration for dark-mode visitors.
+      const dark = (await cookies()).get("desk-dark")?.value === "1";
       return <>{free.names.map(name => (
-        <MarketEmbed key={name} {...free} names={[name]} placement={placement} autoLoad host={host} />
+        <MarketEmbed key={name} {...free} names={[name]} placement={placement} autoLoad host={host} serverDark={dark} />
       ))}</>;
     }
   }

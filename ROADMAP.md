@@ -7,6 +7,11 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 14 December 2026 · CI repair (Claude)
+
+- [x] Fixed the `react-hooks/set-state-in-effect` lint error in `apps/web/components/market-embed.tsx` that had failed the "Website checks" workflow at the lint step since e418a8a, skipping all later CI steps. The page nonce and theme are now read with `useSyncExternalStore`; behaviour is unchanged apart from the theme now updating even before a widget is opened.
+- Verified locally: lint, both type checks, 53 web + 16 shared unit tests, 7 scheduler tests, secrets scan, `npm audit`, production build, `test:production` and 28 Playwright tests. A beta-mode production build with free embeds confirmed auto-load, live light/dark switching and close/reopen with no page errors. The `test:db` and `test:backup` steps were replayed on a disposable local PostgreSQL 16.15 cluster (Docker Hub was unreachable, so not the PostgreSQL 17 image): 17 migrations and access, controls, billing, import, subscriptions and ipos_markets SQL tests passed; encrypted archive, tamper rejection and restore with rechecks passed. `test:integration` (GoTrue and PostgREST images) was not run. GitHub CI has not run on this change.
+
 ## Implemented in the restored revision
 
 - [x] Next.js, TypeScript and Tailwind monorepo with shared contracts and calculator logic.

@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {
   collections,
   embed,
@@ -14,6 +14,19 @@ import {
 const instrumentNames = new Map<string, string>(
   instruments.map(([symbol, title]) => [symbol, title]),
 );
+const noSubscription = () => () => {};
+const readNonce = () =>
+  document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce ?? "";
+const readDark = () => document.documentElement.dataset.theme === "dark";
+function subscribeTheme(update: () => void) {
+  const observer = new MutationObserver(update);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
 const heights: Partial<Record<WidgetName, number>> = {
   "ticker-tape": 112,
   "market-overview": 410,
@@ -31,31 +44,14 @@ export function MarketEmbed({
 }: Panel & { placement: Placement; autoLoad?: boolean }) {
   const [name, choose] = useState(names[0]),
     [symbol, select] = useState(symbols[0]),
-    [nonce, load] = useState(""),
-    [dark, setDark] = useState(false);
-  useEffect(() => {
-    if (!autoLoad) return;
-    const token = document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce;
-    if (token) {
-      setDark(document.documentElement.dataset.theme === "dark");
-      load(token);
-    }
-  }, [autoLoad]);
+    [opened, setOpened] = useState<boolean | null>(null);
+  const pageNonce = useSyncExternalStore(noSubscription, readNonce, () => "");
+  const dark = useSyncExternalStore(subscribeTheme, readDark, () => false);
+  const nonce = (opened ?? autoLoad) ? pageNonce : "";
   const grouped = ["ticker-tape", "market-quotes", "market-overview"].includes(
     name,
   );
   const single = !grouped && !collections.has(name);
-  useEffect(() => {
-    if (!nonce) return;
-    const observer = new MutationObserver(() =>
-      setDark(document.documentElement.dataset.theme === "dark"),
-    );
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    return () => observer.disconnect();
-  }, [nonce]);
   const labels = collections.has(name)
     ? timing[name]
     : single
@@ -103,16 +99,7 @@ export function MarketEmbed({
         <button
           type="button"
           onClick={() => {
-            if (nonce) {
-              load("");
-              return;
-            }
-            const token =
-              document.querySelector<HTMLScriptElement>("script[nonce]")?.nonce;
-            if (token) {
-              setDark(document.documentElement.dataset.theme === "dark");
-              load(token);
-            }
+            setOpened(!nonce);
           }}
         >
           {nonce ? "Close widget" : "Load from TradingView"}

@@ -15,7 +15,8 @@
 - [x] Beta can run AI_ENABLED=true for the assistant only with GEMINI_FREE_PROJECT_CONFIRMED=true. Scoped beta collection no longer pauses when AI is on and still never sends feed items to Gemini.
 - [x] Offline dry run: `npm run ai:dry-run -- --kind filing --text <file> --response <file>`. Unit tests use mocked responses.
 - [ ] Blocked: BSE/NSE announcements need an exchange data licence. The NSE archive RSS was unreachable from this machine. No automated filing source is permitted, so filings and RHPs come only from administrator-pasted text.
-- [ ] Owner: apply the migration to hosted Supabase, set the Railway variables, approve a source for AI use, and record the ipos.markets permission before enabling its flags.
+- [x] Migration applied to hosted Supabase with owner approval on 15 December 2026 IST (recorded version `20261214201636`, name `ai_extraction_quota`). Live `reserve_draft` matched the repository before replacement. RLS and grants were checked afterwards: anon has no access, authenticated can call only the extraction RPCs, and `reserve_draft` remains service-role only.
+- [ ] Owner: set the Railway variables, approve a source for AI use, and record the ipos.markets permission before enabling its flags.
 - Verified locally: lint, both type checks, 60 web + 16 shared unit tests, 9 scheduler/script tests, secrets scan, production build and `test:production`. Not run: `test:db` (no local PostgreSQL), `test:beta` (needs hosted Supabase settings) and Playwright.
 
 ## 14 December 2026 · CI repair (Claude)

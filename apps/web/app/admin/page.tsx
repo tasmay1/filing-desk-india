@@ -133,6 +133,7 @@ export default async function Page() {
           </Link>
         ))}
         <Link href="/admin/imports">Import history and checks</Link>
+        <Link href="/admin/assist">AI extraction assistant</Link>
         <Link href="/admin/billing">Test payments and refunds</Link>
         <Link href="/admin/settings">Plans and costs</Link>
       </div>

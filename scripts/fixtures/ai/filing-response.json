@@ -1,0 +1,11 @@
+{
+  "company_name": "Example Engineering Limited",
+  "symbol": "EXENG",
+  "category": "dividend",
+  "title": "Example Engineering declares interim dividend of Rs 4.50 per share",
+  "summary": "The board of Example Engineering Limited approved an interim dividend of Rs 4.50 per equity share of face value Rs 10 for 2026-27. The record date is December 20, 2026, and payment is due within 30 days of declaration to eligible shareholders.",
+  "figures": [
+    { "label": "Interim dividend per share", "value": "Rs 4.50", "excerpt": "approved an interim dividend of Rs 4.50 per equity share" }
+  ],
+  "excerpt": "the Board of Directors at its meeting held on December 10, 2026 approved an interim dividend"
+}

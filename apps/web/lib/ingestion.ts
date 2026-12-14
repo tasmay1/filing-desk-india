@@ -53,8 +53,9 @@ export async function collectFeeds() {
   const scopedBeta =
     beta &&
     process.env.BOARD_RSS_ENABLED === "true" &&
-    process.env.FEED_ALLOWED_HOSTS === "www.federalreserve.gov" &&
-    process.env.AI_ENABLED !== "true";
+    process.env.FEED_ALLOWED_HOSTS === "www.federalreserve.gov";
+  // Scoped beta never sends feed items to Gemini (summaries run only outside it),
+  // so the beta AI switch, which serves the admin extraction assistant, does not pause it.
   if (beta ? !scopedBeta : process.env.COLLECTION_ENABLED !== "true")
     return { state: "paused", processed: 0 };
   const db = service();

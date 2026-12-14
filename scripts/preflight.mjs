@@ -89,7 +89,7 @@ if (env.AI_ENABLED === "true") {
   requireSetting("GEMINI_API_KEY", 20);
   assert.ok(
     env.GEMINI_FREE_PROJECT_CONFIRMED === "true" &&
-      env.COLLECTION_ENABLED === "true",
+      (env.COLLECTION_ENABLED === "true" || env.DEPLOYMENT_STAGE === "beta"),
     "Free-only AI must be confirmed",
   );
 }

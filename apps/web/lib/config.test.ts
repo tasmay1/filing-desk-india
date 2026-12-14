@@ -51,12 +51,19 @@ test("beta is public, non-indexable, invitation-only and independent of staging 
     assert.equal(canIndex(), false);
     for (const key of ["RELEASE_APPROVED", "REGISTRATION_ENABLED", "COLLECTION_ENABLED",
       "AUTH_GOOGLE_ENABLED", "AI_ENABLED", "IPO_SUBSCRIPTIONS_ENABLED", "RAZORPAY_TEST_ENABLED"]) {
+      if (key === "AI_ENABLED") process.env.GEMINI_FREE_PROJECT_CONFIRMED = "false";
       process.env[key] = "true";
       assert.equal(deploymentReady(), false, key);
       assert.equal(canIndex(), false);
       assert.equal(registrationOpen(), false);
       process.env[key] = "false";
     }
+    // Admin-only AI extraction is allowed in beta with a confirmed free project.
+    process.env.AI_ENABLED = "true";
+    process.env.GEMINI_FREE_PROJECT_CONFIRMED = "true";
+    assert.equal(deploymentReady(), true);
+    assert.equal(canIndex(), false);
+    process.env.AI_ENABLED = "false";
     process.env.DEPLOYMENT_STAGE = "staging";
     assert.equal(deploymentReady(), false);
     process.env.STAGING_PASSWORD = "x".repeat(24);

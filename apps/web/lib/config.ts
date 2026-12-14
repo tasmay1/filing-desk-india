@@ -94,7 +94,10 @@ export function deploymentReady() {
     process.env.AUTH_GOOGLE_ENABLED !== "true" &&
     process.env.FILING_DESK_DEMO !== "true" &&
     process.env.COLLECTION_ENABLED !== "true" &&
-    process.env.AI_ENABLED !== "true" &&
+    // AI in beta serves MFA administrators only (extraction assistant) and
+    // must use a confirmed free project. Scheduled summaries stay off in beta.
+    (process.env.AI_ENABLED !== "true" ||
+      process.env.GEMINI_FREE_PROJECT_CONFIRMED === "true") &&
     process.env.IPO_SUBSCRIPTIONS_ENABLED !== "true" &&
     process.env.RAZORPAY_TEST_ENABLED !== "true" &&
     !process.env.SOURCE_ARCHIVE_PATH

@@ -7,6 +7,18 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 15 December 2026 · Gemini extraction assistant (Claude)
+
+- [x] Shared Gemini client (`apps/web/lib/gemini.ts`); the news summary path in `newsroom.ts` now uses it with unchanged gates (AI_ENABLED, GEMINI_FREE_PROJECT_CONFIRMED, server-only GEMINI_API_KEY, model allowlist).
+- [x] `/admin/assist`: an MFA administrator pastes text from a filing or IPO offer document. Gemini proposes editor fields. Every value must match a verbatim excerpt (`lib/extract.ts`); dates, amounts and units are checked, and advice wording and unsupported numbers are rejected. Output only prefills the existing editor: no automatic save, no verification time, no publication. Likely duplicates are flagged, never merged.
+- [x] Migration `20261215120000_ai_extraction_quota.sql`: `ai_extractions` audit table plus `reserve_extraction`/`finish_extraction`. Requires an MFA admin, the operations AI switch and a source with `ai_allowed` and an `ai_reference`. Shares the 50-a-day and monthly ceilings with news drafts and stores only a SHA-256 of the pasted text.
+- [x] Beta can run AI_ENABLED=true for the assistant only with GEMINI_FREE_PROJECT_CONFIRMED=true. Scoped beta collection no longer pauses when AI is on and still never sends feed items to Gemini.
+- [x] Offline dry run: `npm run ai:dry-run -- --kind filing --text <file> --response <file>`. Unit tests use mocked responses.
+- [ ] Blocked: BSE/NSE announcements need an exchange data licence. The NSE archive RSS was unreachable from this machine. No automated filing source is permitted, so filings and RHPs come only from administrator-pasted text.
+- [x] Migration applied to hosted Supabase with owner approval on 15 December 2026 IST (recorded version `20261214201636`, name `ai_extraction_quota`). Live `reserve_draft` matched the repository before replacement. RLS and grants were checked afterwards: anon has no access, authenticated can call only the extraction RPCs, and `reserve_draft` remains service-role only.
+- [ ] Owner: set the Railway variables, approve a source for AI use, and record the ipos.markets permission before enabling its flags.
+- Verified locally: lint, both type checks, 60 web + 16 shared unit tests, 9 scheduler/script tests, secrets scan, production build and `test:production`. Not run: `test:db` (no local PostgreSQL), `test:beta` (needs hosted Supabase settings) and Playwright.
+
 ## 14 December 2026 · CI repair (Claude)
 
 - [x] Fixed the `react-hooks/set-state-in-effect` lint error in `apps/web/components/market-embed.tsx` that had failed the "Website checks" workflow at the lint step since e418a8a, skipping all later CI steps. The page nonce and theme are now read with `useSyncExternalStore`; behaviour is unchanged apart from the theme now updating even before a widget is opened.

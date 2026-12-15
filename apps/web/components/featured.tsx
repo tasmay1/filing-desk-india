@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { storyPhoto, istTime, label } from "@/lib/format";
+import { storyBanner, storyPhoto, istTime, label } from "@/lib/format";
 import type { Article } from "@filing-desk/shared";
 import { Save } from "./personal";
 
@@ -27,7 +27,7 @@ export function Featured({
   const a = articles[index] ?? articles[0],
     n = articles.length;
   const move = (by: number) => setIndex((index + n + by) % n);
-  const photo = storyPhoto(a?.category ?? "corporate");
+  const photo = a ? storyBanner(a.category, a.headline) : storyPhoto("corporate");
   return (
     <article
       className="hero"

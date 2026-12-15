@@ -7,6 +7,13 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 15 December 2026 · Search readiness (Claude)
+
+- [x] `/news-sitemap.xml`: Google News sitemap of articles published in the last 48 hours, listed in `robots.txt`. Like `/sitemap.xml` it stays empty until `canIndex()` passes.
+- [x] `.github/workflows/uptime.yml` checks `/api/health`, the home page and `/api/v1/desk` every 15 minutes; a failed run notifies the repository owner.
+- [x] Agent-published articles get readable addresses (headline words plus 8 hex characters). Existing slugs are unchanged.
+- Verified: lint, types, 62 web + 16 shared unit tests, build, all SQL suites including agent, agent_ipo and agent_ipo_details on local PostgreSQL 16.
+
 ## 15 December 2026 · Scheduled agent IPO detail fill (Claude)
 
 - [x] Owner request: fill the empty IPO page sections (seen on Govindah Nutrition). Added `filing_private.agent_ipo_details` (owner-role only). It fills only empty registrar, allotment link, lead managers, promoters, financials, strengths and risks on IPOs from any source, never overwrites, and reports conflicts. Strengths and risks are accepted only from SEBI offer documents. Each filled field is credited in the new `ipos.detail_sources` column and on the IPO page. It is gated by `agent_ipo_updates` and logged as `agent_ipo_details`. New `supabase/tests/agent_ipo_details.sql`. Stacked on the `agent_ipo_upsert` change.

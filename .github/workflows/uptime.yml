@@ -1,0 +1,23 @@
+name: Uptime check
+# Fails (and GitHub notifies the repository owner) when the public site or its desk
+# feed is down. Scheduled runs can start a few minutes late; that is acceptable here.
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Health endpoint
+        run: |
+          body=$(curl -fsS --max-time 20 --retry 2 --retry-delay 10 https://filingdeskindia.net/api/health)
+          echo "$body"
+          echo "$body" | grep -q '"status":"ok"'
+      - name: Home page and desk feed
+        run: |
+          curl -fsS --max-time 30 --retry 2 --retry-delay 10 -o /dev/null https://filingdeskindia.net/
+          curl -fsS --max-time 30 --retry 2 --retry-delay 10 https://filingdeskindia.net/api/v1/desk | grep -q '"state":"available"'

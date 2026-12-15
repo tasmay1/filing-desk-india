@@ -11,6 +11,7 @@ begin
  if b->>'accepted'<>'1' or b->>'published'<>'0' then raise exception 'Draft import broken %',b;end if;
  if not exists(select from public.articles where source_url='https://agent.invalid/a' and status='draft' and ai_generated and not published_by_agent and published_at is null)
   then raise exception 'Draft row wrong';end if;
+ if not exists(select from public.articles where source_url='https://agent.invalid/a' and slug ~ '^draft-one-[0-9a-f]{8}$') then raise exception 'Readable slug missing';end if;
  if not exists(select from public.editorial_batches where id=(b->>'batch')::uuid and action='agent_import' and actor is null) then raise exception 'Audit missing';end if;
  -- Duplicate URL is skipped.
  b:=filing_private.agent_import(jsonb_build_array(base||'{"url":"https://agent.invalid/a","title":"Draft one again"}'));

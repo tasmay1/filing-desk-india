@@ -20,6 +20,6 @@ export default function robots(): MetadataRoute.Robots {
         "/download",
       ],
     },
-    sitemap: siteOrigin() + "/sitemap.xml",
+    sitemap: [siteOrigin() + "/sitemap.xml", siteOrigin() + "/news-sitemap.xml"],
   };
 }

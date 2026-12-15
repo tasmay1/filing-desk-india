@@ -368,13 +368,13 @@ def layout(sc, idx):
     if sc["layout"] == "cta":
         sc.setdefault("color", "red")
         hc = headline_card("FULL STORY", "MARKET NEWS · IPOs · FILINGS", RED)
-        items += [(hc, 110, 230, 0.015, 0.1), (make_sticker("phone", 300, 560), 140, 640, -0.06, 0.5),
+        items += [(hc, 110, 255, 0.015, 0.1), (make_sticker("phone", 300, 560), 140, 640, -0.06, 0.5),
                   (label("filingdeskindia.net", CREAM, RED, 50), 420, 860, 0.03, 1.0),
                   (label("LINK IN BIO", CREAM, INK, 44), 520, 1030, -0.04, 1.5),
                   (label("Not investment advice · Source: " + sc.get("source", "official filings"), INK, CREAM, 26, "Fira Sans"), 300, 1250, 0.02, 2.0)]
         return items
     hc = headline_card(sc["title"], sc.get("sub", ""), title_col)
-    items.append((hc, (W - hc.get_width()) / 2, 225, random.Random(idx).uniform(-0.02, 0.02), t))
+    items.append((hc, (W - hc.get_width()) / 2, 250, random.Random(idx).uniform(-0.02, 0.02), t))
     rnd = random.Random(idx * 31)
     if sc["layout"] in ("title", "stamp"):
         names = sc.get("stickers", [])[:2]
@@ -428,7 +428,7 @@ def deco_common(cr, rnd, accent1, accent2):
     halftone(cr, 880, 330, 200, accent1)
     zigzag(cr, 640, 230, 6, 52, INK, 0.1, 24)
     tri(cr, 150, 1200, 70, 0.4, accent2); dot(cr, 930, 1180, 52, RED)
-    tape(cr, 260, 150, 300, 56, -0.08, rnd, "dots"); tape(cr, 820, 1610, 320, 56, 0.05, rnd, "check")
+    tape(cr, 820, 1610, 320, 56, 0.05, rnd, "check")
 
 def draw_item(cr, item, t):
     s, x, y, rot, tin = item
@@ -455,6 +455,20 @@ def caption(cr, text):
         e = cr.text_extents(ln); cr.move_to((W - e[4]) / 2 - e[0], y0 + i * 62); cr.text_path(ln)
         cr.set_source_rgba(0, 0, 0, 0.85); cr.set_line_width(9); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke_preserve()
         cr.set_source_rgba(1, 1, 1, 1); cr.fill()
+
+# ---------- brand badge (on every frame) ----------
+def brand_badge():
+    h = 76; tmp = cairo.Context(surf(1, 1)); tmp.select_font_face("Fira Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); tmp.set_font_size(38)
+    tw = tmp.text_extents("filingdeskindia.net")[4]; w = 96 + tw + 34
+    out = surf(w + 20, h + 20); cr = cairo.Context(out)
+    cr.set_source_rgba(0, 0, 0, 0.3); rr(cr, 6, 10, w, h, h / 2); cr.fill()
+    cr.set_source_rgba(*C("#080D12")); rr(cr, 0, 0, w, h, h / 2); cr.fill()
+    for i, bh in enumerate((20, 31, 42)):
+        cr.set_source_rgba(*(C("#00E676") if i == 2 else C("#F5F7FA"))); rr(cr, 30 + i * 15, 59 - bh, 10, bh, 2); cr.fill()
+    cr.select_font_face("Fira Sans", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(38)
+    cr.set_source_rgba(*C("#F5F7FA")); cr.move_to(96, 52); cr.show_text("filingdeskindia.net")
+    return out
+BADGE = None
 
 # ---------- narration ----------
 MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
@@ -527,6 +541,7 @@ def music(durs, path):
 
 # ---------- build ----------
 def main(spec_path, out_path, stills_only=False):
+    global BADGE; BADGE = brand_badge()
     spec = json.load(open(spec_path)); scenes = spec["scenes"]
     if scenes[-1]["layout"] != "cta": scenes.append({"layout": "cta"})
     scenes[-1].setdefault("say", "Get the full breakdown on filing desk india dot net. Link in bio.")
@@ -549,6 +564,7 @@ def main(spec_path, out_path, stills_only=False):
             for it in items: draw_item(cr, it, t)
             cr.restore()
             if t > 0.15: caption(cr, caps[i])
+            cr.set_source_surface(BADGE, (W - BADGE.get_width()) / 2, 140); cr.paint()
             if t < 0.12 and i > 0: cr.set_source_rgba(*PAPER[:3], 1 - t / 0.12); cr.paint()
         if stills_only:
             draw(dur - 0.05); frame.write_to_png(f"{work}/still{i}.png"); continue

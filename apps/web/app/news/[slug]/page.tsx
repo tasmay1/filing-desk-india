@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { article, desk } from "@/lib/data";
 import { isDemo } from "@/lib/demo";
-import { istTime, shortDate, label, safeUrl, storyPhoto } from "@/lib/format";
+import { istTime, shortDate, label, safeUrl, storyPhoto, storyBanner } from "@/lib/format";
 import { Section, DemoNotice } from "@/components/shell";
 import { Save } from "@/components/personal";
 import { Share } from "@/components/share";
@@ -84,7 +84,7 @@ export default async function Page({ params }: Props) {
           />
           <figure
             className="story-cover"
-            style={{ backgroundImage: 'url("' + storyPhoto(a.category) + '")' }}
+            style={{ backgroundImage: 'url("' + storyBanner(a.category, a.headline) + '")' }}
           >
             <figcaption>Editorial illustration</figcaption>
           </figure>

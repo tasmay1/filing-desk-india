@@ -7,6 +7,7 @@ import {
   widgetNames,
   collections,
   freeBrandedEmbedsEnabled,
+  nonCommercialStage,
   freeBrandedPanel,
 } from "./widgets.ts";
 
@@ -81,12 +82,16 @@ test("narrow placements, timing labels and attribution survive isolated renderin
   );
 });
 
-test("owner-enabled branded embeds are restricted to the free beta", () => {
+test("owner-enabled branded embeds are restricted to non-commercial stages", () => {
   assert.equal(freeBrandedEmbedsEnabled("beta", "true"), true);
-  for (const stage of ["staging", "production", undefined]) {
+  assert.equal(freeBrandedEmbedsEnabled("production", "true"), true);
+  for (const stage of ["staging", "local", undefined]) {
     assert.equal(freeBrandedEmbedsEnabled(stage, "true"), false);
   }
   assert.equal(freeBrandedEmbedsEnabled("beta", undefined), false);
+  assert.equal(freeBrandedEmbedsEnabled("production", "false"), false);
+  assert.equal(nonCommercialStage("production", "true"), false);
+  assert.equal(nonCommercialStage("beta", "true"), true);
   const panel = freeBrandedPanel("markets")!;
   assert.deepEqual(panel.names, ["market-overview", "stock-heatmap", "advanced-chart"]);
   assert.ok(panel.symbols.includes("BSE:SENSEX"));

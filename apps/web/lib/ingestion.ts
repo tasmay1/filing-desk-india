@@ -1,4 +1,5 @@
 import { blsFeed } from "./bls";
+import { nonCommercialStage } from "./widgets";
 import "server-only";
 import { indiaProvider } from "./india";
 import { boardFeed, boardMetadata } from "./board";
@@ -49,7 +50,8 @@ function prepare(job: Job, input: Record<string, unknown>) {
   return parsed;
 }
 export async function collectFeeds() {
-  const beta = process.env.DEPLOYMENT_STAGE === "beta";
+  // Production without monetization runs the same scoped, summary-free collection as beta.
+  const beta = nonCommercialStage(process.env.DEPLOYMENT_STAGE);
   const scopedBeta =
     beta &&
     process.env.BOARD_RSS_ENABLED === "true" &&

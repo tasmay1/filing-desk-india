@@ -7,6 +7,11 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 15 December 2026 · Non-commercial production (Claude)
+
+- [x] Owner chose to index the site. Free attributed TradingView widgets and the scoped official-source collectors (Fed board RSS, BLS calendar, India RSS) were allowed only in beta. They now also run in production while `MONETIZATION_ENABLED` is not `true` (`nonCommercialStage`). Payments run only in the staging sandbox and there are no ad slots, so production stays non-commercial. Production collection stays summary-free, like beta.
+- Verified: lint, types, 64 web + 16 shared unit tests, build, `test:production`.
+
 ## 15 December 2026 · Search readiness (Claude)
 
 - [x] `/news-sitemap.xml`: Google News sitemap of articles published in the last 48 hours, listed in `robots.txt`. Like `/sitemap.xml` it stays empty until `canIndex()` passes.

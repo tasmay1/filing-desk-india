@@ -1,0 +1,182 @@
+[
+  {
+    "id": "market-update",
+    "category": "MARKETS",
+    "title": "Market Update",
+    "alt": "Filing Desk India — Indian equity markets",
+    "url": "/editorial-banners/market-update.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "market-rally",
+    "category": "MARKETS",
+    "title": "Market Rally",
+    "alt": "Filing Desk India — Market gains",
+    "url": "/editorial-banners/market-rally.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "market-decline",
+    "category": "MARKETS",
+    "title": "Market Decline",
+    "alt": "Filing Desk India — Market declines",
+    "url": "/editorial-banners/market-decline.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "ipo",
+    "category": "PRIMARY MARKETS",
+    "title": "IPO Watch",
+    "alt": "Filing Desk India — Public issue news",
+    "url": "/editorial-banners/ipo.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "ipo-subscription",
+    "category": "PRIMARY MARKETS",
+    "title": "IPO Subscription",
+    "alt": "Filing Desk India — Bidding and demand",
+    "url": "/editorial-banners/ipo-subscription.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "ipo-allotment",
+    "category": "PRIMARY MARKETS",
+    "title": "IPO Allotment",
+    "alt": "Filing Desk India — Allotment updates",
+    "url": "/editorial-banners/ipo-allotment.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "ipo-listing",
+    "category": "PRIMARY MARKETS",
+    "title": "IPO Listing",
+    "alt": "Filing Desk India — Exchange debuts",
+    "url": "/editorial-banners/ipo-listing.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "corporate-filings",
+    "category": "COMPANIES",
+    "title": "Corporate Filings",
+    "alt": "Filing Desk India — Exchange disclosures",
+    "url": "/editorial-banners/corporate-filings.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "quarterly-results",
+    "category": "COMPANIES",
+    "title": "Quarterly Results",
+    "alt": "Filing Desk India — Corporate earnings",
+    "url": "/editorial-banners/quarterly-results.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "dividends",
+    "category": "COMPANIES",
+    "title": "Dividend Update",
+    "alt": "Filing Desk India — Shareholder distributions",
+    "url": "/editorial-banners/dividends.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "rbi-policy",
+    "category": "INDIAN ECONOMY",
+    "title": "RBI Policy",
+    "alt": "Filing Desk India — Monetary policy",
+    "url": "/editorial-banners/rbi-policy.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "fed-policy",
+    "category": "GLOBAL ECONOMY",
+    "title": "Federal Reserve",
+    "alt": "Filing Desk India — US monetary policy",
+    "url": "/editorial-banners/fed-policy.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "inflation",
+    "category": "ECONOMY",
+    "title": "Inflation Watch",
+    "alt": "Filing Desk India — Price indices and trends",
+    "url": "/editorial-banners/inflation.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "economic-calendar",
+    "category": "ECONOMY",
+    "title": "Economic Calendar",
+    "alt": "Filing Desk India — Scheduled economic releases",
+    "url": "/editorial-banners/economic-calendar.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "union-budget",
+    "category": "INDIAN ECONOMY",
+    "title": "Union Budget",
+    "alt": "Filing Desk India — Fiscal policy and spending",
+    "url": "/editorial-banners/union-budget.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "banking-finance",
+    "category": "SECTORS",
+    "title": "Banking & Finance",
+    "alt": "Filing Desk India — Financial sector developments",
+    "url": "/editorial-banners/banking-finance.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "commodities",
+    "category": "ASSET CLASSES",
+    "title": "Commodities Watch",
+    "alt": "Filing Desk India — Commodity market news",
+    "url": "/editorial-banners/commodities.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "currency",
+    "category": "ASSET CLASSES",
+    "title": "Currency Watch",
+    "alt": "Filing Desk India — Foreign exchange markets",
+    "url": "/editorial-banners/currency.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "global-markets",
+    "category": "GLOBAL MARKETS",
+    "title": "Global Markets",
+    "alt": "Filing Desk India — International market developments",
+    "url": "/editorial-banners/global-markets.svg",
+    "width": 1200,
+    "height": 630
+  },
+  {
+    "id": "sebi-regulation",
+    "category": "REGULATION",
+    "title": "SEBI Updates",
+    "alt": "Filing Desk India — Securities market regulation",
+    "url": "/editorial-banners/sebi-regulation.svg",
+    "width": 1200,
+    "height": 630
+  }
+]

@@ -13,7 +13,7 @@ import {
   istDate,
   label,
   shortDate,
-  storyPhoto,
+  storyBanner,
   safeUrl,
 } from "@/lib/format";
 import { StatusBadge } from "./terminal/status-badge";
@@ -263,7 +263,7 @@ export function NewsDesk({
               <div
                 className="story-photo"
                 style={{
-                  backgroundImage: 'url("' + storyPhoto(a.category) + '")',
+                  backgroundImage: 'url("' + storyBanner(a.category, a.headline) + '")',
                 }}
               />
               <div className="story-body">

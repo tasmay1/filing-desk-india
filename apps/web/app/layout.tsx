@@ -26,6 +26,8 @@ const GeistMono = localFont({
   display: "swap",
 });
 const origin = siteOrigin();
+// AdSense publisher ID (public, not a secret). Used for site verification and ads.txt.
+const ADSENSE_CLIENT = "ca-pub-1865344120262152";
 export const viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#F3F6F8" },
@@ -54,6 +56,7 @@ export const metadata: Metadata = {
     title: "Filing Desk India",
   },
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+  other: { "google-adsense-account": ADSENSE_CLIENT },
   robots: !canIndex() ? { index: false, follow: false } : undefined,
 };
 export default async function Layout({
@@ -74,6 +77,13 @@ export default async function Layout({
         {freeBrandedEmbedsEnabled(process.env.DEPLOYMENT_STAGE, process.env.TRADINGVIEW_FREE_EMBEDS) && (
           <link rel="preconnect" href={widgetHost} />
         )}
+        {/* AdSense loader; React hoists async scripts into <head>. Nonce lets it pass the CSP. */}
+        <script
+          async
+          nonce={nonce}
+          src={"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + ADSENSE_CLIENT}
+          crossOrigin="anonymous"
+        />
         {origin && (
           <script
             nonce={nonce}

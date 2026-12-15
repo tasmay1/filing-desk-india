@@ -80,10 +80,15 @@ export async function proxy(request: NextRequest) {
       ? " https://www.tradingview-widget.com https://www.tradingview.com"
       : "";
   const checkout = path === "/admin/billing" && sandbox() ? " https://api.razorpay.com https://checkout.razorpay.com" : "";
+  // Google AdSense: the loader is nonce-allowed (strict-dynamic covers what it loads);
+  // ad creatives need image, connection and frame hosts.
+  const adImages = " https://pagead2.googlesyndication.com https://tpc.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://*.gstatic.com https://*.googleusercontent.com";
+  const adConnect = " https://pagead2.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google";
+  const adFrames = " https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://*.adtrafficquality.google";
   const policy =
     "default-src 'self'; script-src 'self' 'nonce-" +
     nonce +
-    "' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com" + checkout + "; frame-src https://challenges.cloudflare.com" + checkout +
+    "' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:" + adImages + "; font-src 'self'; connect-src 'self' https://challenges.cloudflare.com" + adConnect + checkout + "; frame-src https://challenges.cloudflare.com" + adFrames + checkout +
     widgetFrames +
     "; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
   const config = supabaseConfig();

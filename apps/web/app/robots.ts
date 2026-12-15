@@ -2,7 +2,14 @@ import type { MetadataRoute } from "next";
 import { canIndex, siteOrigin } from "@/lib/config";
 export const dynamic = "force-dynamic";
 export default function robots(): MetadataRoute.Robots {
-  if (!canIndex()) return { rules: { userAgent: "*", disallow: "/" } };
+  // The AdSense crawler must reach the site to verify it, even while search indexing is off.
+  if (!canIndex())
+    return {
+      rules: [
+        { userAgent: "Mediapartners-Google", allow: "/" },
+        { userAgent: "*", disallow: "/" },
+      ],
+    };
   return {
     rules: {
       userAgent: "*",

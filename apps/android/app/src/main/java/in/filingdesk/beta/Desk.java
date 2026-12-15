@@ -10,7 +10,7 @@ import org.json.*;
 
 /** Anonymous, read-only transport and presentation rules shared by the reader and alerts. */
 final class Desk {
-  static final String SITE = "https://web-staging-0695b24d.up.railway.app";
+  static final String SITE = "https://filingdeskindia.net";
   static final int HOME = 0, NEWS = 1, IPO = 2, FILING = 3, EVENT = 4;
   static final String[] LABELS = {"Home", "News", "IPOs", "Filings", "Calendar"};
   static final String[] KEYS = {"", "news", "ipos", "filings", "events"};
@@ -172,6 +172,15 @@ final class Desk {
 
   static String source(JSONObject o) {
     return val(o.optJSONObject("source"), "name");
+  }
+
+  static final String AI_NOTE =
+      "AI-drafted summary of the linked official source, published automatically without editor"
+          + " review. Check the source before relying on it. Not investment advice.";
+
+  /** Articles the scheduled agent published without editor review carry a visible label. */
+  static boolean aiDrafted(JSONObject o) {
+    return o != null && o.optBoolean("published_by_agent", false);
   }
 
   static boolean safeHttps(String url) {

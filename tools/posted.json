@@ -38,5 +38,18 @@
   "youtube_id": null,
   "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
   "instagram_media_id": "18131157103902772"
+ },
+ {
+  "type": "news",
+  "slug": "india-s-november-merchandise-imports-jump-to-91-71-billion-as-exports-rise-to-42-2422eccd",
+  "slugs": [
+   "india-s-november-merchandise-imports-jump-to-91-71-billion-as-exports-rise-to-42-2422eccd"
+  ],
+  "headline": "India's November merchandise imports jump to $91.71 billion as exports rise to $42.08 billion",
+  "posted_at": "2026-12-16T00:50:00Z",
+  "file": "reels/2026-12-16-india-november-trade-deficit.mp4",
+  "youtube_id": null,
+  "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
+  "instagram_media_id": "18121533719323136"
  }
 ]

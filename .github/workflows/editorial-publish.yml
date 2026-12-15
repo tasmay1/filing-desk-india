@@ -1,0 +1,48 @@
+name: Publish editorial batch
+# Started by the scheduled Claude routine (or the owner) with a validated JSON batch.
+# The server and database refuse unless the owner has switched on auto_publish
+# and opted in each source. Requires the EDITORIAL_PUBLISH_SECRET repository secret.
+on:
+  workflow_dispatch:
+    inputs:
+      batch:
+        description: JSON array of news records (max 50, about 60 KB)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: editorial-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Validate batch offline
+        env:
+          BATCH: ${{ inputs.batch }}
+        run: |
+          printf '%s' "$BATCH" > "$RUNNER_TEMP/batch.json"
+          node --experimental-strip-types --no-warnings scripts/editorial-import.mjs "$RUNNER_TEMP/batch.json"
+      - name: Publish
+        env:
+          SECRET: ${{ secrets.EDITORIAL_PUBLISH_SECRET }}
+          SITE: ${{ vars.SITE_URL || 'https://filingdeskindia.net' }}
+        run: |
+          if [ "${#SECRET}" -lt 32 ]; then echo "EDITORIAL_PUBLISH_SECRET is not configured"; exit 1; fi
+          code=$(curl -sS -o "$RUNNER_TEMP/out.json" -w '%{http_code}' --max-time 60 \
+            -X POST "$SITE/api/jobs/editorial-publish" \
+            -H "Authorization: Bearer $SECRET" -H 'Content-Type: application/json' \
+            --data-binary @"$RUNNER_TEMP/batch.json")
+          cat "$RUNNER_TEMP/out.json"; echo
+          echo "### Publish result (HTTP $code)" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/out.json" >> "$GITHUB_STEP_SUMMARY"
+          [ "$code" = "200" ]

@@ -7,6 +7,11 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 15 December 2026 · Optional automatic publication (Claude)
+
+- [x] Owner request: publish routine-drafted news without the manual import and approval. Added `auto_publish_editorial` (service role only), feature flag `auto_publish` and per-source `auto_publish`, all off by default. Also added `/api/jobs/editorial-publish` and the `Publish editorial batch` workflow. See `AUTO_PUBLISH.md`.
+- [ ] Owner: merge, apply the migration, set `EDITORIAL_PUBLISH_SECRET` in Railway and GitHub, opt in sources, enable the flag, then update the routine prompt.
+
 ## 15 December 2026 · Beta AI preflight fix (Claude)
 
 - [x] The Railway start command runs `scripts/preflight.mjs`, which still rejected `AI_ENABLED=true` in beta. Enabling it after PR #6 stopped the app from starting, and the site returned 502 for about two minutes. AI_ENABLED was set back to false, and the site then returned 200.

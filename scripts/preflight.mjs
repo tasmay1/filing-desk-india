@@ -58,8 +58,12 @@ if (stage === "beta") {
     "AI_ENABLED in beta requires GEMINI_FREE_PROJECT_CONFIRMED=true",
   );
 }
+// Scoped official-source collectors run in beta and in non-commercial production,
+// matching nonCommercialStage() in apps/web/lib/widgets.ts.
+const nonCommercial =
+  stage === "beta" || (stage === "production" && env.MONETIZATION_ENABLED !== "true");
 if (env.INDIA_RSS_ENABLED === "true" || env.BLS_CALENDAR_ENABLED === "true") {
-  assert.equal(stage, "beta");
+  assert.ok(nonCommercial, "Scoped feeds require beta or non-commercial production");
   assert.equal(
     env.BOARD_RSS_ENABLED,
     "true",
@@ -67,7 +71,7 @@ if (env.INDIA_RSS_ENABLED === "true" || env.BLS_CALENDAR_ENABLED === "true") {
   );
 }
 if (env.BOARD_RSS_ENABLED === "true") {
-  assert.equal(stage, "beta");
+  assert.ok(nonCommercial, "Scoped feeds require beta or non-commercial production");
   requireSetting("SUPABASE_SERVICE_ROLE_KEY", 24);
   assert.equal(env.FEED_ALLOWED_HOSTS, "www.federalreserve.gov");
 }
@@ -94,7 +98,7 @@ if (env.AI_ENABLED === "true") {
   requireSetting("GEMINI_API_KEY", 20);
   assert.ok(
     env.GEMINI_FREE_PROJECT_CONFIRMED === "true" &&
-      (env.COLLECTION_ENABLED === "true" || env.DEPLOYMENT_STAGE === "beta"),
+      (env.COLLECTION_ENABLED === "true" || nonCommercial),
     "Free-only AI must be confirmed",
   );
 }

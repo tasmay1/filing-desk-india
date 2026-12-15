@@ -11,6 +11,7 @@
 
 - [x] Owner chose to index the site. Free attributed TradingView widgets and the scoped official-source collectors (Fed board RSS, BLS calendar, India RSS) were allowed only in beta. They now also run in production while `MONETIZATION_ENABLED` is not `true` (`nonCommercialStage`). Payments run only in the staging sandbox and there are no ad slots, so production stays non-commercial. Production collection stays summary-free, like beta.
 - Verified: lint, types, 64 web + 16 shared unit tests, build, `test:production`.
+- [x] `scripts/preflight.mjs` (Railway start check) applies the same non-commercial rule to the scoped feeds and admin AI. The first production switch crashed at this check and was rolled back to beta within minutes.
 
 ## 15 December 2026 · Search readiness (Claude)
 

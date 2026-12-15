@@ -27,3 +27,13 @@ The owner chose to let an hourly scheduled agent add AI-drafted news without man
 - It applies the same source permission, AI permission and reference, host, PIB release format, length, date and dedupe rules as `import_editorial`. Invalid records are reported individually and skipped; valid ones still import. Every run is logged in `editorial_batches` as `agent_import` with no user actor.
 - While the `agent_auto_publish` feature flag is off (default), records land as private AI drafts for normal review. While it is on, they publish immediately with `published_by_agent`, and the article page shows an "AI-drafted ... without editor review" label.
 - To stop automatic publication, turn `agent_auto_publish` off. Retract any published item through the editor with a correction reason; the audit history is kept.
+
+## Scheduled agent IPO details
+
+The owner asked for the hourly agent to keep IPO pages current.
+
+- `filing_private.agent_ipo_upsert(jsonb)` accepts up to 50 `ipo_update` records. Like `agent_import`, only the database owner role can execute it.
+- Record keys: `type` (`ipo_update`), `source`, `url`, `verified` (true), `checkedAt` (UTC, within 24 hours), `company`, `segment` (`mainboard` or `sme`), `open`, `close`. Optional keys: `allotment`, `listing`, `priceLow`, `priceHigh`, `lotSize`, `issueSizeCrore`, `freshIssueCrore`, `offerForSaleCrore`, `registrar`, `exchange`, `description` and `tentative` (boolean). Grey market premium and other keys are rejected.
+- The source must be approved, with AI permission and a reference, and the URL must use that source's host. Amounts are given in crore and stored in rupees. Status is derived from the dates.
+- An IPO is matched by source URL, or by company name (ignoring case and "Limited"/"Ltd") with an open date within 31 days. The function updates only IPOs created by the same source. IPOs from any other source, such as SEBI public issues, are skipped and reported. Fields omitted from a record keep their stored values.
+- While `agent_ipo_updates` is off (default), new IPOs stay private and published IPOs are not changed. While it is on, records are marked verified and appear on the IPO pages. Each run also refreshes statuses for that source's IPOs and is logged as an `agent_ipo` batch.

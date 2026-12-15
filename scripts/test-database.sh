@@ -32,6 +32,7 @@ docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$p
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/import.sql"
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/agent.sql"
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/agent_ipo.sql"
+docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/agent_ipo_details.sql"
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/subscriptions.sql"
 docker_local exec -i "$container_name" psql -U postgres -v ON_ERROR_STOP=1 < "$project_root/supabase/tests/ipos_markets.sql"
 if [[ "${CHECK_RESTORE:-}" = "1" ]]; then

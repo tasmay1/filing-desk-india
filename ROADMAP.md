@@ -7,6 +7,14 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 15 December 2026 · Scheduled agent IPO detail fill (Claude)
+
+- [x] Owner request: fill the empty IPO page sections (seen on Govindah Nutrition). Added `filing_private.agent_ipo_details` (owner-role only). It fills only empty registrar, allotment link, lead managers, promoters, financials, strengths and risks on IPOs from any source, never overwrites, and reports conflicts. Strengths and risks are accepted only from SEBI offer documents. Each filled field is credited in the new `ipos.detail_sources` column and on the IPO page. It is gated by `agent_ipo_updates` and logged as `agent_ipo_details`. New `supabase/tests/agent_ipo_details.sql`. Stacked on the `agent_ipo_upsert` change.
+- [x] Applied to hosted Supabase with owner approval on 15 December 2026 (migrations `agent_ipo_updates` and `agent_ipo_details`, before merge). Anon, authenticated and service_role cannot execute either function. `agent_ipo_updates` turned on.
+- [x] First fill from The IPO List: registrar, allotment link and ₹ crore financials for Govindah Nutrition, Mehta Hitech Industries, Lalbaba Engineering, Social Worth Technologies, Veritas Finance and InCred Holdings. The pages name no lead managers or promoters, so those stay empty. Dasra Healthcare and Oravel Stays were skipped: their pages name no registrar and give financials without units.
+- [ ] Owner: add `ipo_details` records to the scheduled agent's prompt. For strengths and risks, enable AI use (with reference) on the `issues` source. Merge #12 and this PR so the page shows the source credit line.
+- [ ] Owner: subscription history needs the ipos.markets rights confirmed and switched on ([steps](EDITORIAL_IMPORT.md#subscription-history-iposmarkets--owner-steps)). Open gap: that sync skips IPOs that already exist from SEBI, so they need a linking change before they show subscription history.
+
 ## 15 December 2026 · Scheduled agent IPO details (Claude)
 
 - [x] Owner request: let the hourly agent keep IPO pages current. Added `filing_private.agent_ipo_upsert` (owner-role only), the `agent_ipo_updates` flag (default off) and an `agent_ipo` batch action. It inserts new IPOs, and it updates only IPOs created by the same source, field by field. Statuses are derived from the dates and refreshed each run. Bad records are rejected one at a time. New `supabase/tests/agent_ipo.sql`.

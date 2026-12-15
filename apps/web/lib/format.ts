@@ -14,6 +14,7 @@ export const label = (s: string) =>
     sme: "SME",
     qib: "QIB",
     nii: "NII",
+    ebitda: "EBITDA",
     us_federal_reserve: "US Federal Reserve",
   })[s] ??
   s

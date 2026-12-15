@@ -332,11 +332,38 @@ export default async function Page({ params }: Props) {
           </p>
         )}
       </section>
+      {i.detail_sources?.length ? (
+        <p className="note" style={{ marginTop: 12 }}>
+          Details filled from approved sources:{" "}
+          {i.detail_sources.map((d, n) => {
+            const href = safeUrl(d.url);
+            return (
+              <span key={n}>
+                {n ? "; " : ""}
+                {d.fields.map((f) => detailField[f] ?? label(f)).join(", ")} from{" "}
+                {href ? <a href={href} target="_blank" rel="noopener noreferrer">{d.name} ↗</a> : d.name}
+                , checked {istDate(d.checkedAt)}
+              </span>
+            );
+          })}
+          .
+        </p>
+      ) : null}
       <section id="valuations" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Valuations</h2><p>See verified financial metrics above and the offer documents for the basis of issue price. No valuation estimate is supplied here.</p></section>
       <References record={i} />
     </Section>
   );
 }
+
+const detailField: Record<string, string> = {
+  registrar: "registrar",
+  official_allotment_url: "allotment link",
+  lead_managers: "lead managers",
+  promoters: "promoters",
+  financials: "financials",
+  strengths: "strengths",
+  risks: "risks",
+};
 
 function Figure({ value, depth = 0 }: { value: unknown; depth?: number }) {
   if (value == null) return "—";

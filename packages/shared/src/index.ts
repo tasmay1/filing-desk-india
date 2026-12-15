@@ -46,6 +46,13 @@ export type DocumentReference = {
   document: "RHP" | "DRHP" | "filing";
   excerpt: string;
 };
+export type IpoDetailSource = {
+  source: string;
+  name: string;
+  url: string;
+  checkedAt: string;
+  fields: string[];
+};
 export type Ipo = {
   schedule_tentative?: boolean;
   document_references?: DocumentReference[];
@@ -77,6 +84,8 @@ export type Ipo = {
   financials: Record<string, unknown>;
   strengths: string[];
   risks: string[];
+  /** Per-field credit for details filled by the scheduled agent (newest last). */
+  detail_sources?: IpoDetailSource[];
   source_id: string;
   source_url: string;
   verified_at: string;

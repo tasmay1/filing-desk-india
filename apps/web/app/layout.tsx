@@ -55,7 +55,11 @@ export const metadata: Metadata = {
     locale: "en_IN",
     title: "Filing Desk India",
   },
-  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+    // Bing Webmaster Tools ownership token (public). Keep it after verification.
+    other: { "msvalidate.01": "D378C51511880EB9874833FEF0A2BAC8" },
+  },
   other: { "google-adsense-account": ADSENSE_CLIENT },
   robots: !canIndex() ? { index: false, follow: false } : undefined,
 };

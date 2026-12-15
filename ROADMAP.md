@@ -10,6 +10,7 @@
 ## 15 December 2026 · Search readiness (Claude)
 
 - [x] `/news-sitemap.xml`: Google News sitemap of articles published in the last 48 hours, listed in `robots.txt`. Like `/sitemap.xml` it stays empty until `canIndex()` passes.
+- [x] `.github/workflows/uptime.yml` checks `/api/health`, the home page and `/api/v1/desk` every 15 minutes; a failed run notifies the repository owner.
 - [x] Agent-published articles get readable addresses (headline words plus 8 hex characters). Existing slugs are unchanged.
 - Verified: lint, types, 62 web + 16 shared unit tests, build, all SQL suites including agent, agent_ipo and agent_ipo_details on local PostgreSQL 16.
 

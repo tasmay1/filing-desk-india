@@ -18,3 +18,12 @@ Use exact source registry keys and canonical HTTPS URLs. All rows require type, 
 | ipo | SEBI issues source, slug, segment (sme or mainboard), open, close, tentative (boolean), description, exchange, registrar, rhp (SEBI PDF), references (page, topic and original excerpt per item) | document set to RHP in each reference |
 
 The IPO path remains blocked when the issues registry entry lacks active permission. Additional datasets require mapping after receipt. This workflow does not modify the research branch or collect data.
+
+## Scheduled agent intake
+
+The owner chose to let an hourly scheduled agent add AI-drafted news without manual imports.
+
+- `filing_private.agent_import(jsonb)` accepts up to 50 `news` records in the format above. It is not exposed through the API; only the database owner role can execute it (the operator's direct database connection). Anonymous, authenticated and service-role callers are refused.
+- It applies the same source permission, AI permission and reference, host, PIB release format, length, date and dedupe rules as `import_editorial`. Invalid records are reported individually and skipped; valid ones still import. Every run is logged in `editorial_batches` as `agent_import` with no user actor.
+- While the `agent_auto_publish` feature flag is off (default), records land as private AI drafts for normal review. While it is on, they publish immediately with `published_by_agent`, and the article page shows an "AI-drafted ... without editor review" label.
+- To stop automatic publication, turn `agent_auto_publish` off. Retract any published item through the editor with a correction reason; the audit history is kept.

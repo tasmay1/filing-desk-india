@@ -7,6 +7,11 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 15 December 2026 · Scheduled agent IPO details (Claude)
+
+- [x] Owner request: let the hourly agent keep IPO pages current. Added `filing_private.agent_ipo_upsert` (owner-role only), the `agent_ipo_updates` flag (default off) and an `agent_ipo` batch action. It inserts new IPOs, and it updates only IPOs created by the same source, field by field. Statuses are derived from the dates and refreshed each run. Bad records are rejected one at a time. New `supabase/tests/agent_ipo.sql`.
+- [ ] Owner: apply the migration, then turn on `agent_ipo_updates`. The 10 IPOs from the pending SEBI `issues` source stay hidden until that source is approved and they are verified; the agent does not modify them.
+
 ## 15 December 2026 · Beta AI preflight fix (Claude)
 
 - [x] The Railway start command runs `scripts/preflight.mjs`, which still rejected `AI_ENABLED=true` in beta. Enabling it after PR #6 stopped the app from starting, and the site returned 502 for about two minutes. AI_ENABLED was set back to false, and the site then returned 200.

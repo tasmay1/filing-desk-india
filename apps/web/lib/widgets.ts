@@ -88,8 +88,16 @@ export type Panel = {
 
 // Free, attributed provider-hosted embeds for the owner's non-monetized beta.
 // This is not an exchange data license or approval for commercial use.
+// Free, attributed widgets and the scoped official-source collectors are for a
+// non-commercial site. Production counts only while no monetization is switched on:
+// payments run solely in the staging sandbox and the code has no ad slots. Setting
+// MONETIZATION_ENABLED=true (or adding ads/payments) must turn these off again.
+export function nonCommercialStage(stage: string | undefined, monetization = process.env.MONETIZATION_ENABLED) {
+  return stage === "beta" || (stage === "production" && monetization !== "true");
+}
+
 export function freeBrandedEmbedsEnabled(stage: string | undefined, enabled: string | undefined) {
-  return stage === "beta" && enabled === "true";
+  return nonCommercialStage(stage) && enabled === "true";
 }
 
 export function freeBrandedPanel(placement: Placement, company?: string): Panel | null {

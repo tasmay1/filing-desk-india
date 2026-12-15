@@ -1,3 +1,4 @@
+import { nonCommercialStage } from "./widgets.ts";
 import { blsCalendar, blsFeed } from "./bls.ts";
 import { indiaMetadata, indiaProvider, indiaFeeds } from "./india.ts";
 import { createHash } from "node:crypto";
@@ -198,7 +199,7 @@ export async function readFeed(endpoint: string, format: Format) {
   if (india) {
     if (
       process.env.INDIA_RSS_ENABLED !== "true" ||
-      process.env.DEPLOYMENT_STAGE !== "beta" ||
+      !nonCommercialStage(process.env.DEPLOYMENT_STAGE) ||
       format !== "rss"
     )
       throw Error("INDIA_FEED_DISABLED");
@@ -209,7 +210,7 @@ export async function readFeed(endpoint: string, format: Format) {
     if (
       !calendar ||
       format !== "ics" ||
-      process.env.DEPLOYMENT_STAGE !== "beta" ||
+      !nonCommercialStage(process.env.DEPLOYMENT_STAGE) ||
       process.env.BLS_CALENDAR_ENABLED !== "true"
     )
       throw Error("CALENDAR_DISABLED");

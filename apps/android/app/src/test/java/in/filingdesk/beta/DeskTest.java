@@ -9,6 +9,20 @@ import org.junit.Test;
 
 public final class DeskTest {
   @Test
+  public void agentPublishedArticlesAreLabelled() throws Exception {
+    assertTrue(Desk.aiDrafted(new JSONObject().put("published_by_agent", true)));
+    assertFalse(Desk.aiDrafted(new JSONObject().put("published_by_agent", false)));
+    assertFalse(Desk.aiDrafted(new JSONObject()));
+    assertFalse(Desk.aiDrafted(null));
+    assertTrue(Desk.AI_NOTE.contains("without editor review"));
+  }
+
+  @Test
+  public void appUsesThePublicDomain() {
+    assertEquals("https://filingdeskindia.net", Desk.SITE);
+  }
+
+  @Test
   public void subscriptionUsesExplicitBasisAndPreservesZero() throws Exception {
     JSONObject row = new JSONObject()
         .put("subscription_basis", "lower_bound")

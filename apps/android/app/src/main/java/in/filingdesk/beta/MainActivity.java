@@ -567,7 +567,12 @@ public final class MainActivity extends ReaderUI {
         line(c, "Observed", subscriptionTime(observation));
       }
     }
-    c.addView(text(when(k, o) + "   ·   " + source(o), 12, lead ? 0xffBDD2E0 : muted, false));
+    c.addView(
+        text(
+            when(k, o) + "   ·   " + source(o) + (Desk.aiDrafted(o) ? "   ·   AI-drafted" : ""),
+            12,
+            lead ? 0xffBDD2E0 : muted,
+            false));
     if (lead) {
       TextView read = text("Read full story  →", 14, WHITE, true);
       read.setPadding(0, dp(14), 0, dp(2));
@@ -615,6 +620,7 @@ public final class MainActivity extends ReaderUI {
     String verifiedAt = val(o, "verified_at");
     if (!verifiedAt.isEmpty())
       c.addView(text("Verified " + Desk.date(verifiedAt), 12, muted, false));
+    if (kind == NEWS && Desk.aiDrafted(o)) c.addView(text(Desk.AI_NOTE, 13, ink, false));
     String[][] labels = {
       {},
       {"Save", "Unsave"},

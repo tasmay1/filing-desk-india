@@ -10,13 +10,13 @@ The app holds the latest response in memory to show the desk during a brief inte
 
 Notifications are optional. Android may check the public desk in the background, including after a restart, if you enable alerts. You can switch individual categories off in Library or disable notifications in Android Settings. System notifications may be visible on the lock screen according to device settings.
 
-Account, watchlist and deletion links open Filing Desk India in your browser. The website uses Supabase to authenticate you and manage your profile and saved items. The Android reader does not receive your password or browser session. Review the [website privacy policy](https://web-staging-0695b24d.up.railway.app/policies/privacy) before signing in. Source links open third-party sites whose policies apply. Sharing sends the chosen title and link to the app you select.
+Account, watchlist and deletion links open Filing Desk India in your browser. The website uses Supabase to authenticate you and manage your profile and saved items. The Android reader does not receive your password or browser session. Review the [website privacy policy](https://filingdeskindia.net/policies/privacy) before signing in. Source links open third-party sites whose policies apply. Sharing sends the chosen title and link to the app you select.
 
 This build includes no advertising, payment or analytics SDK. There is no account creation within the app.
 
 ## Delete data or ask a question
 
-Open Library and choose **Clear device selections and alerts** to clear this device. To permanently remove your web account and its personal data, [sign in](https://web-staging-0695b24d.up.railway.app/profile), open [Account settings](https://web-staging-0695b24d.up.railway.app/account), select Delete account and follow the confirmation instructions. Deleting one does not clear the other. For help, contact [Filing Desk India](https://web-staging-0695b24d.up.railway.app/policies/contact).
+Open Library and choose **Clear device selections and alerts** to clear this device. To permanently remove your web account and its personal data, [sign in](https://filingdeskindia.net/profile), open [Account settings](https://filingdeskindia.net/account), select Delete account and follow the confirmation instructions. Deleting one does not clear the other. For help, contact [Filing Desk India](https://filingdeskindia.net/policies/contact).
 
 ## Financial disclosure
 

@@ -79,5 +79,15 @@
     "youtube_id": null,
     "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
     "instagram_media_id": "18115990940268034"
+  },
+  {
+    "type": "promo",
+    "slug": "filing-desk-india-platform-promo",
+    "headline": "Filing Desk India: Indian markets in plain English (platform promo)",
+    "posted_at": "2026-12-16T04:00:00Z",
+    "file": "reels/2026-12-16-filing-desk-india-platform.mp4",
+    "youtube_id": null,
+    "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
+    "instagram_media_id": "18019580027994138"
   }
 ]

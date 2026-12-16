@@ -542,7 +542,7 @@ def ensure_models():
         if not os.path.exists(p) or os.path.getsize(p) < 1_000_000:
             subprocess.run(["curl", "-sSL", "-o", p, base + f], check=True)
 
-def narrate(lines, work, voice="bm_george"):
+def narrate(lines, work, voice="af_heart"):
     import soundfile as sf
     from kokoro_onnx import Kokoro
     ensure_models(); k = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
@@ -612,7 +612,7 @@ def main(spec_path, out_path, stills_only=False):
     work = os.path.splitext(out_path)[0] + "_work"; os.makedirs(work, exist_ok=True)
     says = [s["say"] for s in scenes]
     caps = [s.get("caption") or s["say"].replace("filing desk india dot net", "filingdeskindia.net") for s in scenes]
-    durs = narrate(says, work, spec.get("voice", "bm_george"))
+    durs = narrate(says, work, spec.get("voice", "af_heart"))
     total = sum(durs); assert total <= 59, f"reel is {total:.1f}s; shorten the narration (max 59s)"
     for i, s in enumerate(scenes): s["_dur"] = durs[i]
     for i, sc in enumerate(scenes):

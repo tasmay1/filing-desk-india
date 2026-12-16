@@ -29,10 +29,11 @@ ffmpeg and the fonts Archivo Black, Bitter, Fira Sans must be installed (`fc-lis
   ]
 }
 ```
-- 3–6 content scenes; a closing call-to-action scene (filingdeskindia.net, link in bio, source, "not investment advice") is added automatically.
+- **House style = the first reel (India × USA trade deal, `reels/india-us-trade-deal-reel.mp4`)**, chosen by the owner on 16 Dec 2026: 3–4 content scenes, one short punchy sentence of `say` per scene, total about 30–40 s. Scene 1 is a hook that ends with a line like "Here's what it means for you." Captions are one or two short lines.
+- A closing call-to-action scene (filingdeskindia.net, link in bio, source, "not investment advice") is added automatically.
 - Layouts: `title` (1–2 stickers + label), `grid` (2–6 sticker/label pairs), `stamp` (1–2 stickers + red rubber stamp + label), `screen` (a real Filing Desk India screenshot or screen recording in a phone frame).
 - `screen` scenes: `"media": "path/to/file.png|.mp4"`, `"crop": [x0, y0, x1, y1]` in the media's pixels (crop out the phone status bar, browser controls and notifications), and for video `"start": seconds`. Use only screenshots or recordings the owner supplied. Keep captions to 2 lines on screen scenes.
-- Voice: optional top-level `"voice"` (default `bm_george`, British male, chosen by the owner). Other Kokoro voices include `af_heart`, `am_michael`, `bf_emma`, `hm_omega`, `hf_alpha`.
+- Voice: `af_heart` (American female, the first reel's voice; the owner's choice from 16 Dec 2026, replacing `bm_george`). It is the default; leave `"voice"` out of the spec. Other Kokoro voices include `bm_george`, `am_michael`, `bf_emma`, `hm_omega`, `hf_alpha`.
 - Colors: red, mustard, navy, olive, ink, teal. Vary them scene to scene.
 - Titles: ≤ 14 characters, uppercase. Subtitles ≤ 40 characters. Labels ≤ 22 characters.
 - `say`: one or two short sentences per scene, numbers spelled out for the voice ("one thousand four hundred and ninety four crore rupees"); always give `caption` with digits when `say` spells numbers.

@@ -3,7 +3,6 @@ import Link from "next/link";
 import {
   Activity,
   ArrowUpRight,
-  BarChart3,
   BookOpenText,
   CalendarDays,
   ChartNoAxesCombined,
@@ -450,7 +449,7 @@ async function HomeContent() {
             <PopularCalculatorsWidget />
           </div>
 
-          {/* RIGHT COLUMN (3/12): IPO Tracker, Economic Calendar, Watchlist, Research & Most Active */}
+          {/* RIGHT COLUMN (3/12): IPO Tracker, Economic Calendar, Watchlist, Research */}
           <div className="fd-col-right">
             <TerminalPanel ariaLabel="IPO Tracker">
               <PanelHead
@@ -590,21 +589,6 @@ async function HomeContent() {
               )}
             </TerminalPanel>
 
-            <TerminalPanel ariaLabel="Most active stocks">
-              <PanelHead
-                title="Most Active Stocks"
-                icon={<BarChart3 size={15} aria-hidden="true" />}
-                href="/markets"
-                linkLabel="Markets"
-                badge={<StatusBadge tone="unavailable" label="Unavailable" />}
-              />
-              <div className="fd-panel-body">
-                <UnavailableModule
-                  title="Intraday volume leaders unavailable"
-                  reason="Awaiting licensed NSE/BSE turnover feed integration from backend."
-                />
-              </div>
-            </TerminalPanel>
           </div>
         </div>
 

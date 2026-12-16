@@ -30,10 +30,13 @@ ffmpeg and the fonts Archivo Black, Bitter, Fira Sans must be installed (`fc-lis
 }
 ```
 - 3–6 content scenes; a closing call-to-action scene (filingdeskindia.net, link in bio, source, "not investment advice") is added automatically.
-- Layouts: `title` (1–2 stickers + label), `grid` (2–6 sticker/label pairs), `stamp` (1–2 stickers + red rubber stamp + label).
+- Layouts: `title` (1–2 stickers + label), `grid` (2–6 sticker/label pairs), `stamp` (1–2 stickers + red rubber stamp + label), `screen` (a real Filing Desk India screenshot or screen recording in a phone frame).
+- `screen` scenes: `"media": "path/to/file.png|.mp4"`, `"crop": [x0, y0, x1, y1]` in the media's pixels (crop out the phone status bar, browser controls and notifications), and for video `"start": seconds`. Use only screenshots or recordings the owner supplied. Keep captions to 2 lines on screen scenes.
+- Voice: optional top-level `"voice"` (default `bm_george`, British male, chosen by the owner). Other Kokoro voices include `af_heart`, `am_michael`, `bf_emma`, `hm_omega`, `hf_alpha`.
 - Colors: red, mustard, navy, olive, ink, teal. Vary them scene to scene.
 - Titles: ≤ 14 characters, uppercase. Subtitles ≤ 40 characters. Labels ≤ 22 characters.
 - `say`: one or two short sentences per scene, numbers spelled out for the voice ("one thousand four hundred and ninety four crore rupees"); always give `caption` with digits when `say` spells numbers.
+- Avoid the `coins` sticker (it shows a $ sign) and `document` (printed "TRADE AGREEMENT India / United States") unless the story is that trade deal.
 - Stickers: flag_india, flag_us, ship, coins, gear, diamond, spool, capsule, toy_block, milk, wheat, corn, document, hourglass, phone, chart_up, chart_down, building, bell, rupee, oil_barrel, bank, factory, ticket.
 - Never add photos of real people (only photos the owner supplies with usage rights).
 

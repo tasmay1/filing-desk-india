@@ -120,6 +120,21 @@ if (stage === "beta") {
     "Install the invitation-only registration guard before beta",
   );
 }
+if (stage === "production") {
+  // Warn only: a failed preflight takes the site down. The UI switch
+  // (REGISTRATION_ENABLED) and the database switch (public_registration flag)
+  // should agree, or visitors see a sign-up form that the database refuses.
+  const guarded = await get("rpc/registration_guard_active");
+  const uiOpen = env.REGISTRATION_ENABLED === "true";
+  if (uiOpen && guarded === true)
+    console.warn(
+      "Warning: REGISTRATION_ENABLED is on but the database still blocks sign-ups (public_registration flag off)",
+    );
+  if (!uiOpen && guarded === false)
+    console.warn(
+      "Warning: the database accepts sign-ups but REGISTRATION_ENABLED is off",
+    );
+}
 const settings = await get("site_settings?select=key,value");
 assert.ok(
   settings.some((s) => s.key === "plans") &&

@@ -115,5 +115,18 @@
     "youtube_id": null,
     "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
     "instagram_media_id": "18132457753899138"
+  },
+  {
+    "type": "news",
+    "slug": "india-and-canada-finalise-financial-services-chapter-of-trade-pact-74-foreign-in-0f845942",
+    "slugs": [
+      "india-and-canada-finalise-financial-services-chapter-of-trade-pact-74-foreign-in-0f845942"
+    ],
+    "headline": "India and Canada finalise financial services chapter of trade pact; 74% foreign investment limit in banking",
+    "source": "PIB",
+    "posted_at": "2026-12-16T17:50:00Z",
+    "file": "reels/2026-12-16-india-canada-finance-chapter.mp4",
+    "image": null,
+    "instagram_media_id": "17997045885087959"
   }
 ]

@@ -393,3 +393,26 @@ test("phone calendar shows events first with filters behind one button", async (
   await page.getByRole("button", { name: "Hide filters" }).click();
   await expect(page.getByLabel("Importance")).toBeHidden();
 });
+
+test("site opens in light mode even on dark-mode devices, and dark is the reader's choice", async ({ browser }) => {
+  const context = await browser.newContext({ colorScheme: "dark", viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  await page.goto("/");
+  await page.waitForSelector("html[data-ready]");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Switch to dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await page.waitForSelector("html[data-ready]");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "Display preferences" }).click();
+  await page.getByRole("button", { name: "System", exact: true }).click();
+  await page.reload();
+  await page.waitForSelector("html[data-ready]");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("html")).toHaveAttribute("data-theme-mode", "system");
+  await page.getByRole("button", { name: "Display preferences" }).click();
+  await page.getByRole("button", { name: "Light", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await context.close();
+});

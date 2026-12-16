@@ -102,5 +102,18 @@
     "youtube_id": null,
     "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
     "instagram_media_id": "18123820940095064"
+  },
+  {
+    "type": "news",
+    "slug": "unemployment-rate-eases-to-4-7-in-november-from-4-9-in-october-plfs-monthly-bull-b17d8305",
+    "slugs": [
+      "unemployment-rate-eases-to-4-7-in-november-from-4-9-in-october-plfs-monthly-bull-b17d8305"
+    ],
+    "headline": "Unemployment rate eases to 4.7% in November from 4.9% in October, PLFS monthly bulletin shows",
+    "posted_at": "2026-12-16T11:25:00Z",
+    "file": "reels/2026-12-16-unemployment-november-plfs.mp4",
+    "youtube_id": null,
+    "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
+    "instagram_media_id": "18132457753899138"
   }
 ]

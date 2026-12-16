@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Search,
+  Sunrise,
   Moon,
   Sun,
   Menu,
@@ -17,6 +18,7 @@ import {
   Calculator,
   House,
   Newspaper,
+  CalendarClock,
   CalendarDays,
   ChartColumnIncreasing,
   Bell,
@@ -47,6 +49,7 @@ export const navigation: [string, string][] = [
 ];
 
 export const secondaryNavigation: [string, string, string][] = [
+  ["Morning Desk", "/morning-desk", "morning"],
   ["Filing Radar", "/filings?view=radar", "radar"],
   ["Company Intelligence", "/companies", "company"],
   ["Research", "/research", "research"],
@@ -90,6 +93,8 @@ function saveRecent(term: string) {
 
 function toolIcon(kind: string) {
   switch (kind) {
+    case "morning":
+      return <Sunrise size={15} aria-hidden="true" />;
     case "radar":
       return <Radar size={15} aria-hidden="true" />;
     case "company":
@@ -235,7 +240,6 @@ export function Header({
         href,
         type: "Tool",
       })),
-      { title: "Morning Desk", href: "/morning-desk", type: "Section" },
       { title: "Updates Centre", href: "/updates", type: "Section" },
       { title: "Filing Desk Pro", href: "/premium", type: "Section" },
     ];
@@ -391,10 +395,6 @@ export function Header({
               )}
             </div>
 
-            <Link href="/premium" className="pro-button">
-              <Crown size={15} /> Membership
-            </Link>
-
             <button
               type="button"
               className="icon-button mobile-menu"
@@ -407,23 +407,6 @@ export function Header({
             </button>
           </div>
         </div>
-
-        <nav className="fd-secondary-rail" aria-label="Secondary navigation">
-          <div className="width fd-secondary-inner">
-            <Link href="/morning-desk" className={active === "/morning-desk" ? "is-active" : undefined}>
-              Morning Desk
-            </Link>
-            {secondaryNavigation.map(([n, p]) => (
-              <Link
-                key={p}
-                href={p}
-                className={active === p ? "is-active" : undefined}
-              >
-                {n}
-              </Link>
-            ))}
-          </div>
-        </nav>
 
         {menu && (
           <nav
@@ -444,14 +427,6 @@ export function Header({
                   <ArrowUpRight size={14} />
                 </Link>
               ))}
-              <Link
-                href="/morning-desk"
-                aria-current={active === "/morning-desk" ? "page" : undefined}
-                onClick={() => setMenu(false)}
-              >
-                <span>Morning Desk</span>
-                <ArrowUpRight size={14} />
-              </Link>
             </div>
             <div className="fd-mobile-group">
               <small>Intelligence &amp; Tools</small>
@@ -599,6 +574,7 @@ export function Header({
             ["Markets", "/markets", ChartColumnIncreasing],
             ["News", "/news", Newspaper],
             ["IPOs", "/ipos", CalendarDays],
+            ["Calendar", "/calendar", CalendarClock],
             ["My Desk", "/my-desk", LayoutDashboard],
           ] as const
         ).map(([n, p, Icon]) => (

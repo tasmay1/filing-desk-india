@@ -497,9 +497,9 @@ async function HomeContent() {
                 </p>
               )}
             </TerminalPanel>
+            {subscriptionLeaders.length > 0 && (
             <TerminalPanel ariaLabel="IPO subscription tracker">
               <PanelHead title="IPO subscription" href="/ipo-subscriptions" linkLabel="Open tracker" />
-              {subscriptionLeaders.length ? (
                 <ul className="panel-rows">
                   {subscriptionLeaders.map(row => (
                     <li key={row.id}>
@@ -513,9 +513,9 @@ async function HomeContent() {
                     </li>
                   ))}
                 </ul>
-              ) : <p className="note">Verified subscription snapshots are currently unavailable.</p>}
               <Link className="link" href="/ipo-subscriptions">View Mainboard and SME subscription status <ArrowUpRight size={13} /></Link>
             </TerminalPanel>
+            )}
 
             <TerminalPanel ariaLabel="Economic Calendar">
               <PanelHead

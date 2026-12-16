@@ -7,6 +7,10 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 16 December 2026 · Simpler IPO table (Claude)
+- IPO Tracker now opens on Open / Upcoming / Closed / All tabs with counts, a company search that looks across every tab, and one compact table: price band, lot, minimum investment, issue size in crore, dates and listing date. Closed covers closed, allotment, listing-soon and listed issues.
+- Not added: subscription column (no verified subscription figures are stored yet), grey market premium and listing gains (SEBI's November 2026 GMP advisory; no licensed listing prices).
+
 ## 15 December 2026 · Non-commercial production (Claude)
 
 - [x] Owner chose to index the site. Free attributed TradingView widgets and the scoped official-source collectors (Fed board RSS, BLS calendar, India RSS) were allowed only in beta. They now also run in production while `MONETIZATION_ENABLED` is not `true` (`nonCommercialStage`). Payments run only in the staging sandbox and there are no ad slots, so production stays non-commercial. Production collection stays summary-free, like beta.

@@ -59,6 +59,9 @@ test("IPO filters, research page and browser saves work", async ({ page }) => {
   await page.goto("/ipos");
   await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  // Tabs: Open is the default; Upcoming holds the SME demo issue.
+  await expect(page.getByRole("link", { name: "Meridian Circuits" })).toHaveCount(0);
+  await page.getByRole("button", { name: /^Upcoming/ }).click();
   await page.getByRole("button", { name: "SME", exact: true }).click();
   await expect(
     page.getByRole("link", { name: "Aranya Renewables" }),
@@ -219,6 +222,7 @@ test("compare offers, estimate a lot and reset invalid fields between calculator
   await page.goto("/ipos");
   await page.waitForSelector("html[data-ready]");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("group", { name: "Issue status" }).getByRole("button", { name: /^All/ }).click();
   await page.getByLabel("Compare Aranya Renewables").check();
   await page.getByLabel("Compare Meridian Circuits").check();
   await expect(

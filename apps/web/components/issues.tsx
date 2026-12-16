@@ -7,6 +7,7 @@ import { band, ipoStatus, label, rupees, shortDate } from "@/lib/format";
 import { confirmedStep } from "@/lib/milestones";
 import { Issuer } from "./identity";
 import { Empty } from "./shell-client";
+import { crore, issueWindow, num } from "@/lib/ipo-format";
 
 const investment = (i: Ipo) =>
   i.price_high && i.lot_size ? rupees(i.price_high * i.lot_size) : "—";
@@ -34,9 +35,9 @@ function Compare({ items, clear }: { items: Ipo[]; clear: () => void }) {
           ? rupees(i.minimum_lots * i.price_high * i.lot_size)
           : "—",
     ],
-    ["Issue size", (i) => rupees(i.issue_size_rupees)],
-    ["Fresh issue", (i) => rupees(i.fresh_issue_rupees)],
-    ["Offer for sale", (i) => rupees(i.offer_for_sale_rupees)],
+    ["Issue size", (i) => crore(i.issue_size_rupees)],
+    ["Fresh issue", (i) => crore(i.fresh_issue_rupees)],
+    ["Offer for sale", (i) => crore(i.offer_for_sale_rupees)],
     ["Latest revenue", (i) => latestFinancialMetric(i, "revenue_crore")],
     ["Latest profit", (i) => latestFinancialMetric(i, "profit_crore")],
     ["Latest debt", (i) => latestFinancialMetric(i, "debt_crore")],
@@ -101,65 +102,84 @@ function Compare({ items, clear }: { items: Ipo[]; clear: () => void }) {
     </section>
   );
 }
+const TABS = [
+  ["open", "Open"],
+  ["upcoming", "Upcoming"],
+  ["closed", "Closed"],
+  ["all", "All"],
+] as const;
+type Tab = (typeof TABS)[number][0];
+const tabOf = (i: Ipo): Tab =>
+  i.status === "open" ? "open" : i.status === "upcoming" ? "upcoming" : "closed";
+function listing(i: Ipo) {
+  if (!i.listing_date) return "—";
+  const d = shortDate(i.listing_date);
+  if (i.status === "listed") return "Listed " + d;
+  return d + (i.schedule_tentative ? " (tentative)" : "");
+}
+const minInvestment = (i: Ipo) => {
+  const p = num(i.price_high), l = num(i.lot_size);
+  return p && l ? rupees(p * l * (num(i.minimum_lots) ?? 1)) : "—";
+};
 export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
-  const [status, setStatus] = useState(""),
+  const counts = {
+    open: ipos.filter((i) => tabOf(i) === "open").length,
+    upcoming: ipos.filter((i) => tabOf(i) === "upcoming").length,
+    closed: ipos.filter((i) => tabOf(i) === "closed").length,
+    all: ipos.length,
+  };
+  const [tab, setTab] = useState<Tab>(
+    counts.open ? "open" : counts.upcoming ? "upcoming" : "all",
+  ),
     [segment, setSegment] = useState("All segments"),
     [query, setQuery] = useState(""),
-    [chosen, setChosen] = useState<string[]>([]),
-    [sort, setSort] = useState("Recent");
+    [chosen, setChosen] = useState<string[]>([]);
+  const q = query.toLowerCase().trim();
+  // A search looks across every tab so a company is never hidden by the tab.
   const rows = ipos.filter(
     (i) =>
-      (!status || i.status === status) &&
-      (segment === "All segments" || segmentName(i) === segment) &&
-      i.company_name.toLowerCase().includes(query.toLowerCase().trim()),
+      (q ? i.company_name.toLowerCase().includes(q) : tab === "all" || tabOf(i) === tab) &&
+      (segment === "All segments" || segmentName(i) === segment),
   );
-  if (sort === "Company")
-    rows.sort((a, b) => a.company_name.localeCompare(b.company_name));
-  if (sort === "Opening date")
-    rows.sort((a, b) =>
-      (a.open_date ?? "9999").localeCompare(b.open_date ?? "9999"),
-    );
-  if (sort === "Lot cost")
-    rows.sort(
-      (a, b) =>
-        (a.lot_size && a.price_high ? a.lot_size * a.price_high : Infinity) -
-        (b.lot_size && b.price_high ? b.lot_size * b.price_high : Infinity),
-    );
+  const key = (i: Ipo) =>
+    tab === "closed" || (tab === "all" && tabOf(i) === "closed")
+      ? -Date.parse(i.listing_date ?? i.close_date ?? "1970-01-01")
+      : Date.parse((tab === "open" ? i.close_date : i.open_date) ?? "9999-12-31");
+  rows.sort((a, b) => key(a) - key(b) || a.company_name.localeCompare(b.company_name));
   const reset = () => {
-    setStatus("");
     setSegment("All segments");
     setQuery("");
-    setSort("Recent");
+    setTab("all");
   };
   return (
     <div className="stack">
       <section className="panel">
-        <div
-          className="controls status-tabs"
-          role="group"
-          aria-label="Issue status"
-        >
-          {[
-            "",
-            "open",
-            "upcoming",
-            "closed",
-            "allotment_awaited",
-            "allotted",
-            "listing_upcoming",
-            "listed",
-          ].map((s) => (
+        <div className="controls status-tabs" role="group" aria-label="Issue status">
+          {TABS.map(([t, name]) => (
             <button
               className="pill"
-              key={s}
-              aria-pressed={status === s}
-              onClick={() => setStatus(s)}
+              key={t}
+              aria-pressed={!q && tab === t}
+              onClick={() => {
+                setTab(t);
+                setQuery("");
+              }}
             >
-              {s ? ipoStatus(s) : "All IPOs"}
+              {name} <span className="tab-count">{counts[t]}</span>
             </button>
           ))}
         </div>
         <div className="controls">
+          <label className="finder">
+            <Search size={16} />
+            <input
+              type="search"
+              aria-label="Search IPOs"
+              placeholder="Search company"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
           <div className="pills" role="group" aria-label="IPO segment">
             {["All segments", "Mainboard", "SME"].map((s) => (
               <button
@@ -172,43 +192,18 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
               </button>
             ))}
           </div>
-          <label className="finder">
-            <Search size={16} />
-            <input
-              type="search"
-              aria-label="Search IPOs"
-              placeholder="Search IPOs"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-          </label>
-          <select
-            className="control"
-            aria-label="Sort IPOs"
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-          >
-            {["Recent", "Company", "Opening date", "Lot cost"].map((v) => (
-              <option key={v} value={v}>
-                Sort by {v.toLowerCase()}
-              </option>
-            ))}
-          </select>
         </div>
         {rows.length ? (
-          <div
-            className="issues-list"
-            role="region"
-            aria-label="IPO comparison"
-          >
+          <div className="issues-list ipo-table" role="region" aria-label="IPO list">
             <div className="issue-row issue-head">
               {[
                 "Company",
-                "Status",
                 "Price band",
-                "Lot size",
-                "One lot at cap",
-                "Issue dates",
+                "Lot",
+                "Min. investment",
+                "Issue size",
+                "Dates",
+                "Listing",
                 "Compare",
               ].map((v) => (
                 <span key={v}>{v}</span>
@@ -223,29 +218,40 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
                       {i.company_name}
                       <ArrowUpRight size={14} />
                     </Link>
-                    <small>{segmentName(i)}</small>
+                    <small>
+                      {segmentName(i)}
+                      {(q || tab === "all" || tab === "closed") && (
+                        <span className="tag" data-kind={i.status}>
+                          {ipoStatus(i.status)}
+                        </span>
+                      )}
+                    </small>
                   </div>
                 </div>
-                <span className="tag" data-kind={i.status}>
-                  {ipoStatus(i.status)}{i.schedule_tentative ? " · Tentative" : ""}
-                </span>
                 <span>
                   <small>Price band</small>
-                  {band(i.price_low, i.price_high)}
+                  {band(num(i.price_low), num(i.price_high))}
                 </span>
                 <span>
-                  <small>Lot size</small>
-                  {i.lot_size ?? "—"}
+                  <small>Lot</small>
+                  {i.lot_size ? num(i.lot_size)!.toLocaleString("en-IN") + " sh" : "—"}
                 </span>
                 <span>
-                  <small>One lot at cap</small>
-                  {investment(i)}
+                  <small>Min. investment</small>
+                  {minInvestment(i)}
                 </span>
                 <span>
-                  <small>Issue dates</small>
-                  {i.open_date && i.close_date
-                    ? shortDate(i.open_date) + " – " + shortDate(i.close_date)
-                    : "Unconfirmed"}
+                  <small>Issue size</small>
+                  {crore(i.issue_size_rupees)}
+                </span>
+                <span>
+                  <small>Dates</small>
+                  {issueWindow(i.open_date, i.close_date)}
+                  {i.schedule_tentative && i.status === "upcoming" ? " (tentative)" : ""}
+                </span>
+                <span>
+                  <small>Listing</small>
+                  {listing(i)}
                 </span>
                 <label>
                   <input
@@ -267,8 +273,8 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
             ))}
             <div className="issue-hint">
               <p>
-                {rows.length} {rows.length === 1 ? "issue" : "issues"} · Compare
-                up to five IPOs
+                {rows.length} {rows.length === 1 ? "IPO" : "IPOs"}
+                {q ? " matching your search" : ""} · Tick up to five to compare
               </p>
               <Link href="/calculators?tool=ipo">
                 <Calculator size={15} /> Lot calculator
@@ -277,7 +283,7 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
           </div>
         ) : (
           <Empty
-            title={ipos.length ? "No matching IPOs" : "IPO data unavailable"}
+            title={!ipos.length ? "IPO data unavailable" : q || segment !== "All segments" ? "No matching IPOs" : "No " + tab + " IPOs right now"}
           >
             {ipos.length ? (
               <button onClick={reset} className="button">
@@ -331,7 +337,7 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
         </>
       )}
       <p className="muted">
-        One lot at cap uses the upper band price. Minimum application quantities
+        Min. investment is one application at the upper end of the price band. Minimum application quantities
         may differ by issue and investor category. Check the offer document
         before applying.
       </p>

@@ -7,6 +7,11 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 16 December 2026 · Public registration switch (Claude)
+- Migration 20261216140000 adds the `public_registration` feature flag (shipped off; owner turned it on 16 Dec after SMTP and Turnstile were verified). The invitation-only guard stays installed and steps aside only while the flag is on, so sign-ups open or close instantly. Self-registered accounts get no role; metadata cannot grant one.
+- New `supabase/tests/registration.sql` covers closed, opened and re-closed states, visitor attempts to flip the flag and self-granted roles. Production preflight warns (does not fail) when REGISTRATION_ENABLED and the flag disagree.
+- Opened 16 Dec 2026: Resend SMTP, new Turnstile widget for filingdeskindia.net, flag on, REGISTRATION_ENABLED=true. This follow-up adds the test runner entry, preflight warning and docs that were left out of PR #23.
+
 ## 15 December 2026 · Non-commercial production (Claude)
 
 - [x] Owner chose to index the site. Free attributed TradingView widgets and the scoped official-source collectors (Fed board RSS, BLS calendar, India RSS) were allowed only in beta. They now also run in production while `MONETIZATION_ENABLED` is not `true` (`nonCommercialStage`). Payments run only in the staging sandbox and there are no ad slots, so production stays non-commercial. Production collection stays summary-free, like beta.

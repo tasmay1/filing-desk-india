@@ -107,6 +107,9 @@ test("calendar day links, filters and reminder export work", async ({
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download reminder (.ics)" }).click();
   expect((await download).suggestedFilename()).toBe("filing-desk-event.ics");
+  // Phones keep extra filters behind one button.
+  const filters = page.getByRole("button", { name: "Filters", exact: true });
+  if (await filters.isVisible()) await filters.click();
   await page.getByLabel("Importance").selectOption("low");
   await expect(page.getByText("0 events shown")).toBeVisible();
 });
@@ -316,6 +319,8 @@ test("display density, responsive viewports, and new terminal sections work clea
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
 
+  // Display density lives in the laptop header; phones keep a shorter header.
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/");
   await page.waitForSelector("html[data-ready]");
   await page.getByRole("button", { name: "Display preferences" }).click();
@@ -374,4 +379,17 @@ test("bottom navigation keeps the economic calendar one tap away on phones", asy
   await nav.getByRole("link", { name: "Calendar" }).click();
   await expect(page).toHaveURL(/\/calendar$/);
   await expect(nav.getByRole("link", { name: "Calendar" })).toHaveAttribute("aria-current", "page");
+});
+
+test("phone calendar shows events first with filters behind one button", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/calendar");
+  await page.waitForSelector("html[data-ready]");
+  await expect(page.getByText("High importance")).toBeVisible();
+  await expect(page.getByLabel("Importance")).toBeHidden();
+  await page.getByRole("button", { name: "Filters" }).click();
+  await expect(page.getByLabel("Importance")).toBeVisible();
+  await page.getByLabel("Importance").selectOption("low");
+  await page.getByRole("button", { name: "Hide filters" }).click();
+  await expect(page.getByLabel("Importance")).toBeHidden();
 });

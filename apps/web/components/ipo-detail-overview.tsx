@@ -308,6 +308,21 @@ export function IpoDemand({
   updated: string;
 }) {
   const max = Math.max(1, ...rows.map(([, value]) => Number(value ?? 0)));
+  // No verified figures yet: one plain sentence instead of a table of "Unavailable".
+  if (rows.every(([, value]) => value == null))
+    return (
+      <section
+        id="subscription"
+        className="panel pad"
+        style={{ scrollMarginTop: 90, marginBottom: 20 }}
+      >
+        <h2>{company} IPO subscription</h2>
+        <p className="note">
+          Subscription figures are not available yet. They appear here once
+          verified figures are published.
+        </p>
+      </section>
+    );
   return (
     <section
       id="subscription"

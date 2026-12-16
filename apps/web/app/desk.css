@@ -1149,3 +1149,62 @@ button:focus-visible {
 @media (max-width:850px) {
  .hero { background-image: image-set(var(--compact-art) type("image/avif"),var(--wide-art) type("image/webp")); }
 }
+
+/* Calendar: colour key and phone filter toggle */
+.fd-importance-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 10px 18px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.fd-importance-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: -1px;
+  background: var(--teal);
+}
+.fd-importance-key [data-level="high"]::before {
+  background: var(--red);
+}
+.fd-importance-key [data-level="medium"]::before {
+  background: var(--amber);
+}
+.fd-more-filters {
+  display: contents;
+}
+.fd-filters-toggle {
+  display: none;
+}
+@media (max-width: 740px) {
+  .fd-filters-toggle {
+    display: inline-flex;
+  }
+  .fd-more-filters {
+    display: none;
+  }
+  .fd-more-filters.is-open {
+    display: contents;
+  }
+  /* Phones: keep the header to search, updates, theme and menu. */
+  .header-actions .fd-display-wrap {
+    display: none;
+  }
+}
+
+/* Phones: keep the home page to news, IPOs, calendar and markets.
+   These panels stay one tap away in the menu (Morning Desk, Research, Updates). */
+@media (max-width: 740px) {
+  .fd-terminal-grid section[aria-label="Since your last visit"],
+  .fd-terminal-grid section[aria-label="Market breadth and heatmap"],
+  .fd-terminal-grid section[aria-label="Market breadth and asset heatmap"],
+  .fd-terminal-grid section[aria-label="Research documents and most active stocks"] {
+    display: none;
+  }
+}

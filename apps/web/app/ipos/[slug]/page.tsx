@@ -296,7 +296,7 @@ export default async function Page({ params }: Props) {
           ["Risk factors", i.risks],
           ["Promoters", i.promoters],
           ["Lead managers", i.lead_managers],
-        ].map(([title, values]) => (
+        ].filter(([, values]) => (values as string[]).length > 0).map(([title, values]) => (
           <section className="panel pad" key={String(title)}>
             <h2>{String(title)}</h2>
             {(values as string[]).length ? (

@@ -43,6 +43,7 @@ export function Calendar({
   const [region, setRegion] = useState("");
   const [importance, setImportance] = useState("");
   const [ipoOnly, setIpoOnly] = useState(false);
+  const [moreFilters, setMoreFilters] = useState(false);
   const [selected, setSelected] = useState(initialEvent ?? "");
   const [filter, setFilter] = useState("");
 
@@ -207,6 +208,19 @@ export function Calendar({
           aria-label="Search events in view"
           onChange={(e) => setFilter(e.target.value)}
         />
+        <button
+          type="button"
+          className="pill fd-filters-toggle"
+          aria-expanded={moreFilters}
+          aria-controls="calendar-more-filters"
+          onClick={() => setMoreFilters((v) => !v)}
+        >
+          {moreFilters ? "Hide filters" : "Filters"}
+        </button>
+        <div
+          id="calendar-more-filters"
+          className={"fd-more-filters" + (moreFilters ? " is-open" : "")}
+        >
         <select
           className="control"
           aria-label="Event category"
@@ -264,7 +278,13 @@ export function Calendar({
         >
           IPO milestones
         </button>
+        </div>
       </div>
+      <p className="fd-importance-key">
+        <span data-level="high">High importance</span>
+        <span data-level="medium">Medium</span>
+        <span data-level="low">Low</span>
+      </p>
 
       {view === "Timeline" ? (
         visible.length ? (

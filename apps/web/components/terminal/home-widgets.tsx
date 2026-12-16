@@ -167,7 +167,7 @@ export function MarketBreadthHeatmapWidget({
   return (
     <TerminalPanel ariaLabel="Market breadth and asset heatmap">
       <PanelHead
-        title="Market Snapshot Heatmap"
+        title="Markets at a glance"
         icon={<Activity size={15} aria-hidden="true" />}
         href="/markets"
         linkLabel="All instruments"
@@ -368,7 +368,7 @@ export function SinceLastVisitWidget({
         <p className="muted" style={{ margin: "10px 0 0", fontSize: 11 }}>
           {prevVisit
             ? `Last desk check: ${shortDate(prevVisit)} · ${istTime(prevVisit)} IST`
-            : "Stored locally in this browser. Server-side sync documented for Codex."}
+            : "Saved only in this browser."}
         </p>
       </div>
     </TerminalPanel>

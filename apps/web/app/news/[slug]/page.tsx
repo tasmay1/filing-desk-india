@@ -11,7 +11,6 @@ import { Save } from "@/components/personal";
 import { Share } from "@/components/share";
 import { SourceTrustBar } from "@/components/terminal/verification-drawer";
 import { ArticleReaderBar } from "@/components/terminal/article-reader-bar";
-import { SponsorPlacement } from "@/components/terminal/ad-slot";
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -175,7 +174,6 @@ export default async function Page({ params }: Props) {
               </a>
             </div>
           )}
-          <SponsorPlacement placement="footer-article" />
         </article>
         <aside className="panel pad">
           <h2>Keep this briefing</h2>

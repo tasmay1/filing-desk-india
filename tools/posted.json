@@ -1,69 +1,83 @@
 [
- {
-  "slug": "india-and-us-announce-substantial-conclusion-of-interim-trade-agreement-target-5-a43d3c56",
-  "posted_at": "2026-12-15T12:55:00Z",
-  "file": "reels/india-us-trade-deal-reel.mp4",
-  "youtube_id": "vDMCl_09hW8",
-  "instagram_media_id": "18195804292406513"
- },
- {
-  "type": "ipo",
-  "slug": "desk-f287986c9e4dd8aeecff1f9e",
-  "slugs": [
-   "desk-f287986c9e4dd8aeecff1f9e",
-   "desk-b2c5f9a19f529ba260db2d06",
-   "desk-9e1504b5939a88136af7e9f1",
-   "desk-3c253e4ddfd4decbc5eb6e1d",
-   "veritas-finance-limited-2026",
-   "incred-holdings-limited-2026",
-   "sobo-films-holding"
-  ],
-  "headline": "4 IPOs due to list on 16 December 2026: Veritas Finance, InCred Holdings, SOBO Films Holding, Aditya Creative Ornaments",
-  "posted_at": "2026-12-15T20:45:00Z",
-  "file": "reels/2026-12-15-ipo-listings-16-dec.mp4",
-  "youtube_id": null,
-  "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
-  "instagram_media_id": "18078794645484890"
- },
- {
-  "type": "ipo",
-  "slug": "desk-41c2ce2e2ccc953eb98a5044",
-  "slugs": [
-   "desk-41c2ce2e2ccc953eb98a5044",
-   "sillverton-industries-limited-2026"
-  ],
-  "headline": "Sillverton Industries ₹425 crore IPO opens on 16 December at ₹68–72 a share",
-  "posted_at": "2026-12-15T21:20:00Z",
-  "file": "reels/2026-12-15-sillverton-industries-ipo.mp4",
-  "youtube_id": null,
-  "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
-  "instagram_media_id": "18131157103902772"
- },
- {
-  "type": "news",
-  "slug": "india-s-november-merchandise-imports-jump-to-91-71-billion-as-exports-rise-to-42-2422eccd",
-  "slugs": [
-   "india-s-november-merchandise-imports-jump-to-91-71-billion-as-exports-rise-to-42-2422eccd"
-  ],
-  "headline": "India's November merchandise imports jump to $91.71 billion as exports rise to $42.08 billion",
-  "posted_at": "2026-12-16T00:50:00Z",
-  "file": "reels/2026-12-16-india-november-trade-deficit.mp4",
-  "youtube_id": null,
-  "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
-  "instagram_media_id": "18121533719323136"
- },
- {
-  "type": "ipo",
-  "slug": "hotel-polo-towers-418-crore-ipo-opens-on-17-december-at-255-268-a-share-dbfb5ad5",
-  "slugs": [
-   "hotel-polo-towers-418-crore-ipo-opens-on-17-december-at-255-268-a-share-dbfb5ad5",
-   "hotel-polo-towers"
-  ],
-  "headline": "Hotel Polo Towers' ₹418 crore IPO opens on 17 December at ₹255–268 a share",
-  "posted_at": "2026-12-15T23:08:55Z",
-  "file": "reels/2026-12-16-hotel-polo-towers-ipo.mp4",
-  "youtube_id": null,
-  "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
-  "instagram_media_id": "18096946415204533"
- }
+  {
+    "slug": "india-and-us-announce-substantial-conclusion-of-interim-trade-agreement-target-5-a43d3c56",
+    "posted_at": "2026-12-15T12:55:00Z",
+    "file": "reels/india-us-trade-deal-reel.mp4",
+    "youtube_id": "vDMCl_09hW8",
+    "instagram_media_id": "18195804292406513"
+  },
+  {
+    "type": "ipo",
+    "slug": "desk-f287986c9e4dd8aeecff1f9e",
+    "slugs": [
+      "desk-f287986c9e4dd8aeecff1f9e",
+      "desk-b2c5f9a19f529ba260db2d06",
+      "desk-9e1504b5939a88136af7e9f1",
+      "desk-3c253e4ddfd4decbc5eb6e1d",
+      "veritas-finance-limited-2026",
+      "incred-holdings-limited-2026",
+      "sobo-films-holding"
+    ],
+    "headline": "4 IPOs due to list on 16 December 2026: Veritas Finance, InCred Holdings, SOBO Films Holding, Aditya Creative Ornaments",
+    "posted_at": "2026-12-15T20:45:00Z",
+    "file": "reels/2026-12-15-ipo-listings-16-dec.mp4",
+    "youtube_id": null,
+    "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
+    "instagram_media_id": "18078794645484890"
+  },
+  {
+    "type": "ipo",
+    "slug": "desk-41c2ce2e2ccc953eb98a5044",
+    "slugs": [
+      "desk-41c2ce2e2ccc953eb98a5044",
+      "sillverton-industries-limited-2026"
+    ],
+    "headline": "Sillverton Industries ₹425 crore IPO opens on 16 December at ₹68–72 a share",
+    "posted_at": "2026-12-15T21:20:00Z",
+    "file": "reels/2026-12-15-sillverton-industries-ipo.mp4",
+    "youtube_id": null,
+    "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
+    "instagram_media_id": "18131157103902772"
+  },
+  {
+    "type": "news",
+    "slug": "india-s-november-merchandise-imports-jump-to-91-71-billion-as-exports-rise-to-42-2422eccd",
+    "slugs": [
+      "india-s-november-merchandise-imports-jump-to-91-71-billion-as-exports-rise-to-42-2422eccd"
+    ],
+    "headline": "India's November merchandise imports jump to $91.71 billion as exports rise to $42.08 billion",
+    "posted_at": "2026-12-16T00:50:00Z",
+    "file": "reels/2026-12-16-india-november-trade-deficit.mp4",
+    "youtube_id": null,
+    "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
+    "instagram_media_id": "18121533719323136"
+  },
+  {
+    "type": "ipo",
+    "slug": "hotel-polo-towers-418-crore-ipo-opens-on-17-december-at-255-268-a-share-dbfb5ad5",
+    "slugs": [
+      "hotel-polo-towers-418-crore-ipo-opens-on-17-december-at-255-268-a-share-dbfb5ad5",
+      "hotel-polo-towers"
+    ],
+    "headline": "Hotel Polo Towers' ₹418 crore IPO opens on 17 December at ₹255–268 a share",
+    "posted_at": "2026-12-15T23:08:55Z",
+    "file": "reels/2026-12-16-hotel-polo-towers-ipo.mp4",
+    "youtube_id": null,
+    "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
+    "instagram_media_id": "18096946415204533"
+  },
+  {
+    "type": "ipo",
+    "slug": "carlsberg-india-s-3-673-crore-ipo-opens-on-17-december-at-404-425-a-share-7982b177",
+    "slugs": [
+      "carlsberg-india-s-3-673-crore-ipo-opens-on-17-december-at-404-425-a-share-7982b177",
+      "carlsberg-india"
+    ],
+    "headline": "Carlsberg India's ₹3,673 crore IPO opens on 17 December at ₹404–425 a share",
+    "posted_at": "2026-12-16T08:55:00Z",
+    "file": "reels/2026-12-16-carlsberg-india-ipo.mp4",
+    "youtube_id": null,
+    "youtube_error": "Windsor daily YouTube upload limit reached (free plan: 1/day)",
+    "instagram_media_id": "18115990940268034"
+  }
 ]

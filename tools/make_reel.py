@@ -361,6 +361,66 @@ def make_sticker(name, box_w, box_h):
 
 def centered(surface, cx, cy): return cx - surface.get_width() / 2, cy - surface.get_height() / 2
 
+# ---------- real site screens (screenshots / screen recordings supplied by the owner) ----------
+class ScreenMedia:
+    """A framed phone screen: a still image, or a video clip read frame by frame in render order."""
+    MAX_W, MAX_H, CY = 860, 820, 1012
+    def __init__(self, sc):
+        from PIL import Image
+        self.path = sc["media"]; self.video = os.path.splitext(self.path)[1].lower() in (".mp4", ".mov", ".webm")
+        self.start = float(sc.get("start", 0))
+        if self.video:
+            out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height:stream_side_data=rotation",
+                                  "-of", "json", self.path], capture_output=True, text=True).stdout
+            st = json.loads(out)["streams"][0]; sw, sh = st["width"], st["height"]
+            rot = next((abs(int(d.get("rotation", 0))) for d in st.get("side_data_list", []) if "rotation" in d), 0)
+            if rot in (90, 270): sw, sh = sh, sw
+        else:
+            self.img = Image.open(self.path).convert("RGB"); sw, sh = self.img.size
+        x0, y0, x1, y1 = sc.get("crop", [0, 0, sw, sh]); self.crop = (x0, y0, x1, y1)
+        cw, ch = x1 - x0, y1 - y0; k = min(self.MAX_W / cw, self.MAX_H / ch)
+        self.w, self.h = int(cw * k) // 2 * 2, int(ch * k) // 2 * 2
+        self.proc = None; self.idx = -1; self.cur = None
+        if not self.video:
+            im = self.img.crop(self.crop).resize((self.w, self.h), Image.LANCZOS)
+            self.cur = self._surface(np.array(im.convert("RGBA"))[..., [2, 1, 0, 3]].tobytes())
+        self.frame = self._frame_surface()
+    def _surface(self, data):
+        return cairo.ImageSurface.create_for_data(bytearray(data), cairo.FORMAT_ARGB32, self.w, self.h, self.w * 4)
+    def _frame_surface(self):
+        b = 16; out = surf(self.w + 2 * b + 40, self.h + 2 * b + 40); cr = cairo.Context(out)
+        cr.set_source_rgba(0, 0, 0, 0.35); rr(cr, 26, 30, self.w + 2 * b, self.h + 2 * b, 34); cr.fill()
+        cr.set_source_rgba(*C("#0B0F14")); rr(cr, 20, 20, self.w + 2 * b, self.h + 2 * b, 34); cr.fill()
+        self.inner = (20 + b, 20 + b); return out
+    def get(self, t):
+        if not self.video: return self.cur
+        want = int(t * FPS)
+        if self.proc is None:
+            x0, y0, x1, y1 = self.crop
+            self.proc = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-ss", str(self.start), "-i", self.path, "-vf",
+                f"crop={x1-x0}:{y1-y0}:{x0}:{y0},scale={self.w}:{self.h}:flags=lanczos,fps={FPS}", "-f", "rawvideo", "-pix_fmt", "bgra", "-"],
+                stdout=subprocess.PIPE)
+        n = self.w * self.h * 4
+        while self.idx < want:
+            buf = self.proc.stdout.read(n)
+            if len(buf) < n: break
+            self.cur = self._surface(buf); self.idx += 1
+        return self.cur
+    def draw(self, cr, t):
+        p = (t - 0.3) / 0.55
+        if p <= 0 or self.cur is None and not self.video: return
+        img = self.get(t)
+        if img is None: return
+        fw, fh = self.frame.get_width(), self.frame.get_height()
+        x, y = (W - fw) / 2, self.CY - fh / 2 + 80 * (1 - ease(min(1, p)))
+        cr.save(); cr.translate(x + fw / 2, y + fh / 2); cr.rotate(-0.012); cr.translate(-fw / 2, -fh / 2)
+        a = min(1.0, p * 2)
+        cr.set_source_surface(self.frame, 0, 0); cr.paint_with_alpha(a)
+        ix, iy = self.inner; cr.save(); rr(cr, ix, iy, self.w, self.h, 20); cr.clip()
+        cr.set_source_surface(img, ix, iy); cr.paint_with_alpha(a); cr.restore()
+        rnd = random.Random(3); tape(cr, 60, 10, 170, 46, -0.45, rnd); tape(cr, fw - 80, 10, 170, 46, 0.4, rnd)
+        cr.restore()
+
 # ---------- layouts: turn a scene spec into animated items ----------
 def layout(sc, idx):
     items = []; t = 0.1
@@ -389,6 +449,8 @@ def layout(sc, idx):
         if sc.get("label"):
             lb = label(sc["label"].upper(), CREAM, INK, 40); x, _ = centered(lb, W / 2, 0)
             items.append((lb, x, 1230, rnd.uniform(-0.04, 0.04), 2.4 if sc["layout"] == "stamp" else 1.4))
+    elif sc["layout"] == "screen":
+        pass
     elif sc["layout"] == "grid":
         cells = sc["items"][:6]; n = len(cells); rows = math.ceil(n / 2)
         top, bottom = 530, 1460; rh = (bottom - top) / rows; box = min(300, rh - 110)
@@ -480,13 +542,13 @@ def ensure_models():
         if not os.path.exists(p) or os.path.getsize(p) < 1_000_000:
             subprocess.run(["curl", "-sSL", "-o", p, base + f], check=True)
 
-def narrate(lines, work, voice="af_heart"):
+def narrate(lines, work, voice="bm_george"):
     import soundfile as sf
     from kokoro_onnx import Kokoro
     ensure_models(); k = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
     durs = []
     for i, line in enumerate(lines):
-        a, sr = k.create(line, voice=voice, speed=1.15, lang="en-us")
+        a, sr = k.create(line, voice=voice, speed=1.15, lang="en-gb" if voice[:1] == "b" else "en-us")
         sf.write(f"{work}/vo_{i}.wav", a, sr)
         durs.append(round(max(3.0, 0.25 + len(a) / sr + 0.45) * FPS) / FPS)
     return durs
@@ -550,11 +612,12 @@ def main(spec_path, out_path, stills_only=False):
     work = os.path.splitext(out_path)[0] + "_work"; os.makedirs(work, exist_ok=True)
     says = [s["say"] for s in scenes]
     caps = [s.get("caption") or s["say"].replace("filing desk india dot net", "filingdeskindia.net") for s in scenes]
-    durs = narrate(says, work)
+    durs = narrate(says, work, spec.get("voice", "bm_george"))
     total = sum(durs); assert total <= 59, f"reel is {total:.1f}s; shorten the narration (max 59s)"
     for i, s in enumerate(scenes): s["_dur"] = durs[i]
     for i, sc in enumerate(scenes):
         border = COLORS.get(sc.get("color", "red"), RED); items = layout(sc, i)
+        media = ScreenMedia(sc) if sc["layout"] == "screen" else None
         base = base_layer(border, 100 + i, scene_decor(i)); dur = durs[i]
         frame = surf(W, H); cr = cairo.Context(frame)
         def draw(t):
@@ -562,18 +625,22 @@ def main(spec_path, out_path, stills_only=False):
             cr.save(); cr.set_source_rgba(0, 0, 0, 1); cr.paint(); cr.translate(W / 2, H / 2); cr.scale(z, z); cr.translate(-W / 2, -H / 2)
             cr.set_source_surface(base, 0, 0); cr.paint()
             for it in items: draw_item(cr, it, t)
+            if media: media.draw(cr, t)
             cr.restore()
             if t > 0.15: caption(cr, caps[i])
             cr.set_source_surface(BADGE, (W - BADGE.get_width()) / 2, 140); cr.paint()
             if t < 0.12 and i > 0: cr.set_source_rgba(*PAPER[:3], 1 - t / 0.12); cr.paint()
         if stills_only:
-            draw(dur - 0.05); frame.write_to_png(f"{work}/still{i}.png"); continue
+            draw(dur - 0.05); frame.write_to_png(f"{work}/still{i}.png")
+            if media and media.proc: media.proc.kill()
+            continue
         tmp = f"{work}/scene{i}.tmp.mp4"
         ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-crf", "19", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
         for f in range(round(dur * FPS)):
             draw(f / FPS); frame.flush(); ff.stdin.write(bytes(frame.get_data()))
         ff.stdin.close(); assert ff.wait() == 0; os.replace(tmp, f"{work}/scene{i}.mp4")
+        if media and media.proc: media.proc.kill()
     if stills_only: print("stills in", work); return
     with open(f"{work}/list.txt", "w") as fh: fh.writelines(f"file 'scene{i}.mp4'\n" for i in range(len(scenes)))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{work}/list.txt", "-c", "copy", f"{work}/video.mp4"], check=True)

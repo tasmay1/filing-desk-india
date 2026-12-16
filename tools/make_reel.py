@@ -463,7 +463,46 @@ def layout(sc, idx):
             items.append((s, x, y, rnd.uniform(-0.08, 0.08), 0.6 + k * step))
             lb = label(txt.upper(), CREAM, LABEL_COLORS[k % len(LABEL_COLORS)], 36 if len(txt) < 14 else 30)
             lx, _ = centered(lb, cx, 0); items.append((lb, lx, cy + box / 2 + 4, rnd.uniform(-0.05, 0.05), 0.8 + k * step))
+    elif sc["layout"] == "photo":
+        from PIL import Image
+        path = sc["image"]
+        if not os.path.isabs(path) and not os.path.exists(path):
+            path = os.path.join(IMAGES, path)
+        iw, ih = Image.open(path).size; pw, ph = 820, 560
+        crop = sc.get("crop")
+        if not crop:  # centre-crop to the print's shape
+            k = min(iw / pw, ih / ph); cw, ch = pw * k, ph * k
+            crop = [int((iw - cw) / 2), int((ih - ch) / 2), int((iw + cw) / 2), int((ih + ch) / 2)]
+        pr = photo_print(path, pw, ph, tuple(crop)); x, y = centered(pr, W / 2, 915)
+        items.append((pr, x, y, rnd.uniform(-0.035, 0.035), 0.4))
+        if sc.get("credit"):
+            cl = label(sc["credit"], INK, CREAM, 22, "Fira Sans"); cx, _ = centered(cl, W / 2, 0)
+            items.append((cl, cx, y + pr.get_height() - 18, 0.0, 0.9))
+        if sc.get("label"):
+            lb = label(sc["label"].upper(), CREAM, INK, 40); lx, _ = centered(lb, W / 2, 0)
+            items.append((lb, lx, 1300, rnd.uniform(-0.04, 0.04), 1.4))
+    elif sc["layout"] == "data":
+        rows = sc["rows"][:5]; n = len(rows); top = 560; rh = min(165, 860 / n)
+        step = min(0.7, (sc.get("_dur", 6) - 1.5) / max(1, n))
+        for k, (name, value) in enumerate(rows):
+            items.append((data_row(name, value, (RED, NAVY, INK, TEAL, OLIVE)[k % 5], rh - 22, k),
+                          100, top + k * rh, rnd.uniform(-0.015, 0.015), 0.5 + k * step))
     return items
+
+def data_row(name, value, col, h, k):
+    w = 820
+    def d(cr):
+        paper_rect(cr, 0, 0, w, h, random.Random(k * 7 + len(name)), C("#F6F0E2"), shadow=False, jag=5)
+        cr.set_source_rgba(*col); cr.rectangle(0, 0, 16, h); cr.fill()
+        cr.select_font_face("Bitter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); cr.set_font_size(34)
+        e = cr.text_extents(name.upper()); cr.set_source_rgba(*INK); cr.move_to(44, h / 2 + 12); cr.show_text(name.upper())
+        size = 58; cr.select_font_face("Fira Sans Black")
+        while True:
+            cr.set_font_size(size); ev = cr.text_extents(value)
+            if ev[4] < w - 90 - e[4] or size < 30: break
+            size -= 2
+        cr.set_source_rgba(*col); cr.move_to(w - 34 - ev[4] - ev[0], h / 2 + size * 0.36); cr.show_text(value)
+    return sticker(w, h, d, outline=8, pad=22)
 
 def scene_decor(idx):
     def d(cr, r):
@@ -533,6 +572,7 @@ def brand_badge():
 BADGE = None
 
 # ---------- narration ----------
+IMAGES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
 MODELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
 def ensure_models():
     os.makedirs(MODELS, exist_ok=True)

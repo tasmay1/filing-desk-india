@@ -355,3 +355,23 @@ test("display density, responsive viewports, and new terminal sections work clea
 
   expect(errors).toEqual([]);
 });
+
+test("bottom navigation keeps the economic calendar one tap away on phones", async ({ page }) => {
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Quick navigation" });
+    await expect(nav).toBeVisible();
+    await expect(nav.getByRole("link")).toHaveText(["Home", "Markets", "News", "IPOs", "Calendar", "My Desk"]);
+    for (const link of await nav.getByRole("link").all()) {
+      const box = (await link.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
+  const nav = page.getByRole("navigation", { name: "Quick navigation" });
+  await nav.getByRole("link", { name: "Calendar" }).click();
+  await expect(page).toHaveURL(/\/calendar$/);
+  await expect(nav.getByRole("link", { name: "Calendar" })).toHaveAttribute("aria-current", "page");
+});

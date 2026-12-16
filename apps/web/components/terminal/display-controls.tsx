@@ -22,7 +22,8 @@ export function readThemeMode(): ThemeMode {
     const t = localStorage.getItem("desk-theme");
     if (t === "dark" || t === "light" || t === "system") return t;
   } catch {}
-  return "system";
+  // Light by default; readers can choose dark or "match my device" themselves.
+  return "light";
 }
 
 export function readDensityMode(): DensityMode {
@@ -39,10 +40,10 @@ export function DisplayControls({
   onThemeResolved?: (dark: boolean) => void;
 }) {
   const [open, setOpen] = useState(false);
-  const rawTheme = useLocalString("desk-theme", "system");
+  const rawTheme = useLocalString("desk-theme", "light");
   const rawDensity = useLocalString("desk-density", "comfortable");
   const theme: ThemeMode =
-    rawTheme === "dark" || rawTheme === "light" ? rawTheme : "system";
+    rawTheme === "dark" || rawTheme === "system" ? rawTheme : "light";
   const density: DensityMode =
     rawDensity === "compact" ? "compact" : "comfortable";
   const ref = useRef<HTMLDivElement>(null);
@@ -67,7 +68,7 @@ export function DisplayControls({
   }, []);
 
   function selectTheme(next: ThemeMode) {
-    writeLocalValue("desk-theme", next === "system" ? null : next);
+    writeLocalValue("desk-theme", next);
     window.dispatchEvent(new Event("desk-display-change"));
   }
 

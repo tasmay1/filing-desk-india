@@ -29,10 +29,7 @@ const origin = siteOrigin();
 // AdSense publisher ID (public, not a secret). Used for site verification and ads.txt.
 const ADSENSE_CLIENT = "ca-pub-1865344120262152";
 export const viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F3F6F8" },
-    { media: "(prefers-color-scheme: dark)", color: "#080D12" },
-  ],
+  themeColor: "#F3F6F8",
 };
 export const metadata: Metadata = {
   applicationName: "Filing Desk India",
@@ -108,7 +105,7 @@ export default async function Layout({
           id="desk-theme"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
-            __html: `try{const t=localStorage.getItem('desk-theme'),d=localStorage.getItem('desk-density'),r=document.documentElement;r.dataset.theme=t==='dark'||((!t||t==='system')&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';r.dataset.themeMode=t==='dark'||t==='light'?t:'system';r.dataset.density=d==='compact'?'compact':'comfortable';document.cookie='desk-dark='+(r.dataset.theme==='dark'?1:0)+';path=/;max-age=31536000;samesite=lax'}catch{}`,
+            __html: `try{const t=localStorage.getItem('desk-theme'),d=localStorage.getItem('desk-density'),r=document.documentElement;r.dataset.theme=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light';r.dataset.themeMode=t==='dark'||t==='system'?t:'light';r.dataset.density=d==='compact'?'compact':'comfortable';document.cookie='desk-dark='+(r.dataset.theme==='dark'?1:0)+';path=/;max-age=31536000;samesite=lax'}catch{}`,
           }}
         />
         {/* Plain inline script, not next/script: it must run during HTML parsing,

@@ -46,6 +46,16 @@ returning user_id,role;
 
 Require one returned row. Sign in and verify again to access /admin. Remove a role by deleting only its reviewed user_roles row, then revoke sessions through the dashboard. No role is granted through account metadata. Do not delete the sole administrator without testing another recovery path.
 
+### Opening registration
+
+Ordinary reader accounts need three switches, in this order. Close in reverse.
+
+1. **Email.** Custom SMTP in Supabase Auth (Resend, verified `mail.filingdeskindia.net`, sending-only key). Site URL `https://filingdeskindia.net`, redirect `https://filingdeskindia.net/auth/callback`. Set the Confirm signup template link to `{{ .SiteURL }}/auth/callback?token_hash={{ .TokenHash }}&type=email` so confirmation works on any device, and the recovery template to `type=recovery`. Keep Turnstile on.
+2. **Database.** `update public.feature_flags set enabled=true where key='public_registration';` (owner role only). `registration_guard_active()` then returns false. Beta preflight refuses to start while it is on.
+3. **Website.** Railway `REGISTRATION_ENABLED=true`, then redeploy. Google sign-in stays off (`AUTH_GOOGLE_ENABLED`).
+
+To close sign-ups immediately set the flag back to false; existing accounts are kept.
+
 ## Hosting and release
 
 1. [Railway](https://railway.com/dashboard) → check the actual workspace is on Free or a no-card trial with no automatic charges. Stop if a purchase or paid upgrade is required. Use project filing-desk-india and service web. Keep root directory at the repository root. Use the private GitHub connection with deployment on push disabled, or upload only a clean Git checkout through the authorized CLI. Use one replica. Do not deploy the workspace directory containing the backup archive.

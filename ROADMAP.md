@@ -7,6 +7,10 @@
 - [ ] Complete the [release checklist](PRODUCTION_CHECKLIST.md), verify sender and authentication flows, obtain Indian source and widget rights, and test the optional Android package. [Delivery details](SPRINT.md).
 
 
+## 16 December 2026 · Simpler IPO table (Claude)
+- IPO Tracker now opens on Open / Upcoming / Closed / All tabs with counts, a company search that looks across every tab, and one compact table: price band, lot, minimum investment, issue size in crore, dates and listing date. Closed covers closed, allotment, listing-soon and listed issues.
+- Not added: subscription column (no verified subscription figures are stored yet), grey market premium and listing gains (SEBI's November 2026 GMP advisory; no licensed listing prices).
+
 ## 16 December 2026 · Public registration switch (Claude)
 - Migration 20261216140000 adds the `public_registration` feature flag (shipped off; owner turned it on 16 Dec after SMTP and Turnstile were verified). The invitation-only guard stays installed and steps aside only while the flag is on, so sign-ups open or close instantly. Self-registered accounts get no role; metadata cannot grant one.
 - New `supabase/tests/registration.sql` covers closed, opened and re-closed states, visitor attempts to flip the flag and self-granted roles. Production preflight warns (does not fail) when REGISTRATION_ENABLED and the flag disagree.

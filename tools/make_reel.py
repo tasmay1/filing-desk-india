@@ -582,13 +582,41 @@ def ensure_models():
         if not os.path.exists(p) or os.path.getsize(p) < 1_000_000:
             subprocess.run(["curl", "-sSL", "-o", p, base + f], check=True)
 
-def narrate(lines, work, voice="af_heart"):
+ELEVEN_DEFAULT_VOICE = "pNInz6obpgDQGcFmaJgB"  # ElevenLabs premade male voice; override with ELEVENLABS_VOICE_ID or "eleven:<voice_id>"
+
+def eleven_tts(text, voice_id, key, model):
+    """ElevenLabs text-to-speech -> (float32 mono samples, 44100). The key comes from the environment only."""
+    import requests
+    r = requests.post(f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}", params={"output_format": "pcm_44100"},
+                      headers={"xi-api-key": key, "Content-Type": "application/json"}, timeout=120,
+                      json={"text": text, "model_id": model,
+                            "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.0, "use_speaker_boost": True}})
+    if r.status_code != 200:
+        raise RuntimeError(f"ElevenLabs TTS failed: HTTP {r.status_code} {r.text[:200]}")
+    return np.frombuffer(r.content, dtype="<i2").astype(np.float32) / 32768.0, 44100
+
+def narrate(lines, work, voice="af_heart", fallback_voice="hf_alpha"):
+    """voice "eleven" or "eleven:<voice_id>" uses ElevenLabs (needs ELEVENLABS_API_KEY in the environment);
+    if the key is missing, falls back to the Kokoro voice `fallback_voice` and says so. Any other value is a Kokoro voice."""
     import soundfile as sf
-    from kokoro_onnx import Kokoro
-    ensure_models(); k = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
-    durs = []
+    durs = []; tts = None
+    if voice.startswith("eleven"):
+        key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+        if key:
+            vid = voice.split(":", 1)[1] if ":" in voice else os.environ.get("ELEVENLABS_VOICE_ID", ELEVEN_DEFAULT_VOICE)
+            model = os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2")
+            tts = lambda line: eleven_tts(line, vid, key, model)
+            print(f"narration: ElevenLabs voice {vid} ({model})")
+        else:
+            print(f"WARNING: ELEVENLABS_API_KEY not set; narration falls back to Kokoro voice {fallback_voice}")
+            voice = fallback_voice
+    if tts is None:
+        from kokoro_onnx import Kokoro
+        ensure_models(); k = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
+        tts = lambda line: k.create(line, voice=voice, speed=1.15, lang={"b": "en-gb", "h": "hi"}.get(voice[:1], "en-us"))
+        print(f"narration: Kokoro voice {voice}")
     for i, line in enumerate(lines):
-        a, sr = k.create(line, voice=voice, speed=1.15, lang={"b": "en-gb", "h": "hi"}.get(voice[:1], "en-us"))
+        a, sr = tts(line)
         sf.write(f"{work}/vo_{i}.wav", a, sr)
         durs.append(round(max(3.0, 0.25 + len(a) / sr + 0.45) * FPS) / FPS)
     return durs
@@ -652,7 +680,7 @@ def main(spec_path, out_path, stills_only=False):
     work = os.path.splitext(out_path)[0] + "_work"; os.makedirs(work, exist_ok=True)
     says = [s["say"] for s in scenes]
     caps = [s.get("caption") or s["say"].replace("filing desk india dot net", "filingdeskindia.net") for s in scenes]
-    durs = narrate(says, work, spec.get("voice", "af_heart"))
+    durs = narrate(says, work, spec.get("voice", "af_heart"), spec.get("fallback_voice", "hf_alpha"))
     total = sum(durs); assert total <= 59, f"reel is {total:.1f}s; shorten the narration (max 59s)"
     for i, s in enumerate(scenes): s["_dur"] = durs[i]
     for i, sc in enumerate(scenes):

@@ -588,7 +588,7 @@ def narrate(lines, work, voice="af_heart"):
     ensure_models(); k = Kokoro(os.path.join(MODELS, "kokoro-v1.0.onnx"), os.path.join(MODELS, "voices-v1.0.bin"))
     durs = []
     for i, line in enumerate(lines):
-        a, sr = k.create(line, voice=voice, speed=1.15, lang="en-gb" if voice[:1] == "b" else "en-us")
+        a, sr = k.create(line, voice=voice, speed=1.15, lang={"b": "en-gb", "h": "hi"}.get(voice[:1], "en-us"))
         sf.write(f"{work}/vo_{i}.wav", a, sr)
         durs.append(round(max(3.0, 0.25 + len(a) / sr + 0.45) * FPS) / FPS)
     return durs

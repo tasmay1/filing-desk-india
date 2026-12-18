@@ -1,0 +1,118 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "rbi-central-board-meets-in-shillong-picks-kyc-aml-dea-fund-and-customer-service-a8c67c0a",
+ "source": "RBI",
+ "header": "RBI central board · 18 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "RBI board picks *3 areas* for review",
+   "value": "626th meeting",
+   "say": "आर बी आई के सेंट्रल बोर्ड ने तीन एरियाज़ को एक्सटर्नल रिव्यू के लिए चुना है।",
+   "caption": "RBI's central board picks *3 areas* for an external review"
+  },
+  {
+   "layout": "hook",
+   "pill": "Shillong",
+   "pill_kicker": "Press release · 18 Dec",
+   "title": "Met in *Shillong*",
+   "sub": "Chaired by Governor Sanjay Malhotra",
+   "say": "बोर्ड की मीटिंग शिलॉन्ग में हुई, और गवर्नर संजय मल्होत्रा ने इसे चेयर किया।",
+   "caption": "The board met in *Shillong*, chaired by Governor Sanjay Malhotra"
+  },
+  {
+   "layout": "section",
+   "chapter": "What happened",
+   "num": 1,
+   "title": "What *happened*",
+   "say": "पहले, मीटिंग में क्या हुआ?",
+   "caption": "First: *what happened?*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Central Board meeting",
+   "value": "626th",
+   "say": "ये सेंट्रल बोर्ड की छह सौ छब्बीसवीं मीटिंग थी।",
+   "caption": "This was the Central Board's *626th* meeting"
+  },
+  {
+   "layout": "list",
+   "title": "On the *agenda*",
+   "rows": [
+    ["Economy", "Global and domestic conditions"],
+    ["Departments", "Work of selected Central Office units"],
+    ["Banking report", "Draft Trend and Progress 2025-26"]
+   ],
+   "say": "डायरेक्टर्स ने ग्लोबल और डोमेस्टिक इकॉनमी, और बैंकिंग की ड्राफ्ट रिपोर्ट को रिव्यू किया।",
+   "caption": "Directors reviewed the *economy* and the draft banking report"
+  },
+  {
+   "layout": "section",
+   "chapter": "The review",
+   "num": 2,
+   "title": "The *3 themes*",
+   "say": "दूसरा, रिव्यू के तीन थीम्स।",
+   "caption": "Second: *the 3 themes*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Themes approved",
+   "value": "3",
+   "sub": "for the Independent Thematic Review Committee",
+   "color": "green",
+   "say": "बोर्ड ने इंडिपेंडेंट थीमैटिक रिव्यू कमेटी के लिए तीन थीम्स अप्रूव किए।",
+   "caption": "*3 themes* approved for the Independent Thematic Review Committee"
+  },
+  {
+   "layout": "list",
+   "title": "Up for *review*",
+   "rows": [
+    ["KYC / AML", "Customer due diligence rules"],
+    ["DEA Fund", "Scheme for unclaimed deposits"],
+    ["Customer service", "Grievance and service standards"]
+   ],
+   "say": "के वाई सी और ए एम एल फ्रेमवर्क, डी ई ए फंड स्कीम, और कस्टमर सर्विस।",
+   "caption": "*KYC/AML*, the *DEA Fund* scheme and *customer service*"
+  },
+  {
+   "layout": "data",
+   "title": "RBI board meeting",
+   "rows": [
+    ["Meeting", "626th"],
+    ["Venue", "Shillong"],
+    ["Themes approved", "3"],
+    ["Deputy Governors", "4"],
+    ["Board directors", "3"]
+   ],
+   "say": "मीटिंग में चार डिप्टी गवर्नर्स और तीन बोर्ड डायरेक्टर्स भी मौजूद थे।",
+   "caption": "*4 Deputy Governors* and 3 board directors attended"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-18-rbi-board-shillong.png",
+   "crop": [0, 0, 1976, 725],
+   "say": "पूरी स्टोरी फाइलिंग डेस्क इंडिया पर पढ़िए।",
+   "caption": "Read the full story on *filingdeskindia.net*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Why it matters",
+   "num": 3,
+   "title": "Why it *matters*",
+   "say": "तीसरा, ये क्यों ज़रूरी है?",
+   "caption": "Third: *why it matters*"
+  },
+  {
+   "layout": "hook",
+   "title": "No rule change *yet*",
+   "sub": "Changes only after the committee's review and separate RBI action",
+   "say": "अभी कोई रूल नहीं बदला, बदलाव कमेटी के रिव्यू और आर बी आई के अलग एक्शन के बाद ही होंगे।",
+   "caption": "Any changes come only after the review and *separate RBI action*"
+  }
+ ]
+}

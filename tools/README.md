@@ -45,6 +45,9 @@ ffmpeg and the fonts Archivo Black, Bitter, Fira Sans must be installed (`fc-lis
 - Stickers: flag_india, flag_us, ship, coins, gear, diamond, spool, capsule, toy_block, milk, wheat, corn, document, hourglass, phone, chart_up, chart_down, building, bell, rupee, oil_barrel, bank, factory, ticket.
 - Never add photos of real people (only photos the owner supplies with usage rights).
 
+## Covers / thumbnails (owner, 18 Dec 2026)
+Every reel gets a cover. After rendering, run `python3 tools/make_cover.py <spec-name>_work/still0.png <reel-file-name-without-.mp4>` (or pass the finished .mp4 with `--at 3`, a moment when the hook scene is fully on screen). It writes `covers/<name>.jpg` (1080×1920, Instagram cover) and `covers/<name>-yt.jpg` (1280×720, under 2 MB, YouTube thumbnail). Commit both with the reel, then pass `https://raw.githubusercontent.com/tasmay1/filing-desk-india/media-reels/covers/<name>.jpg` as `cover_url` in `instagram_create_video_post` (Instagram only takes a cover when the reel is created). Open the cover with the Read tool first: if the hook frame shows a recognisable person, pick a later frame with `--at`.
+
 ## Content rules
 - Only facts from the published article (status = 'published') — no outside numbers, no predictions, no buy/sell/subscribe/avoid views, no GMP, no "should you apply".
 - Name the source in `source` (e.g. PIB, RBI, The IPO List, BSE filing).

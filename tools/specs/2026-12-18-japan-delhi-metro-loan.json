@@ -1,0 +1,148 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "japan-commits-6-624-22-crore-oda-loan-for-delhi-metro-phase-5a-corridors-04975efe",
+ "source": "PIB (Finance Ministry)",
+ "header": "Delhi Metro loan · 18 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "Japan loan for *Delhi Metro*",
+   "value": "₹6,624 CR",
+   "say": "जापान, दिल्ली मेट्रो के लिए छह हज़ार छह सौ चौबीस करोड़ रुपये का लोन दे रहा है।",
+   "caption": "Japan commits a *₹6,624.22 crore* loan for Delhi Metro"
+  },
+  {
+   "layout": "section",
+   "chapter": "What happened",
+   "num": 1,
+   "title": "What *happened*",
+   "say": "पहले, हुआ क्या?",
+   "caption": "First: *what happened?*"
+  },
+  {
+   "layout": "big",
+   "pill": "ODA loan",
+   "kicker": "Official development assistance",
+   "value": "₹6,624.22 CR",
+   "sub": "JPY 111,949 million",
+   "say": "ये ओ डी ए लोन है, एक लाख ग्यारह हज़ार नौ सौ उनचास मिलियन येन का।",
+   "caption": "An ODA loan of *JPY 111,949 million*, signed with JICA on 18 Dec"
+  },
+  {
+   "layout": "list",
+   "title": "The *3 corridors*",
+   "rows": [
+    [
+     "R.K. Ashram–Indraprastha",
+     "9.913 km, underground"
+    ],
+    [
+     "Aerocity–IGI T1",
+     "2.263 km, underground"
+    ],
+    [
+     "Tughlakabad–Kalindi Kunj",
+     "3.9 km, elevated"
+    ]
+   ],
+   "say": "पैसा फेज़ फाइव ए के तीन कॉरिडोर्स के लिए है, जिसमें एयरपोर्ट टर्मिनल वन तक का लिंक भी है।",
+   "caption": "For Phase 5A's *3 corridors*, including a link to *IGI Airport T1*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Numbers",
+   "num": 2,
+   "title": "The *numbers*",
+   "say": "दूसरा, प्रोजेक्ट के नंबर्स।",
+   "caption": "Second: *the numbers*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Phase 5A length",
+   "value": "16.076 KM",
+   "sub": "3 corridors",
+   "color": "green",
+   "say": "तीनों कॉरिडोर्स मिलाकर, सोलह दशमलव शून्य सात छह किलोमीटर।",
+   "caption": "Combined length: *16.076 km*"
+  },
+  {
+   "layout": "stat",
+   "pill": "13 stations",
+   "value": "10",
+   "label": "Underground (3 elevated)",
+   "bar": 0.769,
+   "say": "तेरह स्टेशन्स में से दस अंडरग्राउंड होंगे और तीन एलिवेटेड।",
+   "caption": "*13 stations*: 10 underground, 3 elevated"
+  },
+  {
+   "layout": "big",
+   "kicker": "Estimated cost",
+   "value": "₹12,014.91 CR",
+   "say": "प्रोजेक्ट की एस्टिमेटेड कॉस्ट है, लगभग बारह हज़ार पंद्रह करोड़ रुपये।",
+   "caption": "Estimated cost: *₹12,014.91 crore*"
+  },
+  {
+   "layout": "data",
+   "title": "Delhi Metro Phase 5A",
+   "rows": [
+    [
+     "Japan loan",
+     "₹6,624.22 cr"
+    ],
+    [
+     "Estimated cost",
+     "₹12,014.91 cr"
+    ],
+    [
+     "Length",
+     "16.076 km"
+    ],
+    [
+     "Stations",
+     "13"
+    ],
+    [
+     "Corridors",
+     "3"
+    ]
+   ],
+   "say": "लोन, कॉस्ट, लंबाई और स्टेशन्स, सब एक नज़र में।",
+   "caption": "All the *numbers* at a glance"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-18-japan-delhi-metro-loan.png",
+   "crop": [
+    45,
+    1040,
+    1190,
+    1600
+   ],
+   "say": "पूरी स्टोरी फाइलिंग डेस्क इंडिया पर पढ़िए।",
+   "caption": "The story's *in brief* summary on *filingdeskindia.net*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Why it matters",
+   "num": 3,
+   "title": "Why it *matters*",
+   "say": "तीसरा, ये क्यों ज़रूरी है?",
+   "caption": "Third: *why it matters*"
+  },
+  {
+   "layout": "stat",
+   "pill": "Japan's loan",
+   "value": "Over half",
+   "label": "of the estimated cost",
+   "bar": 0.551,
+   "color": "green",
+   "say": "ये लोन कॉस्ट का आधे से थोड़ा ज़्यादा कवर करता है, पर इंटरेस्ट रेट और रीपेमेंट टर्म्स नहीं बताए गए।",
+   "caption": "Covers *over half* the cost. Interest rate and repayment terms *not stated*"
+  }
+ ]
+}

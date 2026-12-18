@@ -1,0 +1,141 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "ndr-invit-trust-opens-750-crore-public-issue-on-18-december-at-144-145-a-unit-6d877f16",
+ "source": "The IPO List",
+ "header": "NDR InvIT Trust IPO · 18–22 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "bg": "warehouse-high-bay-racks.jpg",
+   "dim": 0.5,
+   "credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
+   "pill": "NDR InvIT Trust",
+   "pill_kicker": "Mainboard IPO",
+   "title": "A *warehouse* InvIT",
+   "value": "₹750 CR IPO",
+   "say": "एन डी आर इनविट ट्रस्ट, सात सौ पचास करोड़ का आईपीओ ला रहा है।",
+   "caption": "NDR InvIT Trust, a warehousing InvIT, brings a *₹750 crore* issue"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *owns*",
+   "say": "पहले, ये ट्रस्ट करता क्या है?",
+   "caption": "First: *what does it own?*"
+  },
+  {
+   "layout": "hook",
+   "bg": "warehouse-high-bay-racks.jpg",
+   "dim": 0.6,
+   "credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
+   "title": "*103* warehouses",
+   "sub": "43 industrial parks · 18 cities",
+   "say": "अठारह शहरों में एक सौ तीन वेयरहाउस और तैंतालीस इंडस्ट्रियल पार्क्स।",
+   "caption": "*103 warehouses* and 43 industrial parks in 18 cities (30 Sep 2026)"
+  },
+  {
+   "layout": "big",
+   "kicker": "Occupancy",
+   "value": "99.11%",
+   "sub": "as of 30 Sep 2026",
+   "color": "green",
+   "say": "ऑक्युपेंसी है निन्यानवे दशमलव एक एक परसेंट।",
+   "caption": "Occupancy: *99.11%* as of 30 Sep 2026"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, इश्यू की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹144–145",
+   "sub": "per unit",
+   "say": "प्राइस बैंड है एक सौ चवालीस से एक सौ पैंतालीस रुपये प्रति यूनिट।",
+   "caption": "Price band: *₹144–145* a unit"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 103 units",
+   "value": "₹14,935",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट यानी एक सौ तीन यूनिट्स, ऊपरी प्राइस पर चौदह हज़ार नौ सौ पैंतीस रुपये।",
+   "caption": "1 lot = 103 units = *₹14,935* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹450 CR",
+   "label": "Goes to the trust",
+   "bar": 0.6,
+   "color": "green",
+   "say": "इसमें चार सौ पचास करोड़ फ्रेश इश्यू है, ये पैसा ट्रस्ट को मिलेगा।",
+   "caption": "*₹450 crore* of fresh units: this money goes to the trust"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "₹300 CR",
+   "label": "Goes to selling holders",
+   "bar": 0.4,
+   "color": "yellow",
+   "say": "तीन सौ करोड़ ऑफर फॉर सेल, बेचने वाले होल्डर्स को जाएगा।",
+   "caption": "*₹300 crore* offer for sale: goes to the selling holders"
+  },
+  {
+   "layout": "data",
+   "chapter": "Dates",
+   "title": "NDR InvIT Trust IPO",
+   "rows": [
+    [
+     "Opens",
+     "18 Dec"
+    ],
+    [
+     "Closes",
+     "22 Dec"
+    ],
+    [
+     "Allotment",
+     "28 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "31 Dec"
+    ]
+   ],
+   "say": "इश्यू बाईस दिसंबर को बंद होगा, और लिस्टिंग इकतीस दिसंबर को तय है।",
+   "caption": "Closes *22 Dec*, listing set for *31 Dec* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-19-ndr-invit-trust.png",
+   "crop": [
+    14,
+    100,
+    990,
+    572
+   ],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *offer document*",
+   "sub": "Not investment advice",
+   "say": "फैसले से पहले ऑफर डॉक्यूमेंट पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the offer document first. *Not investment advice*"
+  }
+ ]
+}

@@ -484,5 +484,24 @@
     "screenshot": "tools/screens/2026-12-18-promo-ipo-tracker.png, tools/screens/2026-12-18-promo-live-news.png, tools/screens/2026-12-18-promo-economic-calendar.png, tools/screens/2026-12-18-promo-calculators.png",
     "voice": "hf_alpha",
     "instagram_media_id": "17925403443464648"
+  },
+  {
+    "type": "ipo",
+    "style": "dark",
+    "slug": "anjali-labtech-opens-1-100-crore-ipo-on-18-december-at-512-539-a-share-fac15df0",
+    "slugs": [
+      "anjali-labtech-opens-1-100-crore-ipo-on-18-december-at-512-539-a-share-fac15df0",
+      "anjali-labtech"
+    ],
+    "headline": "Anjali LabTech ₹1,100 crore IPO, 18–22 December at ₹512–539 (dark-style explainer)",
+    "source": "The IPO List",
+    "posted_at": "2026-12-18T08:05:00Z",
+    "file": "reels/2026-12-18-anjali-labtech-dark.mp4",
+    "cover": "covers/2026-12-18-anjali-labtech-dark.jpg",
+    "image": "cvd-diamond-crystals.jpg",
+    "photo_credit": "Image: Kugel / Wikimedia Commons, CC BY-SA 3.0 (cropped)",
+    "screenshot": "tools/screens/2026-12-18-anjali-labtech.png",
+    "voice": "hf_alpha",
+    "instagram_media_id": "18139827071494022"
   }
 ]

@@ -535,5 +535,24 @@
   "screenshot": "tools/screens/2026-12-18-japan-delhi-metro-loan.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18228715909341168"
+ },
+ {
+  "type": "ipo",
+  "style": "dark",
+  "slug": "ndr-invit-trust-opens-750-crore-public-issue-on-18-december-at-144-145-a-unit-6d877f16",
+  "slugs": [
+   "ndr-invit-trust-opens-750-crore-public-issue-on-18-december-at-144-145-a-unit-6d877f16",
+   "ndr-invit-trust"
+  ],
+  "headline": "NDR InvIT Trust opens ₹750 crore public issue on 18 December at ₹144–145 a unit",
+  "source": "The IPO List",
+  "posted_at": "2026-12-18T22:13:00Z",
+  "file": "reels/2026-12-19-ndr-invit-trust.mp4",
+  "cover": "covers/2026-12-19-ndr-invit-trust.jpg",
+  "image": "warehouse-high-bay-racks.jpg",
+  "photo_credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
+  "screenshot": "tools/screens/2026-12-19-ndr-invit-trust.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18104034902101488"
  }
 ]

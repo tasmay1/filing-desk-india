@@ -699,7 +699,7 @@ def main(spec_path, out_path, stills_only=False):
     says = [s["say"] for s in scenes]
     caps = [s.get("caption") or s["say"].replace("filing desk india dot net", "filingdeskindia.net") for s in scenes]
     durs = narrate(says, work, spec.get("voice", "af_heart"), spec.get("fallback_voice", "hf_alpha"), min_dur=2.0 if dark else 3.0)
-    total = sum(durs); limit = 90 if dark else 59
+    total = sum(durs); limit = spec.get("max_seconds", 90 if dark else 59)
     assert total <= limit, f"reel is {total:.1f}s; shorten the narration (max {limit}s)"
     for i, s in enumerate(scenes): s["_dur"] = durs[i]
     if dark:

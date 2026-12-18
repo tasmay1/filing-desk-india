@@ -1,0 +1,188 @@
+{
+ "style": "dark",
+ "slug": "anjali-labtech-opens-1-100-crore-ipo-on-18-december-at-512-539-a-share-fac15df0",
+ "source": "The IPO List",
+ "header": "Anjali LabTech IPO · 18–22 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "bg": "cvd-diamond-crystals.jpg",
+   "dim": 0.45,
+   "credit": "Image: Kugel / Wikimedia Commons, CC BY-SA 3.0 (cropped)",
+   "title": "Lab-grown *diamond* maker",
+   "value": "₹1,100 CR IPO",
+   "say": "लैब में डायमंड उगाने वाली मशीनें बनाने वाली कंपनी, अब ग्यारह सौ करोड़ का आईपीओ ला रही है।",
+   "caption": "A maker of lab-diamond machines brings a *₹1,100 crore* IPO"
+  },
+  {
+   "layout": "hook",
+   "pill": "Anjali LabTech",
+   "pill_kicker": "Mainboard IPO",
+   "title": "Opens *18 Dec*",
+   "sub": "Closes 22 Dec",
+   "say": "नाम है अंजलि लैबटेक। आईपीओ अठारह दिसंबर को खुल रहा है।",
+   "caption": "Anjali LabTech's IPO opens on *18 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "hook",
+   "bg": "cvd-diamond-crystals.jpg",
+   "bg_crop": [
+    300,
+    0,
+    1279,
+    850
+   ],
+   "dim": 0.55,
+   "credit": "Image: Kugel / Wikimedia Commons, CC BY-SA 3.0 (cropped)",
+   "title": "*MPCVD* machines",
+   "sub": "They grow rough lab-grown diamonds",
+   "say": "ये एम पी सी वी डी मशीनें बनाती है, जिनसे रफ लैब ग्रोन डायमंड उगाए जाते हैं।",
+   "caption": "It builds *MPCVD machines* that grow rough lab-grown diamonds"
+  },
+  {
+   "layout": "list",
+   "title": "Surat, *Gujarat*",
+   "rows": [
+    [
+     "Grow",
+     "Rough lab-grown diamonds"
+    ],
+    [
+     "Polish and sell",
+     "Loose diamonds, diamond wafers"
+    ],
+    [
+     "Jewellery",
+     "Studded jewellery, incl. online brand"
+    ]
+   ],
+   "say": "सूरत में डायमंड उगाने, पॉलिश करने और बेचने की फैसिलिटी है, साथ में ज्वेलरी भी।",
+   "caption": "Surat facilities grow, polish and sell diamonds, plus *jewellery*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹512–539",
+   "sub": "per share",
+   "say": "प्राइस बैंड है पाँच सौ बारह से पाँच सौ उनतालीस रुपये।",
+   "caption": "Price band: *₹512–539* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 27 shares",
+   "value": "₹14,553",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट में सत्ताईस शेयर, यानी ऊपरी प्राइस पर चौदह हज़ार पाँच सौ तिरपन रुपये।",
+   "caption": "1 lot = 27 shares = *₹14,553* at the upper price"
+  },
+  {
+   "layout": "big",
+   "kicker": "Total issue",
+   "value": "₹1,100 CR",
+   "color": "green",
+   "say": "कुल इश्यू ग्यारह सौ करोड़ रुपये का है।",
+   "caption": "Total issue size: *₹1,100 crore*"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹925 CR",
+   "label": "Goes to the company",
+   "bar": 0.841,
+   "say": "इसमें नौ सौ पच्चीस करोड़ फ्रेश इश्यू है, ये पैसा कंपनी को मिलेगा।",
+   "caption": "*₹925 crore* fresh issue: this money goes to the company"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "₹175 CR",
+   "label": "Goes to selling shareholders",
+   "bar": 0.159,
+   "color": "yellow",
+   "say": "और एक सौ पचहत्तर करोड़ ऑफर फॉर सेल, ये पैसा बेचने वाले शेयरहोल्डर्स को जाएगा।",
+   "caption": "*₹175 crore* offer for sale: goes to selling shareholders"
+  },
+  {
+   "layout": "big",
+   "pill": "Promoter holding",
+   "kicker": "From 99.53%",
+   "value": "87.37%",
+   "sub": "after the issue",
+   "color": "green",
+   "say": "प्रमोटर होल्डिंग निन्यानवे दशमलव पाँच तीन से घटकर सत्तासी दशमलव तीन सात परसेंट होगी।",
+   "caption": "Promoter holding: *99.53% → 87.37%* after the issue"
+  },
+  {
+   "layout": "section",
+   "chapter": "Dates",
+   "num": 3,
+   "title": "Key *dates*",
+   "say": "तीसरा, ज़रूरी तारीखें।",
+   "caption": "Third: *key dates*"
+  },
+  {
+   "layout": "data",
+   "title": "Anjali LabTech IPO",
+   "rows": [
+    [
+     "Opens",
+     "18 Dec"
+    ],
+    [
+     "Closes",
+     "22 Dec"
+    ],
+    [
+     "Allotment",
+     "23 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "28 Dec"
+    ]
+   ],
+   "say": "आईपीओ बाईस दिसंबर को बंद होगा, और लिस्टिंग अट्ठाईस दिसंबर को तय है।",
+   "caption": "Closes *22 Dec*, listing set for *28 Dec* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-18-anjali-labtech.png",
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*",
+   "crop": [
+    14,
+    100,
+    990,
+    572
+   ]
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "फैसला लेने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

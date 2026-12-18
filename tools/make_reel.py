@@ -8,6 +8,7 @@ See README.md for the spec format.
 import math, random, json, os, sys, subprocess, re, wave, urllib.request
 import numpy as np
 import cairocffi as cairo
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 W, H, FPS = 1080, 1920, 30
 def C(h, a=1.0): h = h.lstrip("#"); return (int(h[0:2], 16) / 255, int(h[2:4], 16) / 255, int(h[4:6], 16) / 255, a)
@@ -604,7 +605,7 @@ def eleven_tts(text, voice_id, key, model):
         raise RuntimeError(f"ElevenLabs TTS failed: HTTP {r.status_code} {r.text[:200]}")
     return np.frombuffer(r.content, dtype="<i2").astype(np.float32) / 32768.0, 44100
 
-def narrate(lines, work, voice="af_heart", fallback_voice="hf_alpha"):
+def narrate(lines, work, voice="af_heart", fallback_voice="hf_alpha", min_dur=3.0):
     """voice "eleven" or "eleven:<voice_id>" uses ElevenLabs (key from a network secret for api.elevenlabs.io, or
     ELEVENLABS_API_KEY); if no key is configured at all, falls back to the Kokoro voice `fallback_voice` and says so.
     Any other value is a Kokoro voice."""
@@ -630,7 +631,7 @@ def narrate(lines, work, voice="af_heart", fallback_voice="hf_alpha"):
     for i, line in enumerate(lines):
         a, sr = pre.pop(i) if i in pre else tts(line)
         sf.write(f"{work}/vo_{i}.wav", a, sr)
-        durs.append(round(max(3.0, 0.25 + len(a) / sr + 0.45) * FPS) / FPS)
+        durs.append(round(max(min_dur, 0.25 + len(a) / sr + (0.3 if min_dur < 3 else 0.45)) * FPS) / FPS)
     return durs
 
 # ---------- music ----------
@@ -685,31 +686,55 @@ def music(durs, path):
 def main(spec_path, out_path, stills_only=False):
     global BADGE; BADGE = brand_badge()
     spec = json.load(open(spec_path)); scenes = spec["scenes"]
+    dark = spec.get("style") == "dark"
     if scenes[-1]["layout"] != "cta": scenes.append({"layout": "cta"})
-    scenes[-1].setdefault("say", "Get the full breakdown on filing desk india dot net. Link in bio.")
+    hindi = spec.get("voice", "").startswith(("h", "eleven"))
+    scenes[-1].setdefault("say", spec.get("cta_say") or ("पूरी डिटेल्स फाइलिंग डेस्क इंडिया डॉट नेट पर। लिंक बायो में है।" if hindi
+                          else "Get the full breakdown on filing desk india dot net. Link in bio."))
+    scenes[-1].setdefault("caption", "Full details on *filingdeskindia.net* · link in bio" if dark else None)
     scenes[-1]["source"] = spec.get("source", "official filings")
-    assert 3 <= len(scenes) <= 7, "use 3 to 7 scenes"
+    if dark: assert 4 <= len(scenes) <= 24, "dark style: use 4 to 24 beats"
+    else: assert 3 <= len(scenes) <= 7, "use 3 to 7 scenes"
     work = os.path.splitext(out_path)[0] + "_work"; os.makedirs(work, exist_ok=True)
     says = [s["say"] for s in scenes]
     caps = [s.get("caption") or s["say"].replace("filing desk india dot net", "filingdeskindia.net") for s in scenes]
-    durs = narrate(says, work, spec.get("voice", "af_heart"), spec.get("fallback_voice", "hf_alpha"))
-    total = sum(durs); assert total <= 59, f"reel is {total:.1f}s; shorten the narration (max 59s)"
+    durs = narrate(says, work, spec.get("voice", "af_heart"), spec.get("fallback_voice", "hf_alpha"), min_dur=2.0 if dark else 3.0)
+    total = sum(durs); limit = 90 if dark else 59
+    assert total <= limit, f"reel is {total:.1f}s; shorten the narration (max {limit}s)"
     for i, s in enumerate(scenes): s["_dur"] = durs[i]
+    if dark:
+        import dark_style as D
+        chapters = [s.get("chapter") for s in scenes]
+        disclaimer = spec.get("disclaimer", "Not investment advice. Do your own research. Source: " + spec.get("source", "official filings"))
+        last = None
+        for i, s in enumerate(scenes):  # chapters carry forward
+            last = s.get("chapter") or last; chapters[i] = last
     for i, sc in enumerate(scenes):
-        border = COLORS.get(sc.get("color", "red"), RED); items = layout(sc, i)
-        media = ScreenMedia(sc) if sc["layout"] == "screen" else None
-        base = base_layer(border, 100 + i, scene_decor(i)); dur = durs[i]
-        frame = surf(W, H); cr = cairo.Context(frame)
-        def draw(t):
-            z = 1.0 + 0.045 * (t / dur)
-            cr.save(); cr.set_source_rgba(0, 0, 0, 1); cr.paint(); cr.translate(W / 2, H / 2); cr.scale(z, z); cr.translate(-W / 2, -H / 2)
-            cr.set_source_surface(base, 0, 0); cr.paint()
-            for it in items: draw_item(cr, it, t)
-            if media: media.draw(cr, t)
-            cr.restore()
-            if t > 0.15: caption(cr, caps[i])
-            cr.set_source_surface(BADGE, (W - BADGE.get_width()) / 2, 140); cr.paint()
-            if t < 0.12 and i > 0: cr.set_source_rgba(*PAPER[:3], 1 - t / 0.12); cr.paint()
+        if dark:
+            bg = D.background(sc, 100 + i); items = D.build(sc, i); dur = durs[i]
+            frame = surf(W, H); cr = cairo.Context(frame)
+            chap = [c for c in dict.fromkeys(c for c in chapters if c)] if any(chapters) else None
+            def draw(t, sc=sc, bg=bg, items=items, dur=dur, i=i):
+                D.render_frame(cr, sc, bg, items, t, dur, i, len(scenes), BADGE, spec.get("header", ""), caps[i], disclaimer,
+                               sc.get("credit"), chap, chapters[i])
+            media = None
+        else:
+            media = None
+        if not dark:
+          border = COLORS.get(sc.get("color", "red"), RED); items = layout(sc, i)
+          media = ScreenMedia(sc) if sc["layout"] == "screen" else None
+          base = base_layer(border, 100 + i, scene_decor(i)); dur = durs[i]
+          frame = surf(W, H); cr = cairo.Context(frame)
+          def draw(t):
+              z = 1.0 + 0.045 * (t / dur)
+              cr.save(); cr.set_source_rgba(0, 0, 0, 1); cr.paint(); cr.translate(W / 2, H / 2); cr.scale(z, z); cr.translate(-W / 2, -H / 2)
+              cr.set_source_surface(base, 0, 0); cr.paint()
+              for it in items: draw_item(cr, it, t)
+              if media: media.draw(cr, t)
+              cr.restore()
+              if t > 0.15: caption(cr, caps[i])
+              cr.set_source_surface(BADGE, (W - BADGE.get_width()) / 2, 140); cr.paint()
+              if t < 0.12 and i > 0: cr.set_source_rgba(*PAPER[:3], 1 - t / 0.12); cr.paint()
         if stills_only:
             draw(dur - 0.05); frame.write_to_png(f"{work}/still{i}.png")
             if media and media.proc: media.proc.kill()

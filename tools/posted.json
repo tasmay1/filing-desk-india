@@ -470,5 +470,19 @@
     "screenshot": "tools/screens/2026-12-18-sasci-capex-loans.png",
     "voice": "hf_alpha",
     "instagram_media_id": "18106560779056936"
+  },
+  {
+    "type": "promo",
+    "slug": "filing-desk-india-features-promo",
+    "slugs": [
+      "filing-desk-india-features-promo"
+    ],
+    "headline": "Ever felt tracking markets is hard? Not any more with Filing Desk India (features: IPO tracker, live news, economic calendar, calculators)",
+    "source": "Filing Desk India",
+    "posted_at": "2026-12-18T07:10:00Z",
+    "file": "reels/2026-12-18-filing-desk-india-features.mp4",
+    "screenshot": "tools/screens/2026-12-18-promo-ipo-tracker.png, tools/screens/2026-12-18-promo-live-news.png, tools/screens/2026-12-18-promo-economic-calendar.png, tools/screens/2026-12-18-promo-calculators.png",
+    "voice": "hf_alpha",
+    "instagram_media_id": "17925403443464648"
   }
 ]

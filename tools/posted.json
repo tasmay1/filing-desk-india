@@ -454,5 +454,21 @@
     "screenshot": "tools/screens/2026-12-18-eco-fuel-systems.png",
     "voice": "hf_alpha",
     "instagram_media_id": "17923361103536780"
+  },
+  {
+    "type": "news",
+    "slug": "centre-s-interest-free-capex-loans-to-states-reach-79-352-86-crore-in-2026-27-ag-9ba1ba2b",
+    "slugs": [
+      "centre-s-interest-free-capex-loans-to-states-reach-79-352-86-crore-in-2026-27-ag-9ba1ba2b"
+    ],
+    "headline": "Centre's interest-free capex loans to states reach ₹79,352.86 crore in 2026-27 against ₹2 lakh crore outlay",
+    "source": "PIB",
+    "posted_at": "2026-12-18T05:16:42Z",
+    "file": "reels/2026-12-18-sasci-capex-loans.mp4",
+    "image": "north-block-finance-ministry.jpg",
+    "photo_credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+    "screenshot": "tools/screens/2026-12-18-sasci-capex-loans.png",
+    "voice": "hf_alpha",
+    "instagram_media_id": "18106560779056936"
   }
 ]

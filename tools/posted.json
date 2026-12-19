@@ -636,5 +636,23 @@
   "screenshot": "tools/screens/2026-12-19-semicon-chip-design.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18122730416468552"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "india-s-foreign-exchange-reserves-rise-by-3-45-billion-to-702-04-billion-in-week-b87d4cdf",
+  "slugs": [
+   "india-s-foreign-exchange-reserves-rise-by-3-45-billion-to-702-04-billion-in-week-b87d4cdf"
+  ],
+  "headline": "India's foreign exchange reserves rise by $3.45 billion to $702.04 billion in week ended 11 December 2026",
+  "source": "RBI",
+  "posted_at": "2026-12-19T07:13:12Z",
+  "file": "reels/2026-12-19-forex-reserves.mp4",
+  "cover": "covers/2026-12-19-forex-reserves.jpg",
+  "image": "rbi-headquarters-mumbai.jpg",
+  "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "screenshot": "tools/screens/2026-12-19-forex-reserves.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "17893558293479931"
  }
 ]

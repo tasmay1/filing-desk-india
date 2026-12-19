@@ -1,0 +1,130 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "india-and-eu-sign-free-trade-agreement-at-brussels-leaders-meeting-on-16-decembe-98e0dbfb",
+ "source": "PIB",
+ "header": "India–EU FTA · 16 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "India–EU trade deal *signed*",
+   "value": "99%+",
+   "say": "भारत और यूरोपियन यूनियन का फ्री ट्रेड एग्रीमेंट अब साइन हो गया है।",
+   "caption": "The *India–EU Free Trade Agreement* is signed",
+   "sub": "of Indian exports to the EU freed up"
+  },
+  {
+   "layout": "section",
+   "chapter": "What happened",
+   "num": 1,
+   "title": "What *happened*",
+   "say": "पहले, हुआ क्या?",
+   "caption": "First: *what happened?*"
+  },
+  {
+   "layout": "hook",
+   "title": "Signed in *Brussels*",
+   "sub": "16 Dec 2026 · talks closed 27 Jan 2026",
+   "say": "सोलह दिसंबर को ब्रसेल्स में साइनिंग हुई, बातचीत सत्ताईस जनवरी को पूरी हुई थी।",
+   "caption": "Signing welcomed in Brussels on *16 Dec*; talks concluded *27 Jan 2026*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Free trade zone of about",
+   "value": "2 BN",
+   "sub": "people",
+   "say": "यह लगभग दो अरब लोगों का फ्री ट्रेड ज़ोन बनाता है।",
+   "caption": "A free trade zone of roughly *two billion people*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Numbers",
+   "num": 2,
+   "title": "The *numbers*",
+   "say": "दूसरा, नंबर्स क्या कहते हैं?",
+   "caption": "Second: *the numbers*"
+  },
+  {
+   "layout": "stat",
+   "pill": "India → EU",
+   "value": "99%+",
+   "label": "Indian exports to the EU freed up",
+   "bar": 0.99,
+   "color": "green",
+   "say": "निन्यानवे परसेंट से ज़्यादा इंडियन एक्सपोर्ट्स के लिए ईयू में ट्रेड फ्री होगा।",
+   "caption": "Trade freed up for *over 99%* of Indian exports to the EU"
+  },
+  {
+   "layout": "stat",
+   "pill": "EU → India",
+   "value": "96%+",
+   "label": "EU exports to India freed up",
+   "bar": 0.96,
+   "say": "और ईयू के छियानवे परसेंट से ज़्यादा एक्सपोर्ट्स के लिए भारत में।",
+   "caption": "And for *over 96%* of EU exports to India"
+  },
+  {
+   "layout": "big",
+   "kicker": "Package for India's decarbonisation",
+   "value": "€500 MN",
+   "color": "green",
+   "say": "साथ में, भारत के डीकार्बनाइज़ेशन के लिए पाँच सौ मिलियन यूरो का पैकेज।",
+   "caption": "Plus a *EUR 500 million* package for India's decarbonisation"
+  },
+  {
+   "layout": "data",
+   "title": "Also agreed",
+   "rows": [
+    [
+     "Services & IP",
+     "Covered"
+    ],
+    [
+     "Horizon Europe",
+     "India joins"
+    ],
+    [
+     "Trade & Tech Council",
+     "Upgraded"
+    ],
+    [
+     "Next summit",
+     "2027"
+    ]
+   ],
+   "say": "भारत होराइज़न यूरोप से जुड़ेगा, अगला समिट दो हज़ार सत्ताईस में।",
+   "caption": "India joins *Horizon Europe*; next India–EU Summit in *2027*"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-19-india-eu-fta-signed.png",
+   "crop": [
+    40,
+    40,
+    1990,
+    960
+   ],
+   "say": "पूरी खबर पढ़िए फाइलिंग डेस्क इंडिया पर।",
+   "caption": "Read the full story on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "The catch",
+   "title": "The *catch*",
+   "sub": "No date yet for entry into force",
+   "say": "लेकिन यह डील कब लागू होगी, इसकी तारीख अभी नहीं बताई गई है।",
+   "caption": "No date given yet for when the deal *comes into force*"
+  },
+  {
+   "layout": "hook",
+   "title": "What to *watch*",
+   "sub": "Investment protection talks · CBAM dialogue",
+   "say": "इन्वेस्टमेंट प्रोटेक्शन टॉक्स और कार्बन बॉर्डर लेवी पर नज़र रखिए।",
+   "caption": "Watch the *investment protection* talks and the EU carbon border levy (CBAM) dialogue"
+  }
+ ]
+}

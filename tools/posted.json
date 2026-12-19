@@ -740,5 +740,22 @@
   "screenshot": "tools/screens/2026-12-20-supreet-chemicals.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18235864507330828"
+ },
+ {
+  "type": "ipo",
+  "style": "dark",
+  "slug": "carlsberg-india-ipo-bidding-closes-on-21-december-allotment-due-on-22-december-l-9ccaa592",
+  "slugs": [
+   "carlsberg-india-ipo-bidding-closes-on-21-december-allotment-due-on-22-december-l-9ccaa592",
+   "carlsberg-india"
+  ],
+  "headline": "Carlsberg India ₹3,673 crore IPO closes 21 December at ₹404–425; listing 24 December",
+  "source": "The IPO List",
+  "posted_at": "2026-12-20T03:41:00Z",
+  "file": "reels/2026-12-20-carlsberg-india-closing.mp4",
+  "cover": "covers/2026-12-20-carlsberg-india-closing.jpg",
+  "screenshot": "tools/screens/2026-12-20-carlsberg-india-closing.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18658371841014591"
  }
 ]

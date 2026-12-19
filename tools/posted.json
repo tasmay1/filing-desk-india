@@ -689,5 +689,21 @@
   "screenshot": "tools/screens/2026-12-19-japan-delhi-metro.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18131436323313636"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "india-and-eu-sign-free-trade-agreement-at-brussels-leaders-meeting-on-16-decembe-98e0dbfb",
+  "slugs": [
+   "india-and-eu-sign-free-trade-agreement-at-brussels-leaders-meeting-on-16-decembe-98e0dbfb"
+  ],
+  "headline": "India and EU sign free trade agreement at Brussels leaders' meeting on 16 December",
+  "source": "PIB",
+  "posted_at": "2026-12-19T18:33:10Z",
+  "file": "reels/2026-12-19-india-eu-fta-signed.mp4",
+  "cover": "covers/2026-12-19-india-eu-fta-signed.jpg",
+  "screenshot": "tools/screens/2026-12-19-india-eu-fta-signed.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18105792449201176"
  }
 ]

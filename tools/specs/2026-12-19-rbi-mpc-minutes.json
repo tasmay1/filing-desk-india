@@ -1,0 +1,129 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "rbi-mpc-minutes-five-of-six-members-backed-50-bps-hike-to-6-nagesh-kumar-preferr-249fa69e",
+ "source": "RBI",
+ "header": "RBI MPC minutes · 18 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "RBI rate panel *split*",
+   "value": "5 of 6",
+   "sub": "backed a 50 bps hike",
+   "say": "आर बी आई एम पी सी मिनट्स: छह में से पाँच मेंबर्स बड़ी हाइक के साथ थे।",
+   "caption": "RBI MPC minutes: *5 of 6* members backed the bigger hike"
+  },
+  {
+   "layout": "section",
+   "chapter": "What happened",
+   "num": 1,
+   "title": "What *happened*",
+   "say": "पहले, हुआ क्या?",
+   "caption": "First: *what happened?*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Repo rate",
+   "value": "6.00%",
+   "sub": "Up 50 bps · 2–4 Dec meeting",
+   "say": "रेपो रेट पचास बेसिस पॉइंट्स बढ़कर छह परसेंट हुआ।",
+   "caption": "Repo rate raised by 50 bps to *6.00%*"
+  },
+  {
+   "layout": "stat",
+   "pill": "Voted for 50 bps",
+   "value": "5 of 6",
+   "label": "Including the Governor",
+   "bar": 0.833,
+   "color": "green",
+   "say": "गवर्नर समेत पाँच मेंबर्स ने पचास बेसिस पॉइंट्स के लिए वोट किया।",
+   "caption": "*Five members*, including the Governor, voted for 50 bps"
+  },
+  {
+   "layout": "list",
+   "title": "Two *different views*",
+   "rows": [
+    [
+     "Nagesh Kumar",
+     "Voted for a smaller 25 bps hike"
+    ],
+    [
+     "Ram Singh",
+     "Backed 50 bps, wanted a neutral stance"
+    ]
+   ],
+   "say": "नागेश कुमार पच्चीस बेसिस पॉइंट्स चाहते थे, और राम सिंह ने न्यूट्रल स्टांस माँगा।",
+   "caption": "Nagesh Kumar wanted *25 bps*; Ram Singh sought a *neutral stance*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Numbers",
+   "num": 2,
+   "title": "The *numbers*",
+   "say": "दूसरा, ज़रूरी नंबर्स।",
+   "caption": "Second: *the numbers*"
+  },
+  {
+   "layout": "big",
+   "kicker": "CPI inflation, October",
+   "value": "6.1%",
+   "sub": "From 5.5% in September",
+   "say": "अक्टूबर में सी पी आई इन्फ्लेशन बढ़कर छह दशमलव एक परसेंट हुई।",
+   "caption": "CPI inflation rose to *6.1%* in October"
+  },
+  {
+   "layout": "big",
+   "kicker": "Inflation forecast, Oct–Dec",
+   "value": "6.3%",
+   "sub": "Above the 6% upper limit",
+   "say": "अक्टूबर-दिसंबर में छह दशमलव तीन परसेंट का अनुमान है, लिमिट से ऊपर।",
+   "caption": "Oct–Dec inflation seen at *6.3%*, above the 6% limit"
+  },
+  {
+   "layout": "data",
+   "title": "RBI's numbers",
+   "rows": [
+    [
+     "Repo rate",
+     "6.00%"
+    ],
+    [
+     "SDF rate",
+     "5.75%"
+    ],
+    [
+     "MSF & Bank Rate",
+     "6.25%"
+    ],
+    [
+     "GDP 2026-27 (proj.)",
+     "7.5%"
+    ],
+    [
+     "CPI 2026-27 (proj.)",
+     "5.3%"
+    ]
+   ],
+   "say": "पूरे साल के लिए जी डी पी ग्रोथ का अनुमान सात दशमलव पाँच परसेंट है।",
+   "caption": "GDP growth projected at *7.5%* for 2026-27"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-19-rbi-mpc-minutes.png",
+   "say": "पूरी स्टोरी पढ़िए फाइलिंग डेस्क इंडिया पर।",
+   "caption": "Read the full story on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Why it matters",
+   "title": "Next MPC: *3–5 Feb*",
+   "sub": "Watched by borrowers, depositors, bond investors",
+   "say": "अब नज़र तीन से पाँच फ़रवरी की अगली मीटिंग पर है।",
+   "caption": "All eyes now on the next meeting, *3–5 Feb 2027*"
+  }
+ ]
+}

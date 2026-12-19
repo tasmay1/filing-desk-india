@@ -604,5 +604,21 @@
   "screenshot": "tools/screens/2026-12-19-sagar-defence.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18100932812441343"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "rbi-mpc-minutes-five-of-six-members-backed-50-bps-hike-to-6-nagesh-kumar-preferr-249fa69e",
+  "slugs": [
+   "rbi-mpc-minutes-five-of-six-members-backed-50-bps-hike-to-6-nagesh-kumar-preferr-249fa69e"
+  ],
+  "headline": "RBI MPC minutes: five of six members backed 50 bps hike to 6%; Nagesh Kumar preferred 25 bps, Ram Singh sought neutral stance",
+  "source": "RBI",
+  "posted_at": "2026-12-19T05:11:45Z",
+  "file": "reels/2026-12-19-rbi-mpc-minutes.mp4",
+  "cover": "covers/2026-12-19-rbi-mpc-minutes.jpg",
+  "screenshot": "tools/screens/2026-12-19-rbi-mpc-minutes.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "17889544842511562"
  }
 ]

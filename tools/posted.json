@@ -671,5 +671,23 @@
   "screenshot": "tools/screens/2026-12-19-krishna-buildspace.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18123764474003567"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "japan-commits-6-624-22-crore-oda-loan-for-delhi-metro-phase-5a-corridors-04975efe",
+  "slugs": [
+   "japan-commits-6-624-22-crore-oda-loan-for-delhi-metro-phase-5a-corridors-04975efe"
+  ],
+  "headline": "Japan commits ₹6,624.22 crore ODA loan for Delhi Metro Phase 5A corridors",
+  "source": "PIB (Finance Ministry)",
+  "posted_at": "2026-12-19T15:10:01Z",
+  "file": "reels/2026-12-19-japan-delhi-metro.mp4",
+  "cover": "covers/2026-12-19-japan-delhi-metro.jpg",
+  "image": "delhi-metro-magenta-line.jpg",
+  "photo_credit": "Photo: Fly2Blue / Wikimedia Commons, CC0 (cropped)",
+  "screenshot": "tools/screens/2026-12-19-japan-delhi-metro.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18131436323313636"
  }
 ]

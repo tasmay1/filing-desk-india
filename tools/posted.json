@@ -654,5 +654,22 @@
   "screenshot": "tools/screens/2026-12-19-forex-reserves.png",
   "voice": "hf_alpha",
   "instagram_media_id": "17893558293479931"
+ },
+ {
+  "type": "ipo",
+  "style": "dark",
+  "slug": "krishna-buildspace-ipo-to-open-on-22-december-at-129-136-a-share-08bda8a5",
+  "slugs": [
+   "krishna-buildspace-ipo-to-open-on-22-december-at-129-136-a-share-08bda8a5",
+   "krishna-buildspace"
+  ],
+  "headline": "Krishna Buildspace ₹135 crore mainboard IPO, 22–24 December at ₹129–136",
+  "source": "The IPO List",
+  "posted_at": "2026-12-19T16:39:00Z",
+  "file": "reels/2026-12-19-krishna-buildspace.mp4",
+  "cover": "covers/2026-12-19-krishna-buildspace.jpg",
+  "screenshot": "tools/screens/2026-12-19-krishna-buildspace.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18123764474003567"
  }
 ]

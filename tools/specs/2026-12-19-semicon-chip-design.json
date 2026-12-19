@@ -1,0 +1,128 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "government-launches-chip-design-pillar-of-1-27-500-crore-semicon-2-0-with-advanc-bc53b624",
+ "source": "PIB",
+ "header": "Semicon 2.0 · 19 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "India's *chip design* push",
+   "value": "₹1,27,500 CR",
+   "say": "सेमीकॉन टू पॉइंट ओ का चिप डिज़ाइन पिलर अब लॉन्च हो गया है।",
+   "caption": "Govt launches the *chip design* pillar of ₹1,27,500 crore Semicon 2.0"
+  },
+  {
+   "layout": "big",
+   "kicker": "Semicon 2.0 outlay",
+   "value": "₹1,27,500 CR",
+   "sub": "across 6 pillars",
+   "say": "कुल आउटले, एक लाख सत्ताईस हज़ार पाँच सौ करोड़, छह पिलर्स में।",
+   "caption": "*6 pillars*: chip design, machines & materials, fabs, ATMP/OSAT, R&D, talent"
+  },
+  {
+   "layout": "section",
+   "chapter": "What's new",
+   "num": 1,
+   "title": "What's *new*",
+   "say": "पहले, डिज़ाइन पिलर में नया क्या है?",
+   "caption": "First: *what's new?*"
+  },
+  {
+   "layout": "hook",
+   "title": "Money *in advance*",
+   "sub": "Against milestones, not reimbursement",
+   "say": "अब फंड्स रीइम्बर्समेंट के बजाय, तय माइलस्टोन्स पर एडवांस में मिलेंगे।",
+   "caption": "Funds released *in advance* against agreed milestones"
+  },
+  {
+   "layout": "hook",
+   "title": "Govt + *VC* co-invest",
+   "sub": "From seed stage onwards",
+   "say": "और सरकार सीड स्टेज से ही वेंचर कैपिटल फंड्स के साथ को-इन्वेस्ट करेगी।",
+   "caption": "Govt *co-invests* with VC funds from seed stage"
+  },
+  {
+   "layout": "section",
+   "chapter": "Targets",
+   "num": 2,
+   "title": "The *targets*",
+   "say": "दूसरा, टारगेट्स क्या हैं?",
+   "caption": "Second: *the targets*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Companies to bring into",
+   "value": "200",
+   "sub": "chip design",
+   "say": "दो सौ कंपनियों को चिप डिज़ाइन में लाना।",
+   "caption": "Bring *200 companies* into chip design"
+  },
+  {
+   "layout": "stat",
+   "pill": "By 2032",
+   "value": "40%",
+   "label": "Global chip design workforce in India",
+   "bar": 0.4,
+   "say": "दो हज़ार बत्तीस तक दुनिया की चिप डिज़ाइन वर्कफोर्स का चालीस परसेंट भारत में।",
+   "caption": "*40%* of the global chip design workforce in India by 2032"
+  },
+  {
+   "layout": "big",
+   "pill": "By 2037",
+   "kicker": "An Indian company in the world's",
+   "value": "TOP 5",
+   "color": "green",
+   "say": "और दो हज़ार सैंतीस तक एक इंडियन कंपनी दुनिया की टॉप फाइव में।",
+   "caption": "An Indian company among the world's *top five* by 2037"
+  },
+  {
+   "layout": "data",
+   "title": "Semicon 1.0 (2022)",
+   "rows": [
+    [
+     "Projects approved",
+     "12"
+    ],
+    [
+     "Worth",
+     "₹1.64 L CR+"
+    ],
+    [
+     "States",
+     "6"
+    ],
+    [
+     "In production",
+     "5"
+    ]
+   ],
+   "say": "सेमीकॉन वन में बारह प्रोजेक्ट्स अप्रूव हुए, पाँच में प्रोडक्शन शुरू।",
+   "caption": "Semicon 1.0: *12 projects*, 5 in commercial production"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-19-semicon-chip-design.png",
+   "crop": [
+    40,
+    1250,
+    1200,
+    1812
+   ],
+   "say": "पूरी खबर पढ़िए फाइलिंग डेस्क इंडिया पर।",
+   "caption": "Read the full story on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Why it matters",
+   "title": "Why it *matters*",
+   "sub": "Easier funding for chip design firms",
+   "say": "इससे चिप डिज़ाइन फर्म्स के लिए पैसा जुटाना आसान हो सकता है।",
+   "caption": "Aims to make it easier for chip design firms to *raise capital and scale*"
+  }
+ ]
+}

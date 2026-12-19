@@ -1,0 +1,150 @@
+{
+ "style": "dark",
+ "slug": "maharaja-polyfab-to-open-sme-ipo-on-22-december-at-84-a-share-87c61050",
+ "source": "The IPO List",
+ "header": "Maharaja Polyfab IPO · 22–24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "max_seconds": 62,
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "pill": "Maharaja Polyfab",
+   "pill_kicker": "SME IPO",
+   "title": "Woven *packaging* maker",
+   "value": "₹84 a share",
+   "say": "महाराजा पॉलीफैब, चौरासी रुपये पर एस एम ई आईपीओ ला रही है।",
+   "caption": "Maharaja Polyfab brings an SME IPO at *₹84 a share*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "list",
+   "title": "Bargarh, *Odisha*",
+   "rows": [
+    [
+     "Makes",
+     "PP woven bags, fabric rolls"
+    ],
+    [
+     "Units",
+     "2 integrated units"
+    ],
+    [
+     "Capacity",
+     "6,800 tonnes a year"
+    ],
+    [
+     "Customers",
+     "151 across 7 states"
+    ]
+   ],
+   "say": "बरगढ़ में दो यूनिट्स, सात राज्यों में एक सौ इक्यावन कस्टमर्स।",
+   "caption": "2 units in Bargarh, *151 customers* in 7 states"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 1,600 shares",
+   "value": "₹1,34,400",
+   "label": "Minimum at ₹84 a share",
+   "say": "एक लॉट सोलह सौ शेयर, यानी एक लाख चौंतीस हज़ार चार सौ रुपये।",
+   "caption": "1 lot = 1,600 shares = *₹1,34,400* at ₹84"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹38.06 CR",
+   "label": "Goes to the company",
+   "bar": 0.802,
+   "color": "green",
+   "say": "अड़तीस दशमलव शून्य छह करोड़ फ्रेश इश्यू, कंपनी के लिए।",
+   "caption": "*₹38.06 crore* fresh issue: goes to the company"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "₹9.41 CR",
+   "label": "Goes to selling shareholders",
+   "bar": 0.198,
+   "say": "नौ दशमलव चार एक करोड़ ऑफर फॉर सेल, शेयरहोल्डर्स के लिए।",
+   "caption": "*₹9.41 crore* offer for sale: goes to selling shareholders"
+  },
+  {
+   "layout": "big",
+   "pill": "Promoter holding",
+   "kicker": "From 87.25%",
+   "value": "60.31%",
+   "sub": "after the issue",
+   "say": "प्रमोटर होल्डिंग सत्तासी से घटकर साठ दशमलव तीन एक परसेंट होगी।",
+   "caption": "Promoter holding: *87.25% → 60.31%* after the issue"
+  },
+  {
+   "layout": "section",
+   "chapter": "Dates",
+   "num": 3,
+   "title": "Key *dates*",
+   "say": "तीसरा, ज़रूरी तारीखें।",
+   "caption": "Third: *key dates*"
+  },
+  {
+   "layout": "data",
+   "title": "Maharaja Polyfab IPO",
+   "rows": [
+    [
+     "Opens",
+     "22 Dec"
+    ],
+    [
+     "Closes",
+     "24 Dec"
+    ],
+    [
+     "Allotment",
+     "28 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "30 Dec"
+    ]
+   ],
+   "say": "बाईस से चौबीस दिसंबर तक, लिस्टिंग तीस दिसंबर को।",
+   "caption": "Open *22–24 Dec*, listing set for *30 Dec* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-19-maharaja-polyfab.png",
+   "crop": [
+    14,
+    100,
+    1320,
+    572
+   ],
+   "say": "सारी डिटेल्स फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

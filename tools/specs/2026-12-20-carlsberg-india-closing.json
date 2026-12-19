@@ -1,0 +1,124 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "carlsberg-india-ipo-bidding-closes-on-21-december-allotment-due-on-22-december-l-9ccaa592",
+ "source": "The IPO List",
+ "header": "Carlsberg India IPO · 17–21 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "pill": "Mainboard IPO",
+   "title": "Bidding closes *21 Dec*",
+   "value": "₹3,673 CR",
+   "say": "कार्ल्सबर्ग इंडिया का तीन हज़ार छह सौ तिहत्तर करोड़ का आईपीओ, इक्कीस दिसंबर को बंद हो रहा है।",
+   "caption": "Carlsberg India's *₹3,673 crore* IPO closes on *21 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "hook",
+   "title": "Beer *brewer*",
+   "sub": "Carlsberg · Tuborg · 1664 Blanc",
+   "say": "कंपनी इंडिया में बियर बनाती और बेचती है, कार्ल्सबर्ग और टुबॉर्ग जैसे ब्रैंड्स के साथ।",
+   "caption": "It brews and sells beer across India, with brands like *Carlsberg* and *Tuborg*"
+  },
+  {
+   "layout": "big",
+   "pill": "Year to Mar 2026",
+   "kicker": "Profit after tax",
+   "value": "₹535 CR",
+   "sub": "up from 438 crore in FY25",
+   "color": "green",
+   "say": "फाइनेंशियल ईयर छब्बीस में प्रॉफिट पाँच सौ पैंतीस करोड़ रहा, पहले चार सौ अड़तीस करोड़ था।",
+   "caption": "Profit after tax: *₹535 crore* in FY26, up from ₹438 crore"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹404–425",
+   "sub": "per share",
+   "say": "प्राइस बैंड है चार सौ चार से चार सौ पच्चीस रुपये।",
+   "caption": "Price band: *₹404–425* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 35 shares",
+   "value": "₹14,875",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट में पैंतीस शेयर, यानी ऊपरी प्राइस पर चौदह हज़ार आठ सौ पचहत्तर रुपये।",
+   "caption": "1 lot = 35 shares = *₹14,875* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "100%",
+   "label": "No fresh issue: money goes to sellers",
+   "bar": 1.0,
+   "say": "पूरा इश्यू ऑफर फॉर सेल है, यानी पैसा बेचने वाले शेयरहोल्डर्स को जाएगा।",
+   "caption": "Entire issue is an *offer for sale*: money goes to selling shareholders"
+  },
+  {
+   "layout": "data",
+   "chapter": "Dates",
+   "title": "Carlsberg India IPO",
+   "rows": [
+    [
+     "Price band",
+     "₹404–425"
+    ],
+    [
+     "Closes",
+     "21 Dec"
+    ],
+    [
+     "Allotment",
+     "22 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "24 Dec"
+    ]
+   ],
+   "say": "बिडिंग इक्कीस दिसंबर तक, और लिस्टिंग चौबीस दिसंबर को तय है।",
+   "caption": "Bidding till *21 Dec*, listing set for *24 Dec* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-20-carlsberg-india-closing.png",
+   "crop": [
+    14,
+    100,
+    990,
+    572
+   ],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "फैसला लेने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

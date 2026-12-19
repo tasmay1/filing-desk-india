@@ -620,5 +620,21 @@
   "screenshot": "tools/screens/2026-12-19-rbi-mpc-minutes.png",
   "voice": "hf_alpha",
   "instagram_media_id": "17889544842511562"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "government-launches-chip-design-pillar-of-1-27-500-crore-semicon-2-0-with-advanc-bc53b624",
+  "slugs": [
+   "government-launches-chip-design-pillar-of-1-27-500-crore-semicon-2-0-with-advanc-bc53b624"
+  ],
+  "headline": "Government launches chip design pillar of ₹1,27,500 crore Semicon 2.0 with advance funding and VC co-investment",
+  "source": "PIB",
+  "posted_at": "2026-12-19T06:11:55Z",
+  "file": "reels/2026-12-19-semicon-chip-design.mp4",
+  "cover": "covers/2026-12-19-semicon-chip-design.jpg",
+  "screenshot": "tools/screens/2026-12-19-semicon-chip-design.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18122730416468552"
  }
 ]

@@ -554,5 +554,21 @@
   "screenshot": "tools/screens/2026-12-19-ndr-invit-trust.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18104034902101488"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "pm-surya-ghar-rooftop-solar-scheme-pauses-new-applications-after-active-pipeline-637bc529",
+  "slugs": [
+   "pm-surya-ghar-rooftop-solar-scheme-pauses-new-applications-after-active-pipeline-637bc529"
+  ],
+  "headline": "PM Surya Ghar rooftop solar scheme pauses new applications after active pipeline reaches 1 crore households",
+  "source": "PIB, MNRE",
+  "posted_at": "2026-12-19T02:09:23Z",
+  "file": "reels/2026-12-19-pm-surya-ghar.mp4",
+  "cover": "covers/2026-12-19-pm-surya-ghar.jpg",
+  "screenshot": "tools/screens/2026-12-19-pm-surya-ghar.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18121772816120452"
  }
 ]

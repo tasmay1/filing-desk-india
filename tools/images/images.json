@@ -1,55 +1,73 @@
 [
-  {
-    "file": "warehouse-high-bay-racks.jpg",
-    "subject": "High-bay warehouse aisle with pallet racks",
-    "tags": [
-      "warehouse",
-      "logistics",
-      "warehousing",
-      "industrial parks",
-      "invit",
-      "infrastructure",
-      "storage"
-    ],
-    "source_url": "https://commons.wikimedia.org/wiki/File:Hochregallager.jpg",
-    "license": "CC BY-SA 4.0",
-    "credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0"
-  },
-  {
-    "file": "north-block-finance-ministry.jpg",
-    "subject": "North Block, Raisina Hill, New Delhi (houses the Ministry of Finance); cropped to the building, no people",
-    "tags": [
-      "finance ministry",
-      "government",
-      "budget",
-      "fiscal",
-      "expenditure",
-      "states",
-      "tax",
-      "policy",
-      "north block",
-      "delhi"
-    ],
-    "source_url": "https://commons.wikimedia.org/wiki/File:North_Block,_Raisina_Hill,_New_Delhi_04.jpg",
-    "license": "CC BY-SA 4.0",
-    "credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)"
-  },
-  {
-    "file": "cvd-diamond-crystals.jpg",
-    "subject": "Electron-microscope view of diamond crystals grown by chemical vapour deposition (CVD); abstract texture, no people; cropped to remove the scale bar",
-    "tags": [
-      "diamond",
-      "lab-grown diamond",
-      "cvd",
-      "mpcvd",
-      "crystals",
-      "gems",
-      "jewellery",
-      "materials",
-      "manufacturing"
-    ],
-    "source_url": "https://commons.wikimedia.org/wiki/File:CVD_diamond.jpg",
-    "license": "CC BY-SA 3.0",
-    "credit": "Image: Kugel / Wikimedia Commons, CC BY-SA 3.0 (cropped)"
-  }
+ {
+  "file": "warehouse-high-bay-racks.jpg",
+  "subject": "High-bay warehouse aisle with pallet racks",
+  "tags": [
+   "warehouse",
+   "logistics",
+   "warehousing",
+   "industrial parks",
+   "invit",
+   "infrastructure",
+   "storage"
+  ],
+  "source_url": "https://commons.wikimedia.org/wiki/File:Hochregallager.jpg",
+  "license": "CC BY-SA 4.0",
+  "credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0"
+ },
+ {
+  "file": "north-block-finance-ministry.jpg",
+  "subject": "North Block, Raisina Hill, New Delhi (houses the Ministry of Finance); cropped to the building, no people",
+  "tags": [
+   "finance ministry",
+   "government",
+   "budget",
+   "fiscal",
+   "expenditure",
+   "states",
+   "tax",
+   "policy",
+   "north block",
+   "delhi"
+  ],
+  "source_url": "https://commons.wikimedia.org/wiki/File:North_Block,_Raisina_Hill,_New_Delhi_04.jpg",
+  "license": "CC BY-SA 4.0",
+  "credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)"
+ },
+ {
+  "file": "cvd-diamond-crystals.jpg",
+  "subject": "Electron-microscope view of diamond crystals grown by chemical vapour deposition (CVD); abstract texture, no people; cropped to remove the scale bar",
+  "tags": [
+   "diamond",
+   "lab-grown diamond",
+   "cvd",
+   "mpcvd",
+   "crystals",
+   "gems",
+   "jewellery",
+   "materials",
+   "manufacturing"
+  ],
+  "source_url": "https://commons.wikimedia.org/wiki/File:CVD_diamond.jpg",
+  "license": "CC BY-SA 3.0",
+  "credit": "Image: Kugel / Wikimedia Commons, CC BY-SA 3.0 (cropped)"
+ },
+ {
+  "file": "rbi-headquarters-mumbai.jpg",
+  "subject": "Reserve Bank of India headquarters building, Mumbai; cropped to the facade above street level, no people",
+  "tags": [
+   "rbi",
+   "reserve bank of india",
+   "central bank",
+   "monetary policy",
+   "repo rate",
+   "forex reserves",
+   "banking",
+   "mumbai",
+   "economy"
+  ],
+  "source_url": "https://commons.wikimedia.org/wiki/File:Reserve_Bank_Of_India_-_RBI_Mumbai.jpg",
+  "license": "CC BY-SA 4.0",
+  "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)"
+ }
 ]

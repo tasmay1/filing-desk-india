@@ -1,0 +1,140 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "india-s-foreign-exchange-reserves-rise-by-3-45-billion-to-702-04-billion-in-week-b87d4cdf",
+ "source": "RBI",
+ "header": "Forex reserves · week to 11 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "bg": "rbi-headquarters-mumbai.jpg",
+   "dim": 0.5,
+   "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+   "title": "India's forex reserves *rise*",
+   "value": "$702.04 BN",
+   "sub": "Week ended 11 Dec 2026",
+   "say": "भारत का फॉरेक्स रिज़र्व बढ़कर सात सौ दो दशमलव शून्य चार बिलियन डॉलर पहुँच गया।",
+   "caption": "India's forex reserves climb to *$702.04 billion*"
+  },
+  {
+   "layout": "section",
+   "chapter": "What happened",
+   "num": 1,
+   "title": "What *happened*",
+   "say": "पहले, हुआ क्या?",
+   "caption": "First: *what happened?*"
+  },
+  {
+   "layout": "big",
+   "color": "green",
+   "kicker": "Weekly rise",
+   "value": "+$3.45 BN",
+   "sub": "Week ended 11 Dec 2026",
+   "say": "हफ्ते भर में रिज़र्व तीन दशमलव चार पाँच बिलियन डॉलर बढ़ा।",
+   "caption": "Reserves rose *$3.45 bn* in the week to 11 December"
+  },
+  {
+   "layout": "big",
+   "color": "green",
+   "kicker": "Foreign currency assets",
+   "value": "$583.71 BN",
+   "sub": "Up $4.12 bn in the week",
+   "say": "सबसे बड़ा हिस्सा, फॉरेन करेंसी एसेट्स, चार दशमलव एक दो बिलियन डॉलर बढ़ा।",
+   "caption": "Foreign currency assets rose *$4.12 bn* to $583.71 bn"
+  },
+  {
+   "layout": "big",
+   "color": "red",
+   "kicker": "Gold reserves",
+   "value": "$95.38 BN",
+   "sub": "Down $555 mn in the week",
+   "say": "वहीं गोल्ड रिज़र्व पाँच सौ पचपन मिलियन डॉलर घट गया।",
+   "caption": "Gold reserves fell *$555 mn* to $95.38 bn"
+  },
+  {
+   "layout": "section",
+   "chapter": "Numbers",
+   "num": 2,
+   "title": "The *numbers*",
+   "say": "दूसरा, बाकी नंबर्स।",
+   "caption": "Second: *the numbers*"
+  },
+  {
+   "layout": "data",
+   "title": "Reserves, 11 Dec 2026",
+   "rows": [
+    [
+     "Total reserves",
+     "$702.04 bn"
+    ],
+    [
+     "Foreign currency assets",
+     "$583.71 bn"
+    ],
+    [
+     "Gold",
+     "$95.38 bn"
+    ],
+    [
+     "SDRs",
+     "$18.36 bn"
+    ],
+    [
+     "Reserve position in IMF",
+     "$4.60 bn"
+    ]
+   ],
+   "say": "एस डी आर अठारह दशमलव तीन छह बिलियन डॉलर पर रहे।",
+   "caption": "SDRs stood at *$18.36 bn*"
+  },
+  {
+   "layout": "big",
+   "color": "green",
+   "kicker": "Vs a year earlier",
+   "value": "+$13.09 BN",
+   "sub": "Total reserves, year on year",
+   "say": "एक साल पहले से रिज़र्व तेरह दशमलव शून्य नौ बिलियन डॉलर ज़्यादा है।",
+   "caption": "Reserves are *$13.09 bn* higher than a year earlier"
+  },
+  {
+   "layout": "list",
+   "title": "Banks, as of *30 Nov*",
+   "rows": [
+    [
+     "Bank credit",
+     "Up 20.3% year on year"
+    ],
+    [
+     "Aggregate deposits",
+     "Up 16.8% year on year"
+    ]
+   ],
+   "say": "बैंक क्रेडिट बीस दशमलव तीन परसेंट बढ़ा, डिपॉज़िट्स सोलह दशमलव आठ परसेंट।",
+   "caption": "Bank credit grew *20.3%* and deposits *16.8%* year on year"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-19-forex-reserves.png",
+   "crop": [
+    0,
+    0,
+    1976,
+    1060
+   ],
+   "say": "पूरी स्टोरी पढ़िए फाइलिंग डेस्क इंडिया पर।",
+   "caption": "Read the full story on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Why it matters",
+   "title": "A *buffer* for the rupee",
+   "sub": "RBI says the data is provisional",
+   "say": "रिज़र्व आर बी आई का बफर है, जिससे रुपये की उठा-पटक संभाली जाती है।",
+   "caption": "Reserves are RBI's *buffer* against rupee volatility"
+  }
+ ]
+}

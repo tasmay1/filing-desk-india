@@ -1,0 +1,105 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "sagar-defence-engineering-ipo-to-open-on-22-december-with-93-98-price-band-4a590f27",
+ "source": "The IPO List",
+ "header": "Sagar Defence IPO · 22–24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "Sagar Defence *IPO*",
+   "value": "₹93–98",
+   "say": "सागर डिफेंस इंजीनियरिंग का मेनबोर्ड आईपीओ आ रहा है, प्राइस बैंड तिरानवे से अट्ठानवे रुपये।",
+   "caption": "Sagar Defence Engineering brings a mainboard IPO at *₹93–98*"
+  },
+  {
+   "layout": "hook",
+   "pill": "Sagar Defence Engineering",
+   "pill_kicker": "Mainboard IPO",
+   "title": "Opens *22 Dec*",
+   "sub": "Closes 24 Dec",
+   "say": "आईपीओ बाईस दिसंबर को खुलेगा और चौबीस दिसंबर को बंद होगा।",
+   "caption": "Opens *22 December*, closes *24 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 1,
+   "title": "The *offer*",
+   "say": "पहले, ऑफर की डिटेल्स।",
+   "caption": "First: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹93–98",
+   "sub": "per share",
+   "say": "प्राइस बैंड है तिरानवे से अट्ठानवे रुपये पर शेयर।",
+   "caption": "Price band: *₹93–98* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 153 shares",
+   "value": "₹14,994",
+   "label": "Minimum at upper price",
+   "color": "green",
+   "say": "एक लॉट में एक सौ तिरपन शेयर, यानी ऊपरी प्राइस पर चौदह हज़ार नौ सौ चौरानवे रुपये।",
+   "caption": "1 lot = 153 shares = *₹14,994* at the upper price"
+  },
+  {
+   "layout": "hook",
+   "title": "Issue size *not listed*",
+   "sub": "Registrar and lead managers too",
+   "say": "इश्यू साइज़, रजिस्ट्रार और लीड मैनेजर्स अभी इश्यू पेज पर लिस्टेड नहीं हैं।",
+   "caption": "Issue size, registrar and lead managers are *not yet listed*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Dates",
+   "num": 2,
+   "title": "Key *dates*",
+   "say": "दूसरा, ज़रूरी तारीखें।",
+   "caption": "Second: *key dates*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Listing (tentative)",
+   "value": "30 Dec",
+   "sub": "Allotment 28 Dec",
+   "say": "अलॉटमेंट अट्ठाईस दिसंबर को, और लिस्टिंग तीस दिसंबर को टेंटेटिव है।",
+   "caption": "Allotment *28 Dec*, listing *30 Dec* (tentative)"
+  },
+  {
+   "layout": "data",
+   "title": "Sagar Defence IPO",
+   "rows": [
+    ["Price band", "₹93–98"],
+    ["Lot size", "153 shares"],
+    ["Min. investment", "₹14,994"],
+    ["Bidding", "22–24 Dec"],
+    ["Listing", "30 Dec"]
+   ],
+   "say": "एक नज़र में, सारे नंबर्स।",
+   "caption": "All the numbers *at a glance*"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-19-sagar-defence.png",
+   "crop": [14, 100, 990, 572],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "अप्लाई करने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

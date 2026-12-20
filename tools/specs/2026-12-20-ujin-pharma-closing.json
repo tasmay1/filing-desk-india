@@ -1,0 +1,131 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "ujin-pharma-ipo-closes-on-21-december-issue-subscribed-1-40-times-after-two-days-99daf56e",
+ "source": "The IPO List",
+ "header": "Ujin Pharma IPO · 17–21 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "pill": "Mainboard IPO",
+   "title": "Bidding closes *21 Dec*",
+   "value": "₹293 CR",
+   "say": "उजिन फार्मा का दो सौ तिरानवे करोड़ का आईपीओ, इक्कीस दिसंबर को बंद हो रहा है।",
+   "caption": "Ujin Pharma's *₹293 crore* IPO closes on *21 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "big",
+   "pill": "Chemical distributor",
+   "kicker": "Sources and imports",
+   "value": "100+",
+   "sub": "chemical products",
+   "say": "कंपनी सौ से ज़्यादा केमिकल प्रोडक्ट्स इम्पोर्ट करके फार्मा और पेंट्स जैसी कंपनियों को बेचती है।",
+   "caption": "Distributes *100+ chemical products* to pharma, agrochemical, paint and packaging makers"
+  },
+  {
+   "layout": "big",
+   "pill": "Year to Mar 2026",
+   "kicker": "Total income",
+   "value": "₹2,211 CR",
+   "sub": "Profit 45 crore, up from 14 crore",
+   "color": "green",
+   "say": "फाइनेंशियल ईयर छब्बीस में इनकम दो हज़ार दो सौ ग्यारह करोड़, प्रॉफिट पैंतालीस करोड़।",
+   "caption": "FY26 total income *₹2,211 crore*; profit *₹45 crore*, up from ₹14 crore"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹145–153",
+   "sub": "per share",
+   "say": "प्राइस बैंड है एक सौ पैंतालीस से एक सौ तिरपन रुपये।",
+   "caption": "Price band: *₹145–153* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 90 shares",
+   "value": "₹13,770",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट में नब्बे शेयर, यानी ऊपरी प्राइस पर तेरह हज़ार सात सौ सत्तर रुपये।",
+   "caption": "1 lot = 90 shares = *₹13,770* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹181.6 CR",
+   "label": "Goes to the company · ₹111.42 Cr OFS to sellers",
+   "bar": 0.62,
+   "color": "green",
+   "say": "एक सौ इक्यासी दशमलव छह करोड़ फ्रेश इश्यू कंपनी को, बाकी ऑफर फॉर सेल।",
+   "caption": "*₹181.6 crore* fresh issue goes to the company; *₹111.42 crore* offer for sale"
+  },
+  {
+   "layout": "data",
+   "chapter": "Dates",
+   "title": "Ujin Pharma IPO",
+   "rows": [
+    [
+     "Issue size",
+     "₹293 Cr"
+    ],
+    [
+     "Price band",
+     "₹145–153"
+    ],
+    [
+     "Closes",
+     "21 Dec"
+    ],
+    [
+     "Allotment",
+     "22 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "24 Dec"
+    ]
+   ],
+   "say": "बिडिंग इक्कीस दिसंबर तक, अलॉटमेंट बाईस को, और लिस्टिंग चौबीस दिसंबर को तय है।",
+   "caption": "Bidding till *21 Dec*, allotment *22 Dec*, listing *24 Dec* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-20-ujin-pharma-closing.png",
+   "crop": [
+    14,
+    100,
+    990,
+    572
+   ],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "फैसला लेने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

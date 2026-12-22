@@ -911,5 +911,23 @@
   "screenshot": "tools/screens/2026-12-22-transline-technologies.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18071020784519984"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "rbi-issues-final-amendment-directions-harmonising-control-function-rules-across-ca9f9bd3",
+  "slugs": [
+   "rbi-issues-final-amendment-directions-harmonising-control-function-rules-across-ca9f9bd3"
+  ],
+  "headline": "RBI issues final amendment directions harmonising control-function rules across banks, NBFCs and other regulated entities",
+  "source": "RBI",
+  "posted_at": "2026-12-22T16:12:33Z",
+  "file": "reels/2026-12-22-rbi-control-functions.mp4",
+  "cover": "covers/2026-12-22-rbi-control-functions.jpg",
+  "image": "rbi-headquarters-mumbai.jpg",
+  "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "screenshot": "tools/screens/2026-12-22-rbi-control-functions.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18002097294047081"
  }
 ]

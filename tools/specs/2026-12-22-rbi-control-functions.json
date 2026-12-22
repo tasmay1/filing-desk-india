@@ -1,0 +1,151 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "rbi-issues-final-amendment-directions-harmonising-control-function-rules-across-ca9f9bd3",
+ "source": "RBI",
+ "header": "RBI control-function rules · 22 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "bg": "rbi-headquarters-mumbai.jpg",
+   "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+   "title": "RBI's *control-function* rules",
+   "value": "11 SETS",
+   "sub": "Final amendment directions, 22 Dec 2026",
+   "say": "आर बी आई ने कंट्रोल फंक्शन रूल्स पर ग्यारह सेट फाइनल डायरेक्शन्स जारी किए हैं।",
+   "caption": "RBI issued *11 sets* of final amendment directions on control functions"
+  },
+  {
+   "layout": "section",
+   "chapter": "What happened",
+   "num": 1,
+   "title": "What *happened*",
+   "say": "पहले, हुआ क्या?",
+   "caption": "First: *what happened?*"
+  },
+  {
+   "layout": "list",
+   "title": "From *draft* to *final*",
+   "rows": [
+    [
+     "Draft",
+     "10 June 2026"
+    ],
+    [
+     "Comments",
+     "Regulated entities, public, stakeholders"
+    ],
+    [
+     "Final",
+     "22 December 2026"
+    ]
+   ],
+   "say": "ड्राफ्ट दस जून को आया था, और फीडबैक के बाद बाईस दिसंबर को फाइनल टेक्स्ट आया।",
+   "caption": "Draft on *10 June*, final text on *22 December* after feedback"
+  },
+  {
+   "layout": "section",
+   "chapter": "Who is covered",
+   "num": 2,
+   "title": "Who is *covered*",
+   "say": "दूसरा, ये रूल्स किस पर लागू हैं?",
+   "caption": "Second: *who is covered?*"
+  },
+  {
+   "layout": "big",
+   "color": "green",
+   "kicker": "Bank and NBFC categories",
+   "value": "8",
+   "sub": "Governance directions amended",
+   "say": "बैंक्स और एन बी एफ सी की आठ कैटेगरीज़ के गवर्नेंस डायरेक्शन्स बदले गए हैं।",
+   "caption": "Governance directions amended for *8 bank and NBFC categories*"
+  },
+  {
+   "layout": "list",
+   "title": "Banks and *NBFCs*",
+   "rows": [
+    [
+     "Banks",
+     "Commercial, small finance, payments, local area"
+    ],
+    [
+     "Rural",
+     "Regional rural banks"
+    ],
+    [
+     "Co-ops",
+     "Urban and rural co-operative banks"
+    ],
+    [
+     "NBFCs",
+     "Non-banking financial companies"
+    ]
+   ],
+   "say": "इसमें कमर्शियल बैंक्स, स्मॉल फाइनेंस बैंक्स, को ऑपरेटिव बैंक्स और एन बी एफ सी शामिल हैं।",
+   "caption": "Commercial, small finance, co-operative banks and *NBFCs* are included"
+  },
+  {
+   "layout": "big",
+   "kicker": "Other regulated entities",
+   "value": "3",
+   "sub": "AIFIs, credit information cos, ARCs",
+   "say": "साथ में ऑल इंडिया फाइनेंशियल इंस्टीट्यूशन्स, क्रेडिट इन्फॉर्मेशन कंपनीज़ और ए आर सी भी।",
+   "caption": "Plus *AIFIs, credit information companies* and asset reconstruction companies"
+  },
+  {
+   "layout": "data",
+   "title": "RBI directions",
+   "rows": [
+    [
+     "Final text",
+     "22 Dec 2026"
+    ],
+    [
+     "Draft",
+     "10 Jun 2026"
+    ],
+    [
+     "Sets issued",
+     "11"
+    ],
+    [
+     "Press release",
+     "2026-2027/1758"
+    ]
+   ],
+   "say": "एक नज़र में, सारी डिटेल्स।",
+   "caption": "All the details *at a glance*"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-22-rbi-control-functions.png",
+   "crop": [
+    0,
+    100,
+    1760,
+    620
+   ],
+   "say": "पूरी स्टोरी फाइलिंग डेस्क इंडिया पर पढ़िए।",
+   "caption": "Read the full story on *filingdeskindia.net*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Why it matters",
+   "num": 3,
+   "title": "Why it *matters*",
+   "say": "तीसरा, ये ज़रूरी क्यों है?",
+   "caption": "Third: *why it matters*"
+  },
+  {
+   "layout": "hook",
+   "title": "One *common framework*",
+   "sub": "Entities may need to review their governance",
+   "say": "बिखरे हुए इंस्ट्रक्शन्स की जगह अब एक कॉमन फ्रेमवर्क है, तो एंटिटीज़ को अपना गवर्नेंस रिव्यू करना पड़ सकता है।",
+   "caption": "A *common framework* replaces scattered rules; entities may need to review governance"
+  }
+ ]
+}

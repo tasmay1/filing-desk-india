@@ -1,0 +1,145 @@
+{
+ "style": "dark",
+ "slug": "transline-technologies-to-open-429-crore-ipo-on-28-december-at-252-265-a-share-f6b396fe",
+ "source": "The IPO List",
+ "header": "Transline IPO · 28–30 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "max_seconds": 62,
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "*Surveillance* tech IPO",
+   "value": "₹429 CR",
+   "say": "सर्विलांस टेक कंपनी का चार सौ उनतीस करोड़ का आईपीओ।",
+   "caption": "A video surveillance and biometrics company brings a *₹429 crore* IPO"
+  },
+  {
+   "layout": "hook",
+   "pill": "Transline Technologies",
+   "pill_kicker": "Mainboard IPO",
+   "title": "Opens *28 Dec*",
+   "sub": "Closes 30 Dec",
+   "say": "ट्रांसलाइन टेक्नोलॉजीज़ का आईपीओ अट्ठाईस दिसंबर को खुलेगा।",
+   "caption": "Transline Technologies' IPO opens on *28 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "list",
+   "title": "Security *tech*",
+   "rows": [
+    [
+     "Security systems",
+     "Designs and installs them"
+    ],
+    [
+     "Face recognition",
+     "Facial recognition platforms"
+    ],
+    [
+     "AI software",
+     "Monitoring and staff attendance"
+    ]
+   ],
+   "say": "ये सिक्योरिटी सिस्टम्स, फेशियल रिकग्निशन और ए आई सॉफ्टवेयर देती है।",
+   "caption": "Security systems, facial recognition and *AI software*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹252–265",
+   "sub": "per share",
+   "say": "प्राइस बैंड है दो सौ बावन से दो सौ पैंसठ रुपये।",
+   "caption": "Price band: *₹252–265* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 56 shares",
+   "value": "₹14,840",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट में छप्पन शेयर, यानी ऊपरी प्राइस पर चौदह हज़ार आठ सौ चालीस रुपये।",
+   "caption": "1 lot = 56 shares = *₹14,840* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "100%",
+   "label": "Goes to selling shareholders",
+   "bar": 1.0,
+   "color": "green",
+   "say": "पूरा इश्यू ऑफर फॉर सेल है, पैसा बेचने वाले शेयरहोल्डर्स को जाएगा।",
+   "caption": "The whole issue is an *offer for sale*: money goes to selling shareholders, not the company"
+  },
+  {
+   "layout": "big",
+   "pill": "Promoter holding",
+   "kicker": "From 70.81%",
+   "value": "52.81%",
+   "sub": "after the issue",
+   "say": "प्रमोटर होल्डिंग सत्तर दशमलव आठ एक से बावन दशमलव आठ एक परसेंट होगी।",
+   "caption": "Promoter group holding: *70.81% → 52.81%* after the issue"
+  },
+  {
+   "layout": "data",
+   "chapter": "Dates",
+   "title": "Transline IPO",
+   "rows": [
+    [
+     "Opens",
+     "28 Dec"
+    ],
+    [
+     "Closes",
+     "30 Dec"
+    ],
+    [
+     "Allotment",
+     "31 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "4 Jan 2027"
+    ]
+   ],
+   "say": "आईपीओ तीस दिसंबर को बंद होगा, और लिस्टिंग चार जनवरी को तय है।",
+   "caption": "Closes *30 Dec*, listing set for *4 Jan 2027* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-22-transline-technologies.png",
+   "crop": [
+    14,
+    100,
+    990,
+    572
+   ],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "फैसला लेने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

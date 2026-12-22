@@ -982,5 +982,24 @@
   "screenshot": "tools/screens/2026-12-23-eco-fuel-systems.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18120995651597717"
+ },
+ {
+  "type": "ipo",
+  "style": "dark",
+  "slug": "ndr-invit-trust-unit-allotment-expected-on-28-december-after-issue-closed-on-22-276abfd0",
+  "slugs": [
+   "ndr-invit-trust-unit-allotment-expected-on-28-december-after-issue-closed-on-22-276abfd0",
+   "ndr-invit-trust"
+  ],
+  "headline": "NDR InvIT Trust unit allotment expected on 28 December after issue closed on 22 December; listing set for 31 December",
+  "source": "The IPO List",
+  "posted_at": "2026-12-22T23:13:00Z",
+  "file": "reels/2026-12-23-ndr-invit-allotment.mp4",
+  "cover": "covers/2026-12-23-ndr-invit-allotment.jpg",
+  "image": "warehouse-high-bay-racks.jpg",
+  "photo_credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
+  "screenshot": "tools/screens/2026-12-23-ndr-invit-allotment.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18169226938496844"
  }
 ]

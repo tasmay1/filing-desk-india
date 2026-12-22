@@ -1,0 +1,144 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "eco-fuel-systems-india-sme-ipo-closes-on-23-december-issue-subscribed-0-97-times-9c07a46d",
+ "source": "The IPO List",
+ "header": "Eco Fuel Systems IPO · 21–23 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "CNG kit maker's *SME IPO*",
+   "value": "₹65 CR",
+   "sub": "Eco Fuel Systems (India) · closes 23 Dec",
+   "say": "सी एन जी किट्स वाली कंपनी इको फ्यूल सिस्टम्स का पैंसठ करोड़ का आईपीओ तेईस दिसंबर को बंद होगा।",
+   "caption": "Eco Fuel Systems' *₹65 crore* SME IPO closes on *23 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "hook",
+   "title": "*CNG, LPG, LNG* kits",
+   "sub": "Fitted on petrol and diesel autos, cars and buses",
+   "say": "ये पेट्रोल, डीज़ल गाड़ियों को सी एन जी, एल पी जी या एल एन जी पर चलाने वाली किट्स लगाती है।",
+   "caption": "It fits kits so petrol and diesel vehicles run on *CNG, LPG or LNG*"
+  },
+  {
+   "layout": "list",
+   "title": "Its *network*",
+   "rows": [
+    [
+     "95 dealers",
+     "Sales network"
+    ],
+    [
+     "11 depots",
+     "Maharashtra and Tamil Nadu"
+    ],
+    [
+     "Since 2012",
+     "Exclusive India rights for LOVATO kits"
+    ]
+   ],
+   "say": "पंचानवे डीलर्स, ग्यारह डिपो, और लोवाटो किट्स के एक्सक्लूसिव राइट्स।",
+   "caption": "*95 dealers*, *11 depots*, exclusive India rights for LOVATO kits"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹102–108",
+   "sub": "per share",
+   "say": "प्राइस बैंड है एक सौ दो से एक सौ आठ रुपये।",
+   "caption": "Price band: *₹102–108* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 1,200 shares",
+   "value": "₹1,29,600",
+   "label": "One lot at upper price",
+   "say": "एक लॉट बारह सौ शेयर का, यानी एक लाख उनतीस हज़ार छह सौ रुपये।",
+   "caption": "1 lot = 1,200 shares = *₹1,29,600* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹65 CR",
+   "label": "All of it goes to the company",
+   "bar": 1.0,
+   "color": "green",
+   "say": "पूरा पैसा फ्रेश इश्यू है, जो कंपनी को मिलेगा।",
+   "caption": "All *₹65 crore* is a fresh issue: money goes to the company"
+  },
+  {
+   "layout": "big",
+   "pill": "Subscription",
+   "kicker": "After day 2",
+   "value": "0.97x",
+   "sub": "Up from 0.41x after day 1",
+   "say": "दो दिन के बाद इश्यू शून्य दशमलव नौ सात गुना सब्सक्राइब हुआ था।",
+   "caption": "Subscribed *0.97 times* after day two, up from 0.41 times"
+  },
+  {
+   "layout": "data",
+   "chapter": "Dates",
+   "title": "Eco Fuel Systems IPO",
+   "rows": [
+    [
+     "Opened",
+     "21 Dec"
+    ],
+    [
+     "Closes",
+     "23 Dec, 5 pm"
+    ],
+    [
+     "Allotment",
+     "24 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "29 Dec"
+    ]
+   ],
+   "say": "अलॉटमेंट चौबीस दिसंबर को, और लिस्टिंग उनतीस दिसंबर को तय है।",
+   "caption": "Allotment *24 Dec*, listing set for *29 Dec* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-23-eco-fuel-systems.png",
+   "crop": [
+    14,
+    100,
+    990,
+    572
+   ],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "फैसला लेने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

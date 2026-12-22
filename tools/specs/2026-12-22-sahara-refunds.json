@@ -1,0 +1,142 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "sahara-refund-portal-has-paid-10-658-98-crore-to-49-38-795-depositors-as-of-16-d-d654c62f",
+ "source": "PIB",
+ "header": "Sahara refunds · 22 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "Sahara refunds *so far*",
+   "value": "₹10,658.98 CR",
+   "sub": "Govt reply in Lok Sabha, 22 Dec 2026",
+   "say": "सहारा रिफंड पोर्टल से अब तक दस हज़ार छह सौ अट्ठावन दशमलव नौ आठ करोड़ रुपये लौटाए गए हैं।",
+   "caption": "The Sahara refund portal has paid out *₹10,658.98 crore*"
+  },
+  {
+   "layout": "section",
+   "chapter": "What happened",
+   "num": 1,
+   "title": "What *happened*",
+   "say": "पहले, हुआ क्या?",
+   "caption": "First: *what happened?*"
+  },
+  {
+   "layout": "big",
+   "color": "green",
+   "kicker": "Depositors paid",
+   "value": "49,38,795",
+   "sub": "As of 16 Dec 2026",
+   "say": "सोलह दिसंबर तक ये पैसा उनचास लाख अड़तीस हज़ार सात सौ पंचानवे डिपॉज़िटर्स को मिला।",
+   "caption": "Paid to *49,38,795 depositors* as of 16 December"
+  },
+  {
+   "layout": "section",
+   "chapter": "The portal",
+   "num": 2,
+   "title": "The *portal*",
+   "say": "दूसरा, ये पोर्टल है क्या?",
+   "caption": "Second: *what is the portal?*"
+  },
+  {
+   "layout": "list",
+   "title": "CRCS-Sahara *Refund Portal*",
+   "rows": [
+    [
+     "Launched",
+     "18 July 2023"
+    ],
+    [
+     "Why",
+     "Supreme Court order, 29 Mar 2023"
+    ],
+    [
+     "Process",
+     "Digital and paperless"
+    ]
+   ],
+   "say": "सुप्रीम कोर्ट के ऑर्डर के बाद, ये पोर्टल अठारह जुलाई दो हज़ार तेईस को लॉन्च हुआ।",
+   "caption": "Launched on *18 July 2023* after a Supreme Court order"
+  },
+  {
+   "layout": "big",
+   "kicker": "Refunds for members of",
+   "value": "4",
+   "sub": "Sahara Group co-operative societies",
+   "say": "ये सहारा ग्रुप की चार कोऑपरेटिव सोसाइटीज़ के मेंबर्स के लिए है।",
+   "caption": "It returns deposits held by members of *4 Sahara co-op societies*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Bigger picture",
+   "num": 3,
+   "title": "Bigger *picture*",
+   "say": "तीसरा, बड़ी तस्वीर।",
+   "caption": "Third: *the bigger picture*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Sahara deposits (SFIO)",
+   "value": "₹86,000 CR",
+   "sub": "Collected by the group, about",
+   "say": "एस एफ आई ओ के मुताबिक, सहारा ग्रुप ने करीब छियासी हज़ार करोड़ जुटाए थे।",
+   "caption": "SFIO found Sahara Group collected deposits of about *₹86,000 crore*"
+  },
+  {
+   "layout": "big",
+   "kicker": "PACL (SFIO), separate case",
+   "value": "₹69,077 CR",
+   "sub": "Collected, in a separate case",
+   "say": "अलग केस में, पी ए सी एल ने उनहत्तर हज़ार सतहत्तर करोड़ जुटाए थे।",
+   "caption": "In a separate case, PACL collected *₹69,077 crore*"
+  },
+  {
+   "layout": "data",
+   "title": "Sahara refunds",
+   "rows": [
+    [
+     "Paid so far",
+     "₹10,658.98 cr"
+    ],
+    [
+     "Depositors",
+     "49,38,795"
+    ],
+    [
+     "Portal since",
+     "18 Jul 2023"
+    ],
+    [
+     "Sahara deposits",
+     "~₹86,000 cr"
+    ]
+   ],
+   "say": "एक नज़र में, सारे आँकड़े।",
+   "caption": "All the figures *at a glance*"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-22-sahara-refunds.png",
+   "crop": [
+    0,
+    30,
+    1976,
+    840
+   ],
+   "say": "पूरी स्टोरी फाइलिंग डेस्क इंडिया पर पढ़िए।",
+   "caption": "Read the full story on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Why it matters",
+   "title": "An *official* update",
+   "sub": "For Sahara and PACL depositors",
+   "say": "सहारा और पी ए सी एल इन्वेस्टर्स के लिए, ये ऑफिशियल अपडेट है।",
+   "caption": "An *official update* on money returned to Sahara and PACL investors"
+  }
+ ]
+}

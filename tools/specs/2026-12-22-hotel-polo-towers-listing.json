@@ -1,0 +1,126 @@
+{
+ "style": "dark",
+ "slug": "hotel-polo-towers-ipo-bidding-closes-on-21-december-issue-subscribed-0-09-times-9f86e540",
+ "source": "The IPO List",
+ "header": "Hotel Polo Towers IPO · Lists 24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "max_seconds": 62,
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "Lists on *24 Dec*",
+   "value": "₹418 CR IPO",
+   "sub": "Allotment 22 Dec · listing tentative",
+   "say": "होटल पोलो टावर्स के चार सौ अठारह करोड़ के आईपीओ की लिस्टिंग, चौबीस दिसंबर को तय है।",
+   "caption": "Hotel Polo Towers' *₹418 crore* IPO is set to list on *24 Dec* (tentative)"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "big",
+   "pill": "8 hotels",
+   "kicker": "Polo and Max brands",
+   "value": "459 rooms",
+   "sub": "Northeast, East and North India",
+   "say": "कंपनी पोलो और मैक्स ब्रैंड्स के आठ होटल्स चलाती है, कुल चार सौ उनसठ रूम्स।",
+   "caption": "It runs *8 hotels* with *459 rooms* under the Polo and Max brands"
+  },
+  {
+   "layout": "section",
+   "chapter": "Numbers",
+   "num": 2,
+   "title": "The *numbers*",
+   "say": "दूसरा, कंपनी के नंबर्स।",
+   "caption": "Second: *the numbers*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Total income, FY26",
+   "value": "₹137 CR",
+   "sub": "FY25: 124 CR",
+   "color": "green",
+   "say": "एफ वाई छब्बीस में टोटल इनकम एक सौ सैंतीस करोड़ रही, पहले एक सौ चौबीस करोड़ थी।",
+   "caption": "FY26 total income: *₹137 crore*, up from ₹124 crore"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 3,
+   "title": "The *offer*",
+   "say": "तीसरा, आईपीओ की डिटेल्स।",
+   "caption": "Third: *the offer*"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹250 CR",
+   "label": "Goes to the company",
+   "bar": 0.598,
+   "color": "green",
+   "say": "इश्यू में दो सौ पचास करोड़ फ्रेश इश्यू था, ये पैसा कंपनी को मिलेगा।",
+   "caption": "*₹250 crore* fresh issue: this money goes to the company"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "₹168 CR",
+   "label": "Goes to selling shareholders",
+   "bar": 0.402,
+   "say": "और एक सौ अड़सठ करोड़ ऑफर फॉर सेल, ये बेचने वाले शेयरहोल्डर्स को जाएगा।",
+   "caption": "*₹168 crore* offer for sale: goes to selling shareholders"
+  },
+  {
+   "layout": "data",
+   "title": "Hotel Polo Towers IPO",
+   "rows": [
+    [
+     "Price band",
+     "₹255–268"
+    ],
+    [
+     "1 lot",
+     "55 shares · ₹14,740"
+    ],
+    [
+     "Allotment",
+     "22 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "24 Dec"
+    ]
+   ],
+   "say": "प्राइस बैंड दो सौ पचपन से दो सौ अड़सठ रुपये, और एक लॉट चौदह हज़ार सात सौ चालीस रुपये का।",
+   "caption": "Price band *₹255–268*; one lot of 55 shares = *₹14,740*"
+  },
+  {
+   "layout": "screen",
+   "title": "Hotel Polo Towers on filingdeskindia.net",
+   "media": "tools/screens/2026-12-22-hotel-polo-towers-listing.png",
+   "crop": [
+    1270,
+    372,
+    1962,
+    880
+   ],
+   "say": "सारी डिटेल्स फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP*",
+   "sub": "Not investment advice",
+   "say": "आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus for full details. *Not investment advice*"
+  }
+ ]
+}

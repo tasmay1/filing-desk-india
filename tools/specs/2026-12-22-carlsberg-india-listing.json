@@ -1,0 +1,136 @@
+{
+ "style": "dark",
+ "slug": "carlsberg-india-ipo-bidding-closes-on-21-december-allotment-due-on-22-december-l-9ccaa592",
+ "source": "The IPO List",
+ "header": "Carlsberg India IPO · Lists 24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "max_seconds": 62,
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "Lists on *24 Dec*",
+   "value": "₹3,673 CR IPO",
+   "sub": "Allotment 22 Dec · listing tentative",
+   "say": "कार्ल्सबर्ग इंडिया के तीन हज़ार छह सौ तिहत्तर करोड़ के आईपीओ की लिस्टिंग, चौबीस दिसंबर को तय है।",
+   "caption": "Carlsberg India's *₹3,673 crore* IPO is set to list on *24 Dec* (tentative)"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "list",
+   "title": "Beer *brewer*",
+   "rows": [
+    [
+     "Brands",
+     "Carlsberg, Tuborg, 1664 Blanc"
+    ],
+    [
+     "Breweries",
+     "7 owned"
+    ],
+    [
+     "Co-manufacturers",
+     "9 third-party"
+    ]
+   ],
+   "say": "कंपनी बियर बनाती है, सात अपनी ब्रुअरीज़ और नौ थर्ड पार्टी मैन्युफैक्चरर्स के साथ।",
+   "caption": "It brews beer using *7 owned breweries* and 9 third-party co-manufacturers"
+  },
+  {
+   "layout": "section",
+   "chapter": "Numbers",
+   "num": 2,
+   "title": "The *numbers*",
+   "say": "दूसरा, कंपनी के नंबर्स।",
+   "caption": "Second: *the numbers*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Profit, FY26",
+   "value": "₹535 CR",
+   "sub": "FY25: 438 CR",
+   "color": "green",
+   "say": "एफ वाई छब्बीस में प्रॉफिट पाँच सौ पैंतीस करोड़ रहा, पहले चार सौ अड़तीस करोड़ था।",
+   "caption": "FY26 profit: *₹535 crore*, up from ₹438 crore in FY25"
+  },
+  {
+   "layout": "big",
+   "kicker": "Borrowings",
+   "value": "₹0",
+   "sub": "as of Sep 2026",
+   "color": "green",
+   "say": "सितंबर दो हज़ार छब्बीस तक कंपनी पर कोई बॉरोइंग नहीं थी।",
+   "caption": "Borrowings: *zero* as of September 2026"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 3,
+   "title": "The *offer*",
+   "say": "तीसरा, आईपीओ की डिटेल्स।",
+   "caption": "Third: *the offer*"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "100%",
+   "label": "Goes to selling shareholders",
+   "bar": 1.0,
+   "say": "पूरा इश्यू ऑफर फॉर सेल था, यानी पैसा कंपनी को नहीं, बेचने वाले शेयरहोल्डर्स को।",
+   "caption": "The issue is *100% offer for sale*: money goes to selling shareholders, not the company"
+  },
+  {
+   "layout": "data",
+   "title": "Carlsberg India IPO",
+   "rows": [
+    [
+     "Price band",
+     "₹404–425"
+    ],
+    [
+     "1 lot",
+     "35 shares · ₹14,875"
+    ],
+    [
+     "Issue size",
+     "₹3,673 CR"
+    ],
+    [
+     "Listing (tentative)",
+     "24 Dec"
+    ]
+   ],
+   "say": "प्राइस बैंड चार सौ चार से चार सौ पच्चीस रुपये, और एक लॉट चौदह हज़ार आठ सौ पचहत्तर रुपये का।",
+   "caption": "Price band *₹404–425*; one lot of 35 shares = *₹14,875*"
+  },
+  {
+   "layout": "screen",
+   "title": "Carlsberg India on filingdeskindia.net",
+   "media": "tools/screens/2026-12-22-carlsberg-india-listing.png",
+   "crop": [
+    1270,
+    372,
+    1962,
+    880
+   ],
+   "say": "सारी डिटेल्स फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP*",
+   "sub": "Not investment advice",
+   "say": "आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus for full details. *Not investment advice*"
+  }
+ ]
+}

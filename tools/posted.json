@@ -808,5 +808,21 @@
   "screenshot": "tools/screens/2026-12-20-ujin-pharma-closing.png",
   "voice": "hf_alpha",
   "instagram_media_id": "17885062092547636"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "sahara-refund-portal-has-paid-10-658-98-crore-to-49-38-795-depositors-as-of-16-d-d654c62f",
+  "slugs": [
+   "sahara-refund-portal-has-paid-10-658-98-crore-to-49-38-795-depositors-as-of-16-d-d654c62f"
+  ],
+  "headline": "Sahara refund portal has paid ₹10,658.98 crore to 49,38,795 depositors as of 16 December, government tells Lok Sabha",
+  "source": "PIB",
+  "posted_at": "2026-12-22T13:13:26Z",
+  "file": "reels/2026-12-22-sahara-refunds.mp4",
+  "cover": "covers/2026-12-22-sahara-refunds.jpg",
+  "screenshot": "tools/screens/2026-12-22-sahara-refunds.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18130576858907009"
  }
 ]

@@ -878,5 +878,21 @@
   "voice": "hf_alpha",
   "instagram_media_id": "18085414580589658",
   "note": "listing-preview reel posted on owner's live request (22 Dec)"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "slug": "defence-ministry-signs-440-crore-contract-with-bharat-electronics-for-two-shakti-98dddf5d",
+  "slugs": [
+   "defence-ministry-signs-440-crore-contract-with-bharat-electronics-for-two-shakti-98dddf5d"
+  ],
+  "headline": "Defence Ministry signs ₹440 crore contract with Bharat Electronics for two Shakti electronic warfare systems for the Navy",
+  "source": "Press Information Bureau",
+  "posted_at": "2026-12-22T19:52:00Z",
+  "file": "reels/2026-12-22-bel-shakti-navy.mp4",
+  "cover": "covers/2026-12-22-bel-shakti-navy.jpg",
+  "screenshot": "tools/screens/2026-12-22-bel-shakti-navy.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18127289908940405"
  }
 ]

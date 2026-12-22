@@ -1,0 +1,139 @@
+{
+ "style": "dark",
+ "slug": "anjali-labtech-ipo-allotment-due-on-23-december-retail-portion-subscribed-24-9-t-9166163f",
+ "source": "The IPO List",
+ "header": "Anjali LabTech IPO · Allotment 23 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "max_seconds": 62,
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "bg": "cvd-diamond-crystals.jpg",
+   "dim": 0.45,
+   "credit": "Image: Kugel / Wikimedia Commons, CC BY-SA 3.0 (cropped)",
+   "title": "Retail portion subscribed",
+   "value": "24.9 TIMES",
+   "say": "अंजलि लैबटेक के आईपीओ में रिटेल हिस्सा चौबीस दशमलव नौ गुना सब्सक्राइब हुआ।",
+   "caption": "Anjali LabTech IPO: retail portion subscribed *24.9 times*"
+  },
+  {
+   "layout": "hook",
+   "pill": "Anjali LabTech",
+   "pill_kicker": "Mainboard IPO",
+   "title": "Bidding closed *22 Dec*",
+   "sub": "Lab-grown diamond machine maker",
+   "say": "बिडिंग बाईस दिसंबर को बंद हुई।",
+   "caption": "Bidding closed on *22 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 1,
+   "title": "The *offer*",
+   "say": "पहले, आईपीओ की डिटेल्स।",
+   "caption": "First: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹512–539",
+   "sub": "per share",
+   "say": "प्राइस बैंड था पाँच सौ बारह से पाँच सौ उनतालीस रुपये।",
+   "caption": "Price band: *₹512–539* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹925 CR",
+   "label": "Goes to the company",
+   "bar": 0.841,
+   "color": "green",
+   "say": "ग्यारह सौ करोड़ के इश्यू में नौ सौ पच्चीस करोड़ फ्रेश इश्यू है, जो कंपनी को मिलेगा।",
+   "caption": "Of the *₹1,100 crore* issue, *₹925 crore* is fresh issue for the company"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "₹175 CR",
+   "label": "Goes to selling shareholders",
+   "bar": 0.159,
+   "say": "बाकी एक सौ पचहत्तर करोड़ ऑफर फॉर सेल है, जो बेचने वाले शेयरहोल्डर्स को जाएगा।",
+   "caption": "*₹175 crore* offer for sale goes to selling shareholders"
+  },
+  {
+   "layout": "section",
+   "chapter": "Dates",
+   "num": 2,
+   "title": "What comes *next*",
+   "say": "दूसरा, आगे क्या होगा?",
+   "caption": "Second: *what comes next*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Basis of allotment",
+   "value": "23 DEC",
+   "sub": "Expected date",
+   "color": "green",
+   "say": "अलॉटमेंट तेईस दिसंबर को एक्सपेक्टेड है।",
+   "caption": "Basis of allotment expected on *23 December*"
+  },
+  {
+   "layout": "data",
+   "title": "Anjali LabTech IPO",
+   "rows": [
+    [
+     "Allotment (expected)",
+     "23 Dec"
+    ],
+    [
+     "Refunds",
+     "24 Dec"
+    ],
+    [
+     "Demat credit",
+     "24 Dec"
+    ],
+    [
+     "Listing",
+     "28 Dec"
+    ],
+    [
+     "Registrar",
+     "MUFG Intime"
+    ]
+   ],
+   "say": "रिफंड और डीमैट क्रेडिट चौबीस दिसंबर को, और लिस्टिंग अट्ठाईस दिसंबर को है।",
+   "caption": "Refunds and demat credit *24 Dec*, listing *28 Dec*"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-23-anjali-labtech-allotment.png",
+   "crop": [
+    1180,
+    370,
+    1962,
+    860
+   ],
+   "say": "सारी तारीखें एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the dates in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Check your *allotment*",
+   "sub": "On the registrar's public-issues page",
+   "say": "भारी डिमांड में कम या ज़ीरो शेयर मिल सकते हैं, स्टेटस चेक कीजिए।",
+   "caption": "With heavy demand you may get *fewer shares or none*. Check your status"
+  },
+  {
+   "layout": "hook",
+   "title": "Read the *RHP*",
+   "sub": "Not investment advice",
+   "say": "आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus. *Not investment advice*"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "defence-ministry-signs-440-crore-contract-with-bharat-electronics-for-two-shakti-98dddf5d",
+ "source": "Press Information Bureau",
+ "header": "BEL Navy contract · 22 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "BEL wins a *Navy* order",
+   "value": "₹440 CR",
+   "sub": "Signed 22 Dec 2026",
+   "say": "डिफेंस मिनिस्ट्री ने बी ई एल के साथ चार सौ चालीस करोड़ का कॉन्ट्रैक्ट साइन किया है।",
+   "caption": "Defence Ministry signs a *₹440 crore* contract with Bharat Electronics"
+  },
+  {
+   "layout": "section",
+   "chapter": "What happened",
+   "num": 1,
+   "title": "The *deal*",
+   "say": "पहले, डील क्या है?",
+   "caption": "First: *the deal*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Shakti electronic warfare systems",
+   "value": "2",
+   "sub": "for the Indian Navy",
+   "say": "इंडियन नेवी के लिए दो शक्ति इलेक्ट्रॉनिक वॉरफेयर सिस्टम्स खरीदे जाएंगे।",
+   "caption": "*Two Shakti* electronic warfare systems for the Indian Navy"
+  },
+  {
+   "layout": "hook",
+   "pill": "BEL, Hyderabad",
+   "title": "Made in *India*",
+   "sub": "Designed, developed and manufactured in India",
+   "say": "ये सिस्टम्स इंडिया में ही डिज़ाइन और मैन्युफैक्चर हुए हैं।",
+   "caption": "Designed, developed and manufactured *in India*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Numbers",
+   "num": 2,
+   "title": "The *numbers*",
+   "say": "दूसरा, नंबर्स।",
+   "caption": "Second: *the numbers*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Total cost",
+   "value": "₹440 CR",
+   "sub": "about, for both systems",
+   "color": "green",
+   "say": "कुल कीमत लगभग चार सौ चालीस करोड़ रुपये।",
+   "caption": "Total cost: about *₹440 crore*"
+  },
+  {
+   "layout": "stat",
+   "pill": "Employment",
+   "value": "3,200",
+   "label": "man-hours expected",
+   "say": "इससे तीन हज़ार दो सौ मैन आवर्स का एम्प्लॉयमेंट बनने की उम्मीद है।",
+   "caption": "Expected to generate *3,200 man-hours* of employment"
+  },
+  {
+   "layout": "stat",
+   "pill": "Small businesses",
+   "value": "75",
+   "label": "MSMEs to be involved",
+   "color": "green",
+   "say": "और इसमें पचहत्तर एम एस एम ईज़ शामिल होंगी।",
+   "caption": "*75 MSMEs* will be involved in the project"
+  },
+  {
+   "layout": "data",
+   "title": "BEL Shakti contract",
+   "rows": [
+    [
+     "Buyer",
+     "Ministry of Defence"
+    ],
+    [
+     "Supplier",
+     "BEL, Hyderabad"
+    ],
+    [
+     "Systems",
+     "2 Shakti EW"
+    ],
+    [
+     "Cost",
+     "~₹440 crore"
+    ],
+    [
+     "Signed",
+     "22 Dec 2026"
+    ]
+   ],
+   "say": "यानी दो सिस्टम्स, लगभग चार सौ चालीस करोड़, बाईस दिसंबर को साइन।",
+   "caption": "2 systems, about *₹440 crore*, signed *22 Dec 2026*"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-22-bel-shakti-navy.png",
+   "crop": [
+    40,
+    1500,
+    1180,
+    1955
+   ],
+   "say": "पूरी खबर फाइलिंग डेस्क इंडिया पर पढ़िए।",
+   "caption": "Read the full story on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Why it matters",
+   "title": "Stronger *naval* EW",
+   "sub": "Electronic warfare capability of naval ships",
+   "say": "इससे नेवी के शिप्स की इलेक्ट्रॉनिक वॉरफेयर कैपेबिलिटी मज़बूत होगी।",
+   "caption": "The ministry says it will strengthen naval ships' *electronic warfare* capability"
+  },
+  {
+   "layout": "hook",
+   "title": "*Domestic* sourcing push",
+   "sub": "Adds to state-owned BEL's defence work",
+   "say": "ये बी ई एल के डिफेंस काम को बढ़ाता है, और देसी सोर्सिंग की मुहिम का हिस्सा है।",
+   "caption": "Adds to state-owned BEL's defence work; part of the *domestic sourcing* push"
+  }
+ ]
+}

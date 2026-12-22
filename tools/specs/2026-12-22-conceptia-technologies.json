@@ -1,0 +1,157 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "conceptia-technologies-to-open-22-crore-sme-ipo-on-28-december-at-77-81-a-share-a8818e8f",
+ "source": "The IPO List",
+ "header": "Conceptia IPO · 28–30 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "pill": "Conceptia Technologies",
+   "pill_kicker": "SME IPO",
+   "title": "Opens *28 Dec*",
+   "value": "₹22 CR IPO",
+   "say": "कॉन्सेप्टिया टेक्नोलॉजीज़ का बाईस करोड़ का एस एम ई आईपीओ, अट्ठाईस दिसंबर को खुलेगा।",
+   "caption": "Conceptia Technologies' *₹22 crore* SME IPO opens on *28 Dec*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "list",
+   "title": "Based in *Bengaluru*",
+   "rows": [
+    [
+     "Software",
+     "Resells 3D design software"
+    ],
+    [
+     "Design",
+     "Ship and mechanical design"
+    ],
+    [
+     "Manpower",
+     "Engineers, welders, inspectors"
+    ]
+   ],
+   "say": "बेंगलुरु की ये कंपनी थ्री डी डिज़ाइन सॉफ्टवेयर बेचती है, शिप डिज़ाइन करती है, और ट्रेंड स्टाफ देती है।",
+   "caption": "Resells *3D design software*, designs ships, supplies trained staff"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹77–81",
+   "sub": "per share",
+   "say": "प्राइस बैंड है सतहत्तर से इक्यासी रुपये।",
+   "caption": "Price band: *₹77–81* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "2 lots = 3,200 shares",
+   "value": "₹2,59,200",
+   "label": "Minimum for individuals",
+   "say": "कम से कम दो लॉट, यानी दो लाख उनसठ हज़ार दो सौ रुपये लगेंगे।",
+   "caption": "Minimum 2 lots (3,200 shares) = *₹2,59,200* at the upper price"
+  },
+  {
+   "layout": "list",
+   "title": "*100%* fresh issue",
+   "color": "green",
+   "rows": [
+    [
+     "Working capital",
+     "₹9.9 CR"
+    ],
+    [
+     "Repay borrowings",
+     "₹6.5 CR"
+    ],
+    [
+     "General + expenses",
+     "₹4.67 CR"
+    ]
+   ],
+   "say": "पूरा इश्यू फ्रेश इश्यू है, यानी पैसा कंपनी को मिलेगा।",
+   "caption": "All *fresh issue*: the money goes to the company"
+  },
+  {
+   "layout": "big",
+   "pill": "Promoter holding",
+   "kicker": "From 54.5%",
+   "value": "39.79%",
+   "sub": "after the issue",
+   "color": "green",
+   "say": "प्रमोटर होल्डिंग चौवन दशमलव पाँच से उनतालीस दशमलव सात नौ परसेंट होगी।",
+   "caption": "Promoter holding: *54.5% → 39.79%* after the issue"
+  },
+  {
+   "layout": "section",
+   "chapter": "Dates",
+   "num": 3,
+   "title": "Key *dates*",
+   "say": "तीसरा, ज़रूरी तारीखें।",
+   "caption": "Third: *key dates*"
+  },
+  {
+   "layout": "data",
+   "title": "Conceptia IPO",
+   "rows": [
+    [
+     "Opens",
+     "28 Dec"
+    ],
+    [
+     "Closes",
+     "30 Dec"
+    ],
+    [
+     "Allotment",
+     "31 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "4 Jan 2027"
+    ]
+   ],
+   "say": "आईपीओ तीस दिसंबर को बंद होगा, और लिस्टिंग चार जनवरी को तय है।",
+   "caption": "Closes *30 Dec*, listing set for *4 Jan 2027* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-22-conceptia-technologies.png",
+   "crop": [
+    14,
+    100,
+    988,
+    572
+   ],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "एस एम ई शेयर्स कम ट्रेड हो सकते हैं, आर एच पी पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "SME shares can be *thinly traded*. Read the RHP. *Not investment advice*"
+  }
+ ]
+}

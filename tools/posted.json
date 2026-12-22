@@ -824,5 +824,59 @@
   "screenshot": "tools/screens/2026-12-22-sahara-refunds.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18130576858907009"
+ },
+ {
+  "type": "ipo",
+  "style": "dark",
+  "slug": "carlsberg-india-ipo-bidding-closes-on-21-december-allotment-due-on-22-december-l-9ccaa592",
+  "slugs": [
+   "carlsberg-india-ipo-bidding-closes-on-21-december-allotment-due-on-22-december-l-9ccaa592",
+   "carlsberg-india"
+  ],
+  "headline": "Carlsberg India IPO set to list on 24 December (listing preview)",
+  "source": "The IPO List",
+  "posted_at": "2026-12-22T13:13:03Z",
+  "file": "reels/2026-12-22-carlsberg-india-listing.mp4",
+  "cover": "covers/2026-12-22-carlsberg-india-listing.jpg",
+  "screenshot": "tools/screens/2026-12-22-carlsberg-india-listing.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18109723196331525",
+  "note": "listing-preview reel posted on owner's live request (22 Dec)"
+ },
+ {
+  "type": "ipo",
+  "style": "dark",
+  "slug": "hotel-polo-towers-ipo-bidding-closes-on-21-december-issue-subscribed-0-09-times-9f86e540",
+  "slugs": [
+   "hotel-polo-towers-ipo-bidding-closes-on-21-december-issue-subscribed-0-09-times-9f86e540",
+   "hotel-polo-towers"
+  ],
+  "headline": "Hotel Polo Towers IPO set to list on 24 December (listing preview)",
+  "source": "The IPO List",
+  "posted_at": "2026-12-22T13:16:05Z",
+  "file": "reels/2026-12-22-hotel-polo-towers-listing.mp4",
+  "cover": "covers/2026-12-22-hotel-polo-towers-listing.jpg",
+  "screenshot": "tools/screens/2026-12-22-hotel-polo-towers-listing.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18140387140738098",
+  "note": "listing-preview reel posted on owner's live request (22 Dec)"
+ },
+ {
+  "type": "ipo",
+  "style": "dark",
+  "slug": "ujin-pharma-ipo-closes-on-21-december-issue-subscribed-1-40-times-after-two-days-99daf56e",
+  "slugs": [
+   "ujin-pharma-ipo-closes-on-21-december-issue-subscribed-1-40-times-after-two-days-99daf56e",
+   "ujin-pharma"
+  ],
+  "headline": "Ujin Pharma IPO set to list on 24 December (listing preview)",
+  "source": "The IPO List",
+  "posted_at": "2026-12-22T13:19:20Z",
+  "file": "reels/2026-12-22-ujin-pharma-listing.mp4",
+  "cover": "covers/2026-12-22-ujin-pharma-listing.jpg",
+  "screenshot": "tools/screens/2026-12-22-ujin-pharma-listing.png",
+  "voice": "hf_alpha",
+  "instagram_media_id": "18085414580589658",
+  "note": "listing-preview reel posted on owner's live request (22 Dec)"
  }
 ]

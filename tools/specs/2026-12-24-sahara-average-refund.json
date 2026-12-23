@@ -1,0 +1,67 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "sahara-refund-portal-has-paid-10-658-98-crore-to-49-38-795-depositors-as-of-16-d-d654c62f",
+ "source": "PIB",
+ "share": "A family waiting for *Sahara money*",
+ "cta_say": "जो परिवार सहारा के पैसे का इंतज़ार कर रहा है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "उनचास लाख लोगों को सहारा का पैसा वापस मिला। पर औसतन कितना?",
+   "kicker": "Sahara refunds / as of 16 Dec 2026",
+   "shots": [
+    {"label": "Sahara refunds", "title": "Paisa wapas mila", "title_size": 110, "prop": "glow", "value": "49 LAKH", "sub": "DEPOSITORS PAID", "color": "green",
+     "bg": "north-block-finance-ministry.jpg", "credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)", "dim": 0.5,
+     "line": "*49 lakh* people got money back"},
+    {"label": "But how much each?", "title": "Average kitna?", "title_size": 110, "prop": "counter", "value": "49,38,795", "head": "Depositors paid", "foot": "CRCS-Sahara Refund Portal", "color": "yellow", "scene": "grid",
+     "line": "How much *each?*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "अब तक दस हज़ार छह सौ उनसठ करोड़ रुपये लौटाए गए हैं।",
+   "kicker": "Paid so far / 16 Dec 2026",
+   "shots": [
+    {"label": "Total paid", "title": "Paid so far", "prop": "tag", "head": "CRCS-Sahara Refund Portal", "tag_label": "Paid by 16 Dec 2026", "value": "₹10,659 CR", "foot": "₹10,658.98 crore", "color": "green", "scene": "studio",
+     "line": "*₹10,659 crore* paid"},
+    {"label": "Total paid", "title": "Refunded so far", "prop": "counter", "value": "₹10,659 CR", "head": "Refunded", "foot": "as of 16 Dec 2026", "color": "yellow", "scene": "rays",
+     "line": "By *16 December 2026*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यानी औसतन हर इंसान को करीब साढ़े इक्कीस हज़ार रुपये।",
+   "kicker": "Average / our calculation",
+   "shots": [
+    {"label": "Average per depositor", "title": "The answer", "prop": "glow", "value": "₹21,582", "sub": "PER DEPOSITOR", "color": "green", "scene": "studio",
+     "line": "About *₹21,582* each"},
+    {"label": "How we got it", "title": "Total ÷ people", "prop": "phone", "screen_label": "Average refund", "value": "₹21,582", "sub": "₹10,658.98 Cr ÷ 49,38,795", "color": "yellow", "scene": "grid",
+     "line": "Our own *calculation*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ये रिफंड सहारा की चार को ऑपरेटिव सोसाइटीज़ के मेंबर्स के लिए है।",
+   "kicker": "Who it is for",
+   "shots": [
+    {"label": "Who it is for", "title": "Sahara co-ops", "prop": "glow", "value": "4", "size": 260, "sub": "CO-OPERATIVE SOCIETIES", "color": "yellow", "scene": "rays",
+     "line": "*Four* Sahara societies"},
+    {"label": "Who it is for", "title": "Members only", "prop": "phone", "screen_label": "Refund for", "value": "Members", "sub": "of 4 Sahara co-ops", "color": "green", "scene": "studio",
+     "line": "Their *members* get refunds"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "क्लेम सिर्फ ऑफिशियल पोर्टल पर कीजिए। प्रोसेस डिजिटल और पेपरलेस है।",
+   "kicker": "How to claim",
+   "label": "CRCS-Sahara Refund Portal",
+   "title": "Official portal only",
+   "title_size": 92,
+   "prop": "glow", "value": "ONLINE", "size": 200, "sub": "DIGITAL AND PAPERLESS", "color": "green", "scene": "grid",
+   "line": "Claim on the *official portal*"
+  }
+ ]
+}

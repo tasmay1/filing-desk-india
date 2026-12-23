@@ -1,0 +1,65 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "transline-technologies-to-open-429-crore-ipo-on-28-december-at-252-265-a-share-f6b396fe",
+ "source": "The IPO List",
+ "share": "Someone *applying* for this IPO",
+ "cta_say": "जो इस आईपीओ में अप्लाई कर रहा है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "चार सौ उनतीस करोड़ का आईपीओ। कंपनी को कितना मिलेगा? ज़ीरो।",
+   "kicker": "Transline Technologies / IPO",
+   "shots": [
+    {"label": "A ₹429 crore IPO", "title": "Company ko?", "title_size": 130, "prop": "glow", "value": "₹0", "size": 260, "sub": "TO THE COMPANY", "color": "red", "scene": "studio",
+     "line": "The company gets *nothing*"},
+    {"label": "Transline Technologies", "title": "Issue size", "prop": "tag", "head": "Transline Technologies", "tag_label": "Issue size", "value": "₹429 CR", "foot": "Company gets ₹0", "color": "yellow", "scene": "grid",
+     "line": "A *₹429 crore* IPO"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ट्रांसलाइन का पूरा इश्यू ऑफर फॉर सेल है। पुराने शेयरहोल्डर्स अपने शेयर बेच रहे हैं।",
+   "kicker": "IPO / 100% offer for sale",
+   "shots": [
+    {"label": "The whole issue", "title": "Offer for sale", "prop": "counter", "value": "100%", "head": "Offer for sale", "foot": "Entire issue", "color": "green", "scene": "studio",
+     "line": "*100%* offer for sale"},
+    {"label": "Who is selling", "title": "Old shareholders", "prop": "phone", "screen_label": "Money goes to", "value": "Sellers", "sub": "existing shareholders", "color": "yellow", "scene": "rays",
+     "line": "Existing shareholders are *selling*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "प्रमोटर ग्रुप की होल्डिंग करीब इकहत्तर से तिरपन परसेंट हो जाएगी।",
+   "kicker": "Promoter group holding",
+   "shots": [
+    {"label": "Promoter group stake", "title": "Before vs after", "prop": "bars", "bars": [["Before", 70.81, "70.81%", "green"], ["After", 52.81, "52.81%", "red"]], "scene": "grid",
+     "line": "*70.81%* to *52.81%*"},
+    {"label": "After the IPO", "title": "Promoter stake", "prop": "glow", "value": "52.81%", "sub": "PROMOTER GROUP, AFTER IPO", "color": "yellow", "scene": "studio",
+     "line": "Promoter holding *falls*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आईपीओ अट्ठाईस से तीस दिसंबर तक खुला रहेगा।",
+   "kicker": "Bidding window",
+   "shots": [
+    {"label": "Bidding opens", "title": "28 December", "prop": "glow", "value": "28 DEC", "sub": "BIDDING OPENS, 2026", "color": "green", "scene": "rays",
+     "line": "Opens *28 December*"},
+    {"label": "Bidding closes", "title": "30 December", "prop": "phone", "screen_label": "Bidding closes", "value": "30 Dec", "sub": "2026", "color": "yellow", "scene": "grid",
+     "line": "Closes *30 December*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ऑफर फॉर सेल अपने आप में बुरा नहीं है। आर एच पी में देखिए कौन बेच रहा है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you decide",
+   "label": "OFS is not bad by itself",
+   "title": "Read the RHP",
+   "prop": "glow", "value": "WHO SELLS?", "size": 170, "sub": "NOT INVESTMENT ADVICE", "color": "yellow", "scene": "studio",
+   "line": "Check *who is selling*"
+  }
+ ]
+}

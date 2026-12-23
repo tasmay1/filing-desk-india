@@ -1,0 +1,139 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "krishna-buildspace-ipo-closes-on-24-december-issue-subscribed-0-51-times-on-firs-597aba44",
+ "source": "The IPO List",
+ "header": "Krishna Buildspace IPO · 22–24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "pill": "Krishna Buildspace",
+   "pill_kicker": "Mainboard IPO",
+   "title": "Closes *24 Dec*",
+   "value": "₹135 CR IPO",
+   "say": "कृष्णा बिल्डस्पेस का आईपीओ चौबीस दिसंबर को बंद होगा।",
+   "caption": "Krishna Buildspace's IPO closes on *24 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "ये अहमदाबाद की कंस्ट्रक्शन कंपनी है, पचासी प्रोजेक्ट्स पूरे कर चुकी है।",
+   "caption": "Ahmedabad construction firm with *85 projects* completed"
+  },
+  {
+   "layout": "big",
+   "kicker": "Order book",
+   "value": "₹703.83 CR",
+   "sub": "29 ongoing projects · 31 Oct 2026",
+   "color": "green",
+   "say": "ऑर्डर बुक सात सौ तीन दशमलव आठ तीन करोड़ की है।",
+   "caption": "Order book: *₹703.83 crore* (as of 31 Oct 2026)"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "अब आईपीओ की डिटेल्स।",
+   "caption": "Now: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹129–136",
+   "sub": "per share",
+   "say": "प्राइस बैंड है एक सौ उनतीस से एक सौ छत्तीस रुपये।",
+   "caption": "Price band: *₹129–136* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 110 shares",
+   "value": "₹14,960",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट एक सौ दस शेयर, यानी चौदह हज़ार नौ सौ साठ रुपये।",
+   "caption": "1 lot = 110 shares = *₹14,960* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹122.4 CR",
+   "label": "Goes to the company",
+   "bar": 0.909,
+   "color": "green",
+   "say": "एक सौ बाईस दशमलव चार करोड़ फ्रेश इश्यू, कंपनी को मिलेगा।",
+   "caption": "*₹122.4 crore* fresh issue: this money goes to the company"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "₹12.24 CR",
+   "label": "Goes to selling shareholders",
+   "bar": 0.091,
+   "say": "बारह दशमलव दो चार करोड़ ऑफर फॉर सेल, शेयरहोल्डर्स को जाएगा।",
+   "caption": "*₹12.24 crore* offer for sale: goes to selling shareholders"
+  },
+  {
+   "layout": "big",
+   "chapter": "Day one",
+   "kicker": "Subscribed on day 1",
+   "value": "0.51x",
+   "sub": "as of 4:42 pm, 22 Dec",
+   "say": "पहले दिन इश्यू शून्य दशमलव पाँच एक गुना सब्सक्राइब हुआ।",
+   "caption": "Subscribed *0.51 times* by 4:42 pm on 22 Dec, the first day"
+  },
+  {
+   "layout": "data",
+   "title": "Krishna Buildspace IPO",
+   "rows": [
+    [
+     "Price band",
+     "₹129–136"
+    ],
+    [
+     "Lot size",
+     "110 shares"
+    ],
+    [
+     "Closes",
+     "24 Dec"
+    ],
+    [
+     "Allotment",
+     "28 Dec"
+    ],
+    [
+     "Listing (tentative)",
+     "30 Dec"
+    ]
+   ],
+   "say": "अलॉटमेंट अट्ठाईस और लिस्टिंग तीस दिसंबर, टेंटेटिव।",
+   "caption": "Allotment *28 Dec*, listing *30 Dec* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-23-krishna-buildspace-closes.png",
+   "crop": [
+    14,
+    100,
+    990,
+    572
+   ],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "फैसला लेने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

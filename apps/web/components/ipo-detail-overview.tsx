@@ -50,6 +50,7 @@ export function IpoOverview({
   facts,
   steps,
   allotmentUrl,
+  hidden = [],
   children,
 }: {
   company: string;
@@ -62,6 +63,8 @@ export function IpoOverview({
   facts: Fact[];
   steps: Milestone[];
   allotmentUrl?: string | null;
+  /** Section ids that this page does not render. */
+  hidden?: string[];
   children?: ReactNode;
 }) {
   const icons = [Megaphone, Flag, Clock3, CircleCheck, MapPin];
@@ -287,7 +290,7 @@ export function IpoOverview({
           ["Reservation", "reservation"],
           ["Financials", "financials"],
           ["Valuations", "valuations"],
-        ].map(([name, id]) => (
+        ].filter(([, id]) => !hidden.includes(id)).map(([name, id]) => (
           <a className="button" key={id} href={"#" + id}>
             {name}
           </a>

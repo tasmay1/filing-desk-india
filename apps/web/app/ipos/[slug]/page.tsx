@@ -3,7 +3,7 @@ import { confirmedStep } from "@/lib/milestones";
 import { milestone } from "@/lib/ipo-milestones";
 import { snapshotEntries, snapshotCost, snapshotExtra, snapshotSegment, snapshotStatus } from "@/lib/ipo-snapshot";
 import { companyPath, companyRecords } from "@/lib/companies";
-import { ipoDescription, ipoName, ipoQuestions, ipoTitle } from "@/lib/ipo-seo";
+import { crore, ipoDescription, ipoName, ipoQuestions, ipoTitle } from "@/lib/ipo-seo";
 import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import type { Metadata } from "next";
@@ -80,9 +80,9 @@ export default async function Page({ params }: Props) {
     "Lot size": i.lot_size,
     "One lot at cap":
       i.price_high && i.lot_size ? rupees(i.price_high * i.lot_size) : null,
-    "Issue size": rupees(i.issue_size_rupees),
-    "Fresh issue": rupees(i.fresh_issue_rupees),
-    "Offer for sale": rupees(i.offer_for_sale_rupees),
+    "Issue size": i.issue_size_rupees ? crore(i.issue_size_rupees) : null,
+    "Fresh issue": i.fresh_issue_rupees ? crore(i.fresh_issue_rupees) : null,
+    "Offer for sale": i.offer_for_sale_rupees ? crore(i.offer_for_sale_rupees) : null,
     Opens: i.open_date ? shortDate(i.open_date, true) : null,
     Closes: i.close_date ? shortDate(i.close_date, true) : null,
     Allotment: i.allotment_date ? shortDate(i.allotment_date, true) : null,
@@ -121,7 +121,7 @@ export default async function Page({ params }: Props) {
         shares={i.lot_size ? String(i.lot_size) + " shares per lot" : undefined}
         facts={[
           ["IPO dates", (i.open_date ? shortDate(i.open_date,true) : "—") + " – " + (i.close_date ? shortDate(i.close_date,true) : "—")],
-          ["Price band", band(i.price_low,i.price_high)], ["Issue size", rupees(i.issue_size_rupees)], ["Lot size", i.lot_size],
+          ["Price band", band(i.price_low,i.price_high)], ["Issue size", i.issue_size_rupees ? crore(i.issue_size_rupees) : null], ["Lot size", i.lot_size],
           ["Listing", i.listing_date ? shortDate(i.listing_date,true) : null], ["Listing at", i.exchange],
         ]}
         steps={([
@@ -140,6 +140,7 @@ export default async function Page({ params }: Props) {
           ),
         )}
         allotmentUrl={safeUrl(i.official_allotment_url)}
+        hidden={["valuations", ...(Object.keys(i.financials).length ? [] : ["financials"])]}
       />
       <IpoDemand company={i.company_name} rows={[
         ["Qualified institutional buyers (QIB)", latest?.qib_multiple == null ? null : Number(latest.qib_multiple)],
@@ -186,23 +187,27 @@ export default async function Page({ params }: Props) {
         <section id="issue-details" className="panel pad" style={{scrollMarginTop:90}}>
           <h2>Issue details</h2>
           <dl className="facts">
-            {Object.entries(facts).map(([k, v]) => (
+            {Object.entries(facts).filter(([, v]) => v != null && v !== "—").map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
-                <dd>{v ?? "Unavailable"}</dd>
+                <dd>{v}</dd>
               </div>
             ))}
           </dl>
         </section>
         <section className="panel pad detail">
-          <h2>Business overview</h2>
-          <p className="prose">
-            {i.description ?? "No verified overview supplied."}
-          </p>
-          <h2>Use of proceeds</h2>
-          <p>
-            {i.purpose ?? "Unavailable until confirmed in the offer document."}
-          </p>
+          {i.description && (
+            <>
+              <h2>Business overview</h2>
+              <p className="prose">{i.description}</p>
+            </>
+          )}
+          {i.purpose && (
+            <>
+              <h2>Use of proceeds</h2>
+              <p>{i.purpose}</p>
+            </>
+          )}
           <h2>Offer documents</h2>
           <div className="actions">
             {links
@@ -234,10 +239,10 @@ export default async function Page({ params }: Props) {
         </section>
       </div>
       <IpoLot shares={i.lot_size ? String(i.lot_size) : "—"} cap={band(i.price_low,i.price_high)} cost={i.price_high && i.lot_size ? rupees(i.price_high * i.lot_size) : "—"} minimum={i.minimum_lots && i.price_high && i.lot_size ? rupees(i.minimum_lots * i.price_high * i.lot_size) : undefined}/>
-      <section id="allotment" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Allotment information</h2><p>{i.allotment_date ? shortDate(i.allotment_date,true) : "Date not confirmed"} · {i.registrar ?? "Registrar not confirmed"}</p>{safeUrl(i.official_allotment_url) && <a className="link" href={safeUrl(i.official_allotment_url)!} target="_blank" rel="noopener noreferrer">Official allotment status ↗</a>}</section>
+      <section id="allotment" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Allotment information</h2><p>{i.allotment_date ? shortDate(i.allotment_date,true) : "Date not confirmed"}{i.registrar ? " · " + i.registrar : ""}</p>{safeUrl(i.official_allotment_url) && <a className="link" href={safeUrl(i.official_allotment_url)!} target="_blank" rel="noopener noreferrer">Official allotment status ↗</a>}</section>
+      {latest && (
       <section id="subscription-history" className="panel pad" style={{ marginTop: 24, scrollMarginTop:90 }}>
         <h2>Subscription history</h2>
-        {latest ? (
           <>
             <p>
               {demo ? "Example updated" : "Observed"}{" "}
@@ -295,10 +300,8 @@ export default async function Page({ params }: Props) {
               </table>
             </div>
           </>
-        ) : (
-          <p>Verified subscription observations are unavailable.</p>
-        )}
       </section>
+      )}
       <div className="two-columns">
         {[
           ["Key strengths", i.strengths],
@@ -321,9 +324,9 @@ export default async function Page({ params }: Props) {
         ))}
       </div>
       <section id="reservation" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Investor reservation</h2><p>See the official offer document for the category allocation and reservation rules. Subscription multiples do not establish allocation percentages.</p></section>
-      <section id="financials" className="panel pad" style={{ marginTop: 24, scrollMarginTop:90 }}>
-        <h2>Financial history and peer comparison</h2>
-        {Object.keys(i.financials).length ? (
+      {Object.keys(i.financials).length > 0 && (
+        <section id="financials" className="panel pad" style={{ marginTop: 24, scrollMarginTop:90 }}>
+          <h2>Financial history</h2>
           <dl className="financials">
             {Object.entries(i.financials).map(([k, v]) => (
               <div key={k}>
@@ -334,13 +337,8 @@ export default async function Page({ params }: Props) {
               </div>
             ))}
           </dl>
-        ) : (
-          <p>
-            Revenue, profit, debt, financial ratios, peer comparison and listing
-            performance will appear when verified financials are supplied.
-          </p>
-        )}
-      </section>
+        </section>
+      )}
       {i.detail_sources?.length ? (
         <p className="note" style={{ marginTop: 12 }}>
           Details filled from approved sources:{" "}
@@ -358,7 +356,6 @@ export default async function Page({ params }: Props) {
           .
         </p>
       ) : null}
-      <section id="valuations" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Valuations</h2><p>See verified financial metrics above and the offer documents for the basis of issue price. No valuation estimate is supplied here.</p></section>
       {!!questions.length && (
         <section id="questions" className="panel pad detail" style={{ marginTop: 20, scrollMarginTop: 90 }}>
           <h2>{ipoName(i)}: common questions</h2>

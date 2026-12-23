@@ -686,7 +686,7 @@ def music(durs, path):
 def main(spec_path, out_path, stills_only=False):
     global BADGE; BADGE = brand_badge()
     spec = json.load(open(spec_path)); scenes = spec["scenes"]
-    dark = spec.get("style") == "dark"
+    dark = spec.get("style") in ("dark", "cinema"); cinema = spec.get("style") == "cinema"
     if scenes[-1]["layout"] != "cta": scenes.append({"layout": "cta"})
     hindi = spec.get("voice", "").startswith(("h", "eleven"))
     scenes[-1].setdefault("say", spec.get("cta_say") or ("पूरी डिटेल्स फाइलिंग डेस्क इंडिया डॉट नेट पर। लिंक बायो में है।" if hindi
@@ -705,6 +705,7 @@ def main(spec_path, out_path, stills_only=False):
     for i, s in enumerate(scenes): s["_dur"] = durs[i]
     if dark:
         import dark_style as D
+        if cinema: import cinema_style as D
         chapters = [s.get("chapter") for s in scenes]
         disclaimer = spec.get("disclaimer", "Not investment advice. Do your own research. Source: " + spec.get("source", "official filings"))
         last = None
@@ -712,7 +713,7 @@ def main(spec_path, out_path, stills_only=False):
             last = s.get("chapter") or last; chapters[i] = last
     for i, sc in enumerate(scenes):
         if dark:
-            bg = D.background(sc, 100 + i); items = D.build(sc, i); dur = durs[i]
+            bg = None if cinema else D.background(sc, 100 + i); items = D.build(sc, i); dur = durs[i]
             frame = surf(W, H); cr = cairo.Context(frame)
             chap = [c for c in dict.fromkeys(c for c in chapters if c)] if any(chapters) else None
             def draw(t, sc=sc, bg=bg, items=items, dur=dur, i=i):
@@ -737,7 +738,10 @@ def main(spec_path, out_path, stills_only=False):
               cr.set_source_surface(BADGE, (W - BADGE.get_width()) / 2, 140); cr.paint()
               if t < 0.12 and i > 0: cr.set_source_rgba(*PAPER[:3], 1 - t / 0.12); cr.paint()
         if stills_only:
-            draw(dur - 0.05); frame.write_to_png(f"{work}/still{i}.png")
+            if cinema and len(items) > 1:  # one still per shot: still{i}.png, still{i}b.png, ...
+                for k in range(len(items)):
+                    draw((k + 1) * dur / len(items) - 0.05); frame.write_to_png(f"{work}/still{i}{'' if k == 0 else chr(97 + k)}.png")
+            else: draw(dur - 0.05); frame.write_to_png(f"{work}/still{i}.png")
             if media and media.proc: media.proc.kill()
             continue
         tmp = f"{work}/scene{i}.tmp.mp4"

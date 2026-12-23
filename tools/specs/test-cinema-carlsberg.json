@@ -1,0 +1,65 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "carlsberg-india-s-3-673-crore-ipo-opens-on-17-december-at-404-425-a-share-7982b177",
+ "source": "The IPO List",
+ "share": "A friend who only checks *sales*",
+ "cta_say": "जो दोस्त सिर्फ सेल्स देखता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "कंपनी की कमाई घटी, फिर भी प्रॉफिट बाईस परसेंट बढ़ा। कैसे?",
+   "kicker": "Carlsberg India / FY25 to FY26",
+   "shots": [
+    {"label": "Income fell. Profit rose.", "title": "Kaise?", "title_size": 130, "prop": "glow", "value": "+22%", "sub": "PROFIT AFTER TAX", "color": "green", "scene": "studio",
+     "line": "Income fell, profit up *22%*"},
+    {"label": "Profit after tax / FY26", "title": "Carlsberg India", "prop": "phone", "screen_label": "Profit FY26", "value": "₹535 Cr", "sub": "up from ₹438 Cr", "color": "green", "scene": "grid",
+     "line": "Profit *₹438 Cr* to *₹535 Cr*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कार्ल्सबर्ग इंडिया की इनकम करीब दो सौ तीन करोड़ रुपये घटी।",
+   "kicker": "Total income / FY25 vs FY26",
+   "shots": [
+    {"label": "Total income", "title": "FY25 vs FY26", "prop": "bars", "bars": [["FY25", 9018, "₹9,018 Cr", "yellow"], ["FY26", 8815, "₹8,815 Cr", "yellow"]], "scene": "grid",
+     "line": "Income *₹9,018 Cr* to *₹8,815 Cr*"},
+    {"label": "Change in income", "title": "Income fell", "prop": "glow", "value": "-₹203 Cr", "sub": "FY25 TO FY26", "color": "red", "scene": "studio",
+     "line": "Down about *₹203 crore*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "लेकिन खर्चे उससे भी ज़्यादा घटे, करीब तीन सौ चौंतीस करोड़।",
+   "kicker": "Operating costs / our calculation",
+   "shots": [
+    {"label": "But costs fell more", "title": "Costs cut", "prop": "counter", "value": "₹334 CR", "head": "Operating costs down", "foot": "Total income minus EBITDA", "color": "green", "scene": "studio",
+     "line": "Costs fell *₹334 crore*"},
+    {"label": "Operating costs", "title": "FY25 vs FY26", "prop": "bars", "bars": [["FY25", 8336, "₹8,336 Cr", "red"], ["FY26", 8002, "₹8,002 Cr", "green"]], "scene": "grid",
+     "line": "More than the *income drop*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "और इसके आईपीओ का पैसा कंपनी को नहीं, बेचने वाले शेयरहोल्डर को जाता है।",
+   "kicker": "IPO / 100% offer for sale",
+   "shots": [
+    {"label": "The IPO", "title": "Who gets the money?", "title_size": 92, "prop": "tag", "head": "Carlsberg India", "tag_label": "Issue size", "value": "₹3,673 CR", "foot": "100% offer for sale", "color": "red", "scene": "studio",
+     "line": "A *₹3,673 crore* IPO"},
+    {"label": "Offer for sale", "title": "To the company", "prop": "phone", "screen_label": "Goes to the company", "value": "₹0", "sub": "The seller gets it", "color": "yellow", "scene": "grid",
+     "line": "Money goes to the *seller*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सिर्फ सेल्स नहीं, खर्चे भी देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you judge",
+   "label": "Sales are not the full story",
+   "title": "Check costs too",
+   "prop": "glow", "value": "COSTS", "size": 210, "sub": "NOT INVESTMENT ADVICE", "color": "yellow", "scene": "rays",
+   "line": "Look at *costs too*"
+  }
+ ]
+}

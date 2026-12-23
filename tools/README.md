@@ -58,6 +58,12 @@ Why: 70 reels at ~60 s got an 82% skip rate and ~3.4 s average watch, so reels a
 - The title and pill font (Archivo Black) has **no ₹ glyph**: never put ₹ in `title`, `pill`, `kicker`, `sub` or a `data` title. It works in `value`, `rows`, `caption` and `label`.
 - `queue/queue.json` lists ready-made reels (spec file, Instagram caption, `not_after` date). Post queued reels first, in order. Examples to copy: `queue/*.json`.
 
+## Cinema style (test, 23 Dec 2026, not yet used for posting)
+`"style": "cinema"` (module `cinema_style.py`). Fast cuts: a beat may hold `"shots"` (2 is typical) that split its narration, so the picture changes every 2–3 s. Each shot: `label` (small spaced top line), `title` (big, any text incl. ₹ since it is Fira Sans Black), `prop` and a lower third: `kicker` (red bar + small caps) and `line` (big, one `*highlighted*` word in yellow), plus the handle and disclaimer. Shots inherit beat fields they don't set.
+- `prop`: `glow` (`value`, `sub`, `size`), `counter` (rolling digit tiles: `value`, `head`, `foot`), `bars` (3D bars on a glass plate: `bars: [[label, number, text, colour], ...]`), `tag` (price-tag card: `head`, `tag_label`, `value`, `foot`), `phone` (`screen_label`, `value`, `sub`), `none`.
+- `scene`: `studio` (default), `grid`, `rays`, or a library photo via `bg` (+ `credit`). `color`: green, yellow, red, white.
+- `--stills` writes one still per shot: `still{i}.png`, `still{i}b.png`, ... Example: `specs/test-cinema-carlsberg.json`.
+
 ## Carousels
 `python3 make_carousel.py <spec.json> <out folder>` writes 1080×1350 JPEG slides. Example: `carousels/2026-12-24-who-gets-the-money.json`.
 

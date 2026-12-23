@@ -73,9 +73,11 @@ test("IPO filters, research page and browser saves work", async ({ page }) => {
   await expect(
     page.getByRole("heading", { name: "Meridian Circuits IPO subscription", level: 2 }),
   ).toBeVisible();
+  // Without figures the page says so once and leaves out the empty history section.
+  await expect(page.getByText("Subscription figures are not available yet.")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Subscription history", level: 2 }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(page.locator("meta[name=robots]")).toHaveAttribute(
     "content",
     "noindex, nofollow",

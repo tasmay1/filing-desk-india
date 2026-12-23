@@ -5,7 +5,8 @@ import { band, rupees, shortDate } from "./format.ts";
 export const ipoName = (i: Pick<Ipo, "company_name">) =>
   i.company_name.replace(/\s+(?:limited|ltd\.?)$/i, "") + " IPO";
 const day = (d: string) => shortDate(d, true);
-const crore = (n: number) =>
+/** ₹400 crore, the way issue sizes are written in India. */
+export const crore = (n: number) =>
   n >= 1e7
     ? "₹" + (n / 1e7).toLocaleString("en-IN", { maximumFractionDigits: 2 }) + " crore"
     : rupees(n);

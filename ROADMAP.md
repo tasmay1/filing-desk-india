@@ -192,6 +192,7 @@ Filing Desk India branding is independent of the internal release environment. C
 - Twelve calculator pages under `/calculators/<slug>` with formula, worked example and notes. `?tool=` links still work and point search engines to these pages.
 - IPO titles, descriptions and common questions are built only from published fields. IPO and news pages link to each other.
 - `/sitemap.xml` lists every published story, not the latest 250, and fails instead of returning a short list when the database is unavailable.
+- IPO pages leave out fields and sections with no published data instead of printing "Unavailable" for each one.
 - Open: Google Search Console ownership and sitemap submission, `www` DNS record, hosting region close to India.
 
 ## Automatic editorial banners

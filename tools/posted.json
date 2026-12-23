@@ -1105,5 +1105,25 @@
   "screenshot": "tools/screens/2026-12-23-harit-industries-listing.png",
   "voice": "hf_alpha",
   "instagram_media_id": "18692631166032649"
+ },
+ {
+  "type": "news",
+  "style": "dark",
+  "format": "short",
+  "slug": "rbi-mpc-minutes-five-of-six-members-backed-50-bps-hike-to-6-nagesh-kumar-preferr-249fa69e",
+  "slugs": [
+   "rbi-mpc-minutes-five-of-six-members-backed-50-bps-hike-to-6-nagesh-kumar-preferr-249fa69e",
+   "rbi-mpc-december-2026"
+  ],
+  "headline": "RBI MPC minutes: five of six members backed 50 bps hike to 6%; Nagesh Kumar preferred 25 bps, Ram Singh sought neutral stance",
+  "hook": "Aapki EMI kitni badhegi?",
+  "source": "RBI",
+  "posted_at": "2026-12-23T13:56:58Z",
+  "file": "reels/2026-12-23-rbi-rate-emi.mp4",
+  "cover": "covers/2026-12-23-rbi-rate-emi.jpg",
+  "image": "rbi-headquarters-mumbai.jpg",
+  "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "voice": "hm_omega",
+  "instagram_media_id": "18133986673874768"
  }
 ]

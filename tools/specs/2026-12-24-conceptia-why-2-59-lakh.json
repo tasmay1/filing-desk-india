@@ -1,0 +1,65 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "conceptia-technologies-to-open-22-crore-sme-ipo-on-28-december-at-77-81-a-share-a8818e8f",
+ "source": "The IPO List",
+ "share": "Someone new to *SME IPOs*",
+ "cta_say": "जो एस एम ई आईपीओ में नया है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "इस आईपीओ में कम से कम दो लाख उनसठ हज़ार रुपये लगते हैं। क्यों?",
+   "kicker": "Conceptia Technologies / SME IPO",
+   "shots": [
+    {"label": "Minimum application", "title": "Itna minimum?", "title_size": 120, "prop": "glow", "value": "₹2.59 LAKH", "size": 150, "sub": "AT THE UPPER PRICE", "color": "yellow", "scene": "studio",
+     "line": "Minimum *₹2,59,200*. Why?"},
+    {"label": "Smallest bid you can place", "title": "Why so high?", "prop": "tag", "head": "Conceptia SME IPO", "tag_label": "Minimum for individuals", "value": "₹2,59,200", "foot": "At the upper price", "color": "red", "scene": "grid",
+     "line": "Just to *apply once*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "क्योंकि ये एस एम ई आईपीओ है, और यहाँ कम से कम दो लॉट लेने पड़ते हैं।",
+   "kicker": "SME IPO rule",
+   "shots": [
+    {"label": "Because it is an SME IPO", "title": "SME IPO", "prop": "glow", "value": "2 LOTS", "size": 200, "sub": "MINIMUM FOR INDIVIDUALS", "color": "yellow", "scene": "rays",
+     "line": "It's an *SME* IPO"},
+    {"label": "Minimum for individuals", "title": "Not 1 lot. 2.", "prop": "phone", "screen_label": "Minimum bid", "value": "2 lots", "sub": "for individual investors", "color": "green", "scene": "studio",
+     "line": "At least *2 lots*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "दो लॉट यानी बत्तीस सौ शेयर, इक्यासी रुपये के भाव पर।",
+   "kicker": "The maths / 1 lot = 1,600 shares",
+   "shots": [
+    {"label": "2 lots", "title": "3,200 shares", "prop": "counter", "value": "3,200", "head": "Shares in 2 lots", "foot": "1 lot = 1,600 shares", "color": "yellow", "scene": "grid",
+     "line": "2 lots = *3,200 shares*"},
+    {"label": "At the upper price", "title": "3,200 × ₹81", "prop": "tag", "head": "Conceptia SME IPO", "tag_label": "Upper price", "value": "₹81", "foot": "3,200 × ₹81 = ₹2,59,200", "color": "green", "scene": "studio",
+     "line": "3,200 × ₹81 = *₹2,59,200*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "उसी दिन खुल रहे मेनबोर्ड आईपीओ ट्रांसलाइन में एक लॉट पंद्रह हज़ार से कम का है।",
+   "kicker": "Our calculation / 56 × ₹265",
+   "shots": [
+    {"label": "Same opening day", "title": "SME vs mainboard", "title_size": 96, "prop": "bars", "bars": [["Conceptia", 259200, "₹2,59,200", "red"], ["Transline", 14840, "₹14,840", "green"]], "scene": "grid",
+     "line": "Mainboard lot: *₹14,840*"},
+    {"label": "Transline / mainboard IPO", "title": "One lot", "prop": "phone", "screen_label": "Transline, 1 lot", "value": "₹14,840", "sub": "under ₹15,000", "color": "green", "scene": "studio",
+     "line": "Under *₹15,000*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "और लिस्टिंग के बाद एस एम ई शेयर बेचना मुश्किल हो सकता है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "The risk",
+   "label": "After listing",
+   "title": "Thin trading",
+   "prop": "glow", "value": "RISK", "size": 210, "sub": "NOT INVESTMENT ADVICE", "color": "red", "scene": "rays",
+   "line": "SME shares can be *hard to sell*"
+  }
+ ]
+}

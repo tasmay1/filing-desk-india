@@ -1180,5 +1180,24 @@
   "cover": "covers/2026-12-23-transline-who-gets-money.jpg",
   "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
   "instagram_media_id": "18007748708809361"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "sahara-refund-portal-has-paid-10-658-98-crore-to-49-38-795-depositors-as-of-16-d-d654c62f",
+  "slugs": [
+   "sahara-refund-portal-has-paid-10-658-98-crore-to-49-38-795-depositors-as-of-16-d-d654c62f"
+  ],
+  "headline": "Sahara refund portal has paid ₹10,658.98 crore to 49,38,795 depositors as of 16 December, government tells Lok Sabha",
+  "hook": "Paisa wapas mila",
+  "source": "PIB",
+  "posted_at": "2026-12-23T19:13:13Z",
+  "file": "reels/2026-12-24-sahara-average-refund.mp4",
+  "cover": "covers/2026-12-24-sahara-average-refund.jpg",
+  "image": "north-block-finance-ministry.jpg",
+  "photo_credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
+  "instagram_media_id": "18085456322398729"
  }
 ]

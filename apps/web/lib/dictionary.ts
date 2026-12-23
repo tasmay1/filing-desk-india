@@ -72,7 +72,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     formula: "Total Issue Size = Fresh Issue + Offer for Sale",
     example:
       "In a ₹1,000 crore IPO comprising ₹300 crore fresh issue and ₹700 crore OFS, only ₹300 crore enters the company's balance sheet before issue expenses.",
-    calculatorHref: "/calculators?tool=ipo",
+    calculatorHref: "/calculators/ipo-lot-cost",
     calculatorLabel: "IPO Minimum Investment Calculator",
   },
   {
@@ -93,7 +93,7 @@ export const GLOSSARY_ENTRIES: GlossaryEntry[] = [
     formula: "Σ CFᵢ ÷ (1 + XIRR)^((dᵢ − d₀) / 365) = 0",
     example:
       "Monthly ₹10,000 SIP instalments made on different dates require XIRR rather than simple CAGR to compute true annualised return.",
-    calculatorHref: "/calculators?tool=sip",
+    calculatorHref: "/calculators/sip",
     calculatorLabel: "SIP & XIRR Calculators",
   },
   {

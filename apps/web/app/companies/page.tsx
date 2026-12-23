@@ -4,15 +4,15 @@ import { Section, DataState } from "@/components/shell";
 import { TerminalPanel, PanelHead, UnavailableModule } from "@/components/terminal/panel";
 import { Issuer } from "@/components/identity";
 import { desk } from "@/lib/data";
-import { companies, companyKey, companyPath } from "@/lib/companies";
+import { companies, companyPath, companyRecords } from "@/lib/companies";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Company Intelligence",
+  title: "Indian Companies: News, Filings & IPO Records",
   alternates: { canonical: "/companies" },
   description:
-    "Unified company intelligence pages for Indian issuers with verified news, corporate filings, timelines, and IPO documents.",
+    "Browse Indian companies covered by Filing Desk India, with their news, corporate filings, IPO records and event timelines.",
 };
 
 export default async function CompaniesDirectoryPage() {
@@ -37,19 +37,13 @@ export default async function CompaniesDirectoryPage() {
         {list.length ? (
           <ul className="panel-rows">
             {list.map((name) => {
-              const key = companyKey(name);
-              const newsCount = data.news.filter((n) =>
-                n.companies.some((c) => companyKey(c) === key),
-              ).length;
-              const filingCount = data.filings.filter(
-                (f) => companyKey(f.company_name) === key,
-              ).length;
-              const ipoCount = data.ipos.filter(
-                (i) => companyKey(i.company_name) === key,
-              ).length;
+              const records = companyRecords(data, name);
+              const newsCount = records.news.length;
+              const filingCount = records.filings.length;
+              const ipoCount = records.ipos.length;
 
               return (
-                <li key={key}>
+                <li key={name}>
                   <Link href={companyPath(name)}>
                     <Issuer name={name} />
                     <span className="row-body">

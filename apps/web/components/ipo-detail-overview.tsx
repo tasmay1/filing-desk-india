@@ -420,7 +420,7 @@ export function IpoLot({
           : "One lot is not necessarily the minimum application, especially for SME issues."}{" "}
         Price band: {textValue(cap)}.
       </p>
-      <Link className="link" href="/calculators?tool=ipo">
+      <Link className="link" href="/calculators/ipo-lot-cost">
         Open IPO calculator →
       </Link>
     </section>

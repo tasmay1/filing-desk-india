@@ -6,10 +6,10 @@ import { CalculatorSuite } from "@/components/terminal/calculator-suite";
 import { TerminalPanel, PanelHead } from "@/components/terminal/panel";
 
 export const metadata = {
-  title: "Valuation Lab",
+  title: "Stock Valuation Calculators: DCF, Graham, WACC",
   alternates: { canonical: "/valuation-lab" },
   description:
-    "Intrinsic equity valuation models: DCF, Graham Number, P/E, P/B, Enterprise Value, EV/EBITDA, PEG, ROE, ROCE, Margin of Safety, DDM, WACC, and CAPM.",
+    "Value a stock with DCF, Graham Number, EV/EBITDA, PEG, ROCE, dividend discount, WACC and CAPM calculators with editable assumptions.",
 };
 
 export default async function ValuationLabPage({

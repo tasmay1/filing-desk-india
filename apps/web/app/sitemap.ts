@@ -1,17 +1,28 @@
-import { companies, companyPath } from "@/lib/companies";
+import { companyIndexable, companyIndex, companyRecords } from "@/lib/companies";
+import { calculatorPages, calculatorPath } from "@/lib/calculator-pages";
+import type { CalculatorKind } from "@filing-desk/shared";
 import type { MetadataRoute } from "next";
-import { publicDesk } from "@/lib/data";
+import { articleIndex, publicDesk } from "@/lib/data";
 import { canIndex, siteOrigin } from "@/lib/config";
 export const dynamic = "force-dynamic";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteOrigin();
   if (!canIndex() || !origin || !origin.startsWith("https://")) return [];
-  const data = await publicDesk();
+  const [data, stories] = await Promise.all([publicDesk(), articleIndex()]);
+  if (data.state !== "available") throw new Error("Sitemap records unavailable");
+  const { names, keyOf } = companyIndex(data);
+  const latest = (values: (string | null)[]) => values.filter((v) => v != null).sort().at(-1);
+  const updated: Record<string, string | undefined> = {
+    "/news": latest(stories.map((a) => a.updated_at)),
+    "/ipos": latest(data.ipos.map((i) => i.verified_at)),
+    "/filings": latest(data.filings.map((f) => f.verified_at)),
+  };
   return [
     ...[
       "/",
       "/news",
       "/ipos",
+      "/ipo-subscriptions",
       "/filings",
       "/calendar",
       "/markets",
@@ -22,12 +33,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       "/morning-desk",
       "/research",
       "/android",
-      "/premium",
-    ].map((p) => ({ url: new URL(p, origin).href })),
-    ...Array.from(companies(data).values(), (name) => ({
-      url: new URL(companyPath(name), origin).href,
+      "/policies/editorial",
+      "/policies/contact",
+    ].map((p) => ({ url: new URL(p, origin).href, lastModified: updated[p] })),
+    ...(Object.keys(calculatorPages) as CalculatorKind[]).map((kind) => ({
+      url: new URL(calculatorPath(kind), origin).href,
     })),
-    ...data.news.map((a) => ({
+    ...[...names.values()]
+      .filter((name) => companyIndexable(companyRecords(data, name)))
+      .map((name) => ({
+        url: new URL("/companies/" + encodeURIComponent(keyOf(name)), origin).href,
+      })),
+    ...stories.map((a) => ({
       url: new URL("/news/" + a.slug, origin).href,
       lastModified: a.updated_at,
     })),

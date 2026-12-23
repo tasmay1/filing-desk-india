@@ -377,11 +377,11 @@ export function SinceLastVisitWidget({
 
 export function PopularCalculatorsWidget() {
   const popular = [
-    ["SIP Returns", "/calculators?tool=sip"],
-    ["Step-up SIP", "/calculators?tool=stepup"],
-    ["Brokerage & STT", "/calculators?tool=brokerage"],
-    ["IPO Lot Cost", "/calculators?tool=ipo"],
-    ["EMI Planner", "/calculators?tool=emi"],
+    ["SIP Returns", "/calculators/sip"],
+    ["Step-up SIP", "/calculators/step-up-sip"],
+    ["Brokerage & STT", "/calculators/brokerage"],
+    ["IPO Lot Cost", "/calculators/ipo-lot-cost"],
+    ["EMI Planner", "/calculators/emi"],
     ["Valuation Lab", "/valuation-lab"],
   ] as const;
 

@@ -6,16 +6,31 @@ import {
   type ExtCalculatorId,
   type ExtCategory,
 } from "@filing-desk/shared";
+import Link from "next/link";
+import type { Metadata } from "next";
 import { Section } from "@/components/shell";
+import { calculatorPages, calculatorPath } from "@/lib/calculator-pages";
 import { Calculators } from "@/components/calculators";
 import { CalculatorSuite } from "@/components/terminal/calculator-suite";
 
-export const metadata = {
+const metadata: Metadata = {
   alternates: { canonical: "/calculators" },
-  title: "Financial Calculator Centre",
+  title: "Financial Calculators: SIP, EMI, CAGR & IPO",
   description:
-    "Investment, trading, valuation, fixed-income, and personal finance calculators with transparent formulas and assumptions.",
+    "Free financial calculators for India: SIP, step-up SIP, EMI, CAGR, lumpsum, retirement, IPO lot cost and more, each with its formula and assumptions.",
 };
+
+// A calculator opened by query string points search engines to its own page.
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ tool?: string }>;
+}): Promise<Metadata> {
+  const { tool } = await searchParams;
+  return typeof tool === "string" && Object.hasOwn(calculatorNames, tool)
+    ? { ...metadata, alternates: { canonical: calculatorPath(tool as CalculatorKind) } }
+    : metadata;
+}
 
 export default async function Page({
   searchParams,
@@ -75,6 +90,18 @@ export default async function Page({
         initialCategory={initialCategory}
         initialToolId={initialSuiteId}
       />
+      <section className="panel pad" style={{ marginTop: 22 }}>
+        <h2>Calculator guides</h2>
+        <ul className="bullets">
+          {(Object.keys(calculatorPages) as CalculatorKind[]).map((kind) => (
+            <li key={kind}>
+              <Link className="link" href={calculatorPath(kind)}>
+                {calculatorPages[kind].title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </Section>
   );
 }

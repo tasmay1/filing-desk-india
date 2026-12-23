@@ -5,7 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronRight, Info } from "lucide-react";
 import { istDate } from "@/lib/format";
 import { seriesFor } from "@/lib/markets";
-import { calculatorNames } from "@filing-desk/shared";
+import { calculatorNames, type CalculatorKind } from "@filing-desk/shared";
+import { calculatorPath } from "@/lib/calculator-pages";
 import { isBeta, siteOrigin, canIndex } from "@/lib/config";
 import { isDemo } from "@/lib/demo";
 import { desk } from "@/lib/data";
@@ -22,7 +23,7 @@ export async function Shell({
   const entries = [
     ...Object.entries(calculatorNames).map(([key, title]) => ({
       title,
-      href: "/calculators?tool=" + key,
+      href: calculatorPath(key as CalculatorKind),
       type: "Calculator",
     })),
     ...Array.from(companies(data).values(), (title) => ({

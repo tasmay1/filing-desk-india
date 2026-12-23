@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   Building2,
   CalendarDays,
@@ -22,7 +23,8 @@ import {
 import { StatusBadge } from "@/components/terminal/status-badge";
 import { CompanyNotesWidget } from "@/components/terminal/company-intel";
 import { desk } from "@/lib/data";
-import { companies, companyKey, companyPath } from "@/lib/companies";
+import { companyIndex, companyIndexable, companyRecords } from "@/lib/companies";
+import { canIndex } from "@/lib/config";
 import {
   shortDate,
   ipoStatus,
@@ -38,36 +40,38 @@ type Props = { params: Promise<{ name: string }> };
 
 async function resolveCompany({ params }: Props) {
   const [data, route] = await Promise.all([desk(), params]);
-  let key: string;
+  let requested: string;
   try {
-    key = companyKey(decodeURIComponent(route.name));
+    requested = decodeURIComponent(route.name);
   } catch {
     notFound();
   }
-  const name = companies(data).get(key);
+  const { names, keyOf } = companyIndex(data);
+  const key = keyOf(requested);
+  const name = names.get(key);
   if (!name) notFound();
-  return { data, name };
+  const path = "/companies/" + encodeURIComponent(key);
+  // Older links used the full legal name or a symbol. Send them to the one page.
+  if (requested !== key) permanentRedirect(path);
+  return { data, name, path, records: companyRecords(data, name) };
 }
 
-export async function generateMetadata(props: Props) {
-  const { name } = await resolveCompany(props);
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { name, path, records } = await resolveCompany(props);
   return {
-    title: name + " · Company Intelligence",
-    alternates: { canonical: companyPath(name) },
+    title: name + ": News, Filings & IPO",
+    alternates: { canonical: path },
+    robots: { index: canIndex() && companyIndexable(records), follow: canIndex() },
     description:
-      "Published news, corporate filings, chronological timeline, financials and IPO documents for " +
       name +
-      ".",
+      ": latest news, corporate filings, IPO details and event timeline, with links to the original sources.",
   };
 }
 
 export default async function Company(props: Props) {
-  const { data, name } = await resolveCompany(props);
+  const { data, name, records } = await resolveCompany(props);
   const demo = data.state === "demo";
-  const matches = (value: string) => companyKey(value) === companyKey(name);
-  const articles = data.news.filter((a) => a.companies.some(matches));
-  const filings = data.filings.filter((f) => matches(f.company_name));
-  const issues = data.ipos.filter((i) => matches(i.company_name));
+  const { news: articles, filings, ipos: issues } = records;
   const companyEvents = data.events.filter((e) =>
     e.title.toLowerCase().includes(name.toLowerCase()),
   );
@@ -366,7 +370,7 @@ export default async function Company(props: Props) {
                 </div>
               )}
               <p className="note" style={{ marginBottom: 0 }}>
-                Live stock price feeds and broker trading signals are unavailable until licensed integration. Missing company fundamentals APIs are documented in GEMINI_HANDOFF.md.
+                Live share prices and trading signals are not available here.
               </p>
             </div>
           </TerminalPanel>

@@ -7,7 +7,7 @@ import type { Article, Filing } from "@filing-desk/shared";
 import { Save, useLocalTopics } from "./personal";
 import { Issuer } from "./identity";
 import { Empty } from "./shell-client";
-import { companyPath } from "@/lib/companies";
+import { companyKey, companyPath, companyTags } from "@/lib/companies";
 import {
   istTime,
   istDate,
@@ -148,7 +148,7 @@ export function NewsDesk({
 
   const rows = news.filter(
     (a) =>
-      (!company || a.companies.includes(company)) &&
+      (!company || companyTags(a.companies).some((c) => companyKey(c) === companyKey(company))) &&
       (!breaking || a.is_breaking) &&
       (!personal || !topics.length || topics.includes(a.category)) &&
       (!category || label(a.category) === category) &&
@@ -227,7 +227,7 @@ export function NewsDesk({
             window.history.replaceState(null, "", url.pathname + url.search);
           }}
           name="All companies"
-          options={[...new Set(news.flatMap((a) => a.companies))].sort()}
+          options={[...new Set(news.flatMap((a) => companyTags(a.companies)))].sort()}
         />
         <button
           className="pill"
@@ -288,7 +288,7 @@ export function NewsDesk({
                 <p>{a.summary}</p>
                 {a.companies.length > 0 && (
                   <div className="pills" style={{ marginTop: 8 }}>
-                    {a.companies.map((c) => (
+                    {companyTags(a.companies).map((c) => (
                       <Link key={c} href={companyPath(c)} className="pill">
                         {c}
                       </Link>

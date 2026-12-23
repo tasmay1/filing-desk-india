@@ -5,9 +5,9 @@ import { desk } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = {
   alternates: { canonical: "/news" },
-  title: "Live News",
+  title: "Indian Financial News: Markets, RBI & IPOs",
   description:
-    "Original briefings and verified announcements from Indian and global financial markets.",
+    "Short, source-linked briefings on Indian markets, RBI policy, IPOs, the economy and company announcements, with times in IST.",
 };
 export default async function Page({
   searchParams,

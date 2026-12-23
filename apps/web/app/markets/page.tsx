@@ -7,7 +7,9 @@ import { seriesFor } from "@/lib/markets";
 export const dynamic = "force-dynamic";
 export const metadata = {
   alternates: { canonical: "/markets" },
-  title: "Market Overview",
+  title: "Markets Overview: Indices, Commodities & Currencies",
+  description:
+    "Follow indices, commodities, currencies and crypto on one page, with the source and timing of each price in IST.",
 };
 export default async function Page({
   searchParams,

@@ -2,7 +2,8 @@ import { IpoOverview, IpoDemand, IpoLot } from "@/components/ipo-detail-overview
 import { confirmedStep } from "@/lib/milestones";
 import { milestone } from "@/lib/ipo-milestones";
 import { snapshotEntries, snapshotCost, snapshotExtra, snapshotSegment, snapshotStatus } from "@/lib/ipo-snapshot";
-import { companyPath } from "@/lib/companies";
+import { companyPath, companyRecords } from "@/lib/companies";
+import { ipoDescription, ipoName, ipoQuestions, ipoTitle } from "@/lib/ipo-seo";
 import { References } from "@/components/references";
 import { canIndex } from "@/lib/config";
 import type { Metadata } from "next";
@@ -10,7 +11,7 @@ import Link from "next/link";
 import { Calculator } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SubscriptionTrend } from "@/components/ipo-subscription-trend";
-import { ipo, subscriptions } from "@/lib/data";
+import { desk, ipo, subscriptions } from "@/lib/data";
 import { isDemo } from "@/lib/demo";
 import {
   rupees,
@@ -33,13 +34,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const snapshot = isDemo() && snapshotEntries.find((entry) => entry.slug === slug);
   if (snapshot) return { title: snapshot.company + " IPO | Editorial reference", robots: { index: false, follow: true } };
   const i = await ipo(slug);
+  const title = i ? ipoTitle(i, (await subscriptions(i.id)).length > 0) : "IPOs";
+  const description = i ? ipoDescription(i) : undefined;
   return {
-    title: i ? i.company_name + " IPO" : "IPOs",
-    description: i?.description ?? undefined,
+    title,
+    description,
     openGraph: i
       ? {
-          title: i.company_name + " IPO",
-          description: i.description ?? undefined,
+          title,
+          description,
           url: "/ipos/" + i.slug,
           images: ["/social.png"],
           type: "website",
@@ -57,7 +60,13 @@ export default async function Page({ params }: Props) {
   if (!i) notFound();
   const demo = isDemo(),
     rows = await subscriptions(i.id),
-    latest = rows.at(-1);
+    latest = rows.at(-1),
+    data = await desk(),
+    stories = companyRecords(data, i.company_name).news.slice(0, 5),
+    others = data.ipos
+      .filter((o) => o.slug !== i.slug && ["open", "upcoming"].includes(o.status))
+      .slice(0, 6),
+    questions = ipoQuestions(i);
   const facts: Record<string, string | number | null> = {
     Segment: i.segment === "sme" ? "SME" : "Mainboard",
     Status: ipoStatus(i.status),
@@ -350,6 +359,46 @@ export default async function Page({ params }: Props) {
         </p>
       ) : null}
       <section id="valuations" className="panel pad" style={{marginTop:20,scrollMarginTop:90}}><h2>Valuations</h2><p>See verified financial metrics above and the offer documents for the basis of issue price. No valuation estimate is supplied here.</p></section>
+      {!!questions.length && (
+        <section id="questions" className="panel pad detail" style={{ marginTop: 20, scrollMarginTop: 90 }}>
+          <h2>{ipoName(i)}: common questions</h2>
+          {questions.map(([question, answer]) => (
+            <div key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </div>
+          ))}
+        </section>
+      )}
+      {!!(stories.length || others.length) && (
+        <div className="two-columns" style={{ marginTop: 20 }}>
+          {!!stories.length && (
+            <section className="panel pad">
+              <h2>{ipoName(i)} news</h2>
+              <ul className="bullets">
+                {stories.map((s) => (
+                  <li key={s.slug}>
+                    <Link className="link" href={"/news/" + s.slug}>{s.headline}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          {!!others.length && (
+            <section className="panel pad">
+              <h2>Other open and upcoming IPOs</h2>
+              <ul className="bullets">
+                {others.map((o) => (
+                  <li key={o.slug}>
+                    <Link className="link" href={"/ipos/" + o.slug}>{ipoName(o)}</Link>
+                    {" · "}{ipoStatus(o.status)}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      )}
       <References record={i} />
     </Section>
   );

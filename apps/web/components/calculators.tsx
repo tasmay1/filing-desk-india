@@ -6,29 +6,9 @@ import {
   type CalculatorKind,
   type Calculation,
 } from "@filing-desk/shared";
+import { calculatorFormulas as formulas } from "@/lib/calculator-pages";
 import { money } from "@/lib/format";
 import { RotateCcw } from "lucide-react";
-const formulas: Record<CalculatorKind, string> = {
-  sip: "Monthly balance = prior balance × (1 + annual rate ÷ 12) + contribution.",
-  stepup:
-    "Monthly SIP calculation, with the contribution multiplied by (1 + step-up rate) after each 12 months.",
-  lumpsum:
-    "Final value = principal × (1 + annual rate) raised to the number of years.",
-  compound:
-    "Final value = principal × (1 + annual rate ÷ periods per year) raised to the total number of periods.",
-  inflation:
-    "Future cost = today's cost × (1 + inflation rate) raised to the number of years.",
-  cagr: "Annualized return = (ending value ÷ starting value) raised to (1 ÷ years), minus 1.",
-  returns:
-    "Total return = (ending value + income received − starting value) ÷ starting value. Multiply by 100 for the percentage.",
-  emi: "Monthly payment = principal × r ÷ (1 − (1 + r)⁻ⁿ), where r is the monthly rate and n is the number of payments. At zero interest, divide principal by n.",
-  ipo: "Application amount = share price × shares per lot × number of lots.",
-  brokerage:
-    "Total charges = transaction turnover × charge rate + fixed costs and taxes.",
-  goal: "Divide the target by the sum of monthly growth factors from month zero to the penultimate month. At zero interest, divide by the number of deposits.",
-  retirement:
-    "Inflate annual expenses to retirement, then add each annual withdrawal in retirement-date rupees. Each successive term is the previous term × (1 + inflation) ÷ (1 + post-retirement return).",
-};
 export function Calculators({
   initial,
   price,
@@ -74,7 +54,7 @@ export function Calculators({
     window.history.replaceState(
       null,
       "",
-      "?tool=" +
+      "/calculators?tool=" +
         k +
         (k === "ipo" && price && shares
           ? "&price=" +

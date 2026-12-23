@@ -5,8 +5,9 @@ import { desk, subscriptionDashboard } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "IPO Subscription Tracker",
-  description: "Verified IPO subscription snapshots and official exchange references.",
+  title: "IPO Subscription Status by Category",
+  description:
+    "IPO subscription status by category: retail, QIB and NII bidding multiples with the source and time of each observation in IST.",
   alternates: { canonical: "/ipo-subscriptions" },
 };
 export default async function Page({ searchParams }: { searchParams: Promise<{ segment?: string; status?: string }> }) {

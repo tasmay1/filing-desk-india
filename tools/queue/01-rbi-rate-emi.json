@@ -1,0 +1,76 @@
+{
+ "style": "dark",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "rbi-mpc-minutes-five-of-six-members-backed-50-bps-hike-to-6-nagesh-kumar-preferr-249fa69e",
+ "source": "RBI",
+ "header": "Repo rate 6% · Home loans",
+ "share": "Someone with a *home loan*",
+ "cta_say": "जिसका होम लोन चल रहा है, उसे ये भेज दीजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "title": "Aapki EMI *kitni badhegi?*",
+   "value": "₹50 LAKH",
+   "say": "पचास लाख का होम लोन है? आपकी ईएमआई कितनी बढ़ सकती है?",
+   "caption": "*₹50 lakh* home loan: how much more could you pay?",
+   "bg": "rbi-headquarters-mumbai.jpg",
+   "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+   "dim": 0.45
+  },
+  {
+   "layout": "big",
+   "kicker": "Repo rate now",
+   "value": "6%",
+   "sub": "up from 5.5%",
+   "say": "आरबीआई ने रेपो रेट आधा परसेंट बढ़ाकर छह परसेंट कर दिया है।",
+   "caption": "RBI raised the repo rate by 0.5 points to *6%* in December"
+  },
+  {
+   "layout": "data",
+   "title": "Example: 20-year loan",
+   "rows": [
+    [
+     "Loan",
+     "₹50 LAKH"
+    ],
+    [
+     "EMI at 8.5%",
+     "₹43,391"
+    ],
+    [
+     "EMI at 9%",
+     "₹44,986"
+    ]
+   ],
+   "say": "मान लीजिए लोन बीस साल का है, और ब्याज साढ़े आठ से नौ परसेंट हुआ।",
+   "caption": "Example only: rate goes from *8.5% to 9%*"
+  },
+  {
+   "layout": "big",
+   "kicker": "You pay",
+   "value": "+₹1,595",
+   "sub": "every month",
+   "say": "तो ईएमआई करीब सोलह सौ रुपये महीना बढ़ जाएगी।",
+   "caption": "About *₹1,595 more* every month",
+   "color": "red"
+  },
+  {
+   "layout": "list",
+   "title": "The *catch*",
+   "rows": [
+    [
+     "Floating rate",
+     "This is the type that can change"
+    ],
+    [
+     "Your bank",
+     "Decides when and how much"
+    ]
+   ],
+   "say": "असर फ्लोटिंग रेट लोन पर पड़ता है। कब और कितना, ये आपका बैंक तय करता है।",
+   "caption": "*Your bank* decides when and how much"
+  }
+ ]
+}

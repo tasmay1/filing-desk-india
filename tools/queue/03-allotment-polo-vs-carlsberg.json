@@ -1,0 +1,71 @@
+{
+ "style": "dark",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "hotel-polo-towers-ipo-allotment-out-on-22-december-retail-portion-subscribed-0-3-e915d51e",
+ "source": "The IPO List",
+ "header": "IPO allotment · 22 Dec",
+ "share": "A friend who *never* gets allotment",
+ "cta_say": "जिस दोस्त को कभी अलॉटमेंट नहीं मिलता, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "title": "Same din. *Alag allotment.*",
+   "value": "1 IN 8 / ALL",
+   "say": "एक आईपीओ में आठ में से एक को शेयर, दूसरे में सबको। ऐसा क्यों?",
+   "caption": "Same closing day. *Very different* allotment"
+  },
+  {
+   "layout": "stat",
+   "pill": "Carlsberg India",
+   "value": "7.84×",
+   "label": "Retail subscription",
+   "say": "कार्ल्सबर्ग में रिटेल हिस्सा सात दशमलव आठ चार गुना भरा।",
+   "caption": "About *1 in 8* retail bids gets shares (The IPO List estimate)",
+   "color": "yellow"
+  },
+  {
+   "layout": "stat",
+   "pill": "Hotel Polo Towers",
+   "value": "0.35×",
+   "label": "Retail subscription",
+   "say": "होटल पोलो में सिर्फ शून्य दशमलव तीन पाँच गुना।",
+   "caption": "*Every valid* retail bid should get its shares",
+   "bar": 0.35,
+   "color": "green"
+  },
+  {
+   "layout": "list",
+   "title": "The *rule*",
+   "rows": [
+    [
+     "Above 1×",
+     "More bids than shares: a draw"
+    ],
+    [
+     "Below 1×",
+     "Enough shares for everyone"
+    ]
+   ],
+   "say": "डिमांड ज़्यादा, तो लॉटरी। डिमांड कम, तो सबको शेयर।",
+   "caption": "More bids than shares means a *draw*"
+  },
+  {
+   "layout": "list",
+   "title": "But *careful*",
+   "rows": [
+    [
+     "Easy allotment",
+     "Shows demand, not quality"
+    ],
+    [
+     "Read the RHP",
+     "Not investment advice"
+    ]
+   ],
+   "say": "पर अलॉटमेंट आसान है, इसका मतलब कंपनी अच्छी है, ऐसा नहीं। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Easy allotment says *nothing about quality*"
+  }
+ ]
+}

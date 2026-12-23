@@ -1,0 +1,91 @@
+{
+ "style": "dark",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "ujin-pharma-opens-293-crore-ipo-on-17-december-at-145-153-a-share-77ac9454",
+ "source": "The IPO List",
+ "header": "Ujin Pharma · FY26 numbers",
+ "share": "Someone who loves *big revenue*",
+ "cta_say": "जिसे बड़ा रेवेन्यू देखकर शेयर पसंद आता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "title": "Har 100 rupaye par *profit sirf?*",
+   "value": "₹2",
+   "say": "सौ रुपये की इनकम, और प्रॉफिट सिर्फ दो रुपये। क्यों?",
+   "caption": "₹100 of income leaves about *₹2 of profit*",
+   "bg": "warehouse-high-bay-racks.jpg",
+   "credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
+   "dim": 0.55
+  },
+  {
+   "layout": "list",
+   "title": "Ujin *Pharma*",
+   "rows": [
+    [
+     "Not mainly a drug maker",
+     "It distributes 100+ chemicals"
+    ],
+    [
+     "Customers",
+     "Pharma, paint and packaging makers"
+    ]
+   ],
+   "say": "उजिन फार्मा ज़्यादातर केमिकल्स खरीदकर आगे बेचती है।",
+   "caption": "It mainly buys and *resells chemicals*"
+  },
+  {
+   "layout": "data",
+   "title": "FY26",
+   "rows": [
+    [
+     "Total income",
+     "₹2,211 CR"
+    ],
+    [
+     "Profit",
+     "₹45.2 CR"
+    ],
+    [
+     "Margin",
+     "2%"
+    ]
+   ],
+   "say": "इनकम दो हज़ार दो सौ ग्यारह करोड़, प्रॉफिट सिर्फ पैंतालीस करोड़।",
+   "caption": "₹2,211 crore in, *₹45 crore* profit"
+  },
+  {
+   "layout": "data",
+   "title": "Profit growth",
+   "rows": [
+    [
+     "FY25",
+     "₹14.3 CR"
+    ],
+    [
+     "FY26",
+     "₹45.2 CR"
+    ]
+   ],
+   "say": "हाँ, एक साल में प्रॉफिट चौदह से पैंतालीस करोड़ हुआ।",
+   "caption": "But profit grew from ₹14.3 crore to *₹45.2 crore*"
+  },
+  {
+   "layout": "list",
+   "title": "Why it *matters*",
+   "rows": [
+    [
+     "Thin margin",
+     "Small cost rise, big profit hit"
+    ],
+    [
+     "Not advice",
+     "Read the RHP"
+    ]
+   ],
+   "say": "इतने पतले मार्जिन में खर्चा थोड़ा भी बढ़े, तो प्रॉफिट पर बड़ा असर होता है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Always check the *margin*, not just revenue"
+  }
+ ]
+}

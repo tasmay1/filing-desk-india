@@ -1,0 +1,72 @@
+{
+ "style": "dark",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "sahara-refund-portal-has-paid-10-658-98-crore-to-49-38-795-depositors-as-of-16-d-d654c62f",
+ "source": "PIB",
+ "header": "Sahara refunds · 16 Dec",
+ "share": "A family waiting for *Sahara money*",
+ "cta_say": "जो परिवार सहारा के पैसे का इंतज़ार कर रहा है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "title": "Sahara ka paisa *wapas mila*",
+   "value": "49 LAKH",
+   "say": "उनचास लाख लोगों को सहारा का पैसा वापस मिला। पर औसतन कितना?",
+   "caption": "*49 lakh* people got money back. How much each?",
+   "bg": "north-block-finance-ministry.jpg",
+   "credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+   "dim": 0.5
+  },
+  {
+   "layout": "big",
+   "kicker": "Paid so far",
+   "value": "₹10,659 CR",
+   "sub": "as of 16 Dec 2026",
+   "say": "अब तक दस हज़ार छह सौ उनसठ करोड़ रुपये लौटाए गए हैं।",
+   "caption": "*₹10,659 crore* paid by 16 December 2026"
+  },
+  {
+   "layout": "big",
+   "kicker": "Average per person",
+   "value": "₹21,582",
+   "sub": "our calculation",
+   "say": "यानी औसतन हर इंसान को करीब साढ़े इक्कीस हज़ार रुपये।",
+   "caption": "That is about *₹21,582* per depositor",
+   "color": "green"
+  },
+  {
+   "layout": "list",
+   "title": "Who is it *for?*",
+   "rows": [
+    [
+     "Members of",
+     "4 Sahara co-operative societies"
+    ],
+    [
+     "Portal",
+     "CRCS-Sahara Refund Portal"
+    ]
+   ],
+   "say": "ये रिफंड सहारा की चार को ऑपरेटिव सोसाइटीज़ के मेंबर्स के लिए है।",
+   "caption": "For members of *four* Sahara co-operative societies"
+  },
+  {
+   "layout": "list",
+   "title": "Stay *safe*",
+   "rows": [
+    [
+     "Claim only on",
+     "The official CRCS portal"
+    ],
+    [
+     "Agents",
+     "Don't pay anyone to file it"
+    ]
+   ],
+   "say": "क्लेम सिर्फ ऑफिशियल पोर्टल पर कीजिए। किसी एजेंट को पैसे मत दीजिए।",
+   "caption": "Use the *official portal* only. Don't pay agents"
+  }
+ ]
+}

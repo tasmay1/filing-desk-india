@@ -1,0 +1,86 @@
+{
+ "style": "dark",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "transline-technologies-to-open-429-crore-ipo-on-28-december-at-252-265-a-share-f6b396fe",
+ "source": "The IPO List",
+ "header": "Transline IPO · 28–30 Dec",
+ "share": "Someone *applying* for this IPO",
+ "cta_say": "जो इस आईपीओ में अप्लाई कर रहा है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "title": "429 crore ka IPO. *Company ko?*",
+   "value": "₹0",
+   "say": "चार सौ उनतीस करोड़ का आईपीओ। कंपनी को कितना मिलेगा? ज़ीरो।",
+   "caption": "*₹429 crore* IPO. The company gets nothing"
+  },
+  {
+   "layout": "stat",
+   "pill": "Transline Technologies",
+   "value": "100%",
+   "label": "Offer for sale",
+   "say": "ट्रांसलाइन का पूरा इश्यू ऑफर फॉर सेल है। पुराने शेयरहोल्डर्स अपने शेयर बेच रहे हैं।",
+   "caption": "Existing shareholders are *selling their shares*",
+   "bar": 1.0,
+   "color": "green"
+  },
+  {
+   "layout": "data",
+   "title": "Promoter group stake",
+   "rows": [
+    [
+     "Before IPO",
+     "70.81%"
+    ],
+    [
+     "After IPO",
+     "52.81%"
+    ]
+   ],
+   "say": "प्रमोटर ग्रुप की होल्डिंग करीब इकहत्तर से तिरपन परसेंट हो जाएगी।",
+   "caption": "Promoter group falls from *70.81% to 52.81%*"
+  },
+  {
+   "layout": "data",
+   "title": "Key facts",
+   "rows": [
+    [
+     "Open",
+     "28–30 DEC"
+    ],
+    [
+     "Price band",
+     "₹252–265"
+    ],
+    [
+     "1 lot",
+     "56 SHARES"
+    ],
+    [
+     "Minimum",
+     "₹14,840"
+    ]
+   ],
+   "say": "आईपीओ अट्ठाईस से तीस दिसंबर तक खुला रहेगा।",
+   "caption": "Open *28–30 December 2026*"
+  },
+  {
+   "layout": "list",
+   "title": "Before you *decide*",
+   "rows": [
+    [
+     "Offer for sale",
+     "Common, not good or bad by itself"
+    ],
+    [
+     "Read the RHP",
+     "See who is selling, and how much"
+    ]
+   ],
+   "say": "ऑफर फॉर सेल अपने आप में बुरा नहीं है। आर एच पी में देखिए कौन बेच रहा है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Check *who is selling*. Not investment advice"
+  }
+ ]
+}

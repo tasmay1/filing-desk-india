@@ -237,6 +237,11 @@ def build(sc, idx):
     elif L == "screen":
         if sc.get("title"): stack.append((pill(sc["title"], sc.get("pill_kicker"), size=50), 0.05, 34))
         stack.append((screen_card(img_path(sc["media"]), sc.get("crop")), 0.2, 0))
+    elif L == "cta" and sc.get("share"):  # short reels: ask for a send first, then the follow
+        stack.append((text_block("SEND THIS TO", "head", 84, WHITE, GREEN, 960, 1), 0.05, 20))
+        stack.append((text_block(sc["share"], "head", 112, YELLOW, GREEN, 960, 4, upper=True), 0.15, 50))
+        stack.append((pill("FOLLOW @FILING_DESK_INDIA", bg=WHITE, fg=INK, size=48), 0.4, 26))
+        stack.append((pill("filingdeskindia.net", bg=GREEN, fg=INK, size=44), 0.55, 0))
     elif L == "cta":
         stack.append((text_block("FULL DETAILS", "head", 120, WHITE, GREEN, 960, 1), 0.05, 24))
         stack.append((pill("filingdeskindia.net", bg=GREEN, fg=INK, size=70), 0.25, 30))
@@ -306,10 +311,11 @@ def chapter_tabs(cr, chapters, current, y=196):
 def render_frame(cr, sc, bg, items, t, dur, idx, n, badge, header, caption, disclaimer, credit, chapters=None, chapter=None):
     z = 1.0 + 0.06 * (t / dur); bw, bh = bg.get_width(), bg.get_height()
     cr.save(); cr.translate(W / 2, H / 2); cr.scale(z, z); cr.set_source_surface(bg, -bw / 2, -bh / 2); cr.paint(); cr.restore()
-    for it in items: draw_item(cr, it, t)
+    # The first beat is complete from frame 0 (no fade-in, no flash): a blank opening frame loses the viewer.
+    for it in items: draw_item(cr, it, t + 2 if idx == 0 else t)
     top_bar(cr, badge, header, idx, n, t / dur)
     if chapters: chapter_tabs(cr, chapters, chapter)
     if credit: small_line(cr, credit, 238 if chapters else 188, 0.6, 22, "right", W - 40)
-    if t > 0.1: caption_box(cr, caption)
+    if t > 0.1 or idx == 0: caption_box(cr, caption)
     if disclaimer: small_line(cr, disclaimer, 1640, 0.7, 26)
-    if t < 0.06: cr.set_source_rgba(1, 1, 1, 0.5 * (1 - t / 0.06)); cr.paint()  # tiny flash on each cut
+    if t < 0.06 and idx > 0: cr.set_source_rgba(1, 1, 1, 0.5 * (1 - t / 0.06)); cr.paint()  # tiny flash on each cut

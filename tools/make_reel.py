@@ -691,6 +691,7 @@ def main(spec_path, out_path, stills_only=False):
     hindi = spec.get("voice", "").startswith(("h", "eleven"))
     scenes[-1].setdefault("say", spec.get("cta_say") or ("पूरी डिटेल्स फाइलिंग डेस्क इंडिया डॉट नेट पर। लिंक बायो में है।" if hindi
                           else "Get the full breakdown on filing desk india dot net. Link in bio."))
+    if spec.get("share"): scenes[-1].setdefault("share", spec["share"])
     scenes[-1].setdefault("caption", "Full details on *filingdeskindia.net* · link in bio" if dark else None)
     scenes[-1]["source"] = spec.get("source", "official filings")
     if dark: assert 4 <= len(scenes) <= 24, "dark style: use 4 to 24 beats"

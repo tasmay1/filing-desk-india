@@ -1,0 +1,85 @@
+{
+ "style": "dark",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "conceptia-technologies-to-open-22-crore-sme-ipo-on-28-december-at-77-81-a-share-a8818e8f",
+ "source": "The IPO List",
+ "header": "Conceptia SME IPO · 28–30 Dec",
+ "share": "Someone new to *SME IPOs*",
+ "cta_say": "जो एस एम ई आईपीओ में नया है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "title": "Is IPO ka *minimum?*",
+   "value": "₹2.59 LAKH",
+   "say": "इस आईपीओ में कम से कम दो लाख उनसठ हज़ार रुपये लगते हैं। क्यों?",
+   "caption": "Minimum application: *₹2,59,200*. Why so high?"
+  },
+  {
+   "layout": "stat",
+   "pill": "Conceptia · SME IPO",
+   "value": "2 LOTS",
+   "label": "Minimum for individuals",
+   "say": "क्योंकि ये एस एम ई आईपीओ है, और यहाँ कम से कम दो लॉट लेने पड़ते हैं।",
+   "caption": "In an SME IPO, individuals must take *at least 2 lots*",
+   "color": "yellow"
+  },
+  {
+   "layout": "data",
+   "title": "The maths",
+   "rows": [
+    [
+     "1 lot",
+     "1,600 SHARES"
+    ],
+    [
+     "2 lots",
+     "3,200 SHARES"
+    ],
+    [
+     "Upper price",
+     "₹81"
+    ],
+    [
+     "Total",
+     "₹2,59,200"
+    ]
+   ],
+   "say": "दो लॉट यानी बत्तीस सौ शेयर, इक्यासी रुपये के भाव पर।",
+   "caption": "3,200 shares × ₹81 = *₹2,59,200*"
+  },
+  {
+   "layout": "data",
+   "title": "Compare",
+   "rows": [
+    [
+     "Conceptia (SME)",
+     "₹2,59,200"
+    ],
+    [
+     "Transline (main)",
+     "₹14,840"
+    ]
+   ],
+   "say": "उसी दिन खुल रहे मेनबोर्ड आईपीओ ट्रांसलाइन में एक लॉट पंद्रह हज़ार से कम का है।",
+   "caption": "Transline, a mainboard IPO: *₹14,840* for one lot"
+  },
+  {
+   "layout": "list",
+   "title": "The *risk*",
+   "rows": [
+    [
+     "Thin trading",
+     "SME shares can be hard to sell"
+    ],
+    [
+     "Read the RHP",
+     "Not investment advice"
+    ]
+   ],
+   "say": "और लिस्टिंग के बाद एस एम ई शेयर बेचना मुश्किल हो सकता है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "SME shares can be *hard to sell* later"
+  }
+ ]
+}

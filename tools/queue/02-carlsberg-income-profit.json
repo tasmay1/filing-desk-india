@@ -1,0 +1,78 @@
+{
+ "style": "dark",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "carlsberg-india-s-3-673-crore-ipo-opens-on-17-december-at-404-425-a-share-7982b177",
+ "source": "The IPO List",
+ "header": "Carlsberg India · FY26 numbers",
+ "share": "A friend who only checks *sales*",
+ "cta_say": "जो दोस्त सिर्फ सेल्स देखता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "title": "Income ghati. Profit *badha.*",
+   "value": "+22%",
+   "say": "कंपनी की कमाई घटी, फिर भी प्रॉफिट बाईस परसेंट बढ़ा। कैसे?",
+   "caption": "Income fell, but profit rose *22%*. How?"
+  },
+  {
+   "layout": "data",
+   "title": "Carlsberg India",
+   "rows": [
+    [
+     "Income FY25",
+     "₹9,018 CR"
+    ],
+    [
+     "Income FY26",
+     "₹8,815 CR"
+    ],
+    [
+     "Profit FY25",
+     "₹438 CR"
+    ],
+    [
+     "Profit FY26",
+     "₹535 CR"
+    ]
+   ],
+   "say": "कार्ल्सबर्ग इंडिया की इनकम करीब दो सौ तीन करोड़ रुपये घटी।",
+   "caption": "Total income fell by about *₹203 crore*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Operating costs fell",
+   "value": "₹334 CR",
+   "sub": "more than income did",
+   "say": "लेकिन खर्चे उससे भी ज़्यादा घटे, करीब तीन सौ चौंतीस करोड़।",
+   "caption": "Costs fell even more: about *₹334 crore*",
+   "color": "green"
+  },
+  {
+   "layout": "stat",
+   "pill": "3,673 crore IPO",
+   "value": "₹0",
+   "label": "Goes to the company",
+   "say": "और इसके आईपीओ का पैसा कंपनी को नहीं, बेचने वाले शेयरहोल्डर को जाता है।",
+   "caption": "100% offer for sale: money goes to the *selling shareholder*",
+   "color": "yellow"
+  },
+  {
+   "layout": "list",
+   "title": "Before you *judge*",
+   "rows": [
+    [
+     "Check both",
+     "Income and costs, not just sales"
+    ],
+    [
+     "Read the RHP",
+     "Not investment advice"
+    ]
+   ],
+   "say": "सिर्फ सेल्स नहीं, खर्चे भी देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Look at *costs too*. Not investment advice"
+  }
+ ]
+}

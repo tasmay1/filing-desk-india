@@ -1143,5 +1143,24 @@
   "cover": "covers/2026-12-23-carlsberg-income-profit.jpg",
   "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
   "instagram_media_id": "18065046371546107"
+ },
+ {
+  "type": "ipo",
+  "style": "cinema",
+  "format": "short",
+  "slug": "hotel-polo-towers-ipo-allotment-out-on-22-december-retail-portion-subscribed-0-3-e915d51e",
+  "slugs": [
+   "hotel-polo-towers-ipo-allotment-out-on-22-december-retail-portion-subscribed-0-3-e915d51e",
+   "hotel-polo-towers",
+   "carlsberg-india"
+  ],
+  "headline": "Hotel Polo Towers vs Carlsberg India: same closing day, very different retail allotment",
+  "hook": "Same din. Alag allotment.",
+  "source": "The IPO List",
+  "posted_at": "2026-12-23T17:10:31Z",
+  "file": "reels/2026-12-23-allotment-polo-vs-carlsberg.mp4",
+  "cover": "covers/2026-12-23-allotment-polo-vs-carlsberg.jpg",
+  "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
+  "instagram_media_id": "18189247735426994"
  }
 ]

@@ -1,0 +1,68 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "ujin-pharma-opens-293-crore-ipo-on-17-december-at-145-153-a-share-77ac9454",
+ "source": "The IPO List",
+ "share": "Someone who loves *big revenue*",
+ "cta_say": "जिसे बड़ा रेवेन्यू देखकर शेयर पसंद आता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "सौ रुपये की इनकम, और प्रॉफिट सिर्फ दो रुपये। क्यों?",
+   "kicker": "Ujin Pharma / FY26 / our calculation",
+   "shots": [
+    {"label": "Income vs profit", "title": "Har ₹100 par profit sirf?", "title_size": 92, "prop": "glow", "value": "₹2", "size": 260, "sub": "PROFIT PER ₹100 OF INCOME", "color": "yellow",
+     "bg": "warehouse-high-bay-racks.jpg", "credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
+     "line": "₹100 income, *₹2* profit"},
+    {"label": "Per ₹100 of income", "title": "Why so thin?", "prop": "bars", "bars": [["Income", 100, "₹100", "yellow"], ["Profit", 2, "₹2", "red"]], "scene": "grid",
+     "line": "Profit is just *2%*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "उजिन फार्मा ज़्यादातर केमिकल्स खरीदकर आगे बेचती है।",
+   "kicker": "Ujin Pharma / the business",
+   "shots": [
+    {"label": "What it does", "title": "Ujin Pharma", "prop": "phone", "screen_label": "Main business", "value": "Chemicals", "sub": "Bought and sold on", "color": "green", "scene": "studio",
+     "line": "It mainly *resells* chemicals"},
+    {"label": "Buy, then sell", "title": "A distributor", "prop": "glow", "value": "RESELL", "size": 190, "sub": "MOSTLY NOT ITS OWN PRODUCTS", "color": "white", "scene": "rays",
+     "line": "Buy, then *sell on*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इनकम दो हज़ार दो सौ ग्यारह करोड़, प्रॉफिट सिर्फ पैंतालीस करोड़।",
+   "kicker": "FY26 / total income and profit after tax",
+   "shots": [
+    {"label": "Total income / FY26", "title": "Big revenue", "prop": "counter", "value": "₹2,211 CR", "head": "Total income", "foot": "Year to March 2026", "color": "green", "scene": "studio",
+     "line": "Income *₹2,211 crore*"},
+    {"label": "FY26", "title": "Income vs profit", "prop": "bars", "bars": [["Income", 2211, "₹2,211 Cr", "yellow"], ["Profit", 45.2, "₹45 Cr", "red"]], "scene": "grid",
+     "line": "Profit only *₹45 crore*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "हाँ, एक साल में प्रॉफिट चौदह से पैंतालीस करोड़ हुआ।",
+   "kicker": "Profit after tax / FY25 vs FY26",
+   "shots": [
+    {"label": "But profit grew", "title": "FY25 vs FY26", "prop": "bars", "bars": [["FY25", 14.3, "₹14.3 Cr", "red"], ["FY26", 45.2, "₹45.2 Cr", "green"]], "scene": "grid",
+     "line": "Profit *₹14.3 Cr* to *₹45.2 Cr*"},
+    {"label": "Profit after tax", "title": "In one year", "prop": "tag", "head": "Ujin Pharma", "tag_label": "Profit FY26", "value": "₹45.2 CR", "foot": "Up from ₹14.3 Cr in FY25", "color": "green", "scene": "studio",
+     "line": "Profit *grew* in a year"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इतने पतले मार्जिन में खर्चा थोड़ा भी बढ़े, तो प्रॉफिट पर बड़ा असर होता है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Why it matters",
+   "shots": [
+    {"label": "Thin margin", "title": "The catch", "prop": "glow", "value": "2%", "size": 240, "sub": "PROFIT MARGIN / OUR CALCULATION", "color": "red", "scene": "studio",
+     "line": "Small cost rise, *big* profit hit"},
+    {"label": "Before you judge", "title": "Check the margin", "prop": "glow", "value": "MARGIN", "size": 200, "sub": "NOT INVESTMENT ADVICE", "color": "yellow", "scene": "rays",
+     "line": "Not just *revenue*"}
+   ]
+  }
+ ]
+}

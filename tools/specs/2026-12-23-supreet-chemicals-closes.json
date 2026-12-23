@@ -1,0 +1,122 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "supreet-chemicals-ipo-closes-on-24-december-issue-subscribed-0-76-times-after-fi-dd24dc2b",
+ "source": "The IPO List",
+ "header": "Supreet Chemicals IPO · 22–24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "pill": "Supreet Chemicals",
+   "pill_kicker": "Mainboard IPO",
+   "title": "Closes *24 Dec*",
+   "value": "₹400 CR IPO",
+   "say": "सुप्रीत केमिकल्स का चार सौ करोड़ का आईपीओ चौबीस दिसंबर को बंद होगा।",
+   "caption": "Supreet Chemicals' *₹400 crore* IPO closes on *24 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "ये स्पेशियलिटी केमिकल्स बनाती है, वापी गुजरात में तीन प्लांट्स से।",
+   "caption": "Makes *speciality chemical intermediates* at three plants in Vapi, Gujarat"
+  },
+  {
+   "layout": "big",
+   "kicker": "Contract manufacturing for",
+   "value": "276",
+   "sub": "customers in 14 countries",
+   "color": "green",
+   "say": "चौदह देशों के दो सौ छिहत्तर कस्टमर्स के लिए मैन्युफैक्चरिंग करती है।",
+   "caption": "Contract manufacturing for *276 customers* in *14 countries*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "अब आईपीओ की डिटेल्स।",
+   "caption": "Now: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹134–142",
+   "sub": "per share",
+   "say": "प्राइस बैंड है एक सौ चौंतीस से एक सौ बयालीस रुपये।",
+   "caption": "Price band: *₹134–142* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 105 shares",
+   "value": "₹14,910",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट एक सौ पाँच शेयर, यानी चौदह हज़ार नौ सौ दस रुपये।",
+   "caption": "1 lot = 105 shares = *₹14,910* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "100%",
+   "label": "All ₹400 CR goes to the company",
+   "bar": 1.0,
+   "color": "green",
+   "say": "पूरा इश्यू फ्रेश इश्यू है, कोई ऑफर फॉर सेल नहीं।",
+   "caption": "Entirely a *fresh issue*: no offer for sale"
+  },
+  {
+   "layout": "big",
+   "chapter": "Day one",
+   "num": 3,
+   "kicker": "Subscribed on day 1",
+   "value": "0.76x",
+   "sub": "by 5:00 pm, 22 Dec",
+   "say": "पहले दिन इश्यू शून्य दशमलव सात छह गुना सब्सक्राइब हुआ।",
+   "caption": "Subscribed *0.76 times* by 5:00 pm on 22 Dec, the first day"
+  },
+  {
+   "layout": "list",
+   "title": "Day 1 by portion",
+   "rows": [
+    ["QIB", "1.34x"],
+    ["Non-institutional", "0.64x"],
+    ["Retail", "0.48x"]
+   ],
+   "say": "क्यू आई बी एक दशमलव तीन चार, रिटेल शून्य दशमलव चार आठ गुना।",
+   "caption": "QIB *1.34x*, non-institutional *0.64x*, retail *0.48x*"
+  },
+  {
+   "layout": "data",
+   "title": "Supreet Chemicals IPO",
+   "rows": [
+    ["Issue size", "₹400 CR"],
+    ["Price band", "₹134–142"],
+    ["Lot size", "105 shares"],
+    ["Allotment", "28 Dec"],
+    ["Listing (tentative)", "30 Dec"]
+   ],
+   "say": "अलॉटमेंट अट्ठाईस और लिस्टिंग तीस दिसंबर, टेंटेटिव।",
+   "caption": "Allotment *28 Dec*, listing *30 Dec* (tentative)"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-23-supreet-chemicals-closes.png",
+   "crop": [14, 100, 990, 572],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "फैसला लेने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

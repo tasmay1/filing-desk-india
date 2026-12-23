@@ -1,0 +1,137 @@
+{
+ "style": "dark",
+ "slug": "appl-containers-ipo-allotment-due-on-22-december-retail-portion-subscribed-4-91-aa20047b",
+ "source": "The IPO List",
+ "header": "APPL Containers IPO · Lists 24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "max_seconds": 62,
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "Lists *24 Dec*",
+   "value": "₹307 CR IPO",
+   "sub": "Shipping container maker",
+   "say": "ए पी पी एल कंटेनर्स का तीन सौ सात करोड़ का आईपीओ, चौबीस दिसंबर को लिस्ट होगा।",
+   "caption": "APPL Containers' *₹307 crore* IPO is set to list on *24 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Containers a year",
+   "value": "15,000",
+   "sub": "Bhavnagar plant capacity",
+   "say": "ये कंटेनर्स बनाती और लीज़ पर देती है, साल में पंद्रह हज़ार कंटेनर्स की कैपेसिटी।",
+   "caption": "It makes and leases containers, with capacity of *15,000 a year*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 18 shares",
+   "value": "₹14,742",
+   "label": "At ₹819 upper price",
+   "say": "एक लॉट अठारह शेयर, यानी ऊपरी प्राइस पर चौदह हज़ार सात सौ बयालीस रुपये।",
+   "caption": "1 lot = 18 shares = *₹14,742* at the ₹819 upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹100.74 CR",
+   "label": "Goes to the company",
+   "bar": 0.328,
+   "color": "green",
+   "say": "सौ करोड़ से ज़्यादा फ्रेश इश्यू, जो कंपनी को मिलेगा।",
+   "caption": "Over *₹100 crore* fresh issue: goes to the company"
+  },
+  {
+   "layout": "stat",
+   "pill": "Offer for sale",
+   "value": "₹205.98 CR",
+   "label": "Goes to selling shareholders",
+   "bar": 0.672,
+   "say": "करीब दो सौ छह करोड़ ऑफर फॉर सेल, बेचने वाले शेयरहोल्डर्स को।",
+   "caption": "About *₹206 crore* offer for sale: goes to selling shareholders"
+  },
+  {
+   "layout": "section",
+   "chapter": "Dates",
+   "num": 3,
+   "title": "Demand & *dates*",
+   "say": "तीसरा, डिमांड और तारीखें।",
+   "caption": "Third: *demand and dates*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Retail portion subscribed",
+   "value": "4.91x",
+   "sub": "Bidding closed 21 Dec",
+   "color": "green",
+   "say": "रिटेल पोर्शन चार दशमलव नौ एक गुना सब्सक्राइब हुआ।",
+   "caption": "Retail portion subscribed *4.91 times*"
+  },
+  {
+   "layout": "data",
+   "title": "APPL Containers IPO",
+   "rows": [
+    [
+     "Price band",
+     "₹774–819"
+    ],
+    [
+     "Issue size",
+     "₹307 CR"
+    ],
+    [
+     "Promoter stake",
+     "96.12% → 71.4%"
+    ],
+    [
+     "Allotment",
+     "22 Dec"
+    ],
+    [
+     "Listing",
+     "24 Dec"
+    ]
+   ],
+   "say": "प्रमोटर होल्डिंग इकहत्तर दशमलव चार परसेंट रह जाएगी।",
+   "caption": "Promoter stake falls to *71.4%* after the issue"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-23-appl-containers.png",
+   "crop": [
+    0,
+    105,
+    1976,
+    295
+   ],
+   "say": "अलॉटमेंट स्टेटस बिगशेयर या बी एस ई पर चेक करें।",
+   "caption": "Check allotment status on *Bigshare* or BSE"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP*",
+   "sub": "Not investment advice",
+   "say": "आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus. *Not investment advice*"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "apar-advertisers-sme-ipo-allotment-expected-on-23-december-listing-scheduled-for-2c975c07",
+ "source": "The IPO List",
+ "header": "Apar Advertisers · 23 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "pill": "Apar Advertisers",
+   "pill_kicker": "SME IPO",
+   "title": "Allotment *expected*",
+   "value": "23 Dec",
+   "say": "अपार एडवरटाइज़र्स आईपीओ का अलॉटमेंट तेईस दिसंबर को एक्सपेक्टेड है।",
+   "caption": "Apar Advertisers SME IPO: allotment expected on *23 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "What's next",
+   "num": 1,
+   "title": "What *happens next*",
+   "say": "बिडिंग बाईस दिसंबर को बंद हो गई, तो अब आगे क्या?",
+   "caption": "Bidding closed on *22 December*. What happens next?"
+  },
+  {
+   "layout": "big",
+   "kicker": "Listing (scheduled)",
+   "value": "28 Dec",
+   "sub": "Refunds and demat credit: 24 Dec",
+   "color": "green",
+   "say": "रिफंड और डीमैट क्रेडिट चौबीस को, लिस्टिंग अट्ठाईस दिसंबर को।",
+   "caption": "Refunds and demat credit *24 Dec*; listing scheduled for *28 Dec*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, इश्यू की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹71–75",
+   "sub": "per share",
+   "say": "प्राइस बैंड था इकहत्तर से पचहत्तर रुपये।",
+   "caption": "Price band: *₹71–75* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 1,600 shares",
+   "value": "₹1,20,000",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट में सोलह सौ शेयर, यानी ऊपरी प्राइस पर एक लाख बीस हज़ार रुपये।",
+   "caption": "1 lot = 1,600 shares = *₹1,20,000* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "Fresh issue",
+   "value": "₹19 CR",
+   "label": "All of it goes to the company",
+   "bar": 1.0,
+   "color": "green",
+   "say": "पूरा उन्नीस करोड़ फ्रेश इश्यू है, पैसा कंपनी को जाएगा।",
+   "caption": "The whole *₹19 crore* issue is a fresh issue: the money goes to the company"
+  },
+  {
+   "layout": "section",
+   "chapter": "Numbers",
+   "num": 3,
+   "title": "The *numbers*",
+   "say": "तीसरा, कंपनी के नंबर्स।",
+   "caption": "Third: *the numbers*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Profit after tax · FY26",
+   "value": "₹7.04 CR",
+   "sub": "Up from 3.67 CR in FY25",
+   "color": "green",
+   "say": "फाइनेंशियल ईयर छब्बीस में प्रॉफिट सात दशमलव शून्य चार करोड़, पहले तीन दशमलव छह सात।",
+   "caption": "Profit after tax: *₹7.04 crore* in FY26, up from ₹3.67 crore in FY25"
+  },
+  {
+   "layout": "data",
+   "title": "Figures in crore",
+   "rows": [
+    [
+     "Income FY24",
+     "42.66"
+    ],
+    [
+     "Income FY25",
+     "52.66"
+    ],
+    [
+     "Income FY26",
+     "61.56"
+    ],
+    [
+     "Net worth FY26",
+     "16.37"
+    ],
+    [
+     "Borrowing FY26",
+     "0.31"
+    ]
+   ],
+   "say": "इनकम इकसठ दशमलव पाँच छह करोड़, बॉरोइंग शून्य दशमलव तीन एक करोड़।",
+   "caption": "Total income *₹61.56 crore* in FY26; borrowing *₹0.31 crore*"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-23-apar-advertisers-allotment.png",
+   "crop": [
+    14,
+    100,
+    990,
+    572
+   ],
+   "say": "अलॉटमेंट बिगशेयर सर्विसेज़ पर चेक करें, डिटेल्स फाइलिंग डेस्क इंडिया पर।",
+   "caption": "Check allotment with registrar *Bigshare Services*. Details on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus. *Not investment advice*"
+  }
+ ]
+}

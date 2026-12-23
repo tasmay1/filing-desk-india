@@ -1,0 +1,65 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "hotel-polo-towers-ipo-allotment-out-on-22-december-retail-portion-subscribed-0-3-e915d51e",
+ "source": "The IPO List",
+ "share": "A friend who *never* gets allotment",
+ "cta_say": "जिस दोस्त को कभी अलॉटमेंट नहीं मिलता, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "एक आईपीओ में आठ में से एक को शेयर, दूसरे में सबको। ऐसा क्यों?",
+   "kicker": "IPO allotment / closed 21 Dec",
+   "shots": [
+    {"label": "Same closing day", "title": "Same din. Alag allotment.", "title_size": 84, "prop": "glow", "value": "1 IN 8", "sub": "THE IPO LIST ESTIMATE", "color": "yellow", "scene": "studio",
+     "line": "One IPO: about *1 in 8*"},
+    {"label": "The other IPO", "title": "Aisa kyun?", "title_size": 130, "prop": "phone", "screen_label": "Retail bids allotted", "value": "ALL", "sub": "every valid bid", "color": "green", "scene": "grid",
+     "line": "The other: *everyone*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कार्ल्सबर्ग में रिटेल हिस्सा सात दशमलव आठ चार गुना भरा।",
+   "kicker": "Carlsberg India / retail portion",
+   "shots": [
+    {"label": "Carlsberg India", "title": "Retail demand", "prop": "counter", "value": "7.84×", "head": "Retail subscription", "foot": "Source: The IPO List", "color": "yellow", "scene": "studio",
+     "line": "Subscribed *7.84 times*"},
+    {"label": "Bids vs shares reserved", "title": "Carlsberg India", "prop": "bars", "bars": [["Shares", 1, "1×", "white"], ["Bids", 7.84, "7.84×", "red"]], "scene": "grid",
+     "line": "Far *more bids* than shares"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "होटल पोलो में सिर्फ शून्य दशमलव तीन पाँच गुना।",
+   "kicker": "Hotel Polo Towers / retail portion",
+   "shots": [
+    {"label": "Hotel Polo Towers", "title": "Retail demand", "prop": "glow", "value": "0.35×", "sub": "RETAIL SUBSCRIPTION", "color": "green", "scene": "rays",
+     "line": "Only *0.35 times*"},
+    {"label": "Bids vs shares reserved", "title": "Hotel Polo Towers", "prop": "bars", "bars": [["Shares", 1, "1×", "white"], ["Bids", 0.35, "0.35×", "green"]], "scene": "studio",
+     "line": "Fewer bids than *shares*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "डिमांड ज़्यादा, तो लॉटरी। डिमांड कम, तो सबको शेयर।",
+   "kicker": "How retail allotment works",
+   "shots": [
+    {"label": "Demand above 1×", "title": "The rule", "prop": "tag", "head": "More bids than shares", "tag_label": "Allotment by", "value": "DRAW", "foot": "Not everyone gets shares", "color": "red", "scene": "grid",
+     "line": "High demand means a *draw*"},
+    {"label": "Demand below 1×", "title": "The rule", "prop": "phone", "screen_label": "Enough shares", "value": "ALL", "sub": "every valid bid", "color": "green", "scene": "studio",
+     "line": "Low demand: *everyone* gets"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "पर अलॉटमेंट आसान है, इसका मतलब कंपनी अच्छी है, ऐसा नहीं। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Not investment advice",
+   "label": "Easy allotment shows demand",
+   "title": "Not a quality check",
+   "prop": "glow", "value": "DEMAND", "size": 190, "sub": "NOT INVESTMENT ADVICE", "color": "yellow", "scene": "rays",
+   "line": "Says *nothing* about quality"
+  }
+ ]
+}

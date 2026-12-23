@@ -9,6 +9,7 @@ import { calculatorNames } from "@filing-desk/shared";
 import { isBeta, siteOrigin, canIndex } from "@/lib/config";
 import { isDemo } from "@/lib/demo";
 import { desk } from "@/lib/data";
+import { socialLinks } from "@/lib/social";
 import { Header, Brand } from "./header";
 import { BackToTop } from "./terminal/back-to-top";
 export async function Shell({
@@ -78,6 +79,14 @@ export async function Shell({
             <div>
               <Brand />
               <p>Financial Markets. Simplified.</p>
+              <p className="footer-social">
+                <span>Follow us</span>
+                {socialLinks.map(([name, href]) => (
+                  <a key={name} href={href} target="_blank" rel="noopener">
+                    {name} <ArrowUpRight size={12} />
+                  </a>
+                ))}
+              </p>
               {(isBeta() || canIndex()) && <Install />}
             </div>
             <nav aria-label="Footer navigation">

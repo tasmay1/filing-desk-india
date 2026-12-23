@@ -3,6 +3,7 @@ import Script from "next/script";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { siteOrigin } from "@/lib/config";
+import { socialLinks } from "@/lib/social";
 import { headers } from "next/headers";
 import { canIndex } from "@/lib/config";
 import { freeBrandedEmbedsEnabled, revealFramesScript, widgetHost } from "@/lib/widgets";
@@ -96,6 +97,7 @@ export default async function Layout({
                 name: "Filing Desk India",
                 url: origin,
                 logo: origin + "/icon.svg",
+                sameAs: socialLinks.map(([, href]) => href),
               }).replace(/</g, "\\u003c"),
             }}
           />

@@ -190,3 +190,6 @@ Filing Desk India branding is independent of the internal release environment. C
 ## Automatic editorial banners
 - Category-based local SVG selection for news cards, article covers and featured stories; existing articles use the same resolver as future automated articles. No database migration or AI image generation needed. Existing raster social metadata retained for compatibility.
 - Verification: unit tests added; full lint, typecheck, build and browser checks pending CI. Production deployment not verified.
+
+## Social follow links · 23 December 2026
+- Footer links to the project's Instagram and YouTube on every page, and `sameAs` on the Organization structured data. Links live in `apps/web/lib/social.ts`. Email or WhatsApp signup is still open: it needs a provider choice, consent wording and a privacy policy update.

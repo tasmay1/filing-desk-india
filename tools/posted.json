@@ -1125,5 +1125,23 @@
   "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
   "voice": "hm_omega",
   "instagram_media_id": "18133986673874768"
+ },
+ {
+  "type": "ipo",
+  "style": "dark",
+  "format": "short",
+  "slug": "carlsberg-india-s-3-673-crore-ipo-opens-on-17-december-at-404-425-a-share-7982b177",
+  "slugs": [
+   "carlsberg-india-s-3-673-crore-ipo-opens-on-17-december-at-404-425-a-share-7982b177",
+   "carlsberg-india"
+  ],
+  "headline": "Carlsberg India: income fell, profit rose 22%",
+  "hook": "Income ghati. Profit badha.",
+  "source": "The IPO List",
+  "posted_at": "2026-12-23T16:10:44Z",
+  "file": "reels/2026-12-23-carlsberg-income-profit.mp4",
+  "cover": "covers/2026-12-23-carlsberg-income-profit.jpg",
+  "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
+  "instagram_media_id": "18065046371546107"
  }
 ]

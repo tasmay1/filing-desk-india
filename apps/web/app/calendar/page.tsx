@@ -5,8 +5,9 @@ import { istDate, validDate } from "@/lib/format";
 export const dynamic = "force-dynamic";
 export const metadata = {
   alternates: { canonical: "/calendar" },
-  title: "Economic Calendar",
-  description: "Policy meetings, economic releases and IPO milestones in IST.",
+  title: "Economic Calendar India: RBI, Data & IPO Dates",
+  description:
+    "Economic calendar for India in IST: RBI policy meetings, inflation and GDP releases, US data and IPO opening, allotment and listing dates.",
 };
 export default async function Page({
   searchParams,

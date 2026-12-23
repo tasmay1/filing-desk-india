@@ -17,10 +17,10 @@ import { istDate, istTime, label, shortDate, band, ipoStatus } from "@/lib/forma
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Morning Desk",
+  title: "Morning Desk: Daily Market Briefing for India",
   alternates: { canonical: "/morning-desk" },
   description:
-    "Daily Indian financial briefing: latest market developments, today's economic events, IPO openings/closings, central bank updates, and corporate filings.",
+    "Today's Indian market briefing: overnight developments, economic events, IPOs opening and closing, central bank updates and company filings.",
 };
 
 export default async function MorningDeskPage() {

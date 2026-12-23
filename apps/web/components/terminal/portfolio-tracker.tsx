@@ -1,5 +1,6 @@
 "use client";
 
+import { companyPath } from "@/lib/companies";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Briefcase, Plus, Trash2, Download } from "lucide-react";
@@ -481,7 +482,7 @@ export function PortfolioTracker({
                   {availableCompanies.slice(0, 6).map((c) => (
                     <Link
                       key={c}
-                      href={`/companies/${encodeURIComponent(c)}`}
+                      href={companyPath(c)}
                       className="pill"
                     >
                       {c}

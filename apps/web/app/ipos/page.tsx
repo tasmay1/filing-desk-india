@@ -6,9 +6,9 @@ import { isDemo } from "@/lib/demo";
 export const dynamic = "force-dynamic";
 export const metadata = {
   alternates: { canonical: "/ipos" },
-  title: "IPO Tracker",
+  title: "IPO Tracker: Open, Upcoming & SME IPOs in India",
   description:
-    "Follow mainboard and SME offers from opening through allotment and listing.",
+    "Mainboard and SME IPOs in India: price band, open and close dates, lot size, issue size, allotment and listing dates, with links to source documents.",
 };
 
 export default async function Page() {

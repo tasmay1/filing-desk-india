@@ -4,9 +4,9 @@ import { desk } from "@/lib/data";
 export const dynamic = "force-dynamic";
 export const metadata = {
   alternates: { canonical: "/filings" },
-  title: "Corporate Filings",
+  title: "Corporate Filings of Indian Companies",
   description:
-    "Search original company disclosures by company, sector, announcement type and date.",
+    "Search corporate filings by Indian companies: results, dividends, board meetings, orders and acquisitions, with links to the original documents.",
 };
 export default async function Page({
   searchParams,

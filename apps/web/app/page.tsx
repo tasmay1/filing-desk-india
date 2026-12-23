@@ -15,7 +15,7 @@ import { snapshotEntries, snapshotHref } from "@/lib/ipo-snapshot";
 import { TradingPanel } from "@/components/trading-panel";
 import { MarketReferences, MarketWatchLinks } from "@/components/market-references";
 import { Brand } from "@/components/header";
-import { isBeta } from "@/lib/config";
+import { isBeta, siteOrigin } from "@/lib/config";
 import { Shell, DemoNotice } from "@/components/shell";
 import { Breaking } from "@/components/breaking";
 import { Featured } from "@/components/featured";
@@ -46,12 +46,33 @@ import {
   PopularCalculatorsWidget,
 } from "@/components/terminal/home-widgets";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = {
+  title: { absolute: "Filing Desk India: IPO Tracker, Financial News & Filings" },
+  description:
+    "Track open and upcoming IPOs in India, read source-linked financial news, search corporate filings and follow the economic calendar. Free to use.",
+  alternates: { canonical: "/" },
+};
 export const dynamic = "force-dynamic";
 
 export default function Home() {
+  const origin = siteOrigin();
   return (
     <>
+      {origin && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Filing Desk India",
+              alternateName: "Filing Desk",
+              url: origin + "/",
+              inLanguage: "en-IN",
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       {isBeta() && (
         <link
           rel="preload"

@@ -1,8 +1,9 @@
-import { companyPath } from "@/lib/companies";
+import { companyKey, companyPath, companyTags } from "@/lib/companies";
 import { canIndex, siteOrigin } from "@/lib/config";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ipoName } from "@/lib/ipo-seo";
 import { article, desk } from "@/lib/data";
 import { isDemo } from "@/lib/demo";
 import { istTime, shortDate, label, safeUrl, storyPhoto, storyBanner } from "@/lib/format";
@@ -16,7 +17,8 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const a = await article((await params).slug);
   return {
-    title: a?.headline ?? "News",
+    // Long headlines drop the site name so search results show more of the story.
+    title: a ? (a.headline.length > 45 ? { absolute: a.headline } : a.headline) : "News",
     description: a?.summary,
     alternates: { canonical: a ? "/news/" + a.slug : undefined },
     robots: { index: canIndex() && Boolean(a), follow: canIndex() },
@@ -34,11 +36,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const a = await article((await params).slug);
   if (!a) notFound();
-  const related = (await desk()).news
+  const data = await desk(),
+    tags = companyTags(a.companies),
+    tagKeys = new Set(tags.map(companyKey)),
+    offers = data.ipos.filter((i) => tagKeys.has(companyKey(i.company_name)));
+  // Stories on the same company first, then the same category.
+  const score = (s: (typeof data.news)[number]) =>
+    2 * Number(companyTags(s.companies).some((c) => tagKeys.has(companyKey(c)))) +
+    Number(s.category === a.category);
+  const related = data.news
       .filter((s) => s.slug !== a.slug)
       .sort(
         (x, y) =>
-          Number(y.category === a.category) - Number(x.category === a.category),
+          score(y) - score(x),
       )
       .slice(0, 3),
     demo = isDemo();
@@ -46,7 +56,7 @@ export default async function Page({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: a.headline,
-    author: { "@type": "Organization", name: "Filing Desk India" },
+    author: { "@type": "Organization", name: "Filing Desk India", url: siteOrigin() ?? undefined },
     image: siteOrigin() ? siteOrigin() + storyPhoto(a.category) : undefined,
     mainEntityOfPage: siteOrigin()
       ? siteOrigin() + "/news/" + a.slug
@@ -54,7 +64,15 @@ export default async function Page({ params }: Props) {
     description: a.summary,
     datePublished: a.published_at,
     dateModified: a.updated_at,
-    publisher: { "@type": "Organization", name: "Filing Desk India" },
+    publisher: {
+      "@type": "Organization",
+      name: "Filing Desk India",
+      logo: siteOrigin()
+        ? { "@type": "ImageObject", url: siteOrigin() + "/desk-512.png" }
+        : undefined,
+    },
+    articleSection: label(a.category),
+    inLanguage: "en-IN",
   };
   return (
     <Section
@@ -117,9 +135,9 @@ export default async function Page({ params }: Props) {
           {a.correction_note && (
             <p className="notice">Correction · {a.correction_note}</p>
           )}
-          {!!a.companies.length && (
+          {!!tags.length && (
             <div className="pills">
-              {a.companies.map((c) => (
+              {tags.map((c) => (
                 <Link
                   key={c}
                   className="pill"
@@ -199,9 +217,21 @@ export default async function Page({ params }: Props) {
           />
           <h2 style={{ marginTop: 24 }}>Companies and sectors</h2>
           <p>
-            {[...a.companies, ...a.sectors].map(label).join(" · ") ||
+            {[...tags, ...a.sectors].map(label).join(" · ") ||
               "No tags supplied."}
           </p>
+          {!!offers.length && (
+            <>
+              <h2 style={{ marginTop: 28 }}>IPO details</h2>
+              <div className="actions">
+                {offers.map((i) => (
+                  <Link key={i.id} href={"/ipos/" + i.slug}>
+                    {ipoName(i)} dates and price
+                  </Link>
+                ))}
+              </div>
+            </>
+          )}
           <h2 style={{ marginTop: 28 }}>More from the desk</h2>
           <div className="list">
             {related.map((s) => (

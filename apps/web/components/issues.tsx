@@ -276,7 +276,7 @@ export function IpoDesk({ ipos }: { ipos: Ipo[] }) {
                 {rows.length} {rows.length === 1 ? "IPO" : "IPOs"}
                 {q ? " matching your search" : ""} · Tick up to five to compare
               </p>
-              <Link href="/calculators?tool=ipo">
+              <Link href="/calculators/ipo-lot-cost">
                 <Calculator size={15} /> Lot calculator
               </Link>
             </div>

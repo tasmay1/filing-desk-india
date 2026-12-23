@@ -90,6 +90,26 @@ export async function publicDesk(): Promise<Desk> {
     return blankDesk("unavailable");
   }
 }
+/** Every published story for the sitemap. The desk itself carries only the latest 250. */
+export async function articleIndex(): Promise<Pick<Article, "slug" | "updated_at">[]> {
+  const client = publicClient();
+  if (!client) return [];
+  const rows: Pick<Article, "slug" | "updated_at">[] = [], size = 1000;
+  for (let from = 0; from < 40_000; from += size) {
+    const { data, error } = await client
+      .from("articles")
+      .select("slug,updated_at,source:sources!inner(id)")
+      .eq("status", "published")
+      .order("published_at", { ascending: false })
+      .order("id")
+      .range(from, from + size - 1);
+    // Fail the request: a short sitemap would tell search engines that pages are gone.
+    if (error) throw new Error("Article index unavailable");
+    rows.push(...data.map(({ slug, updated_at }) => ({ slug, updated_at })));
+    if (data.length < size) break;
+  }
+  return rows;
+}
 export const desk = cache(async () => (isDemo() ? demoDesk : publicDesk()));
 export const article = cache(async (slug: string): Promise<Article | null> => {
   if (isDemo()) return demoDesk.news.find((a) => a.slug === slug) ?? null;

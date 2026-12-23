@@ -2,10 +2,10 @@ import { Section } from "@/components/shell";
 import { DictionaryClient } from "@/components/terminal/dictionary-client";
 
 export const metadata = {
-  title: "Financial Dictionary & Learning Centre",
+  title: "Financial Dictionary: Market Terms Explained",
   alternates: { canonical: "/dictionary" },
   description:
-    "Original Indian financial glossary covering equity markets, IPOs, mutual funds, ETFs, fixed income, derivatives, valuation ratios, and portfolio management.",
+    "Plain definitions of Indian market terms such as OFS, market breadth, WACC and YTM, with formulas and worked rupee examples.",
 };
 
 export default async function DictionaryPage({

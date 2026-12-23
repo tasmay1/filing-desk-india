@@ -187,6 +187,13 @@ Filing Desk India branding is independent of the internal release environment. C
 - Added the ipos.markets catalog and subscription adapter, separate scheduler route, and permission-gated Supabase storage. The dashboard keeps exact totals and lower bounds distinct. IPO pages chart authorized snapshots and the native Android branch consumes the same desk API.
 - Live collection, storage and publication require documented scope for the upstream financial data. See [market data compliance](MARKET_DATA_COMPLIANCE.md).
 
+## Search visibility · 23 December 2026
+- One URL per company (`/companies/harit-industries`). Legal-name, symbol and `%20` links redirect permanently. Semicolon-joined tags are split. Companies with fewer than two stories or filings are noindex and left out of the sitemap.
+- Twelve calculator pages under `/calculators/<slug>` with formula, worked example and notes. `?tool=` links still work and point search engines to these pages.
+- IPO titles, descriptions and common questions are built only from published fields. IPO and news pages link to each other.
+- `/sitemap.xml` lists every published story, not the latest 250, and fails instead of returning a short list when the database is unavailable.
+- Open: Google Search Console ownership and sitemap submission, `www` DNS record, hosting region close to India.
+
 ## Automatic editorial banners
 - Category-based local SVG selection for news cards, article covers and featured stories; existing articles use the same resolver as future automated articles. No database migration or AI image generation needed. Existing raster social metadata retained for compatibility.
 - Verification: unit tests added; full lint, typecheck, build and browser checks pending CI. Production deployment not verified.

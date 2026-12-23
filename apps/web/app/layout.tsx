@@ -50,7 +50,6 @@ export const metadata: Metadata = {
     ],
     type: "website",
     locale: "en_IN",
-    title: "Filing Desk India",
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,

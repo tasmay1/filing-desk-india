@@ -1,0 +1,147 @@
+{
+ "style": "dark",
+ "slug": "harit-industries-sme-ipo-allotment-due-on-22-december-refunds-and-demat-credit-o-7747817b",
+ "source": "The IPO List",
+ "header": "Harit Industries IPO · Lists 24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "max_seconds": 62,
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "Curtain maker lists *24 Dec*",
+   "value": "₹70 CR SME IPO",
+   "say": "हरित इंडस्ट्रीज़ का सत्तर करोड़ का एस एम ई आईपीओ, चौबीस दिसंबर को लिस्ट होगा।",
+   "caption": "Harit Industries' *₹70 crore* SME IPO is set to list on *24 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Business",
+   "num": 1,
+   "title": "What it *does*",
+   "say": "पहले, कंपनी करती क्या है?",
+   "caption": "First: *what does it do?*"
+  },
+  {
+   "layout": "list",
+   "title": "Mills in *Bhiwandi*",
+   "rows": [
+    [
+     "Curtains",
+     "Ready-made curtains, curtain fabrics"
+    ],
+    [
+     "Upholstery",
+     "Furniture upholstery fabrics"
+    ],
+    [
+     "Job work",
+     "Dyeing, printing, embroidery"
+    ]
+   ],
+   "say": "ये कर्टेन्स और अपहोल्स्ट्री फैब्रिक बनाती है, भिवंडी की मिल्स में।",
+   "caption": "Curtains and upholstery fabrics, made at mills in *Bhiwandi, Maharashtra*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 2,
+   "title": "The *offer*",
+   "say": "दूसरा, आईपीओ की डिटेल्स।",
+   "caption": "Second: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹114–120",
+   "sub": "per share",
+   "say": "प्राइस बैंड था एक सौ चौदह से एक सौ बीस रुपये।",
+   "caption": "Price band: *₹114–120* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 1,200 shares",
+   "value": "₹1,44,000",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट में बारह सौ शेयर, यानी ऊपरी प्राइस पर एक लाख चवालीस हज़ार रुपये।",
+   "caption": "1 lot = 1,200 shares = *₹1,44,000* at the upper price"
+  },
+  {
+   "layout": "stat",
+   "pill": "100% fresh issue",
+   "value": "₹70 CR",
+   "label": "Goes to the company",
+   "bar": 1.0,
+   "color": "green",
+   "say": "पूरा सत्तर करोड़ फ्रेश इश्यू है, यानी सारा पैसा कंपनी को मिलेगा।",
+   "caption": "All *₹70 crore* is a fresh issue: the money goes to the company"
+  },
+  {
+   "layout": "big",
+   "kicker": "Profit after tax · FY26",
+   "value": "₹14.1 CR",
+   "sub": "Up from 12.17 crore in FY25",
+   "color": "green",
+   "say": "फाइनेंशियल ईयर छब्बीस में प्रॉफिट चौदह दशमलव एक करोड़ रहा।",
+   "caption": "Profit after tax: *₹14.1 crore* in FY26"
+  },
+  {
+   "layout": "section",
+   "chapter": "Dates",
+   "num": 3,
+   "title": "Key *dates*",
+   "say": "तीसरा, ज़रूरी तारीखें।",
+   "caption": "Third: *key dates*"
+  },
+  {
+   "layout": "data",
+   "title": "Harit Industries IPO",
+   "rows": [
+    [
+     "Issue size",
+     "₹70 CR"
+    ],
+    [
+     "Closed",
+     "21 Dec"
+    ],
+    [
+     "Allotment",
+     "22 Dec"
+    ],
+    [
+     "Refunds, demat",
+     "23 Dec"
+    ],
+    [
+     "Listing",
+     "24 Dec"
+    ]
+   ],
+   "say": "अलॉटमेंट बाईस दिसंबर को हुआ, और लिस्टिंग चौबीस दिसंबर को।",
+   "caption": "Allotment *22 Dec*, listing *24 Dec*"
+  },
+  {
+   "layout": "screen",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-23-harit-industries-listing.png",
+   "crop": [
+    14,
+    40,
+    1310,
+    572
+   ],
+   "say": "सारी डिटेल्स एक जगह, फाइलिंग डेस्क इंडिया पर।",
+   "caption": "All the details in one place on *filingdeskindia.net*"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Dates may change · Not investment advice",
+   "say": "फैसले से पहले आर एच पी पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

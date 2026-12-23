@@ -1,0 +1,133 @@
+{
+ "style": "dark",
+ "max_seconds": 62,
+ "slug": "sagar-defence-engineering-ipo-closes-on-24-december-issue-subscribed-0-10-times-01e980fc",
+ "source": "The IPO List",
+ "header": "Sagar Defence IPO · 22–24 Dec",
+ "voice": "eleven",
+ "fallback_voice": "hf_alpha",
+ "scenes": [
+  {
+   "layout": "hook",
+   "chapter": "Intro",
+   "title": "Day one: *slow start*",
+   "value": "0.10x",
+   "sub": "As of 5 pm, 22 Dec",
+   "say": "सागर डिफेंस इंजीनियरिंग का आईपीओ पहले दिन ज़ीरो पॉइंट वन ज़ीरो टाइम्स सब्सक्राइब हुआ।",
+   "caption": "Sagar Defence Engineering IPO: *0.10 times* subscribed on day one"
+  },
+  {
+   "layout": "hook",
+   "pill": "Sagar Defence Engineering",
+   "pill_kicker": "Mainboard IPO",
+   "title": "Closes *24 Dec*",
+   "sub": "Opened 22 Dec",
+   "say": "बाईस दिसंबर को खुले इस मेनबोर्ड आईपीओ की बिडिंग चौबीस दिसंबर को बंद होगी।",
+   "caption": "Mainboard IPO, opened 22 Dec, bidding closes *24 December*"
+  },
+  {
+   "layout": "section",
+   "chapter": "Offer",
+   "num": 1,
+   "title": "The *offer*",
+   "say": "पहले, आईपीओ की डिटेल्स।",
+   "caption": "First: *the offer*"
+  },
+  {
+   "layout": "big",
+   "kicker": "Price band",
+   "value": "₹93–98",
+   "sub": "per share",
+   "say": "प्राइस बैंड है तिरानवे से अट्ठानवे रुपये पर शेयर।",
+   "caption": "Price band: *₹93–98* a share"
+  },
+  {
+   "layout": "stat",
+   "pill": "1 lot = 153 shares",
+   "value": "₹14,994",
+   "label": "Minimum at upper price",
+   "say": "एक लॉट में एक सौ तिरपन शेयर, यानी चौदह हज़ार नौ सौ चौरानवे रुपये।",
+   "caption": "1 lot = 153 shares = *₹14,994* at the upper price"
+  },
+  {
+   "layout": "section",
+   "chapter": "Day one",
+   "num": 2,
+   "title": "Day-one *bids*",
+   "say": "अब देखते हैं पहले दिन की बिड्स।",
+   "caption": "Next: *day-one bids*"
+  },
+  {
+   "layout": "big",
+   "pill": "Employees",
+   "kicker": "Employee portion",
+   "value": "1.54x",
+   "color": "green",
+   "say": "एम्प्लॉई पोर्शन एक पॉइंट पाँच चार टाइम्स सब्सक्राइब हुआ।",
+   "caption": "Employee portion: *1.54 times* subscribed"
+  },
+  {
+   "layout": "big",
+   "pill": "Retail",
+   "kicker": "Retail portion",
+   "value": "0.40x",
+   "say": "रिटेल इन्वेस्टर्स का पोर्शन ज़ीरो पॉइंट चार ज़ीरो टाइम्स भरा।",
+   "caption": "Retail portion: *0.40 times* subscribed"
+  },
+  {
+   "layout": "big",
+   "pill": "QIBs",
+   "kicker": "Shares bid by institutions",
+   "value": "17,442",
+   "sub": "vs over 11 crore on offer",
+   "say": "क्यू आई बी की बिड सिर्फ़ सत्रह हज़ार चार सौ बयालीस शेयरों की रही।",
+   "caption": "QIBs bid for just *17,442 shares* (over 11 crore on offer)"
+  },
+  {
+   "layout": "data",
+   "title": "Subscription, day one",
+   "rows": [
+    [
+     "Overall",
+     "0.10x"
+    ],
+    [
+     "Employees",
+     "1.54x"
+    ],
+    [
+     "Retail",
+     "0.40x"
+    ],
+    [
+     "Non-institutional",
+     "0.10x"
+    ]
+   ],
+   "say": "नॉन इंस्टीट्यूशनल पोर्शन भी ज़ीरो पॉइंट वन ज़ीरो टाइम्स रहा।",
+   "caption": "Non-institutional portion: *0.10 times* (day-one figures)"
+  },
+  {
+   "layout": "screen",
+   "chapter": "Dates",
+   "title": "On filingdeskindia.net",
+   "media": "tools/screens/2026-12-23-sagar-defence-closes.png",
+   "crop": [
+    14,
+    110,
+    1330,
+    560
+   ],
+   "say": "अलॉटमेंट अट्ठाईस दिसंबर और लिस्टिंग तीस दिसंबर को टेंटेटिव है।",
+   "caption": "Allotment *28 Dec*, listing *30 Dec* (tentative)"
+  },
+  {
+   "layout": "hook",
+   "chapter": "Before you decide",
+   "title": "Read the *RHP* first",
+   "sub": "Not investment advice",
+   "say": "फैसला लेने से पहले आर एच पी ज़रूर पढ़िए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "caption": "Read the red herring prospectus first. *Not investment advice*"
+  }
+ ]
+}

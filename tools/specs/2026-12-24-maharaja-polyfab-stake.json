@@ -1,0 +1,165 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "maharaja-polyfab-to-open-sme-ipo-on-22-december-at-84-a-share-87c61050",
+ "source": "The IPO List",
+ "share": "A friend who applies for *SME IPOs*",
+ "cta_say": "जो दोस्त एसएमई आईपीओ में अप्लाई करता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "प्रोमोटर्स का हिस्सा सत्तासी परसेंट से गिरकर साठ परसेंट। क्यों?",
+   "kicker": "Maharaja Polyfab / SME IPO",
+   "shots": [
+    {
+     "label": "Promoter holding after the IPO",
+     "title": "Hissa kyun ghata?",
+     "title_size": 120,
+     "prop": "glow",
+     "value": "60.31%",
+     "sub": "WAS 87.25% BEFORE THE IPO",
+     "color": "red",
+     "scene": "studio",
+     "line": "Promoters: *87%* to *60%*"
+    },
+    {
+     "label": "Promoter group holding",
+     "title": "Before vs after",
+     "prop": "bars",
+     "bars": [
+      [
+       "Before",
+       87.25,
+       "87.25%",
+       "yellow"
+      ],
+      [
+       "After",
+       60.31,
+       "60.31%",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "*87.25%* before, *60.31%* after"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "पहली वजह: अड़तीस करोड़ के नए शेयर। यह पैसा कंपनी को जाएगा।",
+   "kicker": "Reason 1 / fresh issue",
+   "shots": [
+    {
+     "label": "Reason 1: new shares",
+     "title": "Fresh issue",
+     "prop": "tag",
+     "head": "Maharaja Polyfab",
+     "tag_label": "Fresh issue",
+     "value": "₹38.06 CR",
+     "foot": "New shares",
+     "color": "green",
+     "scene": "studio",
+     "line": "About *₹38 crore* of new shares"
+    },
+    {
+     "label": "Fresh issue money",
+     "title": "Who gets it?",
+     "prop": "phone",
+     "screen_label": "Goes to",
+     "value": "Company",
+     "sub": "₹38.06 Cr",
+     "color": "green",
+     "scene": "grid",
+     "line": "This money goes to the *company*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "नए शेयरों से पुराने हिस्से का परसेंट घटता है। दूसरी वजह: करीब साढ़े नौ करोड़ का ऑफर फॉर सेल।",
+   "kicker": "Reason 2 / offer for sale",
+   "shots": [
+    {
+     "label": "More shares in total",
+     "title": "Stake gets diluted",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "MORE SHARES",
+     "size": 150,
+     "sub": "SAME OLD SHARES, SMALLER %",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Old holders' *percentage* falls",
+     "kicker": "Reason 1 / fresh issue"
+    },
+    {
+     "label": "Reason 2: old shares sold",
+     "title": "Offer for sale",
+     "prop": "counter",
+     "value": "₹9.41 CR",
+     "head": "Offer for sale",
+     "foot": "Existing shares sold",
+     "color": "red",
+     "scene": "studio",
+     "line": "*₹9.41 crore* of old shares sold"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यह पैसा बेचने वाले शेयरहोल्डर्स को जाता है। यानी करीब अस्सी परसेंट कंपनी को।",
+   "kicker": "Where the IPO money goes",
+   "shots": [
+    {
+     "label": "Where the money goes",
+     "title": "Company vs sellers",
+     "title_size": 96,
+     "prop": "bars",
+     "bars": [
+      [
+       "Company",
+       38.06,
+       "₹38.06 Cr",
+       "green"
+      ],
+      [
+       "Sellers",
+       9.41,
+       "₹9.41 Cr",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "OFS money goes to *sellers*"
+    },
+    {
+     "label": "Share going to the company",
+     "title": "About 80%",
+     "prop": "glow",
+     "value": "80%",
+     "sub": "OUR CALCULATION: 38.06 / 47.47",
+     "color": "green",
+     "scene": "studio",
+     "line": "About *80%* to the company"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कीमत के साथ प्रोमोटर्स का हिस्सा भी देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you read an IPO",
+   "label": "Price is not the full story",
+   "title": "Check the stake",
+   "prop": "glow",
+   "value": "STAKE",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Check *promoter holding* too"
+  }
+ ]
+}

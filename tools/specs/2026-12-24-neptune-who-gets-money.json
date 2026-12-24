@@ -1,0 +1,66 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "neptune-holidays-to-open-33-crore-sme-ipo-on-21-december-at-68-72-a-share-059b9ec0",
+ "source": "The IPO List",
+ "share": "Someone new to *IPOs*",
+ "cta_say": "जो आईपीओ में नया है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "तैंतीस करोड़ का आईपीओ। इसमें से कंपनी को कितना मिलता है?",
+   "kicker": "Neptune Holidays / SME IPO",
+   "shots": [
+    {"label": "A ₹33 crore IPO", "title": "Company ko kitna?", "title_size": 110, "prop": "glow", "value": "₹33 CR", "sub": "ISSUE SIZE", "color": "yellow",
+     "bg": "airplane-wing-above-clouds.jpg", "credit": "Photo: Harry Knight / Unsplash via Wikimedia Commons, CC0 (cropped)",
+     "line": "A *₹33 crore* IPO"},
+    {"label": "SME IPO", "title": "Neptune Holidays", "prop": "phone", "screen_label": "Goes to the company", "value": "?", "sub": "out of ₹33 Cr", "color": "yellow", "scene": "grid",
+     "line": "How much reaches the *company*?"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इसके दो हिस्से हैं। फ्रेश इशू छब्बीस दशमलव छह आठ करोड़, ऑफर फॉर सेल साढ़े छह करोड़।",
+   "kicker": "IPO / two parts",
+   "shots": [
+    {"label": "Two parts", "title": "Fresh vs OFS", "prop": "bars", "bars": [["Fresh issue", 26.68, "₹26.68 Cr", "green"], ["Offer for sale", 6.5, "₹6.5 Cr", "red"]], "scene": "studio",
+     "line": "Two parts: *fresh* + *OFS*"},
+    {"label": "Part 1", "title": "Fresh issue", "prop": "counter", "value": "₹26.68 CR", "head": "Fresh issue", "foot": "Offer for sale: ₹6.5 Cr", "color": "green", "scene": "grid",
+     "line": "Fresh issue *₹26.68 crore*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "फ्रेश इशू का पैसा कंपनी को जाता है। ऑफर फॉर सेल का पैसा बेचने वाले शेयरहोल्डर्स को।",
+   "kicker": "Who gets the money",
+   "shots": [
+    {"label": "Fresh issue", "title": "To the company", "prop": "phone", "screen_label": "Goes to the company", "value": "₹26.68 Cr", "sub": "Fresh issue", "color": "green", "scene": "studio",
+     "line": "Fresh issue goes to the *company*"},
+    {"label": "Offer for sale", "title": "To the sellers", "prop": "tag", "head": "Offer for sale", "tag_label": "To selling shareholders", "value": "₹6.5 CR", "foot": "Not to the company", "color": "red", "scene": "grid",
+     "line": "OFS goes to the *sellers*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यानी हर सौ रुपये में करीब अस्सी कंपनी को, और करीब बीस बेचने वालों को।",
+   "kicker": "Approx / our calculation",
+   "shots": [
+    {"label": "Of every ₹100", "title": "Company gets", "prop": "glow", "value": "₹80", "sub": "APPROX / OUR CALCULATION", "color": "green", "scene": "studio",
+     "line": "About *₹80* of every ₹100"},
+    {"label": "Of every ₹100 / approx", "title": "The split", "prop": "bars", "bars": [["Company", 80, "₹80", "green"], ["Sellers", 20, "₹20", "red"]], "scene": "grid",
+     "line": "About *₹20* to the sellers"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "हर आईपीओ में फ्रेश इशू और ओ एफ एस का हिस्सा देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you judge an IPO",
+   "label": "Every IPO",
+   "title": "Check the split",
+   "prop": "glow", "value": "OFS?", "size": 210, "sub": "NOT INVESTMENT ADVICE", "color": "yellow", "scene": "rays",
+   "line": "Check *fresh vs OFS*"
+  }
+ ]
+}

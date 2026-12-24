@@ -1,0 +1,168 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "travel-services-firm-utazzo-services-to-open-17-crore-sme-ipo-on-28-december-at-8aad2589",
+ "source": "The IPO List",
+ "share": "A friend who applies in *SME IPOs*",
+ "cta_say": "जो दोस्त एस एम ई आईपीओ में अप्लाई करता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "सत्रह करोड़ के आईपीओ में टेक्नोलॉजी के लिए सिर्फ आधा करोड़। बाकी पैसा कहाँ जाएगा?",
+   "kicker": "Utazzo Services / SME IPO",
+   "shots": [
+    {
+     "label": "Use of IPO money",
+     "title": "Tech par sirf ₹0.5 Cr?",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "₹0.5 CR",
+     "sub": "FOR TECH, OUT OF ₹17 CR",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Only *₹0.5 crore* for tech"
+    },
+    {
+     "label": "Issue size",
+     "title": "Where does it go?",
+     "title_size": 96,
+     "prop": "tag",
+     "head": "Utazzo Services",
+     "tag_label": "Issue size",
+     "value": "₹17 CR",
+     "foot": "SME IPO",
+     "color": "red",
+     "scene": "grid",
+     "line": "A *₹17 crore* IPO"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यूटाज़ो ट्रैवल बुकिंग कंपनी है। पूरा फ्रेश इश्यू है, पैसा कंपनी को जाएगा।",
+   "kicker": "IPO / 100% fresh issue",
+   "shots": [
+    {
+     "label": "What the company does",
+     "title": "Travel bookings",
+     "prop": "none",
+     "bg": "airplane-wing-above-clouds.jpg",
+     "credit": "Photo: Harry Knight / Unsplash via Wikimedia Commons, CC0 (cropped)",
+     "color": "white",
+     "line": "A *travel booking* company",
+     "kicker": "Utazzo Services"
+    },
+    {
+     "label": "Fresh issue",
+     "title": "To the company",
+     "prop": "phone",
+     "screen_label": "Goes to the company",
+     "value": "₹17 Cr",
+     "sub": "100% fresh issue",
+     "color": "green",
+     "scene": "studio",
+     "line": "Money goes to the *company*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सबसे बड़ा हिस्सा, ग्यारह करोड़, वर्किंग कैपिटल में। टेक प्लेटफॉर्म पर सिर्फ आधा करोड़।",
+   "kicker": "Use of proceeds",
+   "shots": [
+    {
+     "label": "Biggest use",
+     "title": "Working capital",
+     "prop": "counter",
+     "value": "₹11 CR",
+     "head": "Working capital",
+     "foot": "Largest use of the money",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "*₹11 crore* for working capital"
+    },
+    {
+     "label": "Two uses compared",
+     "title": "₹11 Cr vs ₹0.5 Cr",
+     "prop": "bars",
+     "bars": [
+      [
+       "Working capital",
+       11,
+       "₹11 Cr",
+       "yellow"
+      ],
+      [
+       "Tech platform",
+       0.5,
+       "₹0.5 Cr",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Tech upgrade: *₹0.5 crore*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "बाकी करीब साढ़े पाँच करोड़ कॉर्पोरेट पर्पस और इश्यू खर्चों के लिए।",
+   "kicker": "Our calculation: 17 − 11 − 0.5",
+   "shots": [
+    {
+     "label": "The rest",
+     "title": "General purposes",
+     "prop": "glow",
+     "value": "₹5.5 CR",
+     "sub": "OUR CALCULATION",
+     "color": "red",
+     "scene": "rays",
+     "line": "About *₹5.5 crore* left"
+    },
+    {
+     "label": "All of the ₹17 crore",
+     "title": "The full split",
+     "prop": "bars",
+     "bars": [
+      [
+       "Working capital",
+       11,
+       "₹11 Cr",
+       "yellow"
+      ],
+      [
+       "Tech",
+       0.5,
+       "₹0.5 Cr",
+       "green"
+      ],
+      [
+       "Rest",
+       5.5,
+       "₹5.5 Cr",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Rest: corporate use and *issue costs*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आईपीओ का पैसा कहाँ जाएगा, ये ज़रूर देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you judge",
+   "label": "Read the use of proceeds",
+   "title": "Follow the money",
+   "prop": "glow",
+   "value": "USE OF FUNDS",
+   "size": 150,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "studio",
+   "line": "Check the *use of funds*"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "oswal-cables-to-open-435-crore-ipo-on-28-december-at-100-106-a-share-c73268ed",
+ "source": "The IPO List",
+ "share": "A friend who only looks at *IPO size*",
+ "cta_say": "जो दोस्त सिर्फ आईपीओ का साइज़ देखता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "चार सौ पैंतीस करोड़ का आईपीओ। पर क्या पूरा पैसा कंपनी को मिलेगा?",
+   "kicker": "Oswal Cables / mainboard IPO",
+   "shots": [
+    {
+     "label": "A ₹435 crore IPO",
+     "title": "Poora paisa company ko?",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "₹435 CR",
+     "sub": "ISSUE SIZE",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Does the company get *all of it?*"
+    },
+    {
+     "label": "Oswal Cables",
+     "title": "The issue",
+     "prop": "tag",
+     "head": "Oswal Cables",
+     "tag_label": "Issue size",
+     "value": "₹435 CR",
+     "foot": "Mainboard IPO",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "A *₹435 crore* IPO"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "नहीं। फ्रेश इशू के तीन सौ करोड़ कंपनी को, ऑफर फॉर सेल के एक सौ पैंतीस करोड़ बेचने वालों को।",
+   "kicker": "Fresh issue vs offer for sale",
+   "shots": [
+    {
+     "label": "Where the ₹435 crore goes",
+     "title": "Split",
+     "prop": "bars",
+     "bars": [
+      [
+       "Fresh issue",
+       300,
+       "₹300 Cr",
+       "green"
+      ],
+      [
+       "Offer for sale",
+       135,
+       "₹135 Cr",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "*₹300 Cr* to the company"
+    },
+    {
+     "label": "Offer for sale",
+     "title": "To the sellers",
+     "prop": "phone",
+     "screen_label": "Goes to sellers",
+     "value": "₹135 Cr",
+     "sub": "Not to the company",
+     "color": "red",
+     "scene": "studio",
+     "line": "*₹135 Cr* to the sellers"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "उसमें से एक सौ अठहत्तर करोड़ से ज़्यादा जयपुर की नई फैक्ट्री पर, अड़तालीस करोड़ लोन चुकाने में।",
+   "kicker": "Use of the ₹300 crore fresh issue",
+   "shots": [
+    {
+     "label": "Biggest use",
+     "title": "New factory",
+     "prop": "counter",
+     "value": "₹178.74 CR",
+     "head": "New unit in Jaipur",
+     "foot": "Capital spending",
+     "color": "green",
+     "scene": "studio",
+     "line": "*₹178.74 Cr* for a Jaipur unit"
+    },
+    {
+     "label": "The ₹300 crore",
+     "title": "Use of money",
+     "prop": "bars",
+     "bars": [
+      [
+       "New unit",
+       178.74,
+       "₹178.74 Cr",
+       "green"
+      ],
+      [
+       "Loans",
+       48,
+       "₹48 Cr",
+       "yellow"
+      ]
+     ],
+     "scene": "grid",
+     "line": "*₹48 Cr* to repay loans"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "प्रोमोटर ग्रुप का हिस्सा तिरानवे से घटकर करीब पचहत्तर परसेंट होगा।",
+   "kicker": "Promoter group holding",
+   "shots": [
+    {
+     "label": "Promoter group today",
+     "title": "Before the IPO",
+     "prop": "glow",
+     "value": "93%",
+     "sub": "PROMOTER GROUP HOLDING",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Promoters hold *93%*"
+    },
+    {
+     "label": "Promoter group holding",
+     "title": "Before vs after",
+     "prop": "bars",
+     "bars": [
+      [
+       "Before",
+       93,
+       "93%",
+       "yellow"
+      ],
+      [
+       "After",
+       75.04,
+       "75.04%",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "After the IPO: *75.04%*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "साइज़ नहीं, पैसा कहाँ जाएगा, ये देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you judge an IPO",
+   "label": "Size is not the full story",
+   "title": "Follow the money",
+   "prop": "glow",
+   "value": "WHERE?",
+   "size": 190,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "studio",
+   "line": "Check *where the money goes*"
+  }
+ ]
+}

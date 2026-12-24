@@ -1,0 +1,176 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "rice-exporter-shriram-food-industry-to-open-150-crore-ipo-on-28-december-at-52-5-def7c763",
+ "source": "The IPO List",
+ "share": "Someone who applies for *IPOs*",
+ "cta_say": "आईपीओ वाले दोस्त को भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "डेढ़ सौ करोड़ का आईपीओ। सत्तर करोड़ लोन चुकाने में। बाकी कहाँ?",
+   "kicker": "Shriram Food Industry / IPO",
+   "shots": [
+    {
+     "label": "A ₹150 crore IPO",
+     "title": "Paisa kahan jayega?",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "₹70 CR",
+     "sub": "TO REPAY LOANS",
+     "color": "red",
+     "scene": "studio",
+     "line": "*₹70 crore* to repay loans"
+    },
+    {
+     "label": "Issue size",
+     "title": "Where does it go?",
+     "title_size": 92,
+     "prop": "tag",
+     "head": "Shriram Food Industry",
+     "tag_label": "Issue size",
+     "value": "₹150 CR",
+     "foot": "₹70 Cr to loans",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "A *₹150 crore* IPO"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "चावल एक्सपोर्टर के आईपीओ में करीब एक सौ इक्कीस करोड़ नए शेयर से, तीस करोड़ बेचने वालों को।",
+   "kicker": "Rice exporter / IPO split",
+   "shots": [
+    {
+     "label": "Two parts",
+     "title": "Fresh issue vs OFS",
+     "title_size": 88,
+     "prop": "bars",
+     "bars": [
+      [
+       "Fresh issue",
+       120.79,
+       "₹120.79 Cr",
+       "green"
+      ],
+      [
+       "Offer for sale",
+       29.64,
+       "₹29.64 Cr",
+       "yellow"
+      ]
+     ],
+     "scene": "grid",
+     "line": "*₹120.79 Cr* from new shares"
+    },
+    {
+     "label": "Offer for sale",
+     "title": "To the sellers",
+     "prop": "phone",
+     "screen_label": "Offer for sale",
+     "value": "₹29.64 Cr",
+     "sub": "Goes to selling shareholders",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "*₹29.64 Cr* goes to sellers"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "नए पैसे से सत्तर करोड़ लोन चुकेंगे, बाकी इक्यावन करोड़ दूसरे कामों में।",
+   "kicker": "Fresh issue / use of money",
+   "shots": [
+    {
+     "label": "Company's share",
+     "title": "Loans first",
+     "prop": "counter",
+     "value": "₹70 CR",
+     "head": "Repay borrowings",
+     "foot": "From the fresh issue",
+     "color": "red",
+     "scene": "studio",
+     "line": "*₹70 crore* repays loans"
+    },
+    {
+     "label": "Fresh issue ₹120.79 Cr",
+     "title": "The split",
+     "prop": "bars",
+     "bars": [
+      [
+       "Loans",
+       70,
+       "₹70 Cr",
+       "red"
+      ],
+      [
+       "General + costs",
+       50.79,
+       "₹50.79 Cr",
+       "yellow"
+      ]
+     ],
+     "scene": "grid",
+     "line": "*₹50.79 Cr* general use and costs"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यानी हर सौ में सैंतालीस रुपये लोन में। प्रमोटर हिस्सा सौ से चौहत्तर परसेंट के पास।",
+   "shots": [
+    {
+     "label": "Of every ₹100 raised",
+     "title": "To loans",
+     "prop": "glow",
+     "value": "₹47",
+     "sub": "OUR CALCULATION: 70 OF 150",
+     "color": "red",
+     "scene": "rays",
+     "kicker": "Our calculation / ₹70 Cr of ₹150 Cr",
+     "line": "About *₹47* of every ₹100"
+    },
+    {
+     "label": "Promoter stake",
+     "title": "Before vs after",
+     "prop": "bars",
+     "bars": [
+      [
+       "Before",
+       100,
+       "100%",
+       "yellow"
+      ],
+      [
+       "After",
+       74.9,
+       "74.9%",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "kicker": "Promoter group / after the IPO",
+     "line": "Promoters *100%* to 74.9%"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "साइज़ नहीं, इस्तेमाल देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you judge",
+   "label": "Size is not the full story",
+   "title": "Check use of funds",
+   "title_size": 90,
+   "prop": "glow",
+   "value": "USE",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "studio",
+   "line": "Read the *use of funds*"
+  }
+ ]
+}

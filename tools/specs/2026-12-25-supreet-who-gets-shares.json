@@ -1,0 +1,156 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "supreet-chemicals-ipo-allotment-due-on-28-december-retail-portion-subscribed-18-5137ed3d",
+ "source": "The IPO List",
+ "share": "Someone who applied for *Supreet Chemicals*",
+ "cta_say": "जिसने सुप्रीत में अप्लाई किया, उसे भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "रिटेल डिमांड अठारह दशमलव नौ चार गुना! क्या आपको शेयर मिलेंगे?",
+   "kicker": "Supreet Chemicals IPO / retail",
+   "shots": [
+    {
+     "label": "Retail demand",
+     "title": "Shares milenge?",
+     "title_size": 120,
+     "prop": "glow",
+     "value": "18.94x",
+     "sub": "RETAIL SUBSCRIPTION",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Demand *18.94 times* the shares"
+    },
+    {
+     "label": "Retail portion",
+     "title": "Will you get any?",
+     "title_size": 96,
+     "prop": "phone",
+     "screen_label": "Retail subscribed",
+     "value": "18.94x",
+     "sub": "Bidding closed",
+     "color": "green",
+     "scene": "grid",
+     "line": "So will you get *shares*?"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सुप्रीत केमिकल्स में रिटेल के लिए करीब निन्यानवे हज़ार पाँच सौ लॉट थे, एक लॉट चौदह हज़ार नौ सौ दस रुपये का।",
+   "kicker": "Retail quota / per The IPO List",
+   "shots": [
+    {
+     "label": "Retail quota",
+     "title": "Lots on offer",
+     "prop": "counter",
+     "value": "99,502",
+     "head": "Retail lots, approx.",
+     "foot": "Per The IPO List",
+     "color": "green",
+     "scene": "studio",
+     "line": "About *99,502 lots* for retail"
+    },
+    {
+     "label": "One lot",
+     "title": "Minimum bid",
+     "prop": "tag",
+     "head": "Supreet Chemicals",
+     "tag_label": "105 shares x ₹142",
+     "value": "₹14,910",
+     "foot": "Our calculation",
+     "color": "yellow",
+     "scene": "grid",
+     "kicker": "One lot / our calculation",
+     "line": "One lot = *₹14,910*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "बोलियाँ आईं करीब अठारह लाख अस्सी हज़ार लॉट की, यानी हर लॉट पर करीब उन्नीस।",
+   "kicker": "Lots / our calculation",
+   "shots": [
+    {
+     "label": "Lots offered vs bid",
+     "title": "Quota vs bids",
+     "prop": "bars",
+     "bars": [
+      [
+       "Offered",
+       0.995,
+       "99,502",
+       "green"
+      ],
+      [
+       "Bid",
+       18.85,
+       "18.8 lakh",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Bids for about *18.8 lakh* lots"
+    },
+    {
+     "label": "For every lot",
+     "title": "1 lot vs 19",
+     "prop": "glow",
+     "value": "1 : 19",
+     "sub": "LOT OFFERED : LOTS BID",
+     "color": "red",
+     "scene": "studio",
+     "line": "About *19 lots* bid per lot"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इसलिए हर अप्लिकेंट को शेयर नहीं मिलेंगे। अलॉटमेंट अट्ठाईस दिसंबर को, ब्लॉक पैसा उनतीस को रिलीज़।",
+   "kicker": "Allotment / 28 December",
+   "shots": [
+    {
+     "label": "The answer",
+     "title": "Not everyone",
+     "prop": "phone",
+     "screen_label": "Allotment",
+     "value": "28 Dec",
+     "sub": "Allotment date",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Not every applicant gets *shares*"
+    },
+    {
+     "label": "No shares?",
+     "title": "Money back",
+     "prop": "tag",
+     "head": "No allotment",
+     "tag_label": "Blocked money released",
+     "value": "29 Dec",
+     "foot": "Per The IPO List",
+     "color": "green",
+     "scene": "grid",
+     "kicker": "Refund / 29 December",
+     "line": "Blocked money freed *29 Dec*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "स्टेटस पैन से चेक करें। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Registrar or BSE website",
+   "label": "Check your status",
+   "title": "Use your PAN",
+   "prop": "glow",
+   "value": "PAN",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Check status with your *PAN*"
+  }
+ ]
+}

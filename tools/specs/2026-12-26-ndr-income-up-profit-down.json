@@ -1,0 +1,178 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "ndr-invit-trust",
+ "source": "The IPO List",
+ "share": "Someone who only checks *income*",
+ "cta_say": "जो दोस्त सिर्फ इनकम देखता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "इनकम उनतीस परसेंट बढ़ी, पर प्रॉफिट सत्रह परसेंट घटा। एन डी आर इनविट में ऐसा क्यों?",
+   "kicker": "NDR InvIT Trust / FY25 to FY26",
+   "shots": [
+    {
+     "label": "Income up. Profit down.",
+     "title": "Profit kyun ghata?",
+     "title_size": 110,
+     "prop": "glow",
+     "value": "-17%",
+     "sub": "PROFIT AFTER TAX",
+     "color": "red",
+     "bg": "warehouse-high-bay-racks.jpg",
+     "credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
+     "kicker": "NDR InvIT Trust / our calculation",
+     "line": "Income up, profit down *17%*"
+    },
+    {
+     "label": "Warehouse InvIT / FY26",
+     "title": "NDR InvIT Trust",
+     "prop": "phone",
+     "screen_label": "Income FY26",
+     "value": "+29%",
+     "sub": "Profit -17%",
+     "color": "green",
+     "scene": "grid",
+     "kicker": "FY25 to FY26 / our calculation",
+     "line": "Income up *29%*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इनकम तीन सौ अड़तीस से चार सौ छत्तीस करोड़ हुई, करीब अट्ठानवे करोड़ ज़्यादा।",
+   "kicker": "Total income / FY25 vs FY26",
+   "shots": [
+    {
+     "label": "Total income",
+     "title": "FY25 vs FY26",
+     "prop": "bars",
+     "bars": [
+      [
+       "FY25",
+       338,
+       "₹338 Cr",
+       "yellow"
+      ],
+      [
+       "FY26",
+       436,
+       "₹436 Cr",
+       "green"
+      ]
+     ],
+     "scene": "studio",
+     "line": "Income *₹338 Cr* to *₹436 Cr*"
+    },
+    {
+     "label": "Change in income",
+     "title": "Income rose",
+     "prop": "counter",
+     "value": "+₹98 CR",
+     "head": "Income added",
+     "foot": "Our calculation",
+     "color": "green",
+     "scene": "rays",
+     "kicker": "Our calculation",
+     "line": "About *₹98 crore* more"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "पर प्रॉफिट एक सौ सैंतीस से गिरकर एक सौ तेरह करोड़ रह गया, करीब तेईस करोड़ कम।",
+   "kicker": "Profit after tax / FY25 vs FY26",
+   "shots": [
+    {
+     "label": "Profit after tax",
+     "title": "FY25 vs FY26",
+     "prop": "bars",
+     "bars": [
+      [
+       "FY25",
+       137,
+       "₹137 Cr",
+       "green"
+      ],
+      [
+       "FY26",
+       113,
+       "₹113 Cr",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Profit *₹137 Cr* to *₹113 Cr*"
+    },
+    {
+     "label": "Change in profit",
+     "title": "Profit fell",
+     "prop": "glow",
+     "value": "-₹23 Cr",
+     "sub": "OUR CALCULATION",
+     "color": "red",
+     "scene": "studio",
+     "kicker": "Our calculation",
+     "line": "About *₹23 crore* less"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इसी दौरान उधार करीब छह सौ उनतालीस करोड़ बढ़कर, उन्नीस सौ तिरानवे करोड़ हुआ।",
+   "kicker": "Total borrowing / FY25 vs FY26",
+   "shots": [
+    {
+     "label": "Same period",
+     "title": "Borrowing rose",
+     "prop": "counter",
+     "value": "+₹639 CR",
+     "head": "Borrowing added",
+     "foot": "Our calculation",
+     "color": "red",
+     "scene": "studio",
+     "kicker": "Our calculation",
+     "line": "Borrowing up *₹639 crore*"
+    },
+    {
+     "label": "Total borrowing",
+     "title": "FY25 vs FY26",
+     "prop": "bars",
+     "bars": [
+      [
+       "FY25",
+       1354,
+       "₹1,354 Cr",
+       "yellow"
+      ],
+      [
+       "FY26",
+       1993,
+       "₹1,993 Cr",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Now *₹1,993 crore*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सिर्फ इनकम नहीं, प्रॉफिट और कर्ज भी देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you judge",
+   "label": "Income is not the full story",
+   "title": "Check profit and debt",
+   "title_size": 92,
+   "prop": "glow",
+   "value": "DEBT",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Check profit and *debt too*"
+  }
+ ]
+}

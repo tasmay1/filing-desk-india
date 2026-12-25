@@ -1,0 +1,175 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "apar-advertisers",
+ "source": "The IPO List",
+ "share": "Someone learning to read *results*",
+ "cta_say": "जो दोस्त कंपनी के नतीजे पढ़ना सीख रहा है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "अपार एडवरटाइज़र्स की इनकम सत्रह परसेंट बढ़ी, पर प्रॉफिट लगभग दोगुना। कैसे?",
+   "kicker": "Apar Advertisers / FY25 to FY26",
+   "shots": [
+    {
+     "label": "Income +17%. Profit +92%.",
+     "title": "Profit double kaise?",
+     "title_size": 104,
+     "prop": "glow",
+     "value": "+92%",
+     "sub": "PROFIT AFTER TAX",
+     "color": "green",
+     "scene": "studio",
+     "kicker": "FY25 to FY26 / our calculation",
+     "line": "Income +17%, profit *+92%*"
+    },
+    {
+     "label": "SME IPO company / FY26",
+     "title": "Apar Advertisers",
+     "prop": "phone",
+     "screen_label": "Income FY26",
+     "value": "+17%",
+     "sub": "Profit +92%",
+     "color": "yellow",
+     "scene": "grid",
+     "kicker": "FY25 to FY26 / our calculation",
+     "line": "Profit *nearly doubled*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इनकम तिरपन से बासठ करोड़ हुई, और प्रॉफिट पौने चार से सात करोड़।",
+   "kicker": "Total income / FY25 vs FY26",
+   "shots": [
+    {
+     "label": "Total income",
+     "title": "FY25 vs FY26",
+     "prop": "bars",
+     "bars": [
+      [
+       "FY25",
+       52.66,
+       "₹52.66 Cr",
+       "yellow"
+      ],
+      [
+       "FY26",
+       61.56,
+       "₹61.56 Cr",
+       "yellow"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Income *₹52.66 Cr* to *₹61.56 Cr*"
+    },
+    {
+     "label": "Profit after tax",
+     "title": "FY26 profit",
+     "prop": "counter",
+     "value": "₹7.04 CR",
+     "head": "Profit after tax / FY26",
+     "foot": "Up from ₹3.67 Cr in FY25",
+     "color": "green",
+     "scene": "studio",
+     "kicker": "Profit after tax / FY25 vs FY26",
+     "line": "Profit *₹3.67 Cr* to *₹7.04 Cr*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "राज़ है खर्चे। खर्चे सिर्फ करीब दस परसेंट बढ़े, इनकम से काफी धीमे।",
+   "kicker": "Costs = income minus EBITDA / our calculation",
+   "shots": [
+    {
+     "label": "The answer",
+     "title": "Costs grew slower",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "+10%",
+     "sub": "OPERATING COSTS",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Costs up only *10%*"
+    },
+    {
+     "label": "Operating costs",
+     "title": "FY25 vs FY26",
+     "prop": "bars",
+     "bars": [
+      [
+       "FY25",
+       47.08,
+       "₹47.08 Cr",
+       "red"
+      ],
+      [
+       "FY26",
+       51.58,
+       "₹51.58 Cr",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Slower than *income*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इसलिए हर सौ रुपये की इनकम पर प्रॉफिट सात से ग्यारह रुपये हो गया।",
+   "kicker": "Profit per ₹100 of income / our calculation",
+   "shots": [
+    {
+     "label": "Profit per ₹100 of income",
+     "title": "₹7 to ₹11",
+     "prop": "bars",
+     "bars": [
+      [
+       "FY25",
+       7.0,
+       "₹7",
+       "yellow"
+      ],
+      [
+       "FY26",
+       11.4,
+       "₹11",
+       "green"
+      ]
+     ],
+     "scene": "studio",
+     "line": "From *₹7* to *₹11*"
+    },
+    {
+     "label": "What ₹100 of income leaves",
+     "title": "FY26",
+     "prop": "phone",
+     "screen_label": "Profit per ₹100",
+     "value": "₹11",
+     "sub": "Was ₹7 in FY25",
+     "color": "green",
+     "scene": "grid",
+     "line": "Every ₹100 now leaves *₹11*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इनकम और खर्चे, दोनों की रफ़्तार देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you judge",
+   "label": "Income and costs",
+   "title": "Compare the speed",
+   "prop": "glow",
+   "value": "BOTH",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Watch *both* speeds"
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "anjali-labtech",
+ "source": "The IPO List",
+ "share": "A friend who only checks *profit*",
+ "cta_say": "जो दोस्त सिर्फ प्रॉफिट देखता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "सौ रुपये की कमाई पर बत्तीस रुपये प्रॉफिट? अंजलि लैबटेक के नंबर देखिए।",
+   "kicker": "Anjali LabTech / FY26 / our calculation",
+   "shots": [
+    {
+     "label": "Profit per ₹100 of income",
+     "title": "₹100 kamai, ₹32 profit?",
+     "title_size": 92,
+     "prop": "glow",
+     "value": "₹32",
+     "sub": "PROFIT ON EVERY ₹100",
+     "color": "green",
+     "scene": "studio",
+     "line": "*₹32* profit on every ₹100"
+    },
+    {
+     "label": "Anjali LabTech / FY26",
+     "title": "Lab-grown diamonds",
+     "prop": "phone",
+     "screen_label": "Profit per ₹100",
+     "value": "₹32",
+     "sub": "our calculation",
+     "color": "green",
+     "bg": "cvd-diamond-crystals.jpg",
+     "credit": "Image: Kugel / Wikimedia Commons, CC BY-SA 3.0 (cropped)",
+     "line": "Anjali LabTech's *numbers*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "मार्च दो हज़ार छब्बीस वाले साल में इनकम छह सौ चौबीस करोड़, प्रॉफिट दो सौ एक करोड़।",
+   "kicker": "Total income vs profit after tax / FY26",
+   "shots": [
+    {
+     "label": "FY26",
+     "title": "Income vs profit",
+     "prop": "bars",
+     "bars": [
+      [
+       "Income",
+       624.39,
+       "₹624 Cr",
+       "yellow"
+      ],
+      [
+       "Profit",
+       200.92,
+       "₹201 Cr",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Income *₹624 crore*"
+    },
+    {
+     "label": "Profit after tax / FY26",
+     "title": "Profit",
+     "prop": "counter",
+     "value": "₹201 CR",
+     "head": "Profit after tax",
+     "foot": "FY26",
+     "color": "green",
+     "scene": "studio",
+     "line": "Profit *₹201 crore*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कंपनी लैब में डायमंड उगाने की मशीनें बनाती है, और सूरत में डायमंड, ज्वेलरी बेचती है।",
+   "kicker": "What the company does",
+   "shots": [
+    {
+     "label": "The business",
+     "title": "Diamond machines",
+     "prop": "glow",
+     "value": "MPCVD",
+     "size": 170,
+     "sub": "MACHINES THAT GROW DIAMONDS",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Makes *diamond-growing* machines"
+    },
+    {
+     "label": "Surat, Gujarat",
+     "title": "Diamonds & jewellery",
+     "title_size": 96,
+     "prop": "tag",
+     "head": "Anjali LabTech",
+     "tag_label": "Also sells",
+     "value": "DIAMONDS",
+     "foot": "and jewellery",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Also sells *diamonds and jewellery*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "लेकिन दो साल में कर्ज़ उन्नीस करोड़ से एक सौ अड़तीस करोड़ हुआ, यानी सात गुना से ज़्यादा।",
+   "kicker": "Total borrowing / March 2024 vs March 2026",
+   "shots": [
+    {
+     "label": "But borrowing grew",
+     "title": "Debt in 2 years",
+     "prop": "bars",
+     "bars": [
+      [
+       "Mar 2024",
+       18.95,
+       "₹19 Cr",
+       "yellow"
+      ],
+      [
+       "Mar 2026",
+       137.83,
+       "₹138 Cr",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Debt *₹19 Cr* to *₹138 Cr*"
+    },
+    {
+     "label": "Change in borrowing",
+     "title": "Over 7 times",
+     "prop": "glow",
+     "value": "7x+",
+     "sub": "OUR CALCULATION",
+     "color": "red",
+     "scene": "studio",
+     "kicker": "Total borrowing / our calculation",
+     "line": "More than *7 times* in two years"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सिर्फ मार्जिन नहीं, कर्ज़ भी देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you judge",
+   "label": "Margin is not the full story",
+   "title": "Check debt too",
+   "prop": "glow",
+   "value": "DEBT",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Look at *debt too*"
+  }
+ ]
+}

@@ -1386,5 +1386,25 @@
   "photo_credit": "Image: Kugel / Wikimedia Commons, CC BY-SA 3.0 (cropped)",
   "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
   "instagram_media_id": "17981248407186793"
+ },
+ {
+  "type": "ipo",
+  "style": "cinema",
+  "format": "short",
+  "slug": "ndr-invit-trust",
+  "slugs": [
+   "ndr-invit-trust",
+   "ndr-invit-trust-unit-allotment-expected-on-28-december-after-issue-closed-on-22-276abfd0"
+  ],
+  "headline": "NDR InvIT Trust: income up 29%, profit down 17% (FY25 to FY26)",
+  "hook": "Profit kyun ghata?",
+  "source": "The IPO List",
+  "posted_at": "2026-12-25T20:12:49Z",
+  "file": "reels/2026-12-26-ndr-income-up-profit-down.mp4",
+  "cover": "covers/2026-12-26-ndr-income-up-profit-down.jpg",
+  "image": "warehouse-high-bay-racks.jpg",
+  "photo_credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
+  "voice": "hm_omega (Kokoro fallback; ElevenLabs key not set)",
+  "instagram_media_id": "18366267025216901"
  }
 ]

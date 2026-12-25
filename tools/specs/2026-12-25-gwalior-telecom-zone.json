@@ -1,0 +1,153 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "groundwork-laid-for-telecom-manufacturing-zone-in-gwalior-on-24-december-backed-10af4f82",
+ "source": "PIB",
+ "share": "A friend from *Gwalior*",
+ "cta_say": "ग्वालियर वाले किसी दोस्त को ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "चार सौ तिरानवे करोड़ सरकार के, ज़मीन भी फ्री। किसके लिए?",
+   "kicker": "Central funding / Phase 1",
+   "shots": [
+    {
+     "label": "Government money + free land",
+     "title": "Kiske liye?",
+     "title_size": 130,
+     "prop": "glow",
+     "value": "₹493 CR",
+     "sub": "CENTRAL FUNDING, PHASE 1",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "*₹493 crore* of public money"
+    },
+    {
+     "label": "Land given free",
+     "title": "Plus free land",
+     "prop": "tag",
+     "head": "Madhya Pradesh govt",
+     "tag_label": "Land",
+     "value": "FREE",
+     "foot": "Free of cost",
+     "color": "green",
+     "scene": "grid",
+     "kicker": "Gwalior, Madhya Pradesh",
+     "line": "And *free land*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ग्वालियर के टेलीकॉम मैन्युफैक्चरिंग ज़ोन के लिए। काम चौबीस दिसंबर को शुरू हुआ।",
+   "kicker": "Telecom Manufacturing Zone",
+   "shots": [
+    {
+     "label": "The answer",
+     "title": "A telecom zone",
+     "prop": "phone",
+     "screen_label": "Gwalior, MP",
+     "value": "Telecom",
+     "sub": "Manufacturing Zone",
+     "color": "green",
+     "scene": "studio",
+     "line": "A *telecom* factory zone"
+    },
+    {
+     "label": "Groundbreaking",
+     "title": "Work begins",
+     "prop": "glow",
+     "value": "24 DEC",
+     "sub": "2026, GWALIOR",
+     "color": "white",
+     "scene": "rays",
+     "line": "Groundwork laid *24 Dec 2026*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यहाँ टेलीकॉम इक्विपमेंट, ऑप्टिकल फाइबर और सेमीकंडक्टर बनेंगे। उनतीस कंपनियाँ और यूनिट्स शामिल हैं।",
+   "kicker": "What the zone is for",
+   "shots": [
+    {
+     "label": "What will be made",
+     "title": "Made here",
+     "prop": "phone",
+     "screen_label": "Telecom gear",
+     "value": "Fibre",
+     "sub": "and semiconductors",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Telecom gear, *optical fibre*, chips"
+    },
+    {
+     "label": "Who is in",
+     "title": "Participants",
+     "prop": "counter",
+     "value": "29",
+     "head": "Companies and units",
+     "foot": "Participating, per PIB",
+     "color": "green",
+     "scene": "studio",
+     "line": "*29* companies and units"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "फेज़ वन का सौ परसेंट पैसा केंद्र देगा। ज़मीन मध्य प्रदेश ने दी।",
+   "kicker": "Who pays",
+   "shots": [
+    {
+     "label": "Phase 1 infrastructure",
+     "title": "Centre pays",
+     "prop": "glow",
+     "value": "100%",
+     "sub": "FUNDED BY THE CENTRE",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Centre pays *100%* of Phase 1"
+    },
+    {
+     "label": "The land",
+     "title": "Land from MP",
+     "prop": "tag",
+     "head": "Madhya Pradesh govt",
+     "tag_label": "Land cost",
+     "value": "₹0",
+     "foot": "Free of cost",
+     "color": "green",
+     "scene": "studio",
+     "line": "Land from the *state*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "चलाने वाली कंपनी में मध्य प्रदेश का इक्यावन, डी ओ टी का उनचास परसेंट हिस्सा है।",
+   "kicker": "Special purpose vehicle",
+   "label": "Who runs it",
+   "title": "Ownership",
+   "prop": "bars",
+   "bars": [
+    [
+     "Madhya Pradesh",
+     51,
+     "51%",
+     "yellow"
+    ],
+    [
+     "DoT (Centre)",
+     49,
+     "49%",
+     "green"
+    ]
+   ],
+   "scene": "grid",
+   "line": "State *51%*, DoT 49%"
+  }
+ ]
+}

@@ -1406,5 +1406,22 @@
   "photo_credit": "Photo: Heinrich Taxis GmbH + Co. KG / Wikimedia Commons, CC BY-SA 4.0",
   "voice": "hm_omega (Kokoro fallback; ElevenLabs key not set)",
   "instagram_media_id": "18366267025216901"
+ },
+ {
+  "type": "ipo",
+  "style": "cinema",
+  "format": "short",
+  "slug": "apar-advertisers",
+  "slugs": [
+   "apar-advertisers"
+  ],
+  "headline": "Apar Advertisers: income up 17% in FY26 but profit up 92% as operating costs grew only about 10%",
+  "hook": "Profit double kaise?",
+  "source": "The IPO List",
+  "posted_at": "2026-12-25T21:13:03Z",
+  "file": "reels/2026-12-26-apar-profit-nearly-doubled.mp4",
+  "cover": "covers/2026-12-26-apar-profit-nearly-doubled.jpg",
+  "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
+  "instagram_media_id": "18234898813327204"
  }
 ]

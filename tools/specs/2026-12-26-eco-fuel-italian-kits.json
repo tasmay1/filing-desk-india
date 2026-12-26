@@ -1,0 +1,145 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "eco-fuel-systems-india",
+ "source": "The IPO List",
+ "share": "Someone who drives on *CNG*",
+ "cta_say": "जो सी एन जी गाड़ी चलाता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "सी एन जी किट, इटली की कंपनी का? इको फ्यूल सिस्टम्स के पास दो हज़ार बारह से लोवाटो किट के इंडिया राइट्स हैं।",
+   "kicker": "Eco Fuel Systems (India) / SME IPO",
+   "shots": [
+    {
+     "label": "Petrol to CNG",
+     "title": "CNG kit, Italy ka?",
+     "title_size": 100,
+     "prop": "glow",
+     "value": "LOVATO",
+     "size": 190,
+     "sub": "KITS MADE BY ITALY'S LANDI RENZO",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "An *Italian* company's kits"
+    },
+    {
+     "label": "Exclusive India distribution",
+     "title": "Eco Fuel Systems",
+     "prop": "counter",
+     "value": "2012",
+     "head": "Exclusive rights since",
+     "foot": "LOVATO kits in India",
+     "color": "green",
+     "scene": "grid",
+     "line": "Exclusive rights since *2012*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ये कंपनी ऑटो, कार और बस में सी एन जी, एल पी जी या एल एन जी किट लगाती है।",
+   "kicker": "What the company does",
+   "shots": [
+    {
+     "label": "Conversion kits",
+     "title": "What it fits",
+     "prop": "phone",
+     "screen_label": "Fuel kits",
+     "value": "CNG / LPG / LNG",
+     "sub": "conversion kits",
+     "color": "green",
+     "scene": "studio",
+     "line": "Kits for *CNG*, LPG, LNG"
+    },
+    {
+     "label": "Vehicles",
+     "title": "Who uses it",
+     "prop": "glow",
+     "value": "AUTOS",
+     "size": 200,
+     "sub": "ALSO CARS AND BUSES",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Autos, cars and *buses*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "पंचानवे डीलर, और महाराष्ट्र, तमिलनाडु में ग्यारह डिपो।",
+   "kicker": "Sales network",
+   "shots": [
+    {
+     "label": "Dealer network",
+     "title": "How it sells",
+     "prop": "counter",
+     "value": "95",
+     "head": "Dealers",
+     "foot": "Sales network",
+     "color": "green",
+     "scene": "grid",
+     "line": "*95* dealers"
+    },
+    {
+     "label": "Maharashtra & Tamil Nadu",
+     "title": "Depots",
+     "prop": "glow",
+     "value": "11",
+     "size": 240,
+     "sub": "DEPOTS",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "*11* depots"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "पैंसठ करोड़ का आईपीओ, पूरा फ्रेश इश्यू, यानी पैसा कंपनी के पास।",
+   "kicker": "IPO / 100% fresh issue",
+   "shots": [
+    {
+     "label": "The IPO",
+     "title": "Issue size",
+     "prop": "tag",
+     "head": "Eco Fuel Systems",
+     "tag_label": "Issue size",
+     "value": "₹65 CR",
+     "foot": "SME IPO",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "A *₹65 crore* SME IPO"
+    },
+    {
+     "label": "Fresh issue",
+     "title": "Who gets the money?",
+     "title_size": 92,
+     "prop": "phone",
+     "screen_label": "Goes to the company",
+     "value": "₹65 Cr",
+     "sub": "100% fresh issue",
+     "color": "green",
+     "scene": "grid",
+     "line": "*100%* fresh issue"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "लिस्टिंग उनतीस दिसंबर को तय है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Scheduled listing",
+   "label": "Not investment advice",
+   "title": "Listing date",
+   "prop": "glow",
+   "value": "29 DEC",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Listing set for *29 Dec*"
+  }
+ ]
+}

@@ -23,7 +23,7 @@ import {
 } from "@/components/terminal/panel";
 import { StatusBadge } from "@/components/terminal/status-badge";
 import { CompanyNotesWidget } from "@/components/terminal/company-intel";
-import { desk } from "@/lib/data";
+import { companyHistory, companyTagDesk, desk } from "@/lib/data";
 import {
   companyIndex,
   companyIndexable,
@@ -53,14 +53,14 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ name: string }> };
 
 async function resolveCompany({ params }: Props) {
-  const [data, route] = await Promise.all([desk(), params]);
+  const [data, tags, route] = await Promise.all([desk(), companyTagDesk(), params]);
   let requested: string;
   try {
     requested = decodeURIComponent(route.name);
   } catch {
     notFound();
   }
-  const { names, keyOf } = companyIndex(data, companyProfiles);
+  const { names, keyOf } = companyIndex({ ...tags, ipos: data.ipos }, companyProfiles);
   const key = keyOf(requested);
   const listed = listedCompanies.get(key);
   const name = names.get(key) ?? listed?.name;
@@ -68,12 +68,13 @@ async function resolveCompany({ params }: Props) {
   const path = "/companies/" + encodeURIComponent(key);
   // Older links used the full legal name or a symbol. Send them to the one page.
   if (requested !== key) permanentRedirect(path);
+  const named = companyRecords({ ...tags, ipos: data.ipos }, name, companyProfiles);
   return {
     data,
     name,
     path,
     listed,
-    records: companyRecords(data, name, companyProfiles),
+    records: { ...(await companyHistory(data, named)), ipos: named.ipos },
     profile: companyProfiles.find((p) => companyKey(p.name) === key),
   };
 }

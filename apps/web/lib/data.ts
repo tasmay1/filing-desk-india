@@ -110,6 +110,75 @@ export async function articleIndex(): Promise<Pick<Article, "slug" | "updated_at
   }
   return rows;
 }
+type StoryTag = Pick<Article, "id" | "companies" | "published_at">;
+type FilingTag = Pick<Filing, "id" | "company_name" | "symbol" | "announced_at">;
+/**
+ * Which companies every published story and filing names. The desk carries only the latest 250,
+ * so company pages would otherwise lose their history as the site grows.
+ */
+export const companyTagDesk = cache(async (): Promise<{ news: StoryTag[]; filings: FilingTag[] }> => {
+  if (isDemo()) return demoDesk;
+  const client = publicClient();
+  if (!client) return { news: [], filings: [] };
+  const size = 1000;
+  const pages = async <T,>(read: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>) => {
+    const rows: T[] = [];
+    for (let from = 0; from < 40_000; from += size) {
+      const { data, error } = await read(from, from + size - 1);
+      // Fail the request: a short list would report real company pages as missing.
+      if (error) throw new Error("Company history unavailable");
+      rows.push(...(data as T[]));
+      if ((data as T[]).length < size) break;
+    }
+    return rows;
+  };
+  const [news, filings] = await Promise.all([
+    pages<StoryTag>((from, to) =>
+      client
+        .from("articles")
+        .select("id,companies,published_at,source:sources!inner(id)")
+        .eq("status", "published")
+        .order("published_at", { ascending: false })
+        .order("id")
+        .range(from, to),
+    ),
+    pages<FilingTag>((from, to) =>
+      client
+        .from("filings")
+        .select("id,company_name,symbol,announced_at,source:sources!inner(id)")
+        .order("announced_at", { ascending: false })
+        .order("id")
+        .range(from, to),
+    ),
+  ]);
+  return { news, filings };
+});
+/** Full records for the given ids, newest first. Reuses what the desk already loaded. */
+export async function companyHistory(
+  loaded: Pick<Desk, "news" | "filings">,
+  wanted: { news: { id: string }[]; filings: { id: string }[] },
+  limit = 100,
+) {
+  const client = isDemo() ? null : publicClient();
+  const fill = async <T extends { id: string }>(table: "articles" | "filings", have: T[], ids: string[]) => {
+    const rows = new Map(have.map((r) => [r.id, r]));
+    const missing = ids.filter((id) => !rows.has(id));
+    if (missing.length && client) {
+      let query = client.from(table).select(join).in("id", missing);
+      if (table === "articles") query = query.eq("status", "published");
+      const { data, error } = await query;
+      if (error) throw new Error("Company history unavailable");
+      for (const row of data as unknown as T[]) rows.set(row.id, row);
+    }
+    return ids.flatMap((id) => rows.get(id) ?? []);
+  };
+  const ids = (list: { id: string }[]) => list.slice(0, limit).map((r) => r.id);
+  const [news, filings] = await Promise.all([
+    fill("articles", loaded.news, ids(wanted.news)),
+    fill("filings", loaded.filings, ids(wanted.filings)),
+  ]);
+  return { news, filings };
+}
 export const desk = cache(async () => (isDemo() ? demoDesk : publicDesk()));
 export const article = cache(async (slug: string): Promise<Article | null> => {
   if (isDemo()) return demoDesk.news.find((a) => a.slug === slug) ?? null;

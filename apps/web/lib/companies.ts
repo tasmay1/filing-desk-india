@@ -31,7 +31,11 @@ const otherNames: Record<string, string> = {
   "oyo-prism": "oravel-stays",
   mtnl: "mahanagar-telephone-nigam",
 };
-type Records = Pick<Desk, "news" | "filings" | "ipos">;
+type Records = {
+  news: Pick<Desk["news"][number], "companies">[];
+  filings: Pick<Desk["filings"][number], "company_name" | "symbol">[];
+  ipos: Pick<Desk["ipos"][number], "company_name">[];
+};
 /** Company names by key, with exchange symbols (HDFCBANK) folded into the issuer that files under them. */
 export function companyIndex(desk: Records, profiles: CompanyProfile[] = []) {
   const symbols = new Map<string, string>(Object.entries(otherNames));

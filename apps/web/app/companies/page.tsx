@@ -4,7 +4,7 @@ import { Building2, ArrowRight } from "lucide-react";
 import { Section, DataState } from "@/components/shell";
 import { TerminalPanel, PanelHead, UnavailableModule } from "@/components/terminal/panel";
 import { Issuer } from "@/components/identity";
-import { desk } from "@/lib/data";
+import { companyTagDesk, desk } from "@/lib/data";
 import { companyIndex, companyKey, companyTags } from "@/lib/companies";
 import { companyProfiles } from "@/lib/company-profiles";
 import { firstLetter, letters, listedAsOf, listedCompanies } from "@/lib/listed";
@@ -28,7 +28,8 @@ export async function generateMetadata({ searchParams }: { searchParams: Search 
 }
 
 export default async function CompaniesDirectoryPage({ searchParams }: { searchParams: Search }) {
-  const [data, params] = await Promise.all([desk(), searchParams]);
+  const [live, tags, params] = await Promise.all([desk(), companyTagDesk(), searchParams]);
+  const data = { ...tags, ipos: live.ipos, state: live.state };
   const text = (key: string) => (typeof params[key] === "string" ? params[key].trim() : "");
   const query = text("q").slice(0, 80);
   const letter = !query && letters.includes(text("letter")) ? text("letter") : "";

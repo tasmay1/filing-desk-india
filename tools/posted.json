@@ -1458,5 +1458,23 @@
   "cover": "covers/2026-12-26-eco-fuel-italian-kits.jpg",
   "voice": "hm_omega (Kokoro fallback; ElevenLabs key not set)",
   "instagram_media_id": "18002921831835304"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "filing-desk-india-site-features",
+  "slugs": [
+   "filing-desk-india-site-features"
+  ],
+  "headline": "Filing Desk India: IPO tracker, corporate filings and calculators in one site",
+  "hook": "Ruko!",
+  "source": "filingdeskindia.net",
+  "posted_at": "2026-12-26T15:33:56Z",
+  "file": "reels/2026-12-26-site-features.mp4",
+  "cover": "covers/2026-12-26-site-features.jpg",
+  "voice": "owner-supplied ElevenLabs audio (Bunty)",
+  "instagram_media_id": "17888123466533904",
+  "note": "Owner-requested promo with site screenshots"
  }
 ]

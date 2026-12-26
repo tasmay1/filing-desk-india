@@ -1,0 +1,59 @@
+{"asOf":"2026-12-26","companies":{
+"HDFCBANK":{"basis":"Standalone, Indian accounting rules",
+"rows":[["Net interest income", "nii"], ["Net profit", "profit"], ["Basic EPS (₹)", "eps"], ["Gross NPA (%)", "npa"]],
+"summary":[
+ "Net profit rose 4.7% from a year earlier to ₹19,510 crore.",
+ "Net interest income, what the bank earns on loans after paying depositors, grew 9.7% to ₹34,619 crore.",
+ "Treasury gains dropped to ₹780 crore from ₹2,390 crore. Without them, the bank says profit grew about 12.6%.",
+ "Deposits grew 18.8% and gross advances 16.3%. Low-cost current and savings accounts slipped to 31.6% of deposits from 33.9%.",
+ "Bad loans eased: gross NPA was 1.11%, against 1.24% a year earlier."
+],
+"quarters":[
+["Q3 FY2024-25", {"nii": 30653, "profit": 16736, "eps": 10.95, "npa": 1.42}, "https://www.sec.gov/Archives/edgar/data/1144967/000119312526015872/0001193125-26-015872-index.htm"],
+["Q4 FY2024-25", {"nii": 32066, "profit": 17616, "eps": 11.52, "npa": 1.33}, "https://www.sec.gov/Archives/edgar/data/1144967/000119312526162748/0001193125-26-162748-index.htm"],
+["Q1 FY2025-26", {"nii": 31438, "profit": 18155, "eps": 11.86, "npa": 1.4}, "https://www.sec.gov/Archives/edgar/data/1144967/000119312525247585/0001193125-25-247585-index.htm"],
+["Q2 FY2025-26", {"nii": 31552, "profit": 18641, "eps": 12.14, "npa": 1.24}, "https://www.sec.gov/Archives/edgar/data/1144967/000119312525247585/0001193125-25-247585-index.htm"],
+["Q3 FY2025-26", {"nii": 32615, "profit": 18654, "eps": 12.13, "npa": 1.24}, "https://www.sec.gov/Archives/edgar/data/1144967/000119312526015872/0001193125-26-015872-index.htm"],
+["Q4 FY2025-26", {"nii": 33082, "profit": 19221, "eps": 12.49, "npa": 1.15}, "https://www.sec.gov/Archives/edgar/data/1144967/000119312526162748/0001193125-26-162748-index.htm"],
+["Q1 FY2026-27", {"nii": 33534, "profit": 19060, "eps": 12.38, "npa": 1.17}, "https://www.sec.gov/Archives/edgar/data/1144967/000119312526308398/0001193125-26-308398-index.htm"],
+["Q2 FY2026-27", {"nii": 34619, "profit": 19510, "eps": 12.66, "npa": 1.11}, "https://www.sec.gov/Archives/edgar/data/1144967/000119312526424680/0001193125-26-424680-index.htm"]
+]},
+"ICICIBANK":{"basis":"Standalone, Indian accounting rules",
+"rows":[["Net interest income", "nii"], ["Net profit", "profit"], ["Basic EPS (₹)", "eps"], ["Gross NPA (%)", "npa"]],
+"summary":[
+ "Net profit rose 20.1% from a year earlier to ₹14,843 crore.",
+ "Net interest income grew 17.7% to ₹25,339 crore, though the net interest margin narrowed to 4.18% from 4.30%.",
+ "Loans grew 30.0% and deposits 27.1%. Foreign-currency deposits from non-residents added to both; without them, growth was 24.1% and 17.0%.",
+ "Fee income rose 20.1% to ₹7,795 crore. The treasury book lost ₹230 crore, against a ₹220 crore gain a year earlier.",
+ "Bad loans eased: gross NPA was 1.20%, against 1.58% a year earlier."
+],
+"quarters":[
+["Q3 FY2024-25", {"nii": 20371, "profit": 11792, "eps": 16.72, "npa": 1.96}, "https://www.sec.gov/Archives/edgar/data/1103838/000095010326000838/0000950103-26-000838-index.htm"],
+["Q4 FY2024-25", {"nii": 21193, "profit": 12630, "eps": 17.87, "npa": 1.67}, "https://www.sec.gov/Archives/edgar/data/1103838/000095010326005960/0000950103-26-005960-index.htm"],
+["Q1 FY2025-26", {"nii": 21634, "profit": 12768, "eps": 17.91, "npa": 1.67}, "https://www.sec.gov/Archives/edgar/data/1103838/000095010325013600/0000950103-25-013600-index.htm"],
+["Q2 FY2025-26", {"nii": 21529, "profit": 12359, "eps": 17.31, "npa": 1.58}, "https://www.sec.gov/Archives/edgar/data/1103838/000095010325013600/0000950103-25-013600-index.htm"],
+["Q3 FY2025-26", {"nii": 21932, "profit": 11318, "eps": 15.84, "npa": 1.53}, "https://www.sec.gov/Archives/edgar/data/1103838/000095010326000838/0000950103-26-000838-index.htm"],
+["Q4 FY2025-26", {"nii": 22979, "profit": 13702, "eps": 19.15, "npa": 1.4}, "https://www.sec.gov/Archives/edgar/data/1103838/000095010326005960/0000950103-26-005960-index.htm"],
+["Q1 FY2026-27", {"nii": 24384, "profit": 14805, "eps": 20.65, "npa": 1.38}, "https://www.sec.gov/Archives/edgar/data/1103838/000095010326011002/0000950103-26-011002-index.htm"],
+["Q2 FY2026-27", {"nii": 25339, "profit": 14843, "eps": 20.68, "npa": 1.2}, "https://www.sec.gov/Archives/edgar/data/1103838/000095010326015987/0000950103-26-015987-index.htm"]
+]},
+"DRREDDY":{"basis":"Consolidated, IFRS",
+"rows":[["Revenue", "revenue"], ["Net profit", "profit"], ["Diluted EPS (₹)", "eps"], ["Gross margin (%)", "margin"]],
+"summary":[
+ "Revenue slipped 1.5% from a year earlier to ₹8,671 crore, but rose 7.4% from the previous quarter.",
+ "Net profit fell 36% from a year earlier to ₹913 crore. It was ₹435 crore in the previous quarter.",
+ "North America sales fell 23% to ₹2,489 crore. India grew 17% to ₹1,851 crore and emerging markets 24% to ₹2,060 crore.",
+ "Gross margin was 52.1%, against 54.7% a year earlier.",
+ "The previous quarter had been hit by a provision of about ₹240 crore linked to an ingredient for semaglutide, a diabetes and weight-loss drug."
+],
+"quarters":[
+["Q3 FY2024-25", {"revenue": 8359, "profit": 1404, "eps": 16.94, "margin": 58.7}, "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000034/0001575872-26-000034-index.htm"],
+["Q4 FY2024-25", {"revenue": 8506, "profit": 1587, "eps": 16.94, "margin": 55.6}, "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000301/0001575872-26-000301-index.htm"],
+["Q1 FY2025-26", {"revenue": 8545, "profit": 1410, "eps": 17.02, "margin": 56.9}, "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000520/0001575872-26-000520-index.htm"],
+["Q2 FY2025-26", {"revenue": 8805, "profit": 1427, "eps": 17.25, "margin": 54.7}, "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000034/0001575872-26-000034-index.htm"],
+["Q3 FY2025-26", {"revenue": 8727, "profit": 1190, "eps": 14.52, "margin": 53.6}, "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000034/0001575872-26-000034-index.htm"],
+["Q4 FY2025-26", {"revenue": 7516, "profit": 221, "eps": 2.64, "margin": 44.8}, "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000301/0001575872-26-000301-index.htm"],
+["Q1 FY2026-27", {"revenue": 8071, "profit": 435, "eps": 5.32, "margin": 46.5}, "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000520/0001575872-26-000520-index.htm"],
+["Q2 FY2026-27", {"revenue": 8671, "profit": 913, "eps": 11.1, "margin": 52.1}, "https://www.sec.gov/Archives/edgar/data/1135951/000157587226000725/0001575872-26-000725-index.htm"]
+]}
+}}

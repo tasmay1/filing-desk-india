@@ -30,11 +30,14 @@ import {
   companyKey,
   companyRecords,
   filingGroups,
+  profileIndexable,
 } from "@/lib/companies";
 import { companyProfiles } from "@/lib/company-profiles";
 import { incorporated, listedAsOf, listedCompanies } from "@/lib/listed";
 import { companyReports, reportsAsOf } from "@/lib/company-reports";
 import { AnnualList, OfficialLinks, QuarterList, ReportSection } from "@/components/company-reports";
+import { companyFigures } from "@/lib/company-figures";
+import { KeyNumbers } from "@/components/company-figures";
 import { canIndex } from "@/lib/config";
 import {
   shortDate,
@@ -80,7 +83,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: name + (profile ? ": Results, Annual Reports & News" : ": News, Filings & IPO"),
     alternates: { canonical: path },
-    robots: { index: canIndex() && companyIndexable(records), follow: canIndex() },
+    robots: { index: canIndex() && (companyIndexable(records) || profileIndexable(profile, companyReports, companyFigures)), follow: canIndex() },
     description:
       name +
       (profile
@@ -115,6 +118,7 @@ export default async function Company(props: Props) {
   const groups = filingGroups(filings);
   const links = profile?.links;
   const reports = profile && companyReports[profile.symbol];
+  const figures = profile && companyFigures[profile.symbol];
   const relations = Boolean(links?.investorHome || links?.shareholding);
   // A section appears once it has a filing or an official link.
   const show = {
@@ -125,6 +129,7 @@ export default async function Company(props: Props) {
   };
   const nothingYet = !articles.length && !filings.length && !issues.length && !links;
   const jump = [
+    ...(figures ? [{ id: "key-numbers", title: "Key numbers", count: 0 }] : []),
     ...(articles.length ? [{ id: "news", title: "News", count: articles.length }] : []),
     ...(show.results ? [{ id: "results", title: "Quarterly results", count: groups.results.length }] : []),
     ...(show.annual ? [{ id: "annual-reports", title: "Annual reports", count: groups.annual.length }] : []),
@@ -198,7 +203,12 @@ export default async function Company(props: Props) {
             </div>
           </div>
         </div>
-        {primaryIpo?.description && (
+        {profile && (
+          <p className="muted" style={{ marginTop: 12, marginBottom: 0, lineHeight: 1.6 }}>
+            {profile.about}
+          </p>
+        )}
+        {!profile && primaryIpo?.description && (
           <p className="muted" style={{ marginTop: 12, marginBottom: 0, lineHeight: 1.6 }}>
             {primaryIpo.description}
           </p>
@@ -222,6 +232,7 @@ export default async function Company(props: Props) {
 
       <div className="two-columns">
         <div className="stack">
+          {figures && <KeyNumbers data={figures} />}
           {articles.length > 0 && <TerminalPanel id="news" ariaLabel="Company news" className="company-section">
             <PanelHead title="News" icon={<Newspaper size={15} />} />
               <div className="fd-panel-body">
@@ -418,6 +429,20 @@ export default async function Company(props: Props) {
         </div>
 
         <aside className="stack">
+          {profile && (
+            <TerminalPanel ariaLabel="Similar companies">
+              <PanelHead title="Similar companies" icon={<Building2 size={15} />} />
+              <ul className="company-links">
+                {profile.similar.map((other) => (
+                  <li key={other}>
+                    <Link href={"/companies/" + encodeURIComponent(companyKey(other))} prefetch={false}>
+                      <strong>{other}</strong>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </TerminalPanel>
+          )}
           {links && relations && (
             <TerminalPanel
               id="investor-relations"

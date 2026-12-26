@@ -477,3 +477,14 @@ test("a company page lists each report by quarter and year", async ({ page }) =>
   await page.getByText("Earlier quarters").click();
   await expect(page.getByRole("link", { name: /Q1 FY2024-25 transcript/ })).toBeVisible();
 });
+
+test("a company page shows key numbers, what it does and similar companies", async ({ page }) => {
+  await page.goto("/companies/hdfc-bank");
+  const numbers = page.locator("#key-numbers");
+  await expect(numbers.getByRole("rowheader", { name: "Net profit" })).toBeVisible();
+  await expect(numbers.getByRole("link", { name: "Q2 FY2026-27" })).toHaveAttribute("href", /^https:\/\/www\.sec\.gov\//);
+  await page.setViewportSize({ width: 360, height: 800 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
+  await page.getByRole("region", { name: "Similar companies" }).getByRole("link", { name: /ICICI Bank/ }).click();
+  await expect(page).toHaveURL(/\/companies\/icici-bank$/);
+});

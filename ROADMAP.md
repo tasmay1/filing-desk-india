@@ -207,3 +207,9 @@ Filing Desk India branding is independent of the internal release environment. C
 - Every company registered as listed (about 4,180, GLEIF register, CC0) has a page and appears in the A–Z directory at `/companies?letter=A`. Rebuild the list with `scripts/build-listed-companies.py`. These pages stay noindex until two stories or filings exist; thousands of near-empty pages would hurt the whole site in search.
 - OYO, OYO (PRISM) and Oravel Stays share one page, as do MTNL and Mahanagar Telephone Nigam.
 - Open: automatic exchange filings (NSE, BSE) need a licensed feed. The desk loads the latest 250 stories and filings, so company history beyond that needs a per-company query. TCS, Infosys, Hindustan Unilever, SBI and SEC pages refuse automated checks; open those links by hand once.
+
+## Report lists · 26 December 2026
+- 13 company pages list 318 individual reports: annual reports by year, and results, presentations, transcripts and press releases by quarter. Data is in `apps/web/lib/company-reports.json`. Each link opens the PDF on the company's own site.
+- Files are not hosted here. Issuer terms restrict republication (see SOURCE_PERMISSIONS.md); hosting a company's reports needs its written permission.
+- Not listed individually: ICICI Bank, Hero MotoCorp, L&T and Maruti (the pages load reports by script) and TCS, Infosys, SBI, Hindustan Unilever and Dr. Reddy's (automated visits refused). Their pages keep the link to the full report page.
+- The lists are a snapshot. Add new quarters after results are published.

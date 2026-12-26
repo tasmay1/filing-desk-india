@@ -4,6 +4,7 @@ import type { Filing } from "@filing-desk/shared";
 import { ExternalLink } from "lucide-react";
 import { TerminalPanel, PanelHead } from "@/components/terminal/panel";
 import { label, safeUrl, shortDate } from "@/lib/format";
+import type { CompanyReports } from "@/lib/company-reports";
 
 export type ReportLink = { title: string; note: string; href: string | undefined };
 
@@ -27,6 +28,53 @@ export function OfficialLinks({ links }: { links: ReportLink[] }) {
   );
 }
 
+const Pdf = ({ href, name, children }: { href: string; name: string; children: ReactNode }) => (
+  <a href={safeUrl(href)!} target="_blank" rel="noopener noreferrer" aria-label={name + " (PDF, opens in a new tab)"}>
+    {children}
+  </a>
+);
+
+/** The latest four quarters stay open; earlier ones fold away. */
+export function QuarterList({ quarters }: { quarters: CompanyReports["quarters"] }) {
+  const rows = (list: CompanyReports["quarters"]) => (
+    <ul className="company-reports">
+      {list.map(([period, files]) => (
+        <li key={period}>
+          <strong>{period}</strong>
+          <span>
+            {Object.entries(files).map(([kind, href]) => (
+              <Pdf key={kind} href={href} name={`${period} ${kind.toLowerCase()}`}>{kind}</Pdf>
+            ))}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+  return (
+    <>
+      {rows(quarters.slice(0, 4))}
+      {quarters.length > 4 && (
+        <details className="company-earlier">
+          <summary>Earlier quarters</summary>
+          {rows(quarters.slice(4))}
+        </details>
+      )}
+    </>
+  );
+}
+
+export function AnnualList({ annual }: { annual: CompanyReports["annual"] }) {
+  return (
+    <ul className="company-years">
+      {annual.map(([period, href]) => (
+        <li key={period}>
+          <Pdf href={href} name={`${period} annual report`}>{period}</Pdf>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** One section of a company page: the filings published here, then the official page. */
 export function ReportSection({
   id,
@@ -34,12 +82,14 @@ export function ReportSection({
   icon,
   filings,
   links = [],
+  children,
 }: {
   id: string;
   title: string;
   icon: ReactNode;
   filings: Filing[];
   links?: ReportLink[];
+  children?: ReactNode;
 }) {
   return (
     <TerminalPanel id={id} ariaLabel={title} className="company-section">
@@ -62,6 +112,7 @@ export function ReportSection({
           ))}
         </ul>
       )}
+      {children}
       <OfficialLinks links={links} />
     </TerminalPanel>
   );

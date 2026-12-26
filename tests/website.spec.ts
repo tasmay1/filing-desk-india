@@ -468,3 +468,12 @@ test("every listed company has a page, found by letter or search", async ({ page
     ).toBe(false);
   }
 });
+
+test("a company page lists each report by quarter and year", async ({ page }) => {
+  await page.goto("/companies/wipro");
+  await expect(page.getByRole("link", { name: /Q2 FY2026-27 results/ })).toHaveAttribute("href", /^https:\/\/www\.wipro\.com\/.+\.pdf$/);
+  await expect(page.getByRole("link", { name: /FY2025-26 annual report/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Q1 FY2024-25 transcript/ })).toBeHidden();
+  await page.getByText("Earlier quarters").click();
+  await expect(page.getByRole("link", { name: /Q1 FY2024-25 transcript/ })).toBeVisible();
+});

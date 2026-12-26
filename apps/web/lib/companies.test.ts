@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import type { Desk } from "@filing-desk/shared";
 import { companies, companyIndexable, companyKey, companyPath, companyRecords, companyTags, companyIndex, filingGroups } from "./companies.ts";
 import { companyProfiles } from "./company-profiles.ts";
+import { companyReports } from "./company-reports.ts";
 import { firstLetter, incorporated, letters, listedCompanies } from "./listed.ts";
 const desk = {
   news: [
@@ -94,4 +95,20 @@ test("the listed directory is clean and every company has its own page", () => {
   }
   for (const p of companyProfiles) assert.ok(listedCompanies.has(companyKey(p.name)), p.name);
   assert.equal(incorporated(listedCompanies.get("reliance-industries")!.cin), "1973");
+});
+test("report lists belong to a profile, are in order and link to PDFs", () => {
+  const symbols = new Set(companyProfiles.map((p) => p.symbol));
+  for (const [symbol, r] of Object.entries(companyReports)) {
+    assert.ok(symbols.has(symbol) && r, symbol);
+    const years = r.annual.map(([period]) => period);
+    assert.deepEqual(years, [...new Set(years)].sort().reverse());
+    for (const [period] of r.annual) assert.match(period, /^FY20\d\d-\d\d$/);
+    const quarters = r.quarters.map(([period]) => period.slice(3) + period.slice(0, 2));
+    assert.deepEqual(quarters, [...new Set(quarters)].sort().reverse());
+    for (const href of [...r.annual.map((a) => a[1]), ...r.quarters.flatMap((q) => Object.values(q[1]))]) {
+      const url = new URL(href);
+      assert.equal(url.protocol, "https:");
+      assert.match(url.pathname, /\.pdf$/i);
+    }
+  }
 });

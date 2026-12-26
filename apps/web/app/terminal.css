@@ -1488,3 +1488,54 @@
   text-align: right;
   overflow-wrap: anywhere;
 }
+
+.company-reports {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.company-reports li {
+  display: grid;
+  gap: 8px;
+  padding: 12px var(--space-panel-pad);
+  border-bottom: 1px solid var(--border);
+}
+.company-reports strong {
+  font-size: 14px;
+}
+.company-reports span,
+.company-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.company-years {
+  list-style: none;
+  margin: 0;
+  padding: 12px var(--space-panel-pad);
+  border-bottom: 1px solid var(--border);
+}
+.company-reports a,
+.company-years a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--accent-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+.company-reports a:hover,
+.company-years a:hover {
+  background: var(--bg-hover);
+}
+.company-earlier summary {
+  min-height: 44px;
+  padding: 12px var(--space-panel-pad);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+}

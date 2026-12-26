@@ -33,7 +33,8 @@ import {
 } from "@/lib/companies";
 import { companyProfiles } from "@/lib/company-profiles";
 import { incorporated, listedAsOf, listedCompanies } from "@/lib/listed";
-import { OfficialLinks, ReportSection } from "@/components/company-reports";
+import { companyReports, reportsAsOf } from "@/lib/company-reports";
+import { AnnualList, OfficialLinks, QuarterList, ReportSection } from "@/components/company-reports";
 import { canIndex } from "@/lib/config";
 import {
   shortDate,
@@ -113,6 +114,7 @@ export default async function Company(props: Props) {
 
   const groups = filingGroups(filings);
   const links = profile?.links;
+  const reports = profile && companyReports[profile.symbol];
   const relations = Boolean(links?.investorHome || links?.shareholding);
   // A section appears once it has a filing or an official link.
   const show = {
@@ -270,7 +272,9 @@ export default async function Company(props: Props) {
                 href: links?.earningsCalls,
               },
             ]}
-          />
+          >
+            {reports && reports.quarters.length > 0 && <QuarterList quarters={reports.quarters} />}
+          </ReportSection>
           )}
 
           {show.annual && (
@@ -291,7 +295,9 @@ export default async function Company(props: Props) {
                 href: links?.secAnnual,
               },
             ]}
-          />
+          >
+            {reports && <AnnualList annual={reports.annual} />}
+          </ReportSection>
           )}
 
           {show.filings && (
@@ -426,7 +432,7 @@ export default async function Company(props: Props) {
                 ]}
               />
               <p className="company-empty">
-                These open official pages. Filing Desk India is not affiliated with {name}.
+                Reports open on the official sites.{reports && <> List checked {shortDate(reportsAsOf + "T00:00:00Z", true)}.</>} Filing Desk India is not affiliated with {name}.
               </p>
             </TerminalPanel>
           )}

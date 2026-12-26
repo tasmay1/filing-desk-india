@@ -1,0 +1,159 @@
+{
+ "style": "cinema",
+ "voice": "external:Bunty (ElevenLabs, owner-supplied audio)",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 40,
+ "slug": "filing-desk-india-site-features",
+ "source": "filingdeskindia.net",
+ "share": "A friend who *applies for IPOs*",
+ "cta_say": "जो दोस्त आईपीओ में अप्लाई करता है, उसे अभी भेजो, और फॉलो करो फाइलिंग डेस्क इंडिया!",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "रुको! आईपीओ, फाइलिंग्स और कैलकुलेटर्स के लिए अलग अलग ऐप्स खोलते हो? अब बस एक साइट काफी है!",
+   "kicker": "Filing Desk India",
+   "shots": [
+    {
+     "label": "IPOs. Filings. Calculators.",
+     "title": "Ruko!",
+     "title_size": 150,
+     "prop": "glow",
+     "value": "1 SITE",
+     "sub": "FILINGDESKINDIA.NET",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Just *one site*"
+    },
+    {
+     "label": "Filing Desk India",
+     "title": "Bas ek site",
+     "prop": "screenshot",
+     "shot": "tools/screens/2026-12-26-site-features/home2.png",
+     "shot_crop": [
+      0,
+      0,
+      780,
+      830
+     ],
+     "color": "green",
+     "scene": "grid",
+     "line": "*filingdeskindia.net*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आईपीओ ट्रैकर! मेनबोर्ड हो या एस एम ई, प्राइस बैंड, लॉट, मिनिमम इन्वेस्टमेंट, सब एक टेबल में। और पाँच आईपीओ तक साइड बाय साइड कंपेयर!",
+   "kicker": "IPO tracker",
+   "shots": [
+    {
+     "label": "IPO tracker",
+     "title": "IPO tracker!",
+     "prop": "screenshot",
+     "shot": "tools/screens/2026-12-26-site-features/ipos.png",
+     "shot_crop": [
+      0,
+      140,
+      780,
+      1240
+     ],
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Mainboard or SME, *one table*"
+    },
+    {
+     "label": "IPO tracker",
+     "title": "Compare",
+     "prop": "phone",
+     "screen_label": "Compare IPOs",
+     "value": "UP TO 5",
+     "sub": "side by side",
+     "color": "green",
+     "scene": "grid",
+     "line": "Compare *up to 5* IPOs"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कंपनी ने रिज़ल्ट्स दिए? डिविडेंड, बायबैक, बड़ा ऑर्डर? ओरिजिनल फाइलिंग्स, कंपनी और टाइप से सर्च करो!",
+   "kicker": "Corporate filings",
+   "shots": [
+    {
+     "label": "Corporate filings",
+     "title": "Results out?",
+     "prop": "glow",
+     "value": "RESULTS",
+     "size": 170,
+     "sub": "DIVIDEND · BUYBACK · BIG ORDER",
+     "color": "white",
+     "scene": "rays",
+     "line": "Original *filings*"
+    },
+    {
+     "label": "Corporate filings",
+     "title": "Search",
+     "prop": "screenshot",
+     "shot": "tools/screens/2026-12-26-site-features/filings.png",
+     "shot_crop": [
+      0,
+      140,
+      780,
+      1240
+     ],
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Search by *company*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "और बारह कैलकुलेटर्स! एस आई पी, ई एम आई, आईपीओ लॉट कॉस्ट, सेकंड्स में हिसाब!",
+   "kicker": "Calculators",
+   "shots": [
+    {
+     "label": "Calculators",
+     "title": "12 calculators!",
+     "prop": "counter",
+     "value": "12",
+     "head": "Calculators",
+     "foot": "SIP · EMI · IPO lot cost",
+     "color": "green",
+     "scene": "grid",
+     "line": "*12* calculators"
+    },
+    {
+     "label": "Calculators",
+     "title": "Try these",
+     "prop": "screenshot",
+     "shot": "tools/screens/2026-12-26-site-features/calculators.png",
+     "shot_crop": [
+      0,
+      140,
+      780,
+      880
+     ],
+     "color": "green",
+     "scene": "studio",
+     "line": "Maths in *seconds*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सबसे बड़ी बात? कोई जी एम पी नहीं, कोई टिप्स नहीं। सिर्फ सोर्स के साथ फैक्ट्स!",
+   "kicker": "Our rule",
+   "label": "No GMP. No tips.",
+   "title": "The best part?",
+   "prop": "glow",
+   "value": "FACTS",
+   "size": 210,
+   "sub": "WITH THE SOURCE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "No GMP, *no tips*"
+  }
+ ],
+ "note": "Owner-requested promo. Narration is owner-supplied ElevenLabs audio (voice Bunty), split per line and sped up 8%; 'screenshot' prop added by a render wrapper, not in cinema_style.py."
+}

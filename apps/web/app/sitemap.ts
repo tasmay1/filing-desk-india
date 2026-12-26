@@ -1,4 +1,5 @@
 import { companyIndexable, companyIndex, companyRecords } from "@/lib/companies";
+import { companyProfiles } from "@/lib/company-profiles";
 import { calculatorPages, calculatorPath } from "@/lib/calculator-pages";
 import type { CalculatorKind } from "@filing-desk/shared";
 import type { MetadataRoute } from "next";
@@ -10,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!canIndex() || !origin || !origin.startsWith("https://")) return [];
   const [data, stories] = await Promise.all([publicDesk(), articleIndex()]);
   if (data.state !== "available") throw new Error("Sitemap records unavailable");
-  const { names, keyOf } = companyIndex(data);
+  const { names, keyOf } = companyIndex(data, companyProfiles);
   const latest = (values: (string | null)[]) => values.filter((v) => v != null).sort().at(-1);
   const updated: Record<string, string | undefined> = {
     "/news": latest(stories.map((a) => a.updated_at)),
@@ -40,7 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: new URL(calculatorPath(kind), origin).href,
     })),
     ...[...names.values()]
-      .filter((name) => companyIndexable(companyRecords(data, name)))
+      .filter((name) => companyIndexable(companyRecords(data, name, companyProfiles)))
       .map((name) => ({
         url: new URL("/companies/" + encodeURIComponent(keyOf(name)), origin).href,
       })),

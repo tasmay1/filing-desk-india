@@ -1,4 +1,5 @@
-import type { Desk } from "@filing-desk/shared";
+import type { Desk, Filing } from "@filing-desk/shared";
+import type { CompanyProfile } from "./company-profiles";
 
 // Use the public desk only. An IPO or draft hidden by RLS cannot create a company URL.
 
@@ -26,8 +27,12 @@ export const companyTags = (tags: string[] | null | undefined) => {
 };
 type Records = Pick<Desk, "news" | "filings" | "ipos">;
 /** Company names by key, with exchange symbols (HDFCBANK) folded into the issuer that files under them. */
-export function companyIndex(desk: Records) {
+export function companyIndex(desk: Records, profiles: CompanyProfile[] = []) {
   const symbols = new Map<string, string>();
+  for (const p of profiles)
+    for (const other of [p.symbol, ...p.aliases])
+      if (companyKey(other) !== companyKey(p.name))
+        symbols.set(companyKey(other), companyKey(p.name));
   for (const f of desk.filings)
     if (f.symbol && f.company_name)
       symbols.set(companyKey(f.symbol), companyKey(f.company_name));
@@ -49,12 +54,18 @@ export function companyIndex(desk: Records) {
       continue;
     names.set(keyOf(name), name.trim());
   }
+  for (const p of profiles) names.set(companyKey(p.name), p.name);
   return { names, keyOf };
 }
-export const companies = (desk: Records) => companyIndex(desk).names;
+export const companies = (desk: Records, profiles: CompanyProfile[] = []) =>
+  companyIndex(desk, profiles).names;
 /** Published records for one issuer, whichever spelling or symbol each record uses. */
-export function companyRecords<T extends Records>(desk: T, name: string) {
-  const { keyOf } = companyIndex(desk);
+export function companyRecords<T extends Records>(
+  desk: T,
+  name: string,
+  profiles: CompanyProfile[] = [],
+) {
+  const { keyOf } = companyIndex(desk, profiles);
   const key = keyOf(name);
   const matches = (value: string) => keyOf(value) === key;
   return {
@@ -66,3 +77,20 @@ export function companyRecords<T extends Records>(desk: T, name: string) {
 /** A page with one story, or only an IPO, repeats that record. Keep it for readers, out of search. */
 export const companyIndexable = (records: Records) =>
   records.news.length + records.filings.length >= 2;
+/** Splits filings into the groups a reader looks for. Each filing appears in exactly one. */
+export function filingGroups<T extends Pick<Filing, "category" | "title">>(filings: T[]) {
+  const groups = { results: [] as T[], annual: [] as T[], other: [] as T[] };
+  for (const f of filings) {
+    const category = f.category.toLowerCase().replace(/[\s-]+/g, "_");
+    // The category decides. Titles are read only when the category is a general one.
+    const general = ["general", "disclosure", "other"].includes(category);
+    if (["annual_report", "annual_reports"].includes(category) ||
+        (general && /\b(annual report|form 20-f)\b/i.test(f.title)))
+      groups.annual.push(f);
+    else if (["financial_results", "quarterly_results", "results", "earnings"].includes(category) ||
+        (general && /\b(financial|quarterly) results\b/i.test(f.title)))
+      groups.results.push(f);
+    else groups.other.push(f);
+  }
+  return groups;
+}

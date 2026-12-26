@@ -213,3 +213,9 @@ Filing Desk India branding is independent of the internal release environment. C
 - Files are not hosted here. Issuer terms restrict republication (see SOURCE_PERMISSIONS.md); hosting a company's reports needs its written permission.
 - Not listed individually: ICICI Bank, Hero MotoCorp, L&T and Maruti (the pages load reports by script) and TCS, Infosys, SBI, Hindustan Unilever and Dr. Reddy's (automated visits refused). Their pages keep the link to the full report page.
 - The lists are a snapshot. Add new quarters after results are published.
+
+## Key numbers, About and similar companies · 26 December 2026
+- HDFC Bank, ICICI Bank and Dr. Reddy's show eight quarters of key figures, a profit trend and an AI-drafted summary of the latest results. Figures come from Form 6-K filings on SEC EDGAR (approved source) and live in `apps/web/lib/company-figures.json`, each linked to its filing. Quarters appearing in more than one filing were compared and agree.
+- All 22 profiled companies have an original About line and similar-company links.
+- Profile pages that list individual reports or figures can now be indexed and are in the sitemap (15 pages). Other company pages still need two published records.
+- Figures and summaries are a snapshot. Update both after each results filing; a unit test fails if the summary and table disagree. Do not extend to companies whose terms bar reuse without written permission.

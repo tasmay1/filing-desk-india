@@ -1,4 +1,6 @@
-import { companyIndexable, companyIndex, companyRecords } from "@/lib/companies";
+import { companyIndexable, companyIndex, companyRecords, profileIndexable } from "@/lib/companies";
+import { companyFigures } from "@/lib/company-figures";
+import { companyReports } from "@/lib/company-reports";
 import { companyProfiles } from "@/lib/company-profiles";
 import { calculatorPages, calculatorPath } from "@/lib/calculator-pages";
 import type { CalculatorKind } from "@filing-desk/shared";
@@ -41,7 +43,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: new URL(calculatorPath(kind), origin).href,
     })),
     ...[...names.values()]
-      .filter((name) => companyIndexable(companyRecords(data, name, companyProfiles)))
+      .filter(
+        (name) =>
+          companyIndexable(companyRecords(data, name, companyProfiles)) ||
+          profileIndexable(companyProfiles.find((p) => p.name === name), companyReports, companyFigures),
+      )
       .map((name) => ({
         url: new URL("/companies/" + encodeURIComponent(keyOf(name)), origin).href,
       })),

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import type { Desk } from "@filing-desk/shared";
 import { companies, companyIndexable, companyKey, companyPath, companyRecords, companyTags, companyIndex, filingGroups } from "./companies.ts";
 import { companyProfiles } from "./company-profiles.ts";
+import { companyFigures } from "./company-figures.ts";
 import { companyReports } from "./company-reports.ts";
 import { firstLetter, incorporated, letters, listedCompanies } from "./listed.ts";
 const desk = {
@@ -110,5 +111,36 @@ test("report lists belong to a profile, are in order and link to PDFs", () => {
       assert.equal(url.protocol, "https:");
       assert.match(url.pathname, /\.pdf$/i);
     }
+  }
+});
+test("every profile says what the company does and links to real similar pages", () => {
+  const known = new Set([...listedCompanies.keys(), ...companyProfiles.map((p) => companyKey(p.name))]);
+  for (const p of companyProfiles) {
+    assert.ok(p.about.length > 40 && p.about.length < 220, p.name);
+    assert.doesNotMatch(p.about, /\d|largest|leading|best/i, p.name);
+    assert.ok(p.similar.length >= 3, p.name);
+    for (const other of p.similar) {
+      assert.ok(known.has(companyKey(other)), other);
+      assert.notEqual(companyKey(other), companyKey(p.name));
+    }
+  }
+});
+test("quarterly figures are complete and the summary matches the table", () => {
+  for (const [symbol, f] of Object.entries(companyFigures)) {
+    assert.ok(f && companyProfiles.some((p) => p.symbol === symbol));
+    assert.equal(f.quarters.length, 8);
+    const order = f.quarters.map(([period]) => period.slice(3) + period.slice(0, 2));
+    assert.deepEqual(order, [...new Set(order)].sort());
+    for (const [, values, filing] of f.quarters) {
+      assert.match(filing, /^https:\/\/www\.sec\.gov\/Archives\/edgar\/data\//);
+      for (const [, key] of f.rows) assert.ok(Number.isFinite(values[key]), symbol + key);
+    }
+    const [now, then] = [f.quarters[7][1], f.quarters[3][1]];
+    const text = f.summary.join(" ");
+    assert.ok(text.includes("₹" + now.profit.toLocaleString("en-IN") + " crore"), symbol);
+    const pct = Math.abs(((now.profit - then.profit) / then.profit) * 100);
+    assert.ok(text.includes(pct.toFixed(1) + "%") || text.includes(pct.toFixed(0) + "%"), symbol);
+    const share = now.npa ?? now.margin;
+    assert.ok(text.includes(share.toFixed(now.npa ? 2 : 1) + "%"), symbol);
   }
 });

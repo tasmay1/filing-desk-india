@@ -104,3 +104,12 @@ export function filingGroups<T extends Pick<Filing, "category" | "title">>(filin
   }
   return groups;
 }
+/**
+ * A profile page is worth a search visit once it lists individual reports or figures. The rest
+ * still need two published records.
+ */
+export const profileIndexable = (
+  profile: CompanyProfile | undefined,
+  reports: Record<string, unknown>,
+  figures: Record<string, unknown>,
+) => Boolean(profile && (reports[profile.symbol] || figures[profile.symbol]));

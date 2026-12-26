@@ -422,3 +422,49 @@ test("site opens in light mode even on dark-mode devices, and dark is the reader
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await context.close();
 });
+
+test("a company page holds news, results, annual reports, filings and investor links", async ({ page }) => {
+  await page.goto("/companies?q=SBI");
+  await expect(page.getByRole("link", { name: /State Bank of India/ })).toBeVisible();
+
+  await page.goto("/companies/RELIANCE");
+  await expect(page).toHaveURL(/\/companies\/reliance-industries$/);
+  const jump = page.getByRole("navigation", { name: "On this page" });
+  for (const [name, id] of [
+    ["Quarterly results", "results"],
+    ["Annual reports", "annual-reports"],
+    ["Investor relations", "investor-relations"],
+  ]) {
+    await jump.getByRole("link", { name }).click();
+    await expect(page.locator("#" + id)).toBeInViewport();
+  }
+  await expect(
+    page.locator("#annual-reports").getByRole("link", { name: /All annual reports/ }),
+  ).toHaveAttribute("href", /^https:\/\/www\.ril\.com\//);
+
+  // A company without a profile still groups its own filings.
+  await page.goto("/companies/aranya-renewables");
+  await expect(page.locator("#results").getByRole("link")).toHaveCount(1);
+  await expect(page.locator("#investor-relations")).toHaveCount(0);
+  await page.setViewportSize({ width: 360, height: 800 });
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
+  ).toBe(false);
+});
+
+test("every listed company has a page, found by letter or search", async ({ page }) => {
+  await page.goto("/companies?letter=Z");
+  await page.getByRole("link", { name: /Zee Entertainment/ }).click();
+  await expect(page).toHaveURL(/\/companies\/zee-entertainment-enterprises$/);
+  await expect(page.locator("#details")).toContainText("Mumbai");
+  await expect(page.getByText(/Nothing published about Zee/)).toBeVisible();
+
+  await page.goto("/companies?letter=S&page=2");
+  await expect(page.getByText(/Page 2 of/)).toBeVisible();
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
+    ).toBe(false);
+  }
+});

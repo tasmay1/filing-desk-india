@@ -563,6 +563,18 @@ export function Header({
               </div>
             ))}
             {!results.length && <p>No matches found for &ldquo;{query}&rdquo;.</p>}
+            {query.trim().length > 1 && (
+              <Link
+                href={"/companies?q=" + encodeURIComponent(query.trim())}
+                onClick={() => dialog.current?.close()}
+              >
+                <span>
+                  Look up &ldquo;{query.trim()}&rdquo; in all listed companies
+                  <small>Company directory</small>
+                </span>
+                <ArrowUpRight size={14} />
+              </Link>
+            )}
           </div>
         </dialog>
       </header>

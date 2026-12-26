@@ -1,4 +1,5 @@
 import { companies, companyPath } from "@/lib/companies";
+import { companyProfiles } from "@/lib/company-profiles";
 import { Install } from "./install";
 import type { ReactNode } from "react";
 import Link from "next/link";
@@ -26,7 +27,7 @@ export async function Shell({
       href: calculatorPath(key as CalculatorKind),
       type: "Calculator",
     })),
-    ...Array.from(companies(data).values(), (title) => ({
+    ...Array.from(companies(data, companyProfiles).values(), (title) => ({
       title,
       href: companyPath(title),
       type: "Company",

@@ -198,3 +198,12 @@ Filing Desk India branding is independent of the internal release environment. C
 ## Automatic editorial banners
 - Category-based local SVG selection for news cards, article covers and featured stories; existing articles use the same resolver as future automated articles. No database migration or AI image generation needed. Existing raster social metadata retained for compatibility.
 - Verification: unit tests added; full lint, typecheck, build and browser checks pending CI. Production deployment not verified.
+
+## Company pages · 26 December 2026
+- Each `/companies/<name>` page now has News, Quarterly results, Annual reports, Filings, Investor relations and IPO sections with jump links. Published filings are sorted into the matching section by category.
+- `apps/web/lib/company-profiles.ts` holds 22 large listed companies with links to their official investor pages. Links only; no report or figure is copied. Symbols and short names (SBI, HDFCBANK) lead to the one page. Add a company by adding an entry with links you have opened.
+- `/companies` has a search box. The page no longer shows an invented symbol when no exchange symbol is on record.
+- Profile pages with fewer than two stories or filings stay noindex and out of the sitemap, as before.
+- Every company registered as listed (about 4,180, GLEIF register, CC0) has a page and appears in the A–Z directory at `/companies?letter=A`. Rebuild the list with `scripts/build-listed-companies.py`. These pages stay noindex until two stories or filings exist; thousands of near-empty pages would hurt the whole site in search.
+- OYO, OYO (PRISM) and Oravel Stays share one page, as do MTNL and Mahanagar Telephone Nigam.
+- Open: automatic exchange filings (NSE, BSE) need a licensed feed. The desk loads the latest 250 stories and filings, so company history beyond that needs a per-company query. TCS, Infosys, Hindustan Unilever, SBI and SEC pages refuse automated checks; open those links by hand once.

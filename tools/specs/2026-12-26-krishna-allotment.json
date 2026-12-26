@@ -1,0 +1,151 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "krishna-buildspace-ipo-allotment-expected-on-28-december-retail-portion-subscrib-6d2dd8e2",
+ "source": "The IPO List",
+ "share": "Someone who *applied* for this IPO",
+ "cta_say": "जिसने इस आईपीओ में अप्लाई किया है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "रिटेल में शेयर से सात दशमलव छह पाँच गुना बोली लगी। शेयर किसे मिलेंगे?",
+   "kicker": "Krishna Buildspace IPO / retail",
+   "shots": [
+    {
+     "label": "Retail bids vs shares",
+     "title": "Shares kisko?",
+     "title_size": 130,
+     "prop": "glow",
+     "value": "7.65x",
+     "sub": "RETAIL SUBSCRIPTION",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Retail bids *7.65 times* the shares"
+    },
+    {
+     "label": "Retail category",
+     "title": "Bids vs shares",
+     "prop": "bars",
+     "bars": [
+      [
+       "Shares",
+       1,
+       "1x",
+       "green"
+      ],
+      [
+       "Bids",
+       7.65,
+       "7.65x",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Far more bids than *shares*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कृष्णा बिल्डस्पेस का एक लॉट, एक सौ दस शेयर, करीब चौदह हज़ार नौ सौ साठ रुपये।",
+   "kicker": "Minimum bid / our calculation",
+   "shots": [
+    {
+     "label": "Minimum application",
+     "title": "One lot",
+     "prop": "phone",
+     "screen_label": "Minimum bid",
+     "value": "110",
+     "sub": "shares, one lot",
+     "color": "white",
+     "scene": "studio",
+     "line": "One lot = *110 shares*"
+    },
+    {
+     "label": "At the top price, ₹136",
+     "title": "Cost of one lot",
+     "prop": "tag",
+     "head": "Krishna Buildspace",
+     "tag_label": "One lot",
+     "value": "₹14,960",
+     "foot": "110 x ₹136, our calculation",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "About *₹14,960*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "बोली ज़्यादा, शेयर कम। कई अप्लिकेंट्स को शेयर नहीं मिलेंगे।",
+   "kicker": "Retail oversubscribed",
+   "shots": [
+    {
+     "label": "More bids, fewer shares",
+     "title": "Not everyone",
+     "prop": "glow",
+     "value": "MANY",
+     "sub": "MAY GET NO SHARES",
+     "color": "red",
+     "scene": "rays",
+     "line": "Many may get *no shares*"
+    },
+    {
+     "label": "Allotment status",
+     "title": "Not allotted?",
+     "prop": "phone",
+     "screen_label": "Your bid",
+     "value": "0",
+     "sub": "shares, for many",
+     "color": "red",
+     "scene": "studio",
+     "line": "Not every applicant *wins*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "अलॉटमेंट अट्ठाईस दिसंबर को अपेक्षित है। बाकी का ब्लॉक पैसा उनतीस दिसंबर को रिलीज़ होगा।",
+   "kicker": "Dates / per The IPO List",
+   "shots": [
+    {
+     "label": "Allotment",
+     "title": "Expected",
+     "prop": "counter",
+     "value": "28 DEC",
+     "head": "Basis of allotment",
+     "foot": "Expected, not yet final",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Allotment expected *28 Dec*"
+    },
+    {
+     "label": "No shares?",
+     "title": "Money released",
+     "prop": "glow",
+     "value": "29 DEC",
+     "sub": "BLOCKED FUNDS RELEASED",
+     "color": "green",
+     "scene": "studio",
+     "line": "Blocked money freed *29 Dec*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "स्टेटस एम यू एफ जी इनटाइम पर देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Registrar / MUFG Intime India",
+   "label": "Check your status",
+   "title": "Check status",
+   "prop": "glow",
+   "value": "CHECK",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Check on *MUFG Intime*"
+  }
+ ]
+}

@@ -219,3 +219,8 @@ Filing Desk India branding is independent of the internal release environment. C
 - All 22 profiled companies have an original About line and similar-company links.
 - Profile pages that list individual reports or figures can now be indexed and are in the sitemap (15 pages). Other company pages still need two published records.
 - Figures and summaries are a snapshot. Update both after each results filing; a unit test fails if the summary and table disagree. Do not extend to companies whose terms bar reuse without written permission.
+
+## Company history and weekly report check · 26 December 2026
+- Company pages, the directory and the sitemap now read company tags from every published story and filing, not the latest 250, then load the matching records (newest 100 of each per company). IPO records still load the latest 250.
+- `scripts/company-reports.py` finds new reports for the 13 companies with report lists. It only adds links that return a PDF. `--write` updates the data file.
+- A weekly scheduled task runs it, checks SEC EDGAR for new HDFC Bank, ICICI Bank and Dr. Reddy's results, and opens a pull request for the owner. It never merges or deploys.

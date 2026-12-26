@@ -25,10 +25,16 @@ export const companyTags = (tags: string[] | null | undefined) => {
           names.set(companyKey(name), name.trim());
   return [...names.values()];
 };
+/** Everyday names that differ from the registered name. */
+const otherNames: Record<string, string> = {
+  oyo: "oravel-stays",
+  "oyo-prism": "oravel-stays",
+  mtnl: "mahanagar-telephone-nigam",
+};
 type Records = Pick<Desk, "news" | "filings" | "ipos">;
 /** Company names by key, with exchange symbols (HDFCBANK) folded into the issuer that files under them. */
 export function companyIndex(desk: Records, profiles: CompanyProfile[] = []) {
-  const symbols = new Map<string, string>();
+  const symbols = new Map<string, string>(Object.entries(otherNames));
   for (const p of profiles)
     for (const other of [p.symbol, ...p.aliases])
       if (companyKey(other) !== companyKey(p.name))
@@ -52,7 +58,11 @@ export function companyIndex(desk: Records, profiles: CompanyProfile[] = []) {
       /[\\/]/.test(name)
     )
       continue;
-    names.set(keyOf(name), name.trim());
+    {
+      // An everyday name never replaces the registered one.
+      const key = keyOf(name);
+      if (!names.has(key) || !(companyKey(name) in otherNames)) names.set(key, name.trim());
+    }
   }
   for (const p of profiles) names.set(companyKey(p.name), p.name);
   return { names, keyOf };

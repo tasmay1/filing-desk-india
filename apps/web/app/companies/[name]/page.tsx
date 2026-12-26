@@ -32,6 +32,7 @@ import {
   filingGroups,
 } from "@/lib/companies";
 import { companyProfiles } from "@/lib/company-profiles";
+import { incorporated, listedAsOf, listedCompanies } from "@/lib/listed";
 import { OfficialLinks, ReportSection } from "@/components/company-reports";
 import { canIndex } from "@/lib/config";
 import {
@@ -57,7 +58,8 @@ async function resolveCompany({ params }: Props) {
   }
   const { names, keyOf } = companyIndex(data, companyProfiles);
   const key = keyOf(requested);
-  const name = names.get(key);
+  const listed = listedCompanies.get(key);
+  const name = names.get(key) ?? listed?.name;
   if (!name) notFound();
   const path = "/companies/" + encodeURIComponent(key);
   // Older links used the full legal name or a symbol. Send them to the one page.
@@ -66,6 +68,7 @@ async function resolveCompany({ params }: Props) {
     data,
     name,
     path,
+    listed,
     records: companyRecords(data, name, companyProfiles),
     profile: companyProfiles.find((p) => companyKey(p.name) === key),
   };
@@ -86,7 +89,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function Company(props: Props) {
-  const { data, name, records, profile } = await resolveCompany(props);
+  const { data, name, records, profile, listed } = await resolveCompany(props);
   const demo = data.state === "demo";
   const { news: articles, filings, ipos: issues } = records;
   const companyEvents = data.events.filter((e) =>
@@ -94,13 +97,6 @@ export default async function Company(props: Props) {
   );
 
   const symbol = profile?.symbol ?? filings.find((f) => f.symbol)?.symbol;
-  // Follow needs an identifier even when no exchange symbol is on record. It is never displayed.
-  const followSymbol =
-    symbol ??
-    name
-      .replace(/[^A-Za-z0-9]/g, "")
-      .toUpperCase()
-      .slice(0, 12);
 
   const corporateActions = filings.filter((f) =>
     [
@@ -118,12 +114,21 @@ export default async function Company(props: Props) {
   const groups = filingGroups(filings);
   const links = profile?.links;
   const relations = Boolean(links?.investorHome || links?.shareholding);
+  // A section appears once it has a filing or an official link.
+  const show = {
+    results: groups.results.length > 0 ||
+      Boolean(links?.results || links?.presentations || links?.earningsCalls),
+    annual: groups.annual.length > 0 || Boolean(links?.annualReports || links?.secAnnual),
+    filings: groups.other.length > 0 || Boolean(links?.announcements || links?.secReports),
+  };
+  const nothingYet = !articles.length && !filings.length && !issues.length && !links;
   const jump = [
-    { id: "news", title: "News", count: articles.length },
-    { id: "results", title: "Quarterly results", count: groups.results.length },
-    { id: "annual-reports", title: "Annual reports", count: groups.annual.length },
-    { id: "filings", title: "Filings", count: groups.other.length },
+    ...(articles.length ? [{ id: "news", title: "News", count: articles.length }] : []),
+    ...(show.results ? [{ id: "results", title: "Quarterly results", count: groups.results.length }] : []),
+    ...(show.annual ? [{ id: "annual-reports", title: "Annual reports", count: groups.annual.length }] : []),
+    ...(show.filings ? [{ id: "filings", title: "Filings", count: groups.other.length }] : []),
     ...(relations ? [{ id: "investor-relations", title: "Investor relations", count: 0 }] : []),
+    ...(listed ? [{ id: "details", title: "Company details", count: 0 }] : []),
     ...(issues.length ? [{ id: "ipo", title: "IPO", count: 0 }] : []),
   ];
 
@@ -198,14 +203,14 @@ export default async function Company(props: Props) {
         )}
       </TerminalPanel>
 
-      <nav className="company-jump" aria-label="On this page">
+      {jump.length > 1 && <nav className="company-jump" aria-label="On this page">
         {jump.map((j) => (
           <a key={j.id} href={"#" + j.id}>
             {j.title}
             {j.count > 0 && <span>{j.count}</span>}
           </a>
         ))}
-      </nav>
+      </nav>}
 
       <TradingPanel
         placement="company"
@@ -215,9 +220,8 @@ export default async function Company(props: Props) {
 
       <div className="two-columns">
         <div className="stack">
-          <TerminalPanel id="news" ariaLabel="Company news" className="company-section">
+          {articles.length > 0 && <TerminalPanel id="news" ariaLabel="Company news" className="company-section">
             <PanelHead title="News" icon={<Newspaper size={15} />} />
-            {articles.length ? (
               <div className="fd-panel-body">
                 <div className="list">
                   {articles.map((a) => (
@@ -233,11 +237,17 @@ export default async function Company(props: Props) {
                   ))}
                 </div>
               </div>
-            ) : (
-              <p className="company-empty">No stories about {name} yet.</p>
-            )}
-          </TerminalPanel>
+          </TerminalPanel>}
+          {nothingYet && (
+            <TerminalPanel ariaLabel="Coverage">
+              <PanelHead title="News and filings" icon={<Newspaper size={15} />} />
+              <p className="company-empty">
+                Nothing published about {name} yet. Stories, results and filings appear here as they are published.
+              </p>
+            </TerminalPanel>
+          )}
 
+          {show.results && (
           <ReportSection
             id="results"
             title="Quarterly results"
@@ -260,9 +270,10 @@ export default async function Company(props: Props) {
                 href: links?.earningsCalls,
               },
             ]}
-            empty="No quarterly results published here yet."
           />
+          )}
 
+          {show.annual && (
           <ReportSection
             id="annual-reports"
             title="Annual reports"
@@ -280,9 +291,10 @@ export default async function Company(props: Props) {
                 href: links?.secAnnual,
               },
             ]}
-            empty="No annual reports published here yet."
           />
+          )}
 
+          {show.filings && (
           <ReportSection
             id="filings"
             title="Filings and announcements"
@@ -300,8 +312,8 @@ export default async function Company(props: Props) {
                 href: links?.secReports,
               },
             ]}
-            empty="No filings published here yet."
           />
+          )}
 
           {issues.length > 0 && (
             <TerminalPanel id="ipo" ariaLabel="Public offers" className="company-section">
@@ -467,12 +479,45 @@ export default async function Company(props: Props) {
             </div>
           </TerminalPanel>
 
+          {listed && (
+            <TerminalPanel id="details" ariaLabel="Company details" className="company-section">
+              <PanelHead title="Company details" icon={<Building2 size={15} />} />
+              <dl className="company-facts">
+                {[
+                  ["Registered name", listed.name],
+                  ["Registration", listed.cin ? "Listed company" : "Created by an Act of Parliament"],
+                  ["CIN", listed.cin],
+                  ["Incorporated", incorporated(listed.cin)],
+                  ["Registered office", [listed.city, listed.state].filter((v, i, all) => v && all.indexOf(v) === i).join(", ")],
+                  ["LEI", listed.lei],
+                ]
+                  .filter(([, value]) => value)
+                  .map(([term, value]) => (
+                    <div key={term}>
+                      <dt>{term}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+              <p className="company-empty">
+                From the{" "}
+                <a className="link" href={"https://search.gleif.org/#/record/" + listed.lei} target="_blank" rel="noopener noreferrer">
+                  GLEIF register
+                </a>
+                , {shortDate(listedAsOf + "T00:00:00Z", true)}. A company can keep a listed registration after leaving an exchange.
+              </p>
+            </TerminalPanel>
+          )}
+
+          {/* Never guess a symbol: a wrong one would follow another company. */}
+          {symbol && (
           <TerminalPanel ariaLabel="Follow this company">
             <PanelHead title="Follow this company" />
             <div className="fd-panel-body">
-              <FollowCompany symbol={followSymbol} demo={demo} />
+              <FollowCompany symbol={symbol} demo={demo} />
             </div>
           </TerminalPanel>
+          )}
 
           <CompanyNotesWidget companyName={name} demo={demo} />
 

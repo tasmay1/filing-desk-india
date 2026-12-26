@@ -451,3 +451,20 @@ test("a company page holds news, results, annual reports, filings and investor l
     await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
   ).toBe(false);
 });
+
+test("every listed company has a page, found by letter or search", async ({ page }) => {
+  await page.goto("/companies?letter=Z");
+  await page.getByRole("link", { name: /Zee Entertainment/ }).click();
+  await expect(page).toHaveURL(/\/companies\/zee-entertainment-enterprises$/);
+  await expect(page.locator("#details")).toContainText("Mumbai");
+  await expect(page.getByText(/Nothing published about Zee/)).toBeVisible();
+
+  await page.goto("/companies?letter=S&page=2");
+  await expect(page.getByText(/Page 2 of/)).toBeVisible();
+  for (const width of [360, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth),
+    ).toBe(false);
+  }
+});

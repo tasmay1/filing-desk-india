@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import type { Desk } from "@filing-desk/shared";
 import { companies, companyIndexable, companyKey, companyPath, companyRecords, companyTags, companyIndex, filingGroups } from "./companies.ts";
 import { companyProfiles } from "./company-profiles.ts";
+import { firstLetter, incorporated, letters, listedCompanies } from "./listed.ts";
 const desk = {
   news: [
     { companies: ["HDFCBANK"] },
@@ -73,4 +74,24 @@ test("filings are grouped once each", () => {
     [groups.results.length, groups.annual.length, groups.other.length],
     [2, 2, 1],
   );
+});
+test("everyday names share the registered company's page", () => {
+  const { names, keyOf } = companyIndex({
+    news: [{ companies: ["OYO"] }, { companies: ["OYO (PRISM)"] }],
+    filings: [],
+    ipos: [{ company_name: "Oravel Stays Limited" }],
+  } as unknown as Desk);
+  assert.deepEqual([...names], [["oravel-stays", "Oravel Stays Limited"]]);
+  assert.equal(keyOf("MTNL"), "mahanagar-telephone-nigam");
+});
+test("the listed directory is clean and every company has its own page", () => {
+  assert.ok(listedCompanies.size > 4000);
+  for (const [key, c] of listedCompanies) {
+    assert.equal(companyKey(key), key);
+    assert.match(c.lei, /^[A-Z0-9]{20}$/);
+    assert.match(c.cin, /^(L\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6})?$/);
+    assert.ok(letters.includes(firstLetter(c.name)), c.name);
+  }
+  for (const p of companyProfiles) assert.ok(listedCompanies.has(companyKey(p.name)), p.name);
+  assert.equal(incorporated(listedCompanies.get("reliance-industries")!.cin), "1973");
 });

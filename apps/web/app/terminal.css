@@ -1438,3 +1438,53 @@
   margin: 0;
   padding: 12px var(--space-panel-pad);
 }
+
+.company-letters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-grid-gap);
+}
+.company-letters a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  font-size: 14px;
+  font-weight: 600;
+}
+.company-letters a[aria-current="page"] {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--on-accent);
+}
+.company-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: var(--space-grid-gap);
+}
+.company-facts {
+  margin: 0;
+}
+.company-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px var(--space-panel-pad);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.company-facts dt {
+  color: var(--text-secondary);
+}
+.company-facts dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}

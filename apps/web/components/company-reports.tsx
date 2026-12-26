@@ -34,16 +34,13 @@ export function ReportSection({
   icon,
   filings,
   links = [],
-  empty,
 }: {
   id: string;
   title: string;
   icon: ReactNode;
   filings: Filing[];
   links?: ReportLink[];
-  empty: string;
 }) {
-  const official = links.some((l) => safeUrl(l.href));
   return (
     <TerminalPanel id={id} ariaLabel={title} className="company-section">
       <PanelHead title={title} icon={icon} />
@@ -66,9 +63,6 @@ export function ReportSection({
         </ul>
       )}
       <OfficialLinks links={links} />
-      {!filings.length && !official && (
-        <p className="company-empty">{empty}</p>
-      )}
     </TerminalPanel>
   );
 }

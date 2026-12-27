@@ -1,0 +1,138 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "sagar-defence-engineering-ipo-closes-on-24-december-issue-subscribed-0-10-times-01e980fc",
+ "source": "The IPO List",
+ "share": "Someone who applied for *IPOs*",
+ "cta_say": "आईपीओ में अप्लाई करने वाले दोस्त को भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "तीन हज़ार चार सौ दस करोड़ का आईपीओ। कंपनी को सिर्फ एक हज़ार दो सौ करोड़?",
+   "kicker": "Sagar Defence Engineering IPO",
+   "shots": [
+    {
+     "label": "Sagar Defence Engineering",
+     "title": "Company ko kitna?",
+     "title_size": 110,
+     "prop": "glow",
+     "value": "₹3,410 Cr",
+     "sub": "TOTAL ISSUE SIZE",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "A *₹3,410 Cr* IPO"
+    },
+    {
+     "label": "Fresh issue",
+     "title": "To the company",
+     "prop": "counter",
+     "value": "₹1,200 CR",
+     "head": "Goes to the company",
+     "foot": "Fresh issue",
+     "color": "green",
+     "scene": "grid",
+     "line": "Company gets *₹1,200 Cr*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "बाकी लगभग दो हज़ार दो सौ दस करोड़ ऑफर फॉर सेल है। ये पैसा पुराने शेयरहोल्डर को जाता है।",
+   "kicker": "Fresh issue vs offer for sale",
+   "shots": [
+    {
+     "label": "Where the ₹3,410 Cr goes",
+     "title": "Fresh vs OFS",
+     "prop": "bars",
+     "bars": [["Fresh issue", 1200, "₹1,200 Cr", "green"], ["Offer for sale", 2209.5, "₹2,210 Cr", "red"]],
+     "scene": "grid",
+     "line": "About *₹2,210 Cr* is OFS"
+    },
+    {
+     "label": "Offer for sale",
+     "title": "Who gets it?",
+     "prop": "phone",
+     "screen_label": "Goes to sellers",
+     "value": "₹2,210 Cr",
+     "sub": "Existing shareholders",
+     "color": "red",
+     "scene": "studio",
+     "line": "Money goes to the *sellers*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "मतलब हर सौ रुपये में से लगभग पैंसठ रुपये सेलर्स को, और पैंतीस रुपये कंपनी को।",
+   "kicker": "Per ₹100 raised / our calculation",
+   "shots": [
+    {
+     "label": "Out of every ₹100",
+     "title": "Split of ₹100",
+     "prop": "bars",
+     "bars": [["Company", 35, "₹35", "green"], ["Sellers", 65, "₹65", "red"]],
+     "scene": "studio",
+     "line": "Sellers get about *₹65*"
+    },
+    {
+     "label": "Out of every ₹100",
+     "title": "To the company",
+     "prop": "glow",
+     "value": "₹35",
+     "size": 230,
+     "sub": "OUR CALCULATION, ROUNDED",
+     "color": "green",
+     "scene": "rays",
+     "line": "Company gets about *₹35*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "फ्रेश इश्यू का पैसा कंपनी में जाता है। ऑफर फॉर सेल से कंपनी को कुछ नहीं मिलता।",
+   "kicker": "Fresh issue vs offer for sale",
+   "shots": [
+    {
+     "label": "Fresh issue",
+     "title": "New money",
+     "prop": "tag",
+     "head": "Sagar Defence Engineering",
+     "tag_label": "Fresh issue",
+     "value": "₹1,200 CR",
+     "foot": "Goes into the company",
+     "color": "green",
+     "scene": "grid",
+     "line": "Fresh issue goes *into* the company"
+    },
+    {
+     "label": "Offer for sale",
+     "title": "From OFS",
+     "prop": "glow",
+     "value": "₹0",
+     "size": 230,
+     "sub": "TO THE COMPANY",
+     "color": "red",
+     "scene": "studio",
+     "line": "OFS adds *nothing* to the company"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "साइज़ नहीं, देखिए पैसा किसको जाता है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you read an IPO",
+   "label": "Size is not the full story",
+   "title": "Who gets the money?",
+   "title_size": 96,
+   "prop": "glow",
+   "value": "65 : 35",
+   "size": 190,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Check *who gets* the money"
+  }
+ ]
+}

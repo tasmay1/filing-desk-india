@@ -1476,5 +1476,26 @@
   "voice": "owner-supplied ElevenLabs audio (Bunty)",
   "instagram_media_id": "17888123466533904",
   "note": "Owner-requested promo with site screenshots"
+ },
+ {
+  "type": "ipo",
+  "style": "cinema",
+  "format": "short",
+  "slug": "ipos-opening-28-december-fresh-issue-vs-ofs",
+  "slugs": [
+   "transline-technologies",
+   "oswal-cables",
+   "shriram-food-industry",
+   "conceptia-technologies",
+   "utazzo-services"
+  ],
+  "headline": "5 IPOs opening 28 December: ₹1,053 crore raised, about ₹460 crore to the companies",
+  "hook": "Company ko kitna?",
+  "source": "The IPO List",
+  "posted_at": "2026-12-27T04:14:32Z",
+  "file": "reels/2026-12-27-28dec-ipos-who-gets-money.mp4",
+  "cover": "covers/2026-12-27-28dec-ipos-who-gets-money.jpg",
+  "voice": "hm_omega (Kokoro fallback; ElevenLabs key not set)",
+  "instagram_media_id": "18152567425579062"
  }
 ]

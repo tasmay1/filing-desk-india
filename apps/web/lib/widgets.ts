@@ -174,11 +174,19 @@ export const widgetHost = "https://www.tradingview-widget.com";
 // Frames carry their URL in data-tv-src and get src only once they sit in the
 // visible document. Streamed Suspense content is parsed into a hidden
 // container and then moved into place; a frame that started loading there
-// would load again after the move. Runs from the layout's early inline script.
+// would load again after the move. A frame also waits until it is within
+// frameMargin of the viewport: each one pulls about 0.5 MB of TradingView
+// scripts, and native loading="lazy" starts iframes 1250-2500 px early, so
+// every chart on the page used to load at once and slowed the one on screen.
+// Runs from the layout's early inline script.
+export const frameMargin = "300px 0px";
 export const revealFramesScript =
   "try{const H=" + JSON.stringify(widgetHost + "/embed-widget/") + "," +
+  "N=new WeakSet(),I=typeof IntersectionObserver=='function'&&new IntersectionObserver(e=>e.forEach(x=>{" +
+  "if(x.isIntersecting){N.add(x.target);I.unobserve(x.target);s(x.target)}}),{rootMargin:" + JSON.stringify(frameMargin) + "})," +
   "s=f=>{const u=f.getAttribute('data-tv-src');" +
-  "if(u&&u.startsWith(H)&&!f.closest('[hidden]')&&f.getAttribute('src')!==u)f.setAttribute('src',u)}," +
+  "if(!u||!u.startsWith(H)||f.closest('[hidden]')||f.getAttribute('src')===u)return;" +
+  "if(I&&!N.has(f)){I.observe(f);return}f.setAttribute('src',u)}," +
   "w=n=>{if(n.nodeType!==1)return;if(n.matches('iframe[data-tv-src]'))s(n);n.querySelectorAll('iframe[data-tv-src]').forEach(s)};" +
   "new MutationObserver(m=>m.forEach(r=>r.type==='attributes'?(r.attributeName==='hidden'?w(r.target):s(r.target)):r.addedNodes.forEach(w)))" +
   ".observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['data-tv-src','hidden']})}catch{}";

@@ -1,5 +1,11 @@
 # Website checklist
 
+## 27 December 2026 · Load only the charts near the screen (Claude)
+
+- [x] The owner reported slow charts. On the live site `/` started 5 TradingView frames and `/markets` 3 at once (about 220–290 requests). Native `loading="lazy"` did not hold them back because Chrome starts lazy iframes 1250–2500 px early. `revealFramesScript` now gives a frame its `src` only when it comes within 300 px of the viewport (`frameMargin`, IntersectionObserver), and keeps the earlier rule that frames in hidden streaming containers never load. Without IntersectionObserver it loads at once, as before.
+- Measured on the live pages with the new script swapped in (Chromium, mobile viewport, throttled to ~10 Mbit/s): on `/` only the ticker frame starts at first (was all 5); on `/markets` the interactive chart waits until it is scrolled to. In a run with only the top frames allowed, the top chart on `/markets` rendered in ~2.1 s instead of ~3.5 s; with the 300 px lookahead the gain is smaller (one run: 3.1 s → 2.8 s). Charts further down now start loading when the reader reaches them, so they can show an empty box for a moment while scrolling fast.
+- Verified locally: lint, typecheck, 84 web unit tests (3 new, one fails on the old script), production build.
+
 ## 12 December 2026 · Research and installable beta
 
 - [x] Twelve calculators, cited research, filing categories, breaking and issuer filters, page references, personal briefing preferences, feedback drafts and static-only PWA storage.

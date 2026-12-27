@@ -15,3 +15,4 @@
 5. F&O: why most individual traders lose money (SEBI's August 2026 study).
 6. RBI Ombudsman scheme 2026: how to complain free of cost, up to 30 lakh for consequential loss. https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf
 7. Where cyber-fraud money goes: mule accounts, lien and the Money Restoration Portal. https://pib.gov.in/PressReleasePage.aspx?PRID=2352987
+8. "UPI par charge lagega?" fact check: customers pay nothing; a merchant fee exists on some payments above 2,000 since 15 October 2026. Read the PIB release first. https://www.pib.gov.in/PressReleasePage.aspx?PRID=2310586 (owner asked for this debunk; not covered in the 27 Dec video)

@@ -42,3 +42,5 @@ K = Daily Financial (scams with consent unclear): https://dailyfinancial.in/rbi-
 | Compensation 25,000 then full 40,000 recovered: customer gets the other 15,000 | A illustration 2 |
 | Bank checks bona fide; false claim must be refunded | A 76T, Annex II(1) |
 | Draft of 6 March 2026: scheme for one year, then review, aim to raise banks' share | RBI press release 2025-2026/2224: https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=62340 |
+
+Checked after publishing: recovery contact 08:00-19:00 also stands in the commercial bank version (para 454Y(4), exception when the borrower asks for another time): https://taxguru.in/rbi/rbi-issues-comprehensive-commercial-bank-recovery-agent-loan-recovery-conduct-directions-january-2027.html . The Income Tax Department page (s.234-I) and RBI's mis-selling PDF could not be opened; those two lines rest on ClearTax/TaxGuru and Business Standard.

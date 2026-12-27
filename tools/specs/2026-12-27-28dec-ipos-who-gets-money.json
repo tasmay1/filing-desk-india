@@ -1,0 +1,170 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "ipos-opening-28-december-fresh-issue-vs-ofs",
+ "source": "The IPO List",
+ "share": "Someone eyeing the *28 Dec* IPOs",
+ "cta_say": "अट्ठाईस दिसंबर के आईपीओ देखने वाले को भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "अट्ठाईस दिसंबर, पाँच आईपीओ, एक हज़ार तिरेपन करोड़। कंपनियों को सिर्फ चार सौ साठ करोड़?",
+   "kicker": "5 IPOs opening 28 Dec / our calculation",
+   "shots": [
+    {
+     "label": "5 IPOs open on 28 Dec",
+     "title": "Company ko kitna?",
+     "title_size": 110,
+     "prop": "glow",
+     "value": "₹1,053 Cr",
+     "sub": "TOTAL ISSUE SIZE",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "5 IPOs, *₹1,053 Cr* in all"
+    },
+    {
+     "label": "Fresh issue, added up",
+     "title": "To the companies",
+     "prop": "counter",
+     "value": "₹460 CR",
+     "head": "Goes to the companies",
+     "foot": "Our calculation, rounded",
+     "color": "green",
+     "scene": "grid",
+     "line": "Companies get about *₹460 Cr*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "बाकी पाँच सौ चौरानवे करोड़ ऑफर फॉर सेल है, जो पुराने शेयरहोल्डर को जाता है।",
+   "kicker": "Fresh issue vs offer for sale / our calculation",
+   "shots": [
+    {
+     "label": "Where the ₹1,053 Cr goes",
+     "title": "Fresh vs OFS",
+     "prop": "bars",
+     "bars": [
+      [
+       "Fresh issue",
+       460,
+       "₹460 Cr",
+       "green"
+      ],
+      [
+       "Offer for sale",
+       594,
+       "₹594 Cr",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "*₹594 Cr* is offer for sale"
+    },
+    {
+     "label": "Offer for sale",
+     "title": "Who gets it?",
+     "prop": "phone",
+     "screen_label": "Goes to sellers",
+     "value": "₹594 Cr",
+     "sub": "Existing shareholders",
+     "color": "red",
+     "scene": "studio",
+     "line": "Money goes to the *sellers*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ट्रांसलाइन का चार सौ उनतीस करोड़ का पूरा आईपीओ ऑफर फॉर सेल है। कंपनी को शून्य।",
+   "kicker": "Transline Technologies / 100% offer for sale",
+   "shots": [
+    {
+     "label": "Transline Technologies",
+     "title": "Biggest gap",
+     "prop": "tag",
+     "head": "Transline Technologies",
+     "tag_label": "Issue size",
+     "value": "₹429 CR",
+     "foot": "100% offer for sale",
+     "color": "red",
+     "scene": "studio",
+     "line": "A *₹429 crore* IPO"
+    },
+    {
+     "label": "Transline Technologies",
+     "title": "To the company",
+     "prop": "glow",
+     "value": "₹0",
+     "size": 230,
+     "sub": "ALL OFFER FOR SALE",
+     "color": "red",
+     "scene": "rays",
+     "line": "Company gets *nothing*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ओसवाल केबल्स को उनहत्तर परसेंट, श्रीराम फ़ूड को अस्सी, कॉन्सेप्टिया और उटाज़ो को पूरा।",
+   "kicker": "Share of issue to the company / our calculation",
+   "shots": [
+    {
+     "label": "Share to the company",
+     "title": "Mainboard IPOs",
+     "prop": "bars",
+     "bars": [
+      [
+       "Transline",
+       0,
+       "0%",
+       "red"
+      ],
+      [
+       "Oswal",
+       69,
+       "69%",
+       "yellow"
+      ],
+      [
+       "Shriram",
+       80,
+       "80%",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Oswal *69%*, Shriram *80%*"
+    },
+    {
+     "label": "SME IPOs",
+     "title": "Conceptia & Utazzo",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "100%",
+     "sub": "ALL FRESH ISSUE",
+     "color": "green",
+     "scene": "studio",
+     "line": "All money to the *company*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "साइज़ नहीं, देखिए पैसा किसको जाता है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Before you read an IPO",
+   "label": "Size is not the full story",
+   "title": "Who gets the money?",
+   "title_size": 96,
+   "prop": "glow",
+   "value": "FRESH?",
+   "size": 200,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Check *who gets* the money"
+  }
+ ]
+}

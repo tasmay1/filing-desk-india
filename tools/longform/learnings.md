@@ -5,7 +5,7 @@
   - Weakest: titles without a clear question or with a tool name in them (AJ Packaging, 16-77 views).
   - The first long video held 30% (3 views). The new one opens with the viewer's own loss (OTP, 40,000) instead of a company name.
   - Change for next week: every long title carries a searched term plus a question about the viewer's own money; compare the average percentage watched of the two long videos before changing the length.
-- Kit note: a full run took about 1 h 50 min (render of 122 shots about 40 min). 82 lines and about 7,600 characters gave 9:47. Wait for asr.py to finish before running look.py; together both are slow.
+- Kit note: a full run took about 1 h 25 min (render of 122 shots about 37 min). 82 lines and 7543 characters gave 9:47. Wait for asr.py to finish before running look.py; together both are slow.
 
 # Ideas, in order (check facts and dates first)
 1. RBI's December 2026 repo rate hike: what happens to a home-loan EMI (use an EMI example with the arithmetic shown).

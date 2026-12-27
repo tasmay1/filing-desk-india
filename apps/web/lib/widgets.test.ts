@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   widgetUrl,
+  revealFramesScript,
+  frameMargin,
   instruments,
   widgetPermission,
   widgetNames,
@@ -109,4 +111,76 @@ test("homepage includes dedicated chart and stock heatmap", () => {
   assert.deepEqual(heatmap.names, ["stock-heatmap"]);
   assert.match(heatmap.timing["stock-heatmap"], /S&P 500/);
   assert.ok(chart.symbols.includes("BSE:SENSEX"));
+});
+
+// Runs revealFramesScript against minimal stand-ins for the DOM observers.
+function frameHarness(withObserver = true) {
+  const attrs = new Map<string, string>();
+  const frame = {
+    nodeType: 1,
+    hidden: false,
+    getAttribute: (k: string) => attrs.get(k) ?? null,
+    setAttribute: (k: string, v: string) => attrs.set(k, v),
+    closest: () => (frame.hidden ? {} : null),
+    matches: () => true,
+    querySelectorAll: () => [],
+  };
+  let mutate: (records: unknown[]) => void = () => {};
+  let intersect: (entries: unknown[]) => void = () => {};
+  const observed = new Set<unknown>();
+  let margin = "";
+  class MO { constructor(cb: typeof mutate) { mutate = cb; } observe() {} }
+  class IO {
+    constructor(cb: typeof intersect, o: { rootMargin: string }) { intersect = cb; margin = o.rootMargin; }
+    observe(t: unknown) { observed.add(t); }
+    unobserve(t: unknown) { observed.delete(t); }
+  }
+  new Function("document", "MutationObserver", "IntersectionObserver", revealFramesScript)(
+    { documentElement: {} }, MO, withObserver ? IO : undefined,
+  );
+  return {
+    frame, observed, margin: () => margin,
+    add(url: string) { attrs.set("data-tv-src", url); mutate([{ type: "childList", addedNodes: [frame] }]); },
+    change(url: string) { attrs.set("data-tv-src", url); mutate([{ type: "attributes", attributeName: "data-tv-src", target: frame }]); },
+    near(yes = true) { intersect([{ isIntersecting: yes, target: frame }]); },
+  };
+}
+
+test("widget frames load only when they come near the viewport", () => {
+  const url = widgetUrl("advanced-chart", "SP:SPX", false, { hostname: "example.com", uri: "example.com/markets" });
+  const h = frameHarness();
+  h.add(url);
+  assert.equal(h.frame.getAttribute("src"), null, "off-screen frame must not start loading");
+  assert.ok(h.observed.has(h.frame));
+  assert.equal(h.margin(), frameMargin);
+  h.near(false);
+  assert.equal(h.frame.getAttribute("src"), null);
+  h.near();
+  assert.equal(h.frame.getAttribute("src"), url);
+  assert.ok(!h.observed.has(h.frame));
+  // A theme switch after loading updates the frame straight away.
+  const dark = widgetUrl("advanced-chart", "SP:SPX", true, { hostname: "example.com", uri: "example.com/markets" });
+  h.change(dark);
+  assert.equal(h.frame.getAttribute("src"), dark);
+});
+
+test("widget frames stay unloaded inside hidden streaming containers", () => {
+  const url = widgetUrl("market-overview", "SP:SPX", false, { hostname: "example.com", uri: "example.com/" });
+  const h = frameHarness();
+  h.frame.hidden = true;
+  h.add(url);
+  assert.ok(!h.observed.has(h.frame));
+  h.frame.hidden = false;
+  h.add(url);
+  h.near();
+  assert.equal(h.frame.getAttribute("src"), url);
+});
+
+test("widget frames load at once without IntersectionObserver, and never from other hosts", () => {
+  const url = widgetUrl("ticker-tape", "SP:SPX", false, { hostname: "example.com", uri: "example.com/" });
+  const h = frameHarness(false);
+  h.add("https://evil.example/embed-widget/x");
+  assert.equal(h.frame.getAttribute("src"), null);
+  h.add(url);
+  assert.equal(h.frame.getAttribute("src"), url);
 });

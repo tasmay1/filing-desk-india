@@ -1,0 +1,171 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "ipos-28-december-cheap-share-same-minimum",
+ "source": "The IPO List",
+ "share": "Someone who picks *cheap shares*",
+ "cta_say": "जो दोस्त सस्ते शेयर ढूंढता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "सत्तावन रुपये का शेयर, दो सौ पैंसठ का शेयर। मिनिमम पैसा लगभग बराबर। कैसे?",
+   "kicker": "IPOs opening 28 December",
+   "shots": [
+    {
+     "label": "Cheap share. Cheap IPO?",
+     "title": "Sasta share, sasta IPO?",
+     "title_size": 92,
+     "prop": "glow",
+     "value": "₹57 vs ₹265",
+     "size": 150,
+     "sub": "SHARE PRICE",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Minimum money *almost the same*"
+    },
+    {
+     "label": "Share price / upper band",
+     "title": "Two IPOs",
+     "prop": "bars",
+     "bars": [
+      [
+       "Shriram Food",
+       57,
+       "₹57",
+       "green"
+      ],
+      [
+       "Transline",
+       265,
+       "₹265",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "*₹57* vs *₹265* a share"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "श्रीराम फ़ूड: सत्तावन रुपये, पर लॉट में दो सौ साठ शेयर। यानी चौदह हज़ार आठ सौ बीस रुपये।",
+   "kicker": "Shriram Food / upper price band",
+   "shots": [
+    {
+     "label": "Shriram Food Industry",
+     "title": "One lot",
+     "prop": "tag",
+     "head": "₹57 a share",
+     "tag_label": "Lot size",
+     "value": "260",
+     "foot": "shares in one lot",
+     "color": "green",
+     "scene": "studio",
+     "line": "One lot = *260 shares*"
+    },
+    {
+     "label": "Minimum application",
+     "title": "260 × ₹57",
+     "prop": "counter",
+     "value": "₹14,820",
+     "head": "One lot costs",
+     "foot": "Our calculation",
+     "color": "green",
+     "scene": "rays",
+     "line": "Minimum *₹14,820*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ट्रांसलाइन: दो सौ पैंसठ रुपये, लॉट में सिर्फ छप्पन शेयर। यानी चौदह हज़ार आठ सौ चालीस।",
+   "kicker": "Transline / upper price band",
+   "shots": [
+    {
+     "label": "Transline Technologies",
+     "title": "One lot",
+     "prop": "tag",
+     "head": "₹265 a share",
+     "tag_label": "Lot size",
+     "value": "56",
+     "foot": "shares in one lot",
+     "color": "red",
+     "scene": "grid",
+     "line": "Only *56 shares* a lot"
+    },
+    {
+     "label": "Minimum application",
+     "title": "56 × ₹265",
+     "prop": "counter",
+     "value": "₹14,840",
+     "head": "One lot costs",
+     "foot": "Our calculation",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Minimum *₹14,840*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ओसवाल केबल्स: एक सौ इकतालीस शेयर, चौदह हज़ार नौ सौ छियालीस रुपये।",
+   "kicker": "Oswal Cables / upper price band",
+   "shots": [
+    {
+     "label": "Oswal Cables",
+     "title": "141 shares",
+     "prop": "phone",
+     "screen_label": "One lot costs",
+     "value": "₹14,946",
+     "sub": "Our calculation",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Minimum *₹14,946*"
+    },
+    {
+     "label": "Minimum application / our calculation",
+     "title": "Almost equal",
+     "prop": "bars",
+     "bars": [
+      [
+       "Shriram",
+       14820,
+       "₹14,820",
+       "green"
+      ],
+      [
+       "Transline",
+       14840,
+       "₹14,840",
+       "yellow"
+      ],
+      [
+       "Oswal",
+       14946,
+       "₹14,946",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Three IPOs, *same ballpark*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सस्ता शेयर, सस्ता आईपीओ नहीं। लॉट भी देखिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Remember",
+   "label": "Cheap share is not a cheap IPO",
+   "title": "Check the lot",
+   "prop": "glow",
+   "value": "LOT SIZE",
+   "size": 170,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "studio",
+   "line": "Price × *lot size*"
+  }
+ ]
+}

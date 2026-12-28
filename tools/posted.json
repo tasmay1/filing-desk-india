@@ -1537,5 +1537,23 @@
   "cover": "covers/2026-12-28-cheap-share-same-minimum.jpg",
   "voice": "hm_omega (Kokoro fallback; ElevenLabs key missing)",
   "instagram_media_id": "18000821637077651"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "msme-dues-for-november-2026-stood-at-48-412-89-crore-on-samadhaan-2-0-of-which-4-d16fcb7a",
+  "slugs": [
+   "msme-dues-for-november-2026-stood-at-48-412-89-crore-on-samadhaan-2-0-of-which-4-d16fcb7a",
+   "msme-dues-samadhaan"
+  ],
+  "headline": "MSME dues for November 2026 stood at ₹48,412.89 crore on SAMADHAAN 2.0, of which ₹41,597.05 crore has been paid, government tells Rajya Sabha",
+  "hook": "Maal diya, paisa kab?",
+  "source": "PIB",
+  "posted_at": "2026-12-28T16:11:14Z",
+  "file": "reels/2026-12-28-msme-dues-unpaid.mp4",
+  "cover": "covers/2026-12-28-msme-dues-unpaid.jpg",
+  "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
+  "instagram_media_id": "18125582012044012"
  }
 ]

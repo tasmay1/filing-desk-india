@@ -1555,5 +1555,23 @@
   "cover": "covers/2026-12-28-msme-dues-unpaid.jpg",
   "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
   "instagram_media_id": "18125582012044012"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "industrial-output-grows-2-8-in-november-2026-as-mining-contracts-april-november-38c95dcd",
+  "slugs": [
+   "industrial-output-grows-2-8-in-november-2026-as-mining-contracts-april-november-38c95dcd",
+   "iip-november-2026"
+  ],
+  "headline": "Industrial output grows 2.8% in November 2026 as mining contracts; April–November growth at 7.1%",
+  "hook": "Ghar ka saamaan kam bana?",
+  "source": "PIB (MoSPI)",
+  "posted_at": "2026-12-28T23:12:27Z",
+  "file": "reels/2026-12-29-iip-household-goods-fell.mp4",
+  "cover": "covers/2026-12-29-iip-household-goods-fell.jpg",
+  "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
+  "instagram_media_id": "18038992592674554"
  }
 ]

@@ -1,0 +1,162 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "industrial-output-grows-2-8-in-november-2026-as-mining-contracts-april-november-38c95dcd",
+ "source": "PIB (MoSPI)",
+ "share": "Someone who tracks the *economy*",
+ "cta_say": "जो इकॉनमी पर नज़र रखता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "नवंबर में फैक्ट्रियों का प्रोडक्शन दो दशमलव आठ परसेंट बढ़ा, पर घर का सामान कम बना। क्यों?",
+   "kicker": "Industrial output / November 2026",
+   "shots": [
+    {
+     "label": "Factory output rose. But...",
+     "title": "Ghar ka saamaan kam bana?",
+     "title_size": 92,
+     "prop": "glow",
+     "value": "-0.9%",
+     "sub": "CONSUMER DURABLES",
+     "color": "red",
+     "scene": "studio",
+     "line": "Household goods *fell*"
+    },
+    {
+     "label": "Index of Industrial Production",
+     "title": "Overall output",
+     "prop": "phone",
+     "screen_label": "IIP / Nov 2026",
+     "value": "+2.8%",
+     "sub": "Year on year",
+     "color": "green",
+     "scene": "grid",
+     "line": "Overall output *up*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कंज़्यूमर ड्यूरेबल्स शून्य दशमलव नौ, और रोज़ का सामान शून्य दशमलव सात परसेंट घटा।",
+   "kicker": "Use-based / year on year",
+   "shots": [
+    {
+     "label": "Use-based / year on year",
+     "title": "Durable goods",
+     "prop": "counter",
+     "value": "-0.9%",
+     "head": "Consumer durables",
+     "foot": "November 2026",
+     "color": "red",
+     "scene": "studio",
+     "line": "Durables down *0.9%*"
+    },
+    {
+     "label": "Consumer goods",
+     "title": "Both fell",
+     "prop": "tag",
+     "head": "Consumer goods",
+     "tag_label": "Non-durables",
+     "value": "-0.7%",
+     "foot": "Everyday goods",
+     "color": "red",
+     "scene": "grid",
+     "line": "Everyday goods down *0.7%*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "माइनिंग चार दशमलव सात परसेंट गिरी, बिजली और गैस नौ दशमलव आठ परसेंट बढ़ी।",
+   "kicker": "Sectors / November 2026",
+   "shots": [
+    {
+     "label": "Mining and quarrying",
+     "title": "Mining fell",
+     "prop": "glow",
+     "value": "-4.7%",
+     "sub": "YEAR ON YEAR",
+     "color": "red",
+     "scene": "rays",
+     "line": "Mining down *4.7%*"
+    },
+    {
+     "label": "Electricity and gas supply",
+     "title": "Power rose",
+     "prop": "phone",
+     "screen_label": "Electricity and gas",
+     "value": "+9.8%",
+     "sub": "Year on year",
+     "color": "green",
+     "scene": "studio",
+     "line": "Power up *9.8%*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "बढ़त मशीनों से आई: इलेक्ट्रिकल इक्विपमेंट पंद्रह दशमलव तीन, मशीनरी नौ दशमलव तीन परसेंट।",
+   "kicker": "Top contributors / manufacturing",
+   "shots": [
+    {
+     "label": "Where the growth came from",
+     "title": "Machines, not homes",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "+15.3%",
+     "sub": "ELECTRICAL EQUIPMENT",
+     "color": "green",
+     "scene": "grid",
+     "line": "Electrical equipment *+15.3%*"
+    },
+    {
+     "label": "Year on year / November 2026",
+     "title": "Top two",
+     "prop": "bars",
+     "bars": [
+      [
+       "Electrical",
+       15.3,
+       "15.3%",
+       "green"
+      ],
+      [
+       "Machinery",
+       9.3,
+       "9.3%",
+       "yellow"
+      ]
+     ],
+     "scene": "studio",
+     "line": "Machinery *+9.3%*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "अप्रैल से नवंबर तक ग्रोथ सात दशमलव एक परसेंट थी।",
+   "kicker": "Quick estimates / April-November 2026",
+   "label": "Growth comparison",
+   "title": "Slower in November",
+   "prop": "bars",
+   "bars": [
+    [
+     "Apr-Nov",
+     7.1,
+     "7.1%",
+     "yellow"
+    ],
+    [
+     "Nov",
+     2.8,
+     "2.8%",
+     "red"
+    ]
+   ],
+   "scene": "rays",
+   "line": "April to November *7.1%*"
+  }
+ ]
+}

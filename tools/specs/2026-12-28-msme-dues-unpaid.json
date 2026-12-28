@@ -1,0 +1,166 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "msme-dues-for-november-2026-stood-at-48-412-89-crore-on-samadhaan-2-0-of-which-4-d16fcb7a",
+ "source": "PIB",
+ "share": "Someone who runs a *small business*",
+ "cta_say": "जो छोटा बिज़नेस चलाता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "माल दे दिया, पैसा नहीं आया? छोटे बिज़नेस के करीब छह हज़ार आठ सौ सोलह करोड़ बाकी हैं।",
+   "kicker": "MSME dues / our calculation",
+   "shots": [
+    {
+     "label": "MSME dues / November 2026",
+     "title": "Maal diya, paisa kab?",
+     "title_size": 96,
+     "prop": "counter",
+     "value": "₹6,816 CR",
+     "head": "Still unpaid",
+     "foot": "Dues minus paid / our calculation",
+     "color": "red",
+     "scene": "studio",
+     "line": "*₹6,816 crore* still unpaid"
+    },
+    {
+     "label": "Small businesses",
+     "title": "Waiting to be paid",
+     "title_size": 92,
+     "prop": "tag",
+     "head": "Micro and small firms",
+     "tag_label": "Still unpaid",
+     "value": "₹6,816 CR",
+     "foot": "Our calculation",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Supplied, but *not paid*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "नवंबर में बकाया अड़तालीस हज़ार चार सौ तेरह करोड़, मिला इकतालीस हज़ार पाँच सौ सत्तानवे करोड़।",
+   "kicker": "SAMADHAAN 2.0 / November 2026",
+   "shots": [
+    {
+     "label": "Dues vs paid",
+     "title": "November 2026",
+     "prop": "bars",
+     "bars": [
+      [
+       "Dues",
+       48413,
+       "₹48,413 Cr",
+       "red"
+      ],
+      [
+       "Paid",
+       41597,
+       "₹41,597 Cr",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Dues *₹48,413 crore*"
+    },
+    {
+     "label": "Amount paid",
+     "title": "Paid so far",
+     "prop": "glow",
+     "value": "₹41,597 Cr",
+     "size": 150,
+     "sub": "OF ₹48,413 CR DUE",
+     "color": "green",
+     "scene": "studio",
+     "line": "Paid *₹41,597 crore*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "झगड़ों के पोर्टल पर करीब तैंतालीस हज़ार केस, फैसला सिर्फ चार हज़ार छह सौ पचास में।",
+   "kicker": "MSME online dispute portal",
+   "shots": [
+    {
+     "label": "Dispute cases / since Oct 2025",
+     "title": "Cases filed",
+     "prop": "bars",
+     "bars": [
+      [
+       "Filed",
+       42953,
+       "42,953",
+       "yellow"
+      ],
+      [
+       "Disposed",
+       4650,
+       "4,650",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "line": "About *43,000* cases filed"
+    },
+    {
+     "label": "Cases decided",
+     "title": "Only this many",
+     "prop": "counter",
+     "value": "4,650",
+     "head": "Disposed",
+     "foot": "Of 42,953 filed since Oct 2025",
+     "color": "red",
+     "scene": "rays",
+     "line": "Only *4,650* decided"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "अब सरकारी कंपनियाँ बिल ट्रेड्स से चुकाएँगी, देर की तो रिव्यू में नेगेटिव मार्क।",
+   "kicker": "New rules / central PSUs",
+   "shots": [
+    {
+     "label": "Central public sector firms",
+     "title": "New rule",
+     "prop": "phone",
+     "screen_label": "MSME bills paid via",
+     "value": "TReDS",
+     "sub": "All central PSUs",
+     "color": "green",
+     "scene": "studio",
+     "line": "Bills via *TReDS*"
+    },
+    {
+     "label": "If they pay late",
+     "title": "Pay late?",
+     "prop": "tag",
+     "head": "Central PSUs",
+     "tag_label": "Performance review",
+     "value": "NEGATIVE",
+     "foot": "Graded, for late payment",
+     "color": "red",
+     "scene": "grid",
+     "line": "Late pay, *negative* review"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "देर से पेमेंट, छोटे सप्लायर का कैश फ्लो बिगाड़ता है।",
+   "kicker": "Why it matters",
+   "label": "Small suppliers",
+   "title": "The real problem",
+   "prop": "glow",
+   "value": "CASH FLOW",
+   "size": 170,
+   "sub": "LATE PAYMENT HURTS",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Late pay hits *cash flow*"
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "centre-tracks-1-940-infrastructure-projects-worth-38-93-lakh-crore-as-of-novembe-ae73e8c9",
+ "source": "PIB (MoSPI)",
+ "share": "A friend who follows *infra news*",
+ "cta_say": "जो दोस्त इंफ्रा की खबरें फॉलो करता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "अड़तीस लाख करोड़ रुपये के सरकारी प्रोजेक्ट्स, और अब तक आधा पैसा भी खर्च नहीं हुआ।",
+   "kicker": "Central infra projects / Nov 2026",
+   "shots": [
+    {"label": "₹38.93 lakh crore of projects", "title": "Aadha bhi nahi?", "title_size": 120, "prop": "glow", "value": "46%", "sub": "OF THE COST SPENT", "color": "yellow",
+     "bg": "delhi-metro-magenta-line.jpg", "credit": "Photo: Fly2Blue / Wikimedia Commons, CC0 (cropped)",
+     "line": "Not even *half* spent"},
+    {"label": "Total cost of projects", "title": "Govt projects", "prop": "tag", "head": "Central sector", "tag_label": "Total cost", "value": "₹38.93 L CR", "foot": "Latest cost, Nov 2026", "color": "yellow", "scene": "grid",
+     "line": "Projects worth *₹38.93 lakh crore*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "नवंबर तक उन्नीस सौ चालीस प्रोजेक्ट्स पर करीब अठारह लाख करोड़ खर्च हुए, यानी करीब छियालीस परसेंट।",
+   "kicker": "PAIMANA portal / as of Nov 2026",
+   "shots": [
+    {"label": "Projects being tracked", "title": "How many?", "prop": "counter", "value": "1,940", "head": "Ongoing projects", "foot": "18 ministries and departments", "color": "white", "scene": "studio",
+     "line": "*1,940* projects"},
+    {"label": "Cost vs spent", "title": "₹ lakh crore", "prop": "bars", "bars": [["Total cost", 38.93, "₹38.93 L Cr", "yellow"], ["Spent", 17.98, "₹17.98 L Cr", "green"]], "scene": "grid",
+     "line": "Spent so far: *46.2%*"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "मतलब करीब इक्कीस लाख करोड़ रुपये का खर्च अभी बाकी है।",
+   "kicker": "Still to spend / our calculation",
+   "shots": [
+    {"label": "Cost minus spent", "title": "Still to come", "prop": "counter", "value": "₹20.95 L CR", "head": "Yet to be spent", "foot": "Our calculation", "color": "green", "scene": "studio",
+     "line": "About *₹21 lakh crore* left"},
+    {"label": "Share of cost not yet spent", "title": "The bigger half", "prop": "phone", "screen_label": "Yet to be spent", "value": "53.8%", "sub": "Our calculation", "color": "yellow", "scene": "rays",
+     "line": "More than *half* still to go"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सबसे ज़्यादा प्रोजेक्ट्स सड़कों के हैं, नौ सौ बासठ, फिर रेलवे के तीन सौ उनहत्तर।",
+   "kicker": "By ministry / number of projects",
+   "shots": [
+    {"label": "Projects by ministry", "title": "Who has most?", "prop": "bars", "bars": [["Roads", 962, "962", "yellow"], ["Railways", 369, "369", "green"]], "scene": "grid",
+     "line": "Roads lead with *962*"},
+    {"label": "Railways", "title": "Then rail", "prop": "glow", "value": "369", "sub": "RAILWAY PROJECTS", "color": "green", "scene": "studio",
+     "line": "Railways: *369* projects"}
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यह खर्च सीमेंट, स्टील और कंस्ट्रक्शन की डिमांड से जुड़ा है।",
+   "kicker": "Why it matters",
+   "label": "Where the money flows",
+   "title": "Demand driver",
+   "prop": "glow", "value": "DEMAND", "size": 190, "sub": "CEMENT · STEEL · CONSTRUCTION", "color": "yellow", "scene": "rays",
+   "line": "Cement, steel, *construction*"
+  }
+ ]
+}

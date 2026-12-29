@@ -1,0 +1,143 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "rbi-fines-udhamsinghnagar-district-cooperative-bank-15-lakh-over-kyc-risk-review-2c2921ee",
+ "source": "RBI",
+ "share": "Someone with a *co-op bank* account",
+ "cta_say": "किसी कोऑपरेटिव बैंक के कस्टमर को यह भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "आर बी आई ने एक कोऑपरेटिव बैंक पर पंद्रह लाख रुपये का फाइन लगाया। कस्टमर्स का क्या?",
+   "kicker": "RBI penalty / 28 Dec 2026",
+   "shots": [
+    {
+     "label": "Bank fined. Your account?",
+     "title": "Aapka account?",
+     "title_size": 120,
+     "prop": "glow",
+     "value": "₹15 LAKH",
+     "sub": "RBI PENALTY",
+     "color": "red",
+     "scene": "studio",
+     "line": "RBI fined a *co-op* bank"
+    },
+    {
+     "label": "Udhamsinghnagar District Co-op Bank",
+     "title": "Rudrapur, Uttarakhand",
+     "title_size": 84,
+     "prop": "counter",
+     "value": "₹15 LAKH",
+     "head": "Penalty",
+     "foot": "Announced 28 Dec 2026",
+     "color": "yellow",
+     "line": "What about *customers*?",
+     "scene": "grid"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "गलती? बैंक ने हर छह महीने में के वाई सी रिस्क रिव्यू का सिस्टम नहीं बनाया।",
+   "kicker": "KYC rules",
+   "shots": [
+    {
+     "label": "The lapse",
+     "title": "Every 6 months",
+     "prop": "glow",
+     "value": "6 MONTHS",
+     "sub": "KYC RISK REVIEW",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Review due *every six months*"
+    },
+    {
+     "label": "Customer accounts",
+     "title": "No system",
+     "prop": "phone",
+     "screen_label": "KYC risk category",
+     "value": "NOT REVIEWED",
+     "sub": "no review system set up",
+     "color": "red",
+     "scene": "studio",
+     "line": "No *system* to review"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "नाबार्ड के इंस्पेक्शन में यह पकड़ा गया, और चौबीस दिसंबर को ऑर्डर आया।",
+   "kicker": "How it was found",
+   "shots": [
+    {
+     "label": "Statutory inspection",
+     "title": "NABARD checked",
+     "prop": "tag",
+     "head": "Financial position",
+     "tag_label": "As on",
+     "value": "31 MAR 2026",
+     "foot": "Inspection by NABARD",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Caught in a *NABARD* check"
+    },
+    {
+     "label": "Penalty order",
+     "title": "Penalty order",
+     "prop": "glow",
+     "value": "24 DEC",
+     "sub": "2026",
+     "color": "red",
+     "scene": "grid",
+     "line": "Order dated *24 December*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आर बी आई कहता है, यह फाइन कस्टमर्स के ट्रांजैक्शन या एग्रीमेंट पर सवाल नहीं है। यह कंप्लायंस की कमी पर है।",
+   "kicker": "RBI says",
+   "shots": [
+    {
+     "label": "Your deals with the bank",
+     "title": "Still valid?",
+     "prop": "phone",
+     "screen_label": "Transactions & agreements",
+     "value": "NOT QUESTIONED",
+     "sub": "the fine is about compliance",
+     "color": "green",
+     "line": "Your deals are *not* questioned",
+     "scene": "studio"
+    },
+    {
+     "label": "Reserve Bank of India says",
+     "title": "A compliance gap",
+     "prop": "glow",
+     "value": "COMPLIANCE",
+     "size": 150,
+     "sub": "REGULATORY GAP",
+     "color": "yellow",
+     "line": "About *compliance*, not you",
+     "bg": "rbi-headquarters-mumbai.jpg",
+     "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "के वाई सी रिव्यू, मनी लॉन्ड्रिंग रोकने का एक ज़रूरी सेफगार्ड है।",
+   "kicker": "Why it matters",
+   "label": "Anti-money-laundering",
+   "title": "KYC is a safeguard",
+   "prop": "glow",
+   "value": "KYC",
+   "size": 230,
+   "sub": "CORE SAFEGUARD",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "A core *safeguard*"
+  }
+ ]
+}

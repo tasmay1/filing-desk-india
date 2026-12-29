@@ -1,0 +1,157 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "conceptia-technologies-sme-ipo-closes-on-30-december-issue-subscribed-34-46-time-367da7ad",
+ "source": "The IPO List",
+ "share": "Someone who applied for an *SME IPO*",
+ "cta_say": "एस एम ई आईपीओ वाले दोस्त को भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "पहले दिन चौंतीस गुना बोली। तो क्या सबको शेयर मिलेगा?",
+   "kicker": "SME IPO / first day of bidding",
+   "shots": [
+    {
+     "label": "Bids vs shares on offer",
+     "title": "34x demand!",
+     "title_size": 130,
+     "prop": "glow",
+     "value": "34.46x",
+     "sub": "SUBSCRIBED ON DAY ONE",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Subscribed *34.46 times*"
+    },
+    {
+     "label": "Everyone who applied",
+     "title": "Share milega?",
+     "title_size": 120,
+     "prop": "phone",
+     "screen_label": "Your application",
+     "value": "?",
+     "sub": "Will you get shares?",
+     "color": "white",
+     "scene": "grid",
+     "line": "Will *you* get shares?"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कॉनसेप्टिया टेक्नोलॉजीज़ में करीब अठारह लाख शेयर ऑफर पर थे, बोली आई करीब छह करोड़ तैंतालीस लाख की।",
+   "kicker": "Conceptia Technologies / 28 Dec, 5 pm",
+   "shots": [
+    {
+     "label": "Shares on offer",
+     "title": "Conceptia Technologies",
+     "title_size": 88,
+     "prop": "tag",
+     "color": "green",
+     "scene": "studio",
+     "line": "About *18.66 lakh* shares offered",
+     "head": "SME IPO / 28 Dec 2026",
+     "tag_label": "Shares offered",
+     "value": "18,65,600",
+     "foot": "Day one of bidding"
+    },
+    {
+     "label": "Shares bid for, day one",
+     "title": "Offered vs bid",
+     "prop": "bars",
+     "bars": [
+      [
+       "Offered",
+       18.656,
+       "18.66 lakh",
+       "green"
+      ],
+      [
+       "Bid for",
+       642.928,
+       "6.43 crore",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Bids for *6.43 crore* shares"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यानी हर शेयर पर करीब चौंतीस बोली। ऐसे आईपीओ में शेयर मिलने का चांस आमतौर पर कम होता है।",
+   "kicker": "Bids per share / our calculation",
+   "shots": [
+    {
+     "label": "For every share on offer",
+     "title": "1 offered, 34 bid",
+     "title_size": 110,
+     "prop": "glow",
+     "value": "1 : 34",
+     "sub": "OUR CALCULATION",
+     "color": "red",
+     "scene": "studio",
+     "line": "About *34 shares* bid per share"
+    },
+    {
+     "label": "Heavily oversubscribed IPOs",
+     "title": "The catch",
+     "prop": "phone",
+     "screen_label": "Chance of allotment",
+     "value": "Lower",
+     "sub": "for each applicant",
+     "color": "red",
+     "scene": "grid",
+     "line": "Allotment chance is *lower*",
+     "kicker": "Heavily oversubscribed / The IPO List"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "पर यह सिर्फ पहले दिन का आंकड़ा है। बोली तीस दिसंबर को बंद होगी।",
+   "kicker": "Day-one figure only",
+   "shots": [
+    {
+     "label": "Subscription figure",
+     "title": "First day only",
+     "prop": "glow",
+     "value": "DAY 1",
+     "size": 200,
+     "sub": "BIDS SO FAR",
+     "color": "white",
+     "scene": "rays",
+     "line": "Only the *first day*"
+    },
+    {
+     "label": "Bidding window",
+     "title": "Still open",
+     "prop": "tag",
+     "head": "Conceptia Technologies",
+     "tag_label": "Bidding closes",
+     "value": "30 DEC",
+     "foot": "SME IPO",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Bidding closes *30 December*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "अलॉटमेंट इकतीस दिसंबर को। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Allotment / expected",
+   "label": "Allotment expected",
+   "title": "Check on 31 Dec",
+   "prop": "counter",
+   "value": "31 DEC",
+   "head": "Allotment expected",
+   "foot": "NOT INVESTMENT ADVICE",
+   "color": "green",
+   "scene": "grid",
+   "line": "Not *investment advice*"
+  }
+ ]
+}

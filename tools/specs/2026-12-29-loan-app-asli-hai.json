@@ -1,0 +1,140 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "government-says-674-fraudulent-loan-apps-blocked-up-to-30-november-2026-rbi-digi-212bc07f",
+ "source": "PIB",
+ "share": "Someone using a *loan app*",
+ "cta_say": "जो लोन ऐप यूज़ करता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "छह सौ चौहत्तर फ़ेक लोन ऐप्स ब्लॉक हो चुके हैं। आपका ऐप असली है या नहीं, कैसे पता करें?",
+   "kicker": "Fraudulent loan apps / India",
+   "shots": [
+    {
+     "label": "Fake loan apps blocked",
+     "title": "Loan app asli hai?",
+     "title_size": 110,
+     "prop": "glow",
+     "value": "674",
+     "sub": "FAKE LOAN APPS BLOCKED",
+     "color": "red",
+     "scene": "studio",
+     "line": "*674* fake apps blocked"
+    },
+    {
+     "label": "Up to 30 November 2026",
+     "title": "Is yours real?",
+     "prop": "phone",
+     "screen_label": "Apps blocked",
+     "value": "674",
+     "sub": "After cybercrime complaints",
+     "color": "red",
+     "scene": "grid",
+     "line": "How do you *check*?"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आर बी आई की डिजिटल लेंडिंग ऐप डायरेक्टरी में तीन हज़ार दो सौ सात एंट्रीज़ हैं। लोन से पहले अपना ऐप वहाँ चेक कीजिए।",
+   "kicker": "RBI digital lending app directory",
+   "shots": [
+    {
+     "label": "RBI app directory",
+     "title": "The RBI list",
+     "prop": "counter",
+     "value": "3,207",
+     "head": "Entries in the directory",
+     "foot": "As of 22 December 2026",
+     "color": "green",
+     "scene": "studio",
+     "line": "*3,207* entries listed"
+    },
+    {
+     "label": "Before you borrow",
+     "title": "Check the app",
+     "prop": "none",
+     "bg": "rbi-headquarters-mumbai.jpg",
+     "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+     "line": "Check it on the *RBI list*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "असली ऐप भी आपके कॉन्टैक्ट्स, फ़ाइल्स, फ़ोटोज़ और कॉल लॉग्स नहीं देख सकता।",
+   "kicker": "RBI digital lending rules",
+   "shots": [
+    {
+     "label": "What a loan app can't see",
+     "title": "Your contacts",
+     "prop": "tag",
+     "head": "Digital lending rules",
+     "tag_label": "App access to contacts",
+     "value": "BANNED",
+     "foot": "RBI rules",
+     "color": "red",
+     "scene": "grid",
+     "line": "Contacts are *off-limits*"
+    },
+    {
+     "label": "Also banned",
+     "title": "Your phone data",
+     "prop": "glow",
+     "value": "NO ACCESS",
+     "size": 150,
+     "sub": "FILES / PHOTOS / CALL LOGS",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "No files, photos or *call logs*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "और एक जनवरी दो हज़ार सत्ताईस से रिकवरी एजेंट न धमकी दे सकते, न आपकी डिटेल्स सोशल मीडिया पर डाल सकते।",
+   "kicker": "New RBI recovery rules",
+   "shots": [
+    {
+     "label": "New recovery rules",
+     "title": "Rules take effect",
+     "prop": "glow",
+     "value": "1 JAN 2027",
+     "color": "green",
+     "scene": "studio",
+     "line": "New rules from *1 January*",
+     "size": 150,
+     "sub": "LOAN RECOVERY DIRECTIONS"
+    },
+    {
+     "label": "Recovery agents",
+     "title": "Not allowed",
+     "prop": "phone",
+     "screen_label": "Recovery agents",
+     "value": "No threats",
+     "sub": "No posting your details online",
+     "color": "red",
+     "scene": "grid",
+     "line": "*No threats*, no social media posts"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "पहले ऐप चेक कीजिए, फिर अपना डेटा दीजिए।",
+   "kicker": "Before you borrow",
+   "label": "Check the RBI directory",
+   "title": "Verify the app",
+   "prop": "glow",
+   "value": "CHECK FIRST",
+   "size": 150,
+   "sub": "THEN SHARE YOUR DATA",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Check first, *then* share data"
+  }
+ ]
+}

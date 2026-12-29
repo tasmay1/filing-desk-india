@@ -1573,5 +1573,25 @@
   "cover": "covers/2026-12-29-iip-household-goods-fell.jpg",
   "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
   "instagram_media_id": "18038992592674554"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "government-says-674-fraudulent-loan-apps-blocked-up-to-30-november-2026-rbi-digi-212bc07f",
+  "slugs": [
+   "government-says-674-fraudulent-loan-apps-blocked-up-to-30-november-2026-rbi-digi-212bc07f",
+   "fraudulent-loan-apps-rbi-directory"
+  ],
+  "headline": "Government says 674 fraudulent loan apps blocked up to 30 November 2026; RBI digital lending app directory lists 3,207 entries",
+  "hook": "Loan app asli hai?",
+  "source": "PIB",
+  "posted_at": "2026-12-29T02:11:06Z",
+  "file": "reels/2026-12-29-loan-app-asli-hai.mp4",
+  "cover": "covers/2026-12-29-loan-app-asli-hai.jpg",
+  "image": "rbi-headquarters-mumbai.jpg",
+  "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
+  "instagram_media_id": "18139508287809621"
  }
 ]

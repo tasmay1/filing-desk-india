@@ -1,0 +1,168 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "shriram-food-industry-ipo-closes-on-30-december-issue-subscribed-2-82-times-afte-c761a6ba",
+ "source": "The IPO List",
+ "share": "Someone who bids in *IPOs*",
+ "cta_say": "जो दोस्त आईपीओ में बोली लगाता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "बड़े फंड्स ने पंद्रह गुना बोली लगाई, पर रिटेल हिस्सा आधा भी नहीं भरा?",
+   "kicker": "Shriram Food IPO / Day 1",
+   "shots": [
+    {
+     "label": "Big funds vs small investors",
+     "title": "Retail sirf 0.48x?",
+     "title_size": 110,
+     "prop": "glow",
+     "value": "15.6x",
+     "sub": "QIB PORTION, DAY 1",
+     "color": "green",
+     "scene": "studio",
+     "line": "Big funds bid *15.6 times*"
+    },
+    {
+     "label": "Retail portion / Day 1",
+     "title": "Half not filled",
+     "prop": "phone",
+     "screen_label": "Retail portion",
+     "value": "0.48x",
+     "sub": "less than half filled",
+     "color": "red",
+     "scene": "grid",
+     "line": "Retail: *less than half*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "पहले दिन क्यू आई बी पंद्रह पॉइंट छह गुना, एन आई आई आठ गुना।",
+   "kicker": "Subscription / 28 Dec, 5 pm",
+   "shots": [
+    {
+     "label": "Times subscribed / Day 1",
+     "title": "Who bid?",
+     "prop": "bars",
+     "bars": [
+      [
+       "QIB",
+       15.6,
+       "15.6x",
+       "green"
+      ],
+      [
+       "NII",
+       8.04,
+       "8.04x",
+       "yellow"
+      ],
+      [
+       "Retail",
+       0.48,
+       "0.48x",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "line": "QIB *15.6x*, NII 8.04x"
+    },
+    {
+     "label": "Non-institutional investors",
+     "title": "High-value bids",
+     "prop": "tag",
+     "head": "NII portion",
+     "tag_label": "Subscribed",
+     "value": "8.04x",
+     "foot": "By 5 pm, 28 Dec",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "NII bid about *8 times*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "रिटेल सिर्फ़ शून्य पॉइंट चार आठ गुना। कुल इश्यू दो पॉइंट आठ दो गुना।",
+   "kicker": "Retail vs overall / Day 1",
+   "shots": [
+    {
+     "label": "Retail portion",
+     "title": "Not full yet",
+     "prop": "glow",
+     "value": "0.48x",
+     "sub": "RETAIL PORTION, DAY 1",
+     "color": "red",
+     "scene": "rays",
+     "line": "Retail only *0.48 times*"
+    },
+    {
+     "label": "Whole issue / Day 1",
+     "title": "Overall",
+     "prop": "counter",
+     "value": "2.82X",
+     "head": "Issue subscribed",
+     "foot": "All portions together",
+     "color": "green",
+     "scene": "studio",
+     "line": "Overall *2.82 times*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सात करोड़ चवालीस लाख शेयरों की बोली, ऑफर पर दो करोड़ चौंसठ लाख।",
+   "kicker": "Shares bid vs offered / Day 1",
+   "shots": [
+    {
+     "label": "Shares, in crore / Day 1",
+     "title": "Bids vs offer",
+     "prop": "bars",
+     "bars": [
+      [
+       "Bid for",
+       7.446868,
+       "7.44 Cr",
+       "green"
+      ],
+      [
+       "Offered",
+       2.64,
+       "2.64 Cr",
+       "yellow"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Bids for *7.44 crore* shares"
+    },
+    {
+     "label": "Shares on offer",
+     "title": "On offer",
+     "prop": "phone",
+     "screen_label": "Shares offered",
+     "value": "2.64 Cr",
+     "sub": "2,64,00,000 shares",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Only *2.64 crore* on offer"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ये पहले दिन के आंकड़े हैं, तीस दिसंबर तक बदल सकते हैं। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Bidding closes 30 Dec",
+   "label": "Day 1 numbers only",
+   "title": "Can change",
+   "prop": "glow",
+   "value": "DAY 1",
+   "size": 200,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Figures *can change*"
+  }
+ ]
+}

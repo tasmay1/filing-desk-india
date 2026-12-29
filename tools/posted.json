@@ -1593,5 +1593,25 @@
   "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
   "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
   "instagram_media_id": "18139508287809621"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "rbi-trend-and-progress-report-bank-gnpa-ratio-falls-to-1-5-at-end-september-2026-8beb92b2",
+  "slugs": [
+   "rbi-trend-and-progress-report-bank-gnpa-ratio-falls-to-1-5-at-end-september-2026-8beb92b2",
+   "rbi-trend-progress-banking-2025-26"
+  ],
+  "headline": "RBI trend and progress report: bank GNPA ratio falls to 1.5% at end-September 2026, capital ratio at 17.6%",
+  "hook": "₹100 loan, kitna phansa?",
+  "source": "RBI",
+  "posted_at": "2026-12-29T03:12:09Z",
+  "file": "reels/2026-12-29-bank-bad-loans-per-100.mp4",
+  "cover": "covers/2026-12-29-bank-bad-loans-per-100.jpg",
+  "image": "rbi-headquarters-mumbai.jpg",
+  "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
+  "instagram_media_id": "17889115776629375"
  }
 ]

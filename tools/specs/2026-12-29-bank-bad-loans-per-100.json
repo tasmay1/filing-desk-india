@@ -1,0 +1,164 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "rbi-trend-and-progress-report-bank-gnpa-ratio-falls-to-1-5-at-end-september-2026-8beb92b2",
+ "source": "RBI",
+ "share": "Someone with money in a *bank*",
+ "cta_say": "जिसका पैसा बैंक में रखा है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "बैंकों के हर सौ रुपये के लोन में कितना पैसा फँसा हुआ है? सिर्फ़ डेढ़ रुपया।",
+   "kicker": "Bad loans / Indian banks",
+   "shots": [
+    {
+     "label": "Every ₹100 banks lend",
+     "title": "₹100 loan, kitna phansa?",
+     "title_size": 100,
+     "prop": "glow",
+     "value": "₹100",
+     "sub": "LENT BY BANKS",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "How much is *stuck*?"
+    },
+    {
+     "label": "Bad loans per ₹100 lent",
+     "title": "Just this much",
+     "prop": "counter",
+     "value": "₹1.50",
+     "head": "Stuck in bad loans",
+     "foot": "Our calculation from 1.5% GNPA",
+     "color": "green",
+     "scene": "grid",
+     "kicker": "Bad loans / our calculation",
+     "line": "Only *₹1.50*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आर बी आई के हिसाब से, सितंबर के अंत में बैंकों का ग्रॉस एन पी ए डेढ़ परसेंट रहा। मार्च में ये एक पॉइंट सात था।",
+   "kicker": "Scheduled commercial banks",
+   "shots": [
+    {
+     "label": "RBI report / 28 Dec 2026",
+     "title": "Gross NPA",
+     "prop": "glow",
+     "value": "1.5%",
+     "sub": "END-SEPTEMBER 2026",
+     "color": "green",
+     "bg": "rbi-headquarters-mumbai.jpg",
+     "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+     "line": "Gross NPA at *1.5%*"
+    },
+    {
+     "label": "Gross NPA ratio",
+     "title": "March vs September",
+     "prop": "bars",
+     "bars": [
+      [
+       "Mar 2026",
+       1.7,
+       "1.7%",
+       "yellow"
+      ],
+      [
+       "Sep 2026",
+       1.5,
+       "1.5%",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Down from *1.7%*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "बैंकों के पास कैपिटल का कुशन भी है। कैपिटल रेश्यो सत्रह पॉइंट छह परसेंट।",
+   "kicker": "Capital to risk-weighted assets",
+   "shots": [
+    {
+     "label": "Banks' safety cushion",
+     "title": "Capital ratio",
+     "prop": "tag",
+     "head": "Commercial banks",
+     "tag_label": "CRAR / 30 Sep 2026",
+     "value": "17.6%",
+     "foot": "Safety buffer",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Capital ratio *17.6%*"
+    },
+    {
+     "label": "Capital ratio",
+     "title": "March vs September",
+     "prop": "bars",
+     "bars": [
+      [
+       "Mar 2026",
+       17.7,
+       "17.7%",
+       "white"
+      ],
+      [
+       "Sep 2026",
+       17.6,
+       "17.6%",
+       "yellow"
+      ]
+     ],
+     "scene": "rays",
+     "line": "Almost *unchanged*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "कमाई? हर सौ रुपये के एसेट्स पर करीब एक रुपया चालीस पैसे। इक्विटी पर रिटर्न तेरह पॉइंट छह परसेंट।",
+   "kicker": "Bank profitability",
+   "shots": [
+    {
+     "label": "Return on assets / 1.4%",
+     "title": "What banks earn",
+     "prop": "phone",
+     "screen_label": "Earned per ₹100 of assets",
+     "value": "₹1.40",
+     "sub": "Our calculation",
+     "color": "green",
+     "scene": "grid",
+     "kicker": "Return on assets / our calculation",
+     "line": "*₹1.40* per ₹100"
+    },
+    {
+     "label": "April-September 2026, annualised",
+     "title": "Return on equity",
+     "prop": "glow",
+     "value": "13.6%",
+     "sub": "ANNUALISED, H1 2026-27",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "ROE at *13.6%*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "मतलब आर बी आई के हिसाब से बैंकिंग सेक्टर मज़बूत बना हुआ है।",
+   "kicker": "RBI's verdict",
+   "label": "Report on Trend and Progress of Banking",
+   "title": "Bottom line",
+   "prop": "glow",
+   "value": "RESILIENT",
+   "size": 170,
+   "sub": "RBI ON THE BANKING SECTOR",
+   "color": "green",
+   "scene": "rays",
+   "line": "Banks stayed *resilient*"
+  }
+ ]
+}

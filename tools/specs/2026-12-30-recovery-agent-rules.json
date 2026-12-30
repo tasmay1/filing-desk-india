@@ -1,0 +1,145 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "government-says-674-fraudulent-loan-apps-blocked-up-to-30-november-2026-rbi-digi-212bc07f",
+ "source": "PIB",
+ "share": "Someone getting *recovery calls*",
+ "cta_say": "जिसे लोन रिकवरी कॉल्स आते हैं, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "लोन रिकवरी एजेंट धमकी दे रहा है? एक जनवरी से आर बी आई के नए नियम इसे मना करते हैं।",
+   "kicker": "RBI loan recovery rules",
+   "shots": [
+    {
+     "label": "Recovery agent threatening you?",
+     "title": "Dhamki?",
+     "title_size": 130,
+     "prop": "glow",
+     "value": "1 JAN 2027",
+     "size": 150,
+     "sub": "NEW RECOVERY RULES",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Threats banned from *1 Jan 2027*"
+    },
+    {
+     "label": "Recovery calls",
+     "title": "New RBI rules",
+     "prop": "phone",
+     "screen_label": "Recovery call",
+     "value": "No threats",
+     "sub": "From 1 Jan 2027",
+     "color": "green",
+     "scene": "grid",
+     "line": "RBI rules say *no threats*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आर बी आई ने ये नियम छह अगस्त दो हज़ार छब्बीस को जारी किए थे, और ये एक जनवरी दो हज़ार सत्ताईस से लागू होंगे।",
+   "kicker": "Amended RBI directions",
+   "shots": [
+    {
+     "label": "Loan recovery and recovery agents",
+     "title": "Issued",
+     "prop": "tag",
+     "head": "RBI directions",
+     "tag_label": "Issued on",
+     "value": "6 AUG 2026",
+     "foot": "Loan recovery rules",
+     "color": "yellow",
+     "bg": "rbi-headquarters-mumbai.jpg",
+     "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+     "line": "Issued on *6 August 2026*"
+    },
+    {
+     "label": "Takes effect",
+     "title": "Starts",
+     "prop": "glow",
+     "value": "1 JAN",
+     "size": 230,
+     "sub": "2027",
+     "color": "green",
+     "scene": "rays",
+     "line": "In force from *1 January 2027*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "धमकी नहीं दे सकते, और न आपको या आपके रिश्तेदारों को परेशान कर सकते।",
+   "kicker": "What agents cannot do",
+   "shots": [
+    {
+     "label": "Banned",
+     "title": "Agents cannot",
+     "prop": "glow",
+     "value": "NO",
+     "size": 260,
+     "sub": "THREATS",
+     "color": "red",
+     "scene": "studio",
+     "line": "Agents cannot *threaten* you"
+    },
+    {
+     "label": "Your family too",
+     "title": "No harassment",
+     "prop": "phone",
+     "screen_label": "You and relatives",
+     "value": "Off limits",
+     "sub": "No harassment",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Or harass your *relatives*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आपकी डिटेल्स सोशल मीडिया पर डालना भी मना है। और लोन ऐप आपके कॉन्टैक्ट्स और फ़ोटोज़ नहीं देख सकता।",
+   "kicker": "Your data",
+   "shots": [
+    {
+     "label": "Banned",
+     "title": "Social media",
+     "prop": "phone",
+     "screen_label": "Your loan details",
+     "value": "No posting",
+     "sub": "On social media",
+     "color": "red",
+     "scene": "studio",
+     "line": "No posting your *details*"
+    },
+    {
+     "label": "Loan apps",
+     "title": "App access",
+     "prop": "glow",
+     "value": "NO",
+     "size": 260,
+     "sub": "CONTACTS OR PHOTOS",
+     "color": "green",
+     "scene": "grid",
+     "line": "Apps cannot see *contacts*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "लोन लिया है, तो अपने ये हक़ जानिए।",
+   "kicker": "Borrower rights",
+   "label": "Took a loan?",
+   "title": "Your protection",
+   "prop": "glow",
+   "value": "RIGHTS",
+   "size": 200,
+   "sub": "FROM 1 JAN 2027",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Know your *rights*"
+  }
+ ]
+}

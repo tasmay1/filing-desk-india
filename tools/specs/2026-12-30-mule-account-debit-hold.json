@@ -1,0 +1,145 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "government-says-674-fraudulent-loan-apps-blocked-up-to-30-november-2026-rbi-digi-212bc07f",
+ "source": "PIB",
+ "share": "Anyone with a *bank account*",
+ "cta_say": "जिसका भी बैंक अकाउंट है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "तीस नवंबर तक, छत्तीस लाख से ज़्यादा बैंक अकाउंट्स पर म्यूल अकाउंट होने का शक है।",
+   "kicker": "Suspected mule accounts",
+   "shots": [
+    {
+     "label": "Suspected mule accounts",
+     "title": "36 lakh accounts?",
+     "title_size": 110,
+     "prop": "counter",
+     "value": "36.13 LAKH",
+     "head": "Suspected mule accounts",
+     "foot": "Suspect Registry",
+     "color": "red",
+     "scene": "studio",
+     "line": "*36.13 lakh* suspect accounts"
+    },
+    {
+     "label": "I4C Suspect Registry",
+     "title": "Flagged",
+     "prop": "phone",
+     "screen_label": "Suspect Registry",
+     "value": "36.13 lakh",
+     "sub": "As of 30 Nov 2026",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Count as of *30 Nov 2026*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "इस डेटा से करीब उनतालीस हज़ार करोड़ रुपये के ट्रांज़ैक्शन्स रोक दिए गए।",
+   "kicker": "Using Suspect Registry data",
+   "shots": [
+    {
+     "label": "Transactions declined",
+     "title": "Blocked",
+     "prop": "glow",
+     "value": "₹39,000 CR",
+     "size": 170,
+     "sub": "TRANSACTIONS DECLINED",
+     "color": "green",
+     "scene": "rays",
+     "line": "About *₹39,000 crore* stopped"
+    },
+    {
+     "label": "Using that data",
+     "title": "Payment stopped",
+     "prop": "phone",
+     "screen_label": "Transaction",
+     "value": "Declined",
+     "sub": "About ₹39,000 Cr in all",
+     "color": "red",
+     "scene": "studio",
+     "line": "Transactions *declined*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आर बी आई के सत्ताईस नवंबर के के वाई सी नियमों में, शक वाले अकाउंट पर टेम्पररी डेबिट होल्ड लग सकता है।",
+   "kicker": "RBI KYC amendment",
+   "shots": [
+    {
+     "label": "New KYC directions",
+     "title": "RBI rule",
+     "prop": "tag",
+     "head": "RBI KYC directions",
+     "tag_label": "Dated",
+     "value": "27 NOV 2026",
+     "foot": "Amendment",
+     "color": "yellow",
+     "bg": "rbi-headquarters-mumbai.jpg",
+     "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+     "line": "RBI KYC rules, *27 Nov 2026*"
+    },
+    {
+     "label": "Suspected mule account",
+     "title": "Debit hold",
+     "prop": "phone",
+     "screen_label": "Suspected account",
+     "value": "Debit hold",
+     "sub": "Temporary",
+     "color": "red",
+     "scene": "grid",
+     "line": "A temporary *debit hold*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यानी पैसा बाहर नहीं जाएगा। ये लागू होगा एक जुलाई दो हज़ार सत्ताईस से, या बैंक चाहे तो पहले।",
+   "kicker": "When it starts",
+   "shots": [
+    {
+     "label": "During the hold",
+     "title": "Money out?",
+     "prop": "glow",
+     "value": "NO DEBITS",
+     "size": 160,
+     "sub": "MONEY CANNOT GO OUT",
+     "color": "red",
+     "scene": "studio",
+     "line": "Money *cannot go out*"
+    },
+    {
+     "label": "Effective from",
+     "title": "Starts",
+     "prop": "glow",
+     "value": "1 JUL 2027",
+     "size": 150,
+     "sub": "OR EARLIER, IF THE BANK CHOOSES",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "From *1 July 2027* or earlier"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "किसी और को अपना बैंक अकाउंट इस्तेमाल करने देने से पहले, ये नियम याद रखिए।",
+   "kicker": "Before you lend it",
+   "label": "Lending your account?",
+   "title": "Think first",
+   "prop": "glow",
+   "value": "YOUR A/C",
+   "size": 180,
+   "sub": "KEEP IT YOURS",
+   "color": "green",
+   "scene": "grid",
+   "line": "Remember this *rule*"
+  }
+ ]
+}

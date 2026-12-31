@@ -1,0 +1,155 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "transline-technologies-ipo-allotment-expected-on-31-december-retail-portion-subs-808550ec",
+ "source": "The IPO List",
+ "share": "Someone who applied for *Transline*",
+ "cta_say": "जिसने ट्रांसलाइन में अप्लाई किया, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "ट्रांसलाइन में शेयर नहीं मिले, तो पैसा कब लौटेगा? एक लॉट पर करीब चौदह हज़ार आठ सौ चालीस रुपये ब्लॉक।",
+   "kicker": "Transline Technologies IPO",
+   "shots": [
+    {
+     "label": "No shares? Your blocked money",
+     "title": "Paisa kab wapas?",
+     "title_size": 110,
+     "prop": "glow",
+     "value": "₹14,840",
+     "sub": "BLOCKED PER LOT",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "No shares? When is money *back*?"
+    },
+    {
+     "label": "One lot at the upper price",
+     "title": "Blocked per lot",
+     "prop": "phone",
+     "screen_label": "Blocked per lot",
+     "value": "₹14,840",
+     "sub": "56 shares × ₹265",
+     "color": "yellow",
+     "scene": "grid",
+     "kicker": "Our calculation / 56 × ₹265",
+     "line": "About *₹14,840* per lot"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "रिटेल हिस्सा सात दशमलव आठ छह गुना भरा, यानी हर लॉट पर करीब आठ बोलियाँ।",
+   "kicker": "Retail portion",
+   "shots": [
+    {
+     "label": "Retail portion subscribed",
+     "title": "Heavy demand",
+     "prop": "counter",
+     "value": "7.86X",
+     "head": "Retail subscription",
+     "foot": "Source: The IPO List",
+     "color": "red",
+     "scene": "studio",
+     "line": "Retail subscribed *7.86 times*"
+    },
+    {
+     "label": "Bids for every lot on offer",
+     "title": "Offered vs bid",
+     "prop": "bars",
+     "bars": [
+      [
+       "On offer",
+       1,
+       "1 lot",
+       "green"
+      ],
+      [
+       "Bid for",
+       7.86,
+       "7.86 lots",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "kicker": "Our calculation / from 7.86x",
+     "line": "About *8x* bids per lot"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "अलॉटमेंट इकतीस दिसंबर, रिज़ल्ट रात करीब नौ बजे तक। बिगशेयर या बी एस ई पर चेक करें।",
+   "kicker": "Allotment / 31 December 2026",
+   "shots": [
+    {
+     "label": "Basis of allotment",
+     "title": "Result day",
+     "prop": "tag",
+     "head": "Allotment",
+     "tag_label": "Result by about 9 pm",
+     "value": "31 DEC",
+     "foot": "Expected date",
+     "color": "green",
+     "scene": "studio",
+     "line": "Result by about *9 pm*"
+    },
+    {
+     "label": "Where to check",
+     "title": "Check status",
+     "prop": "phone",
+     "screen_label": "Registrar",
+     "value": "Bigshare",
+     "sub": "or BSE status page",
+     "color": "white",
+     "scene": "grid",
+     "line": "Check on *Bigshare* or BSE"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "शेयर नहीं मिले, तो एक जनवरी को पैसा रिलीज़। मिले, तो उसी दिन डीमैट में।",
+   "kicker": "Refunds / 1 January 2027",
+   "shots": [
+    {
+     "label": "The answer",
+     "title": "Money back",
+     "prop": "glow",
+     "value": "1 JAN",
+     "sub": "REFUNDS / MANDATES RELEASED",
+     "color": "green",
+     "scene": "rays",
+     "line": "Refund or release on *1 January*"
+    },
+    {
+     "label": "If you get shares",
+     "title": "Demat credit",
+     "prop": "phone",
+     "screen_label": "Shares in demat",
+     "value": "1 Jan",
+     "sub": "2027, if allotted",
+     "color": "green",
+     "scene": "grid",
+     "line": "Shares credited *1 January*",
+     "kicker": "Demat credit / 1 January 2027"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "लिस्टिंग चार जनवरी को है। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Listing / 4 January 2027",
+   "label": "Listing date",
+   "title": "Listing",
+   "prop": "glow",
+   "value": "4 JAN",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "studio",
+   "line": "Listing on *4 January*"
+  }
+ ]
+}

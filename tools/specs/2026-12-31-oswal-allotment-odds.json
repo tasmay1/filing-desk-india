@@ -1,0 +1,156 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "oswal-cables-ipo-allotment-expected-on-31-december-retail-portion-subscribed-4-8-b32a478d",
+ "source": "The IPO List",
+ "share": "Someone who applied for *Oswal Cables*",
+ "cta_say": "ओसवाल केबल्स वाले दोस्त को भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "ओसवाल केबल्स में हर रिटेल लॉट के लिए करीब पाँच बोलियाँ। शेयर किसे मिलेंगे?",
+   "kicker": "Oswal Cables IPO / retail portion",
+   "shots": [
+    {
+     "label": "Retail portion subscribed",
+     "title": "5 mein se 1?",
+     "title_size": 130,
+     "prop": "glow",
+     "value": "4.89x",
+     "sub": "RETAIL SUBSCRIPTION",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Retail bids *4.89x* the quota"
+    },
+    {
+     "label": "Bids per lot on offer",
+     "title": "Who gets shares?",
+     "title_size": 96,
+     "prop": "phone",
+     "screen_label": "Bids per retail lot",
+     "value": "≈5",
+     "sub": "Our calculation",
+     "color": "red",
+     "scene": "grid",
+     "kicker": "Our calculation / from 4.89x",
+     "line": "About *5 bids* for every lot"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "रिटेल लॉट करीब एक लाख छह हज़ार, बोली करीब पाँच लाख उन्नीस हज़ार लॉट की।",
+   "kicker": "Retail quota vs bids",
+   "shots": [
+    {
+     "label": "Retail lots on offer",
+     "title": "The quota",
+     "prop": "counter",
+     "value": "1,06,082",
+     "head": "Retail lots",
+     "foot": "Source: The IPO List",
+     "color": "green",
+     "scene": "studio",
+     "line": "About *1.06 lakh* lots on offer"
+    },
+    {
+     "label": "Lots on offer vs lots bid",
+     "title": "The demand",
+     "prop": "bars",
+     "bars": [
+      [
+       "On offer",
+       106082,
+       "1.06 lakh",
+       "green"
+      ],
+      [
+       "Bid for",
+       518741,
+       "5.19 lakh",
+       "red"
+      ]
+     ],
+     "scene": "grid",
+     "kicker": "Our calculation / 4.89 x quota",
+     "line": "Bids for *5.19 lakh* lots"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यानी चार लाख से ज़्यादा लॉट खाली हाथ। हर पाँच में से लगभग चार।",
+   "kicker": "Our calculation",
+   "shots": [
+    {
+     "label": "Lots bid that get no shares",
+     "title": "Left out",
+     "prop": "counter",
+     "value": "4.13 LAKH",
+     "head": "Lots without shares",
+     "foot": "5.19 lakh minus 1.06 lakh",
+     "color": "red",
+     "scene": "studio",
+     "line": "Over *4 lakh* lots get nothing"
+    },
+    {
+     "label": "Share of bids left out",
+     "title": "4 in 5",
+     "prop": "phone",
+     "screen_label": "Bids without shares",
+     "value": "4 in 5",
+     "sub": "Our calculation",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Roughly *4 in every 5*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "रिज़ल्ट इकतीस दिसंबर रात करीब नौ बजे तक। शेयर नहीं मिले, तो ब्लॉक पैसा एक जनवरी को रिलीज़ होना है।",
+   "kicker": "Allotment timeline",
+   "shots": [
+    {
+     "label": "Allotment result",
+     "title": "When?",
+     "prop": "tag",
+     "head": "Oswal Cables",
+     "tag_label": "Result expected by",
+     "value": "31 DEC, 9 PM",
+     "foot": "MUFG Intime",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Result by about *9 pm, 31 Dec*"
+    },
+    {
+     "label": "No shares?",
+     "title": "Your money",
+     "prop": "phone",
+     "screen_label": "Blocked funds released",
+     "value": "1 JAN",
+     "sub": "For unsuccessful bids",
+     "color": "green",
+     "scene": "grid",
+     "line": "Blocked money freed *1 January*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "एक जनवरी को बैंक बैलेंस चेक कीजिए। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "If you applied",
+   "label": "No shares? Watch your bank",
+   "title": "Check your bank",
+   "prop": "glow",
+   "value": "1 JAN",
+   "size": 210,
+   "sub": "NOT INVESTMENT ADVICE",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "Check your bank on *1 January*"
+  }
+ ]
+}

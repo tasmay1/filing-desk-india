@@ -1765,5 +1765,25 @@
   "cover": "covers/2026-12-31-transline-refund-date.jpg",
   "voice": "hm_omega (Kokoro fallback; ElevenLabs key not configured)",
   "instagram_media_id": "18115959386221547"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "rbi-sets-12-354-per-unit-as-final-redemption-price-for-sgb-2018-19-series-iv-due-439f454e",
+  "slugs": [
+   "rbi-sets-12-354-per-unit-as-final-redemption-price-for-sgb-2018-19-series-iv-due-439f454e",
+   "sgb-2018-19-series-iv"
+  ],
+  "headline": "RBI sets ₹12,354 per unit as final redemption price for SGB 2018-19 Series-IV, due on 1 January 2027",
+  "hook": "8 saal baad, kitna?",
+  "source": "RBI",
+  "posted_at": "2027-01-01T01:46:00Z",
+  "file": "reels/2027-01-01-sgb-redemption-price.mp4",
+  "cover": "covers/2027-01-01-sgb-redemption-price.jpg",
+  "image": "rbi-headquarters-mumbai.jpg",
+  "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
+  "instagram_media_id": "18123322145000554"
  }
 ]

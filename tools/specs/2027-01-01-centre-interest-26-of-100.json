@@ -1,0 +1,181 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "centre-s-receipts-reach-21-33-979-crore-and-spending-32-05-378-crore-in-april-no-73455eb9",
+ "source": "PIB, Ministry of Finance",
+ "share": "Someone who pays *income tax*",
+ "cta_say": "जो इनकम टैक्स भरता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "सरकार के हर सौ रुपये के खर्च में, करीब छब्बीस रुपये सिर्फ ब्याज में जाते हैं।",
+   "kicker": "Centre's spending / our calculation",
+   "shots": [
+    {
+     "label": "Of every ₹100 the Centre spends",
+     "title": "₹100 mein ₹26 byaaj?",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "₹26",
+     "size": 260,
+     "sub": "GOES ON INTEREST",
+     "color": "red",
+     "scene": "studio",
+     "line": "About *₹26* of every ₹100"
+    },
+    {
+     "label": "Interest payments / share of spending",
+     "title": "Just interest",
+     "prop": "glow",
+     "value": "26%",
+     "sub": "OUR CALCULATION",
+     "color": "yellow",
+     "bg": "north-block-finance-ministry.jpg",
+     "credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+     "line": "Goes only on *interest*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "अप्रैल से नवंबर तक, केंद्र ने बत्तीस लाख करोड़ से ज़्यादा खर्च किए। इसमें आठ लाख सैंतीस हज़ार करोड़ ब्याज था।",
+   "kicker": "Centre's accounts / Apr–Nov 2026",
+   "shots": [
+    {
+     "label": "Total spending / Apr–Nov 2026",
+     "title": "Spent",
+     "prop": "tag",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Over *₹32 lakh crore* spent",
+     "head": "Total expenditure",
+     "tag_label": "April to November 2026",
+     "value": "₹32,05,378 CR",
+     "foot": "Centre's accounts, PIB"
+    },
+    {
+     "label": "Spending vs interest",
+     "title": "Apr–Nov 2026",
+     "prop": "bars",
+     "bars": [
+      [
+       "Total spend",
+       32.05,
+       "₹32.05 lakh Cr",
+       "yellow"
+      ],
+      [
+       "Interest",
+       8.37,
+       "₹8.37 lakh Cr",
+       "red"
+      ]
+     ],
+     "scene": "studio",
+     "line": "Interest: *₹8.37 lakh crore*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "और कमाई, करीब इक्कीस लाख चौंतीस हज़ार करोड़। यानी हर सौ की कमाई पर, करीब डेढ़ सौ का खर्च।",
+   "kicker": "Receipts vs spending / our calculation",
+   "shots": [
+    {
+     "label": "Total receipts / Apr–Nov 2026",
+     "title": "Earned vs spent",
+     "prop": "bars",
+     "bars": [
+      [
+       "Receipts",
+       21.34,
+       "₹21.34 lakh Cr",
+       "green"
+      ],
+      [
+       "Spending",
+       32.05,
+       "₹32.05 lakh Cr",
+       "yellow"
+      ]
+     ],
+     "scene": "grid",
+     "line": "Receipts *₹21.34 lakh crore*"
+    },
+    {
+     "label": "Spent per ₹100 received",
+     "title": "The gap",
+     "prop": "glow",
+     "value": "₹150",
+     "size": 250,
+     "sub": "OUR CALCULATION",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "About *₹150* out per ₹100 in"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ब्याज का बिल, कैपिटल खर्च से भी बड़ा है, और सब्सिडी से करीब तीन गुना।",
+   "kicker": "Apr–Nov 2026 / lakh crore",
+   "shots": [
+    {
+     "label": "Where the money went",
+     "title": "Interest is bigger",
+     "prop": "bars",
+     "bars": [
+      [
+       "Interest",
+       8.37,
+       "₹8.37",
+       "red"
+      ],
+      [
+       "Capital",
+       7.54,
+       "₹7.54",
+       "green"
+      ],
+      [
+       "Subsidies",
+       2.87,
+       "₹2.87",
+       "yellow"
+      ]
+     ],
+     "scene": "studio",
+     "line": "Interest beats *capital spend*"
+    },
+    {
+     "label": "Major subsidies / Apr–Nov 2026",
+     "title": "Subsidies",
+     "prop": "tag",
+     "head": "Major subsidies",
+     "tag_label": "Apr–Nov 2026",
+     "value": "₹2,86,534 CR",
+     "foot": "Interest is ~3x this",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "About *3x* the subsidy bill"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "साल के चार महीने बाकी हैं, और बजट का करीब साठ परसेंट खर्च हो चुका है।",
+   "kicker": "Source: PIB / 31 Dec 2026",
+   "label": "Budget estimate 2026-27",
+   "title": "4 months left",
+   "prop": "glow",
+   "value": "59.9%",
+   "size": 220,
+   "sub": "OF BUDGET SPENT",
+   "color": "green",
+   "scene": "rays",
+   "line": "*59.9%* of the budget spent"
+  }
+ ]
+}

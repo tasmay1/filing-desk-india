@@ -1,0 +1,145 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "rbi-sets-12-354-per-unit-as-final-redemption-price-for-sgb-2018-19-series-iv-due-439f454e",
+ "source": "RBI",
+ "share": "Someone holding *gold bonds*",
+ "cta_say": "जो गोल्ड बॉन्ड रखता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "आठ साल का गोल्ड बॉन्ड, एक यूनिट के बारह हज़ार तीन सौ चौवन रुपये। आर बी आई ने ये प्राइस कैसे तय किया?",
+   "kicker": "SGB 2018-19 Series-IV",
+   "shots": [
+    {
+     "label": "Gold bond / 8 years",
+     "title": "8 saal baad, kitna?",
+     "title_size": 110,
+     "prop": "counter",
+     "value": "₹12,354",
+     "head": "Per unit",
+     "foot": "Final redemption price",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "One unit pays *₹12,354*"
+    },
+    {
+     "label": "Reserve Bank of India",
+     "title": "How was it set?",
+     "prop": "glow",
+     "value": "RBI",
+     "sub": "FINAL REDEMPTION PRICE",
+     "color": "white",
+     "bg": "rbi-headquarters-mumbai.jpg",
+     "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+     "line": "Who decided this *price*?"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ये बॉन्ड दो हज़ार उन्नीस में आया, और दो हज़ार सत्ताईस में मैच्योर।",
+   "kicker": "8-year tenor",
+   "shots": [
+    {
+     "label": "Issued",
+     "title": "Bought in 2019",
+     "prop": "tag",
+     "head": "Gold bond",
+     "tag_label": "Issue date",
+     "value": "2019",
+     "foot": "SGB 2018-19 Series-IV",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Issued in *2019*"
+    },
+    {
+     "label": "Final redemption",
+     "title": "Due now",
+     "prop": "glow",
+     "value": "2027",
+     "size": 200,
+     "sub": "MATURES",
+     "color": "green",
+     "scene": "studio",
+     "line": "Matures in *2027*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "फ़ॉर्मूला: उनतीस से इकतीस दिसंबर, गोल्ड के क्लोज़िंग प्राइस का ऐवरेज।",
+   "kicker": "The formula",
+   "shots": [
+    {
+     "label": "Three business days",
+     "title": "29-31 Dec",
+     "prop": "counter",
+     "value": "3 DAYS",
+     "head": "Closing prices",
+     "foot": "Dec 2026",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Gold's *closing price*, 3 days"
+    },
+    {
+     "label": "Then",
+     "title": "Take the average",
+     "prop": "tag",
+     "head": "The formula",
+     "tag_label": "Simple average",
+     "value": "3 DAYS",
+     "foot": "29, 30, 31 Dec 2026",
+     "color": "green",
+     "scene": "studio",
+     "line": "Their simple *average*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ये प्राइस आई बी जे ए पब्लिश करता है, यानी आपकी रकम गोल्ड रेट से जुड़ी है।",
+   "kicker": "Price source",
+   "shots": [
+    {
+     "label": "Who publishes the prices",
+     "title": "IBJA",
+     "title_size": 130,
+     "prop": "glow",
+     "value": "IBJA",
+     "sub": "INDIA BULLION AND JEWELLERS ASSOCIATION",
+     "color": "white",
+     "scene": "grid",
+     "line": "Prices published by *IBJA*"
+    },
+    {
+     "label": "What it means",
+     "title": "Gold rate decides",
+     "prop": "glow",
+     "value": "GOLD",
+     "size": 200,
+     "sub": "YOUR PAYOUT FOLLOWS ITS PRICE",
+     "color": "yellow",
+     "scene": "rays",
+     "line": "Payout linked to *gold rate*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "दस यूनिट हों, तो एक लाख तेईस हज़ार पाँच सौ चालीस रुपये। यह इन्वेस्टमेंट एडवाइस नहीं है।",
+   "kicker": "Our calculation / Not investment advice",
+   "label": "Example",
+   "title": "10 units",
+   "prop": "phone",
+   "screen_label": "10 units",
+   "value": "₹1,23,540",
+   "sub": "10 × ₹12,354",
+   "color": "green",
+   "scene": "studio",
+   "line": "10 units = *₹1,23,540*"
+  }
+ ]
+}

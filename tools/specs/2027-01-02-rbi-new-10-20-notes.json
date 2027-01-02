@@ -1,0 +1,156 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "rbi-to-issue-10-and-20-notes-with-upgraded-security-features-older-notes-of-thes-cb7ccca4",
+ "source": "RBI press release, 1 January 2027",
+ "share": "Your *family group*",
+ "cta_say": "अपने फैमिली ग्रुप में ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "नए दस और बीस के नोट आने वाले हैं। तो आपके पुराने नोट का क्या?",
+   "kicker": "RBI / ₹10 and ₹20 notes",
+   "shots": [
+    {
+     "label": "New ₹10 and ₹20 notes coming",
+     "title": "Purana note chalega?",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "₹10 · ₹20",
+     "sub": "NEW NOTES COMING",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "What about your *old notes*?"
+    },
+    {
+     "label": "Reserve Bank of India",
+     "title": "New notes",
+     "prop": "tag",
+     "head": "RBI",
+     "tag_label": "New notes",
+     "value": "₹10 · ₹20",
+     "foot": "Old ones in your pocket?",
+     "color": "red",
+     "scene": "grid",
+     "line": "New *₹10 and ₹20* notes"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "आर बी आई ने एक जनवरी को बताया: डिज़ाइन वही रहेगा, बस सिक्योरिटी फीचर्स बेहतर होंगे।",
+   "kicker": "RBI press release / 1 Jan 2027",
+   "shots": [
+    {
+     "label": "RBI, 1 January 2027",
+     "title": "Same design",
+     "prop": "glow",
+     "value": "SAME",
+     "size": 200,
+     "sub": "DESIGN STAYS",
+     "color": "white",
+     "bg": "rbi-headquarters-mumbai.jpg",
+     "credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+     "line": "The design stays the *same*"
+    },
+    {
+     "label": "What changes",
+     "title": "Better security",
+     "prop": "phone",
+     "screen_label": "What changes",
+     "value": "Security",
+     "sub": "features improved",
+     "color": "green",
+     "scene": "studio",
+     "line": "Only *security features* improve"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यू वी लाइट में चमकने वाले धागे अब तीन रंग के होंगे, दो नहीं। वॉटरमार्क और साफ़, कागज़ थोड़ा मोटा।",
+   "kicker": "New security features",
+   "shots": [
+    {
+     "label": "Fibres that glow under UV light",
+     "title": "Colours",
+     "prop": "bars",
+     "bars": [
+      [
+       "Old",
+       2,
+       "2 colours",
+       "yellow"
+      ],
+      [
+       "New",
+       3,
+       "3 colours",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "line": "UV fibres: *3 colours*, not 2"
+    },
+    {
+     "label": "Watermark and paper",
+     "title": "Harder to fake",
+     "prop": "tag",
+     "head": "New note",
+     "tag_label": "Paper",
+     "value": "THICKER",
+     "foot": "Clearer watermark",
+     "color": "yellow",
+     "scene": "studio",
+     "line": "Clearer watermark, *thicker* paper"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "सबसे ज़रूरी बात: पुराने दस और बीस के नोट लीगल टेंडर रहेंगे। बदलवाने की ज़रूरत नहीं।",
+   "kicker": "The answer",
+   "shots": [
+    {
+     "label": "Old ₹10 and ₹20 notes",
+     "title": "Still legal tender",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "VALID",
+     "size": 210,
+     "sub": "OLD NOTES STAY LEGAL TENDER",
+     "color": "green",
+     "scene": "rays",
+     "line": "Old notes stay *legal tender*"
+    },
+    {
+     "label": "Do you need to exchange?",
+     "title": "Exchange?",
+     "prop": "phone",
+     "screen_label": "Exchange needed?",
+     "value": "NO",
+     "sub": "Use them as before",
+     "color": "green",
+     "scene": "grid",
+     "line": "No need to *exchange* them"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "नए नोट कब से मिलेंगे, इसकी तारीख आर बी आई ने अभी नहीं बताई।",
+   "kicker": "When?",
+   "label": "When do new notes arrive?",
+   "title": "No date yet",
+   "prop": "glow",
+   "value": "DATE?",
+   "size": 210,
+   "sub": "NOT GIVEN IN THE RELEASE",
+   "color": "yellow",
+   "scene": "studio",
+   "line": "RBI gave *no date* yet"
+  }
+ ]
+}

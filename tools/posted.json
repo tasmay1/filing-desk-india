@@ -1823,5 +1823,24 @@
   "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
   "voice": "hm_omega (Kokoro fallback; ElevenLabs key not set)",
   "instagram_media_id": "18227629267349441"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "centre-s-receipts-reach-21-33-979-crore-and-spending-32-05-378-crore-in-april-no-73455eb9",
+  "slugs": [
+   "centre-s-receipts-reach-21-33-979-crore-and-spending-32-05-378-crore-in-april-no-73455eb9"
+  ],
+  "headline": "Centre's receipts reach ₹21,33,979 crore and spending ₹32,05,378 crore in April–November 2026, at 58.4% and 59.9% of budget estimates",
+  "hook": "Tax ka kitna hissa states ko?",
+  "source": "PIB, Ministry of Finance",
+  "posted_at": "2027-01-02T12:47:00Z",
+  "file": "reels/2027-01-02-states-share-of-tax.mp4",
+  "cover": "covers/2027-01-02-states-share-of-tax.jpg",
+  "image": "north-block-finance-ministry.jpg",
+  "photo_credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
+  "instagram_media_id": "17937356007162661"
  }
 ]

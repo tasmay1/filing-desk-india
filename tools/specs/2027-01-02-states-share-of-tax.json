@@ -1,0 +1,177 @@
+{
+ "style": "cinema",
+ "voice": "eleven:pNInz6obpgDQGcFmaJgB",
+ "fallback_voice": "hm_omega",
+ "max_seconds": 38,
+ "slug": "centre-s-receipts-reach-21-33-979-crore-and-spending-32-05-378-crore-in-april-no-73455eb9",
+ "source": "PIB, Ministry of Finance",
+ "share": "Someone who asks where *tax goes*",
+ "cta_say": "जो पूछता है कि टैक्स कहाँ जाता है, उसे ये भेजिए।",
+ "scenes": [
+  {
+   "layout": "hook",
+   "say": "आठ महीने में केंद्र ने राज्यों को टैक्स में से दस लाख छब्बीस हज़ार करोड़ दिए। ये हिस्सा कितना बड़ा है?",
+   "kicker": "Centre's accounts / Apr–Nov 2026",
+   "shots": [
+    {
+     "label": "Taxes passed on to states",
+     "title": "Tax ka kitna hissa states ko?",
+     "title_size": 100,
+     "prop": "glow",
+     "value": "₹10.26 lakh Cr",
+     "size": 150,
+     "sub": "TO STATES / APR–NOV 2026",
+     "color": "green",
+     "scene": "studio",
+     "line": "States got *₹10.26 lakh crore*"
+    },
+    {
+     "label": "States' share of taxes",
+     "title": "How big is it?",
+     "prop": "tag",
+     "head": "States' share of taxes",
+     "tag_label": "April to November 2026",
+     "value": "₹10,26,464 CR",
+     "foot": "Centre's accounts, PIB",
+     "color": "yellow",
+     "bg": "north-block-finance-ministry.jpg",
+     "credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+     "line": "Their *share of taxes*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "और केंद्र के पास टैक्स से बचे, करीब पंद्रह लाख छह हज़ार करोड़।",
+   "kicker": "Tax revenue / net to the Centre",
+   "shots": [
+    {
+     "label": "Net tax to the Centre",
+     "title": "Centre kept",
+     "prop": "counter",
+     "value": "₹15.06",
+     "head": "Net tax revenue",
+     "foot": "Lakh crore / Apr–Nov 2026",
+     "color": "yellow",
+     "scene": "grid",
+     "line": "Centre kept *₹15.06 lakh crore*"
+    },
+    {
+     "label": "Apr–Nov 2026 / lakh crore",
+     "title": "Centre vs states",
+     "prop": "bars",
+     "bars": [
+      [
+       "Centre kept",
+       15.06,
+       "₹15.06",
+       "yellow"
+      ],
+      [
+       "To states",
+       10.26,
+       "₹10.26",
+       "green"
+      ]
+     ],
+     "scene": "studio",
+     "line": "Centre *₹15.06* vs states *₹10.26*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "यानी केंद्र के हर सौ रुपये पर, राज्यों को करीब अड़सठ रुपये मिले।",
+   "kicker": "Our calculation",
+   "shots": [
+    {
+     "label": "Per ₹100 the Centre kept",
+     "title": "The answer",
+     "prop": "glow",
+     "value": "₹68",
+     "size": 260,
+     "sub": "TO STATES / OUR CALCULATION",
+     "color": "green",
+     "scene": "rays",
+     "line": "About *₹68* to the states"
+    },
+    {
+     "label": "For every ₹100 kept",
+     "title": "Centre vs states",
+     "prop": "bars",
+     "bars": [
+      [
+       "Centre",
+       100,
+       "₹100",
+       "yellow"
+      ],
+      [
+       "States",
+       68,
+       "₹68",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "line": "For every *₹100* the Centre kept"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "और ये पिछले साल से नवासी हज़ार नौ सौ तीन करोड़ ज़्यादा है, करीब नौ लाख सैंतीस हज़ार करोड़ से बढ़कर।",
+   "kicker": "Vs previous year / Ministry of Finance",
+   "shots": [
+    {
+     "label": "Change vs previous year",
+     "title": "More than last year",
+     "title_size": 96,
+     "prop": "glow",
+     "value": "+₹89,903 Cr",
+     "size": 170,
+     "sub": "MORE TO STATES",
+     "color": "green",
+     "scene": "studio",
+     "line": "*₹89,903 crore* more"
+    },
+    {
+     "label": "States' share / lakh crore",
+     "title": "Last year vs now",
+     "prop": "bars",
+     "bars": [
+      [
+       "Last year",
+       9.37,
+       "₹9.37",
+       "yellow"
+      ],
+      [
+       "Apr–Nov 2026",
+       10.26,
+       "₹10.26",
+       "green"
+      ]
+     ],
+     "scene": "grid",
+     "kicker": "Last year: our calculation",
+     "line": "Up from about *₹9.37 lakh crore*"
+    }
+   ]
+  },
+  {
+   "layout": "big",
+   "say": "ये हिसाब अप्रैल से नवंबर तक का है, साल के चार महीने अभी बाकी हैं।",
+   "kicker": "Source: PIB / 31 Dec 2026",
+   "label": "Financial year 2026-27",
+   "title": "Still to come",
+   "prop": "glow",
+   "value": "4 MONTHS",
+   "size": 190,
+   "sub": "LEFT IN THE YEAR",
+   "color": "yellow",
+   "scene": "rays",
+   "line": "*4 months* still left"
+  }
+ ]
+}

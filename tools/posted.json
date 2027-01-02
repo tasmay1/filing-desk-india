@@ -1804,5 +1804,24 @@
   "photo_credit": "Photo: Pinakpani / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
   "voice": "hm_omega (Kokoro fallback; no ElevenLabs key)",
   "instagram_media_id": "17923467240557534"
+ },
+ {
+  "type": "news",
+  "style": "cinema",
+  "format": "short",
+  "slug": "rbi-to-issue-10-and-20-notes-with-upgraded-security-features-older-notes-of-thes-cb7ccca4",
+  "slugs": [
+   "rbi-to-issue-10-and-20-notes-with-upgraded-security-features-older-notes-of-thes-cb7ccca4"
+  ],
+  "headline": "RBI to issue ₹10 and ₹20 notes with upgraded security features; older notes of these denominations stay legal tender",
+  "hook": "Purana note chalega?",
+  "source": "RBI press release, 1 January 2027",
+  "posted_at": "2027-01-02T03:11:40Z",
+  "file": "reels/2027-01-02-rbi-new-10-20-notes.mp4",
+  "cover": "covers/2027-01-02-rbi-new-10-20-notes.jpg",
+  "image": "rbi-headquarters-mumbai.jpg",
+  "photo_credit": "Photo: Anurag Vijay 03 / Wikimedia Commons, CC BY-SA 4.0 (cropped)",
+  "voice": "hm_omega (Kokoro fallback; ElevenLabs key not set)",
+  "instagram_media_id": "18227629267349441"
  }
 ]
